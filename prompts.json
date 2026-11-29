@@ -1,5 +1,42 @@
 [
   {
+    "id": "skill-papercraft",
+    "kind": "skill",
+    "title": "papercraft（1.5k+ Star 手工立体纸艺风 Three.js 场景与动画 Agent Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源 Agent Skill（xikhar/papercraft，1.5k+ ★，MIT）：让 AI Agent 以手工立体书纸艺风（Pop-up Papercraft）构建 Three.js 游戏、互动场景、网页与动画视频，内置哑光卡纸纹理、折页铰链、倾斜移轴微距镜头与自检迭代工作流。",
+    "tags": "立体纸艺 / Three.js / 互动场景 / 动画视频 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "papercraft（1.5k+ Star 手工立体纸艺风 Three.js 场景与动画 Agent Skill）\n\n用途\n让 AI Agent 以统一的手工立体书纸艺（Pop-up Papercraft）美学构建可交互的 Three.js 游戏、立体场景、网页界面与动画短片。\n\n核心能力\n- 提供开箱即用的纸艺底层管线：哑光卡纸着色、薄暗切边高光、多层拼贴印刷、世界染色柔和投影与铰链折叠动画\n- 支持交叉插片、分层平面、折叠盒体/棱柱、穹顶、印刷水体及可行走甲板/桥梁/楼梯等结构原语\n- 内置倾斜移轴微距镜头与测量-自检（measure-and-critique）闭环\n\n安装 Skill：npx skills add xikhar/papercraft\n许可：MIT\n官方仓库：https://github.com/xikhar/papercraft",
+    "source": "https://github.com/xikhar/papercraft",
+    "repository": "https://github.com/xikhar/papercraft",
+    "officialUrl": "https://github.com/xikhar/papercraft",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-papercraft/cover.jpg",
+      "alt": "papercraft（1.5k+ Star 手工立体纸艺风 Three.js 场景与动画 Agent Skill） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/xikhar/papercraft",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "papercraft (1.5k+ Star Pop-up Papercraft 3D Scene & Animation Skill)",
+      "description": "1.5k+ star MIT-licensed Agent Skill for building Three.js games, interactive scenes, web pages, and animations in a handcrafted pop-up papercraft style with matte cardstock, hinges, and tilt-shift macro optics.",
+      "tags": "Papercraft / Three.js / Interactive scenes / Animation / Agent Skill / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/xikhar/papercraft#readme",
+    "license": "MIT"
+  },
+  {
     "id": "website-aws-quick",
     "kind": "website",
     "title": "Amazon Quick / AWS Quick（亚马逊办公 AI 桌面助手，每月 10 小时免费额度）",
