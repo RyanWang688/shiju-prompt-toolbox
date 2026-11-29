@@ -1,5 +1,42 @@
 [
   {
+    "id": "website-unfold",
+    "kind": "website",
+    "title": "unfold（纯代码手绘风 3D 折叠立体书日记应用）",
+    "category": "其他",
+    "description": "开源手绘风格 3D 折叠立体书日记 Web 应用（Dksie09/unfold，MIT）：无需图片素材、纯代码线条渲染出可翻页展开的微型房屋立体书，依次折出卧室（软木板便签）、浴室（镜面贴条）、厨房（冰箱磁贴）与阳台（豆袋日记本）四个写字空间。",
+    "tags": "3D 立体书 / 手绘风 / Three.js / 互动日记 / 折纸动效 / MIT",
+    "pricing": "free",
+    "prompt": "unfold（纯代码手绘风 3D 折叠立体书日记应用）\n\n用途\n在手绘 3D 立体书中写日记的开源 Web 项目：打开封面后，一座小屋的四个房间会依次折叠展开——卧室、浴室、厨房、阳台，每个房间都有专属的互动书写位置（软木板便签、镜子贴条、冰箱门磁贴、豆袋日记本），支持撕下揉碎动画与 localStorage 本地保存。\n\n许可：MIT\n官方仓库：https://github.com/Dksie09/unfold",
+    "source": "https://github.com/Dksie09/unfold",
+    "repository": "https://github.com/Dksie09/unfold",
+    "officialUrl": "https://github.com/Dksie09/unfold",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-unfold/demo.gif",
+      "alt": "unfold 官方演示动图：手绘 3D 立体书依次折叠展开卧室、浴室、厨房与阳台",
+      "width": 520,
+      "height": 456
+    },
+    "previewSource": "https://raw.githubusercontent.com/Dksie09/unfold/main/docs/demo.gif",
+    "previewEvidence": "author-repository-animated-example",
+    "previewNote": "官方仓库 README 中的演示动图；仅收藏，未运行。",
+    "en": {
+      "title": "unfold (Hand-Drawn 3D Pop-Up Book Journal)",
+      "description": "MIT-licensed open-source journal inside a hand-drawn 3D pop-up book (Dksie09/unfold): fold open bedroom, bathroom, kitchen, and balcony rooms with interactive writing spots.",
+      "tags": "3D Pop-up Book / Hand-drawn / Journal / Interactive / MIT",
+      "previewNote": "Demo GIF from the official GitHub repository; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/Dksie09/unfold#readme",
+    "license": "MIT"
+  },
+  {
     "id": "skill-papercraft",
     "kind": "skill",
     "title": "papercraft（1.5k+ Star 手工立体纸艺风 Three.js 场景与动画 Agent Skill）",
