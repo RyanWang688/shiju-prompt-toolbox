@@ -1,5 +1,478 @@
 [
   {
+    "id": "website-aws-quick",
+    "kind": "website",
+    "title": "Amazon Quick / AWS Quick（亚马逊办公 AI 桌面助手，每月 10 小时免费额度）",
+    "category": "其他",
+    "description": "亚马逊旗下主动式办公 AI 智能体应用（支持 Windows 与 macOS 客户端），可连接本地文件、日历、邮件、Slack 与企业数据源，搭载满血版 Claude Opus 5.5 级别推理能力，提供每月 10 小时免费 AI 输出额度（每月 1 号重置）。",
+    "tags": "AWS Quick / Amazon / 办公 AI / Claude Opus / 桌面客户端 / 免费额度",
+    "pricing": "partial",
+    "prompt": "Amazon Quick / AWS Quick（亚马逊办公 AI 桌面助手）\n\n用途\n面向个人与团队的主动式办公数字同事，提供 Windows 与 macOS 桌面客户端，打通本地文件、日程邮件与协作工具并支持后台长任务执行。\n\n核心特点与注意点\n- 按 AI 输出时间计费，每月提供 10 小时免费额度（每月 1 号重置），有亚马逊账号即可登录使用\n- 底层接入满血版 Claude Opus 等顶级模型，支持后台任务与跨端进度同步\n- 实测提示：界面通常为随机分配/自动路由模型，无法手动指定模型，且需注意海外账号注册与网络访问条件\n\n官网：https://aws.amazon.com/quick/",
+    "source": "https://aws.amazon.com/quick/",
+    "officialUrl": "https://aws.amazon.com/quick/",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-aws-quick/cover.jpg",
+      "alt": "Amazon Quick / AWS Quick（亚马逊办公 AI 桌面助手，每月 10 小时免费额度） 预览图",
+      "width": 1280,
+      "height": 720
+    },
+    "previewSource": "https://aws.amazon.com/quick/",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "Amazon Quick / AWS Quick (Proactive Workplace AI Assistant)",
+      "description": "Amazon's proactive AI coworker desktop app for Windows and macOS connecting local files, calendars, email, and team chats—offering a 10h/month free AI output tier.",
+      "tags": "AWS Quick / Amazon / AI coworker / Windows & macOS / Productivity",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only."
+    },
+    "topics": [
+      "实用软件"
+    ],
+    "documentation": "https://aws.amazon.com/quick/"
+  },
+  {
+    "id": "website-moneyprinter-turbo",
+    "kind": "website",
+    "title": "MoneyPrinterTurbo（14.6 万+ Star 一键全自动 AI 短视频生成神器）",
+    "category": "其他",
+    "description": "GitHub 14.6 万+ Star 的爆款开源短视频自动化工作流（MIT）：只需输入一个关键词或主题，AI 自动写文案脚本、自动配音、自动生成字幕并检索无水印素材剪辑拼装，一键输出 TikTok / Reels / Shorts 高清成片。",
+    "tags": "短视频自动化 / AI 剪辑 / 一键成片 / 自动配音 / 开源神器 / MIT",
+    "pricing": "free",
+    "prompt": "MoneyPrinterTurbo（14.6 万+ Star 一键全自动 AI 短视频生成神器）\n\n用途\n全流程自动化生成竖屏/横屏高清短视频，无需会 PR 或剪映，输入主题即可自动完成脚本、AI 配音、字幕对齐与视频素材拼接导出。\n\n许可：MIT\n官方仓库：https://github.com/harry0703/MoneyPrinterTurbo",
+    "source": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "officialUrl": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-moneyprinter-turbo/cover.jpg",
+      "alt": "MoneyPrinterTurbo（14.6 万+ Star 一键全自动 AI 短视频生成神器） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "MoneyPrinterTurbo (146k+ Star Automated AI Short-Video Generator)",
+      "description": "146k+ star MIT-licensed automated short-video pipeline generating scripts, AI voiceovers, captions, and HD clips from a single topic keyword.",
+      "tags": "Short video / AI automation / Voiceover / Subtitles / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "repository": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "documentation": "https://github.com/harry0703/MoneyPrinterTurbo#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-paper-vinyl",
+    "kind": "skill",
+    "title": "paper-vinyl（3D 纸艺黑胶唱片机动态场景与 Blender 短片 Skill）",
+    "category": "其他",
+    "description": "开源可渲染 Agent Skill（Rain-dust/paper-vinyl，MIT）：用代码驱动精致的 3D 纸艺折纸黑胶唱片机微型场景（Papercraft Diorama），支持唱针落盘触发双轨节奏动画与 Blender 渲染短片。",
+    "tags": "纸艺 3D / 黑胶唱片 / Blender / 微缩景观 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "paper-vinyl（3D 纸艺黑胶唱片机动态场景与 Blender 短片 Skill）\n\n用途\n让 AI Agent 构建可渲染的 3D 纸艺微缩黑胶唱片机场景，支持唱针触发联动、双音轨线索与 Blender 成片导出。\n\n官方仓库：https://github.com/Rain-dust/paper-vinyl",
+    "source": "https://github.com/Rain-dust/paper-vinyl",
+    "officialUrl": "https://github.com/Rain-dust/paper-vinyl",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-paper-vinyl/cover.jpg",
+      "alt": "paper-vinyl（3D 纸艺黑胶唱片机动态场景与 Blender 短片 Skill） 预览图",
+      "width": 423,
+      "height": 225
+    },
+    "previewSource": "https://github.com/Rain-dust/paper-vinyl",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "paper-vinyl (3D Papercraft Vinyl Diorama & Blender Agent Skill)",
+      "description": "MIT-licensed renderable agent skill for stylus-triggered 3D papercraft vinyl dioramas, dual-track cues, and Blender short-film rendering.",
+      "tags": "Papercraft 3D / Vinyl turntable / Blender / Agent skill / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "skillTopics": [
+      "动画视频"
+    ],
+    "repository": "https://github.com/Rain-dust/paper-vinyl",
+    "documentation": "https://github.com/Rain-dust/paper-vinyl#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-mac-spotlight-cleanup",
+    "kind": "skill",
+    "title": "Mac 硬盘 170GB 隐藏占用清理指令（Spotlight 坏索引对账法）",
+    "category": "其他",
+    "description": "一句高赞 AI Agent 系统体检提示词：用「对账法」排查 macOS 隐藏存储黑洞——包括被 AI 工具大量小文件撑爆的苹果 Spotlight 损坏索引、闲置缓存与旧模型权重，先列清单确认再安全清理（实测可释放上百 GB 空间）。",
+    "tags": "macOS 清理 / Spotlight 坏索引 / 磁盘对账 / AI Agent 指令 / 效率技巧",
+    "pricing": "free",
+    "prompt": "帮我用对账法查一下 Mac 硬盘是不是有 Spotlight 损坏索引这种隐藏占用，再顺手扫一遍闲置缓存和旧模型，列出可以安全清理的大头，确认不影响正在用的项目再给我清理方案",
+    "source": "https://x.com/jedeeai",
+    "officialUrl": "https://x.com/jedeeai",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-mac-spotlight-cleanup/cover.jpg",
+      "alt": "Mac 硬盘 170GB 隐藏占用清理指令（Spotlight 坏索引对账法） 预览图",
+      "width": 441,
+      "height": 185
+    },
+    "previewSource": "https://x.com/jedeeai",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "macOS Hidden Storage & Spotlight Index Audit Prompt (170GB+ Cleanup)",
+      "description": "One-line AI agent audit prompt using disk reconciliation to uncover corrupted macOS Spotlight indexes, stale caches, and orphaned model weights before safe cleanup.",
+      "tags": "macOS cleanup / Spotlight index / Disk audit / Agent prompt",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "prompt": "Audit my Mac disk using a reconciliation method to check for hidden storage bloat like a corrupted Spotlight index, scan idle caches and old AI models, list safe-to-remove items, and confirm nothing active is affected before giving me a cleanup plan."
+    },
+    "skillTopics": [
+      "开发工具"
+    ]
+  },
+  {
+    "id": "website-apkstart",
+    "kind": "website",
+    "title": "apkstart（1 万+ Star Windows 双击 APK 直接装成独立桌面应用）",
+    "category": "其他",
+    "description": "GitHub 1 万+ Star 的 Windows 安卓应用运行器（MIT）：双击任意 APK 文件即可像原生 PC 软件一样安装运行，自带独立窗口与桌面图标，内置轻量 QEMU 运行时。",
+    "tags": "Windows 安卓 / APK 运行器 / 桌面应用 / QEMU / 开源工具 / MIT",
+    "pricing": "free",
+    "prompt": "apkstart（Windows 双击 APK 直接装成独立桌面应用）\n\n用途\n在 Windows 上无需折腾笨重安卓模拟器，双击 APK 即可安装成带桌面快捷方式的独立窗口应用。\n\n许可：MIT\n官方仓库：https://github.com/RoutineMiku/apkstart",
+    "source": "https://github.com/RoutineMiku/apkstart",
+    "officialUrl": "https://github.com/RoutineMiku/apkstart",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-apkstart/cover.jpg",
+      "alt": "apkstart（1 万+ Star Windows 双击 APK 直接装成独立桌面应用） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/RoutineMiku/apkstart",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "apkstart (10k+ Star Double-Click Android APK Runner for Windows)",
+      "description": "10k+ star MIT Windows Android app runner: double-click any APK to install and launch it as a standalone desktop window with QEMU runtime.",
+      "tags": "Android on Windows / APK runner / Desktop / QEMU / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "实用软件"
+    ],
+    "repository": "https://github.com/RoutineMiku/apkstart",
+    "documentation": "https://github.com/RoutineMiku/apkstart#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-openfilm",
+    "kind": "website",
+    "title": "openfilm（9,700+ Star 一个 HTML 文件出片的开源 AI 视频智能体）",
+    "category": "其他",
+    "description": "GitHub 9,700+ Star 的开源 AI 视频智能体（MIT）：把任意编程 Agent 变成视频导演，以单个 HTML 文件生成动态影像并自带可视化编辑器微调任意镜头与文案。",
+    "tags": "AI 视频智能体 / HTML 出片 / 可视化编辑 / 开源视频 / MIT",
+    "pricing": "free",
+    "prompt": "openfilm（一个 HTML 文件出片的开源 AI 视频智能体）\n\n用途\n将任意编码智能体转化为可交互修改的视频制作代理，直接以代码出片并支持内置编辑器逐项微调。\n\n许可：MIT\n官方仓库：https://github.com/openfilm/openfilm",
+    "source": "https://github.com/openfilm/openfilm",
+    "officialUrl": "https://github.com/openfilm/openfilm",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-openfilm/cover.jpg",
+      "alt": "openfilm（9,700+ Star 一个 HTML 文件出片的开源 AI 视频智能体） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/openfilm/openfilm",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "openfilm (9.7k+ Star Open-Source AI Video Agent in One HTML)",
+      "description": "9.7k+ star MIT open-source AI video agent turning any coding agent into a video director with built-in interactive editors.",
+      "tags": "AI video agent / HTML video / Editor / Open source / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "repository": "https://github.com/openfilm/openfilm",
+    "documentation": "https://github.com/openfilm/openfilm#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-token-economizer",
+    "kind": "skill",
+    "title": "TokenEconomizer（微软开源 8,200+ Star 编程智能体省 Token 成本控制）",
+    "category": "其他",
+    "description": "微软（Microsoft）开源的编程智能体 Token 成本优化工具（8,200+ Star，MIT）：基于经验驱动的黑盒成本控制机制，大幅降低 Claude Code / Codex 等 Agent 长任务 Token 消耗。",
+    "tags": "省 Token / 微软开源 / 成本控制 / Coding Agent / MIT",
+    "pricing": "free",
+    "prompt": "TokenEconomizer（微软开源编程智能体省 Token 成本控制）\n\n用途\n通过经验驱动的黑盒上下文与执行策略优化，减少 AI 编程智能体冗余读取与重复推理，显著降低 Token 开销。\n\n许可：MIT\n官方仓库：https://github.com/microsoft/TokenEconomizer",
+    "source": "https://github.com/microsoft/TokenEconomizer",
+    "officialUrl": "https://github.com/microsoft/TokenEconomizer",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-token-economizer/cover.jpg",
+      "alt": "TokenEconomizer（微软开源 8,200+ Star 编程智能体省 Token 成本控制） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/microsoft/TokenEconomizer",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "TokenEconomizer (Microsoft 8.2k+ Star Agent Token Cost Control)",
+      "description": "8.2k+ star MIT tool by Microsoft for experience-driven black-box cost control in AI coding agents.",
+      "tags": "Token saving / Microsoft / Cost control / Coding agent / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "skillTopics": [
+      "开发工具"
+    ],
+    "repository": "https://github.com/microsoft/TokenEconomizer",
+    "documentation": "https://github.com/microsoft/TokenEconomizer#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-anymodelbot",
+    "kind": "website",
+    "title": "AnyModelBot（5,100+ Star 本地优先支持 70+ 模型的开源 AI 桌面机器人）",
+    "category": "其他",
+    "description": "GitHub 5,100+ Star 的本地优先开源 AI 助手（MIT）：通过一个密钥接入 GPT、Claude、Gemini、DeepSeek、Kimi、GLM 等 70+ 模型，支持桌面端、微信与飞书联动，后台运行命令并记住你的习惯。",
+    "tags": "本地 AI / 多模型聚合 / 微信飞书联动 / 桌面机器人 / MIT",
+    "pricing": "free",
+    "prompt": "AnyModelBot（本地优先支持 70+ 模型的开源 AI 桌面机器人）\n\n用途\n打造私有可控、可后台执行命令与操作电脑的多模型个人 AI 机器人，并支持在微信或飞书中随时唤醒。\n\n许可：MIT\n官方仓库：https://github.com/modelflare-ai/AnyModelBot",
+    "source": "https://github.com/modelflare-ai/AnyModelBot",
+    "officialUrl": "https://github.com/modelflare-ai/AnyModelBot",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-anymodelbot/cover.jpg",
+      "alt": "AnyModelBot（5,100+ Star 本地优先支持 70+ 模型的开源 AI 桌面机器人） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/modelflare-ai/AnyModelBot",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "AnyModelBot (5.1k+ Star Local-First 70+ Model AI Bot)",
+      "description": "5.1k+ star MIT local-first AI assistant supporting 70+ models with background task execution, computer use, and WeChat/Feishu integration.",
+      "tags": "Local AI / Multi-model / Desktop bot / WeChat & Feishu / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "实用软件"
+    ],
+    "repository": "https://github.com/modelflare-ai/AnyModelBot",
+    "documentation": "https://github.com/modelflare-ai/AnyModelBot#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-simslim",
+    "kind": "website",
+    "title": "simslim（4,400+ Star 让一台 Mac 多开 iOS 模拟器的内存瘦身工具）",
+    "category": "其他",
+    "description": "GitHub 4,400+ Star 的 macOS 开发者利器（MIT）：一键关闭 iOS 模拟器中不需要的后台守护进程，将单个模拟器内存占用降至约四分之一，在一台 Mac 上轻松同时多开数台模拟器。",
+    "tags": "Mac 工具 / iOS 模拟器 / 内存优化 / Xcode 开发 / MIT",
+    "pricing": "free",
+    "prompt": "simslim（让一台 Mac 多开 iOS 模拟器的内存瘦身工具）\n\n用途\n精简 iOS Simulator 冗余后台服务，大幅降低单台模拟器 RAM 占用，提升多设备并行调试流畅度。\n\n许可：MIT\n官方仓库：https://github.com/MobAI-App/simslim",
+    "source": "https://github.com/MobAI-App/simslim",
+    "officialUrl": "https://github.com/MobAI-App/simslim",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-simslim/cover.jpg",
+      "alt": "simslim（4,400+ Star 让一台 Mac 多开 iOS 模拟器的内存瘦身工具） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/MobAI-App/simslim",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "simslim (4.4k+ Star Mac iOS Simulator Memory Slimmer)",
+      "description": "4.4k+ star MIT macOS tool cutting iOS Simulator RAM usage to ~1/4 by disabling unnecessary background daemons.",
+      "tags": "macOS / iOS Simulator / Memory optimizer / Developer tool / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "实用软件"
+    ],
+    "repository": "https://github.com/MobAI-App/simslim",
+    "documentation": "https://github.com/MobAI-App/simslim#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-freefield",
+    "kind": "website",
+    "title": "freefield（1,800+ Star 基于 ComfyUI 的开源版 Higgsfield 音视频套件）",
+    "category": "其他",
+    "description": "GitHub 1,800+ Star 的开源版 Higgsfield（MIT）：基于 ComfyUI 整合 120 款开源权重的图像、视频、VFX 特效与音频应用，支持在 Modal 云端或本地自有 GPU 一键运行。",
+    "tags": "开源 Higgsfield / ComfyUI / AI 视频 / VFX 特效 / 开源权重 / MIT",
+    "pricing": "free",
+    "prompt": "freefield（基于 ComfyUI 的开源版 Higgsfield 音视频套件）\n\n用途\n提供 120 个开箱即用的开源权重图像、视频、视觉特效与音频工作流应用。\n\n许可：MIT\n官方仓库：https://github.com/neuregex/freefield",
+    "source": "https://github.com/neuregex/freefield",
+    "officialUrl": "https://github.com/neuregex/freefield",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-freefield/cover.jpg",
+      "alt": "freefield（1,800+ Star 基于 ComfyUI 的开源版 Higgsfield 音视频套件） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/neuregex/freefield",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "freefield (1.8k+ Star Open-Source Higgsfield on ComfyUI)",
+      "description": "1.8k+ star MIT open-source Higgsfield alternative on ComfyUI bundling 120 open-weight image, video, VFX, and audio apps.",
+      "tags": "ComfyUI / AI video / VFX / Open weights / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "repository": "https://github.com/neuregex/freefield",
+    "documentation": "https://github.com/neuregex/freefield#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-islandcn",
+    "kind": "website",
+    "title": "islandcn（为 React + shadcn 装上灵动岛的开源组件库）",
+    "category": "其他",
+    "description": "GitHub 870+ Star 的开源 React 灵动岛组件库（MIT），原生适配 shadcn/ui CLI 一键安装，轻松为 Web 应用加入丝滑形变的灵动岛交互通知与状态胶囊。",
+    "tags": "React 组件 / 灵动岛 / shadcn / 交互动效 / MIT",
+    "pricing": "free",
+    "prompt": "islandcn（为 React + shadcn 装上灵动岛的开源组件库）\n\n用途\n通过 shadcn 生态为 React 网页应用快速接入苹果级灵动岛状态指示器与交互通知面板。\n\n许可：MIT\n官方仓库：https://github.com/opencoredev/islandcn",
+    "source": "https://github.com/opencoredev/islandcn",
+    "officialUrl": "https://github.com/opencoredev/islandcn",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-islandcn/cover.jpg",
+      "alt": "islandcn（为 React + shadcn 装上灵动岛的开源组件库） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/opencoredev/islandcn",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "islandcn (Open-Source Dynamic Island Component for React & shadcn)",
+      "description": "MIT-licensed Dynamic Island component library for React, installable directly via shadcn CLI.",
+      "tags": "React / Dynamic Island / shadcn / UI motion / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "组件动画库"
+    ],
+    "repository": "https://github.com/opencoredev/islandcn",
+    "documentation": "https://github.com/opencoredev/islandcn#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-create-vibe-motion",
+    "kind": "website",
+    "title": "create-vibe-motion（Vibe Motion 官方 Remotion 动画工程脚手架）",
+    "category": "其他",
+    "description": "Vibe Motion 官方脚手架仓库（npm create vibe-motion@latest）：一键初始化适合 AI Agent 编写、预览与逐帧导出的 Remotion 2D/3D 视频动画工程结构。",
+    "tags": "Vibe Motion / Remotion / 视频脚手架 / 代码做片 / CLI",
+    "pricing": "free",
+    "prompt": "create-vibe-motion（Vibe Motion 官方 Remotion 动画工程脚手架）\n\n快速创建\nnpm create vibe-motion@latest my-app\n\n用途\n一键搭建生产级 Remotion 动画项目骨架，配合 Vibe Motion Skills 快速出片。\n\n官方仓库：https://github.com/vibe-motion/create-vibe-motion",
+    "source": "https://www.npmjs.com/package/create-vibe-motion",
+    "officialUrl": "https://www.npmjs.com/package/create-vibe-motion",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-create-vibe-motion/cover.jpg",
+      "alt": "create-vibe-motion（Vibe Motion 官方 Remotion 动画工程脚手架） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://www.npmjs.com/package/create-vibe-motion",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "create-vibe-motion (Official Vibe Motion Remotion Scaffolding CLI)",
+      "description": "Official Vibe Motion scaffolding monorepo (npm create vibe-motion@latest) to bootstrap production-ready Remotion motion projects.",
+      "tags": "Vibe Motion / Remotion / Scaffolding / CLI",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only."
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "repository": "https://github.com/vibe-motion/create-vibe-motion",
+    "documentation": "https://github.com/vibe-motion/create-vibe-motion#readme"
+  },
+  {
+    "id": "skill-remotion-code-motion-explainer",
+    "kind": "skill",
+    "title": "remotion-code-motion-explainer（连续可编辑 Remotion 讲解视频 Skill）",
+    "category": "其他",
+    "description": "Vibe Motion 生态开源 Agent Skill（MIT）：专为连续、可编辑的代码讲解与产品演示 Remotion 视频打造，避免传统碎片化切片，让时间轴与镜头无缝衔接。",
+    "tags": "Vibe Motion / Remotion / 代码讲解视频 / 连续动画 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "remotion-code-motion-explainer（连续可编辑 Remotion 讲解视频 Skill）\n\n用途\n指导 AI 编程助手在 Remotion 中生成结构清晰、时间轴连续且支持后续人工微调的讲解动画视频。\n\n许可：MIT\n官方仓库：https://github.com/vibe-motion/remotion-code-motion-explainer",
+    "source": "https://github.com/vibe-motion/remotion-code-motion-explainer",
+    "officialUrl": "https://github.com/vibe-motion/remotion-code-motion-explainer",
+    "addedAt": "2026-11-29",
+    "verifiedAt": "2026-11-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-remotion-code-motion-explainer/cover.jpg",
+      "alt": "remotion-code-motion-explainer（连续可编辑 Remotion 讲解视频 Skill） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/vibe-motion/remotion-code-motion-explainer",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-29 取自官方站点/仓库或用户截图裁剪；仅收藏。",
+    "en": {
+      "title": "remotion-code-motion-explainer (Continuous Editable Remotion Explainer Skill)",
+      "description": "MIT-licensed Vibe Motion agent skill for generating continuous, editable Remotion explainer videos.",
+      "tags": "Vibe Motion / Remotion / Explainer video / Agent skill / MIT",
+      "previewNote": "Official preview or cropped screenshot on 2026-11-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "skillTopics": [
+      "动画视频"
+    ],
+    "repository": "https://github.com/vibe-motion/remotion-code-motion-explainer",
+    "documentation": "https://github.com/vibe-motion/remotion-code-motion-explainer#readme",
+    "license": "MIT"
+  },
+  {
     "id": "skill-scroll-world",
     "kind": "skill",
     "title": "scroll-world（1.1 万+ Star 品牌滚动 3D 穿越官网生成 Skill）",
