@@ -1,5 +1,223 @@
 [
   {
+    "id": "website-opengame",
+    "kind": "website",
+    "title": "OpenGame（3.8k+ Star 开源全栈 AI 游戏创作工作台 / Super Game Agent）",
+    "category": "其他",
+    "description": "OpenDesign 出品的开源全栈 AI 游戏创作工作台（nexu-io/opengame，Apache-2.0）：把 DeepSeek、Claude Code、Codex、Cursor、Antigravity 等 20+ 本地编码 Agent 变成游戏工作室，一站串联玩法模板、素材生成、自动测试验证、宣传视频制作与多平台发布变现。",
+    "tags": "AI 游戏制作 / Super Game Agent / Three.js / Claude Code / MCP / Apache-2.0",
+    "pricing": "free",
+    "prompt": "OpenGame（开源全栈 AI 游戏创作工作台 / Super Game Agent）\n\n用途\n接入 Claude Code、Codex、DeepSeek、Cursor、Antigravity 等本地编码 Agent，提供内置 Three.js / 体素 / 像素等可玩游戏模板、自动化逻辑校验与无头试玩测试、宣传视频制作及多平台发布变现流程。\n\n要求：Node.js 22.18+\n许可：Apache-2.0\n官方仓库：https://github.com/nexu-io/opengame",
+    "source": "https://github.com/nexu-io/opengame",
+    "repository": "https://github.com/nexu-io/opengame",
+    "officialUrl": "https://github.com/nexu-io/opengame",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-opengame/cover.webp",
+      "alt": "OpenGame（开源全栈 AI 游戏创作工作台 / Super Game Agent） 官方封面",
+      "width": 2048,
+      "height": 1152
+    },
+    "previewSource": "https://raw.githubusercontent.com/nexu-io/opengame/main/docs/readme/opengame-hero.webp",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库 docs/readme/opengame-hero.webp；仅收藏。",
+    "en": {
+      "title": "OpenGame (3.8k+ Star Open-Source Super Game Agent Studio)",
+      "description": "Apache-2.0 open-source AI game studio by OpenDesign (nexu-io/opengame) turning 20+ local coding agents into a full-stack game pipeline with playable templates, automated playtesting, promo trailers, and publishing.",
+      "tags": "AI Game Studio / Super Game Agent / Three.js / MCP / Apache-2.0",
+      "previewNote": "Official README hero image from GitHub on 2026-11-30; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/nexu-io/opengame#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-claude-cage",
+    "kind": "website",
+    "title": "Claude Cage（9.5k+ Star Claude 专属轻量隔离虚拟机与防泄露沙箱）",
+    "category": "其他",
+    "description": "为 Claude 特化的轻量化隔离虚拟机（Lee-xeo/Claude-Cage，9.5k+ ★，MIT）：Go 语言全面重写，彻底杜绝网络泄露与本地误删风险，仅追踪产品必要文件、隔离本地开发环境，支持多平台适配、多账号管理、远程部署与移动端操控。",
+    "tags": "Claude 沙箱 / 轻量虚拟机 / 防封号隔离 / Go / 多账号 / MIT",
+    "pricing": "free",
+    "prompt": "Claude Cage（Claude 专属轻量隔离虚拟机与防泄露沙箱）\n\n用途\n在独立轻量沙箱环境运行 Claude Code 等智能体，防止本地环境误操作与网络特征泄露，支持多账号隔离管理、远程部署与移动端操控。\n\n许可：MIT\n官方仓库：https://github.com/Lee-xeo/Claude-Cage",
+    "source": "https://github.com/Lee-xeo/Claude-Cage",
+    "repository": "https://github.com/Lee-xeo/Claude-Cage",
+    "officialUrl": "https://github.com/Lee-xeo/Claude-Cage",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-claude-cage/cover.jpg",
+      "alt": "Claude Cage（Claude 专属轻量隔离虚拟机与防泄露沙箱） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/Lee-xeo/Claude-Cage",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Claude Cage (9.5k+ Star Lightweight Isolated VM Sandbox for Claude)",
+      "description": "MIT-licensed Go-rewritten lightweight VM tailored for Claude (Lee-xeo/Claude-Cage) with zero network leakage, workspace isolation, multi-account management, and remote mobile control.",
+      "tags": "Claude Sandbox / Lightweight VM / Isolation / Multi-account / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "实用软件"
+    ],
+    "documentation": "https://github.com/Lee-xeo/Claude-Cage#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-social-media-research-skills",
+    "kind": "skill",
+    "title": "social-media-research-skills（8.3k+ Star 13 合 1 社媒竞品与广告调研 Skill）",
+    "category": "其他",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "description": "开源社媒调研 Agent 技能套件（ScrapeCreators/social-media-research-skills，8.3k+ ★，MIT）：一套包含 13 个专业调研技能，可自动找出跑赢平均线的爆款贴、深挖评论区提问与槽点、拆解竞品账号发布节奏，并检索 Meta / Google 广告库与 TikTok / Instagram 趋势。",
+    "tags": "社媒调研 / 竞品拆解 / 评论区挖掘 / 广告库 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "social-media-research-skills（13 合 1 社媒竞品与广告调研 Skill）\n\n核心能力\n- 爆款内容筛选：找出远超账号平均表现的 Outlier 帖子\n- 评论区矿井挖掘：自动汇总读者高频提问与吐槽痛点\n- 竞品与广告拆解：分析对标账号结构，以及对手在 Meta / Google 投放的广告素材与 TikTok/IG 趋势\n\n安装 Skill：npx skills add ScrapeCreators/social-media-research-skills\n许可：MIT\n官方仓库：https://github.com/ScrapeCreators/social-media-research-skills",
+    "source": "https://github.com/ScrapeCreators/social-media-research-skills",
+    "repository": "https://github.com/ScrapeCreators/social-media-research-skills",
+    "officialUrl": "https://github.com/ScrapeCreators/social-media-research-skills",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-social-media-research-skills/cover.jpg",
+      "alt": "social-media-research-skills 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/ScrapeCreators/social-media-research-skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "social-media-research-skills (8.3k+ Star 13-in-1 Social & Ad Research Skills)",
+      "description": "8.3k+ star MIT-licensed suite of 13 AI agent skills for outlier post discovery, comment pain-point mining, competitor teardowns, Meta/Google ad libraries, and TikTok/Instagram trends.",
+      "tags": "Social Research / Competitor teardown / Ad library / Agent Skill / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/ScrapeCreators/social-media-research-skills#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-muse-skills",
+    "kind": "skill",
+    "title": "muse-skills（300 条国内生活场景中文 AI Agent 技能包）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "本土化中文 Agent 技能合集（jasonbitsmith/muse-skills，851 ★）：整理 300 条国内生活高频痛点技能，覆盖京东自动保价退差价、12306 候补盯票、支付宝账单自动分类、话费流量与快递异常监控、相册找图等，每条配一句话痛点与三步做法。",
+    "tags": "中文技能包 / 国内生活自动化 / Muse / 保价退差 / 12306 / Agent Skill",
+    "pricing": "free",
+    "prompt": "muse-skills（300 条国内生活场景中文 AI Agent 技能包）\n\n用途\n补足海外 Agent 在国内本地生活场景的能力空白，300 条开箱即用中文技能，涵盖电商保价、12306 候补盯票、账单分类、快递异常处理与个人效率整理。\n\n官方仓库：https://github.com/jasonbitsmith/muse-skills",
+    "source": "https://github.com/jasonbitsmith/muse-skills",
+    "repository": "https://github.com/jasonbitsmith/muse-skills",
+    "officialUrl": "https://github.com/jasonbitsmith/muse-skills",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-muse-skills/cover.jpg",
+      "alt": "muse-skills（300 条国内生活场景中文 AI Agent 技能包） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/jasonbitsmith/muse-skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "muse-skills (300 Chinese Daily-Life Agent Skills Pack)",
+      "description": "Collection of 300 Chinese daily-life AI agent skills (jasonbitsmith/muse-skills) covering e-commerce price protection, 12306 ticket monitoring, Alipay expense sorting, and parcel tracking.",
+      "tags": "Chinese Skills / Life Automation / Muse / Agent Skill",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only."
+    },
+    "documentation": "https://github.com/jasonbitsmith/muse-skills#readme"
+  },
+  {
+    "id": "skill-museai-skills",
+    "kind": "skill",
+    "title": "MuseAI-Skills（Muse AI 内置 68 个技能与工作流清单存档）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "Muse AI（muse.ai）内置技能与运行时非官方归档（win4r/MuseAI-Skills，790 ★）：完整收录 68 个原生内置技能原文、工作流指南（workflow guides）与连接器清单（connector manifests），便于系统研究与按需拆解迁移。",
+    "tags": "Muse AI / 内置技能全集 / 工作流指南 / 技能归档 / Agent Skill",
+    "pricing": "free",
+    "prompt": "MuseAI-Skills（Muse AI 内置 68 个技能与工作流清单存档）\n\n用途\n完整归档 muse.ai 内置的 68 个技能定义、工作流指南与连接器清单快照，方便查看原版提示词结构与能力编排思路。\n\n官方仓库：https://github.com/win4r/MuseAI-Skills",
+    "source": "https://github.com/win4r/MuseAI-Skills",
+    "repository": "https://github.com/win4r/MuseAI-Skills",
+    "officialUrl": "https://github.com/win4r/MuseAI-Skills",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-museai-skills/cover.jpg",
+      "alt": "MuseAI-Skills 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/win4r/MuseAI-Skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "MuseAI-Skills (Archive of 68 Built-in Muse AI Skills & Workflows)",
+      "description": "Unofficial archive (win4r/MuseAI-Skills) containing 68 built-in muse.ai skills, workflow guides, and connector manifests for study and adaptation.",
+      "tags": "Muse AI / Skills Archive / Workflows / Connectors",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only."
+    },
+    "documentation": "https://github.com/win4r/MuseAI-Skills#readme"
+  },
+  {
+    "id": "skill-muse-grok-x-search",
+    "kind": "skill",
+    "title": "muse-grok-x-search（X / Twitter 实时关键词搜索与热点追踪 Skill）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "开源 X（Twitter）实时检索技能插件（kgmkm/muse-grok-x-search，504 ★，MIT）：按关键词全网搜索 X 推文与长讨论串，实时追踪最新动态与社区风向，无需再手动一条条投喂链接。",
+    "tags": "X 搜索 / Twitter / 实时热点 / Grok / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "muse-grok-x-search（X / Twitter 实时关键词搜索与热点追踪 Skill）\n\n用途\n为 AI Agent 接入按关键词全网搜索 X（Twitter）的能力，自动追踪实时热点与抓取相关讨论串。\n\n许可：MIT\n官方仓库：https://github.com/kgmkm/muse-grok-x-search",
+    "source": "https://github.com/kgmkm/muse-grok-x-search",
+    "repository": "https://github.com/kgmkm/muse-grok-x-search",
+    "officialUrl": "https://github.com/kgmkm/muse-grok-x-search",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-muse-grok-x-search/cover.jpg",
+      "alt": "muse-grok-x-search 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/kgmkm/muse-grok-x-search",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "muse-grok-x-search (Real-Time X / Twitter Search Skill)",
+      "description": "MIT-licensed AI agent skill (kgmkm/muse-grok-x-search) enabling keyword search across X/Twitter to track live trends and discussion threads.",
+      "tags": "X Search / Twitter / Live Trends / Grok / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/kgmkm/muse-grok-x-search#readme",
+    "license": "MIT"
+  },
+  {
     "id": "skill-interactive-greeting-card",
     "kind": "skill",
     "title": "Interactive Greeting Card（3D 互动电子贺卡生成 Skill，支持烫金/翻页/飘雪）",
