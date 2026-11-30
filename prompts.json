@@ -1,5 +1,42 @@
 [
   {
+    "id": "skill-finesse-term",
+    "kind": "skill",
+    "title": "finesse-term（142 条 UI/UX 交互术语对齐与需求翻译 Skill）",
+    "category": "其他",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "开源 UI/UX 界面交互术语对齐 Skill（mouse-lin/finesse-term，105 ★，MIT）：内置 142 条前端与交互术语，把口语化、症状式的界面描述（如“封面点击直接变详情大图”“弹层滑不动后面页面也跟着滚”）自动翻译为严谨的 AI 交互工程指令（元素接续 / 带状态侧边抽屉 / 滚动穿透锁定），并指出常见实现误区。",
+    "tags": "UI/UX 术语 / 交互动效 / 元素接续 / 滚动穿透 / VibeCoding / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "finesse-term（142 条 UI/UX 交互术语对齐与需求翻译 Skill）\n\n用途\n即使没有专业设计背景，也能用日常大白话描述想法或体验问题，自动匹配标准前端/交互术语并输出可直接发给 AI Agent 执行的工程级指令（含常见避坑提示）。\n\n三大典型实战场景\n1. 苹果式元素接续（Shared Element / Hero Transition）：描述“封面点击后直接变成详情大图”，自动生成同一元素平滑位移动效，避免整页生硬缩放\n2. 带状态的侧边抽屉（Stateful Drawer）：描述“流程图页面打开设置不想打断对照”，自动匹配右侧滑出抽屉并保留主画布位置、缩放比例与进度\n3. 修复弹层滚动穿透（Scroll Lock）：描述“滑动弹层清单时后面页面也跟着滚”，自动定位滚动穿透并生成背景锁定与位置恢复指令\n\n安装 Skill：npx skills add https://github.com/mouse-lin/finesse-term\n许可：MIT\n官方仓库：https://github.com/mouse-lin/finesse-term",
+    "source": "https://github.com/mouse-lin/finesse-term",
+    "repository": "https://github.com/mouse-lin/finesse-term",
+    "officialUrl": "https://github.com/mouse-lin/finesse-term",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-finesse-term/cover.jpg",
+      "alt": "finesse-term（UI/UX 交互术语对齐与需求翻译 Skill） 官方封面",
+      "width": 1920,
+      "height": 819
+    },
+    "previewSource": "https://raw.githubusercontent.com/mouse-lin/finesse-term/main/assets/cover.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库 assets/cover.jpg；仅收藏。",
+    "en": {
+      "title": "finesse-term (142-Term UI/UX Interaction Alignment & Prompt Translation Skill)",
+      "description": "MIT-licensed UI/UX terminology skill (mouse-lin/finesse-term) with 142 interaction terms that translate everyday symptom descriptions into precise engineering instructions (shared element transitions, stateful drawers, scroll locking) with common pitfall notes.",
+      "tags": "UI/UX Terms / Interaction Design / Shared Element / Scroll Lock / VibeCoding / MIT",
+      "previewNote": "Official assets/cover.jpg from the GitHub repository on 2026-12-01; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/mouse-lin/finesse-term#readme",
+    "license": "MIT"
+  },
+  {
     "id": "skill-anidoodle",
     "kind": "skill",
     "title": "anidoodle（2.3k+ Star 32 种手绘画风 + 21 种纯代码配乐动画 Skill）",
