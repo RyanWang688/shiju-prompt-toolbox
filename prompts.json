@@ -1,5 +1,79 @@
 [
   {
+    "id": "skill-interactive-greeting-card",
+    "kind": "skill",
+    "title": "Interactive Greeting Card（3D 互动电子贺卡生成 Skill，支持烫金/翻页/飘雪）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源 Claude / Agent Skill（annnguyentt/interactive-greeting-card-skill，MIT）：给一张图片和一段寄语，即可生成单文件离线可用的 3D 互动电子贺卡，支持动态烫金（金/银/玫瑰金/全息）、立体油画笔触、3D 翻页手写内页及飘雪/灯笼/爱心粒子特效。",
+    "tags": "3D 电子贺卡 / 动态烫金 / 3D 翻页 / 单文件 HTML / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Interactive Greeting Card（3D 互动电子贺卡生成 Skill）\n\n用途\n将任意封面图与祝福文案转化为可直接部署或离线打开的单文件 HTML 3D 互动电子贺卡，适合圣诞、新年、情人节等节日定制与虚拟礼品展示。\n\n核心特性\n- 三种物理质感：油画厚涂高光（Paint）、随光标反光的动态烫金（Foil：金/银/玫瑰金/铜/全息）、相纸印刷装裱（Print）\n- 拟真 3D 翻页交互：支持点击翻开手写体祝福内页、翻看背面落款，适配手机浏览器触控\n- 氛围动效与节日变现玩法：内置飘雪、灯笼、漂浮爱心与点击晃动反馈；可用 AI 生图做封面 + GPT 写文案，快速批量制作多套节日贺卡模板并部署为分享链接\n\n安装 Skill：npx skills add annnguyentt/interactive-greeting-card-skill\n许可：MIT\n官方仓库：https://github.com/annnguyentt/interactive-greeting-card-skill",
+    "source": "https://github.com/annnguyentt/interactive-greeting-card-skill",
+    "repository": "https://github.com/annnguyentt/interactive-greeting-card-skill",
+    "officialUrl": "https://github.com/annnguyentt/interactive-greeting-card-skill",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-interactive-greeting-card/cover.jpg",
+      "alt": "Interactive Greeting Card 官方示例预览：关闭与翻开状态的 3D 手绘圣诞贺卡",
+      "width": 1123,
+      "height": 540
+    },
+    "previewSource": "https://raw.githubusercontent.com/annnguyentt/interactive-greeting-card-skill/main/docs/preview.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库 docs/preview.jpg；仅收藏。",
+    "en": {
+      "title": "Interactive Greeting Card (3D Foil & Folding Card Skill)",
+      "description": "MIT-licensed Agent Skill (annnguyentt/interactive-greeting-card-skill) turning any image and message into a self-contained HTML 3D greeting card with interactive foil/paint shaders, folding pages, and snow/heart effects.",
+      "tags": "3D Greeting Card / Foil shader / Page flip / Single-file HTML / MIT",
+      "previewNote": "Official docs/preview.jpg from the GitHub repository on 2026-11-30; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/annnguyentt/interactive-greeting-card-skill#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-birthday-gift",
+    "kind": "website",
+    "title": "Birthday Gift（火漆拆信 + 刮刮乐揭晓的古典 3D 生日电子贺卡）",
+    "category": "其他",
+    "description": "开源古典质感三幕式互动电子贺卡（freedom13728/birthday-gift，MIT）：基于 React + Vite + GSAP + Tailwind CSS 构建，包含火漆印拆信封开场、纸面滑动刮刮乐显影祝福、背景音乐切换与最终章粒子氛围祝语，开箱即用。",
+    "tags": "电子贺卡 / 火漆拆信 / 刮刮乐 / GSAP 动效 / 节日礼物 / MIT",
+    "pricing": "free",
+    "prompt": "Birthday Gift（火漆拆信 + 刮刮乐揭晓的古典 3D 生日电子贺卡）\n\n用途\n开箱即用的古典质感前端电子贺卡项目，无需环境变量，适合生日惊喜、情侣纪念日及节日定制类网页礼品。\n\n三幕互动流程\n1. 点击火漆印拆开古典信封，切换背景音乐\n2. 在纸面上滑动完成刮刮乐涂层擦除，显影专属祝福语\n3. 进入最终章节祝语与粒子氛围画面\n\n本地运行\nnpm install && npm run dev\n\n许可：MIT\n官方仓库：https://github.com/freedom13728/birthday-gift",
+    "source": "https://github.com/freedom13728/birthday-gift",
+    "repository": "https://github.com/freedom13728/birthday-gift",
+    "officialUrl": "https://github.com/freedom13728/birthday-gift",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-birthday-gift/cover.jpg",
+      "alt": "Birthday Gift（火漆拆信 + 刮刮乐揭晓的古典 3D 生日电子贺卡） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/freedom13728/birthday-gift",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Birthday Gift (Wax-Seal & Scratch-Off Interactive Greeting Card)",
+      "description": "MIT-licensed classical interactive greeting card built with React, Vite, and GSAP featuring a wax-seal envelope opening, scratch-off blessing reveal, background audio, and particle finale.",
+      "tags": "Greeting card / Wax seal / Scratch-off / GSAP / Birthday gift / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/freedom13728/birthday-gift#readme",
+    "license": "MIT"
+  },
+  {
     "id": "website-unfold",
     "kind": "website",
     "title": "unfold（纯代码手绘风 3D 折叠立体书日记应用）",
