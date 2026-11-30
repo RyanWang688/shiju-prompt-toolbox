@@ -1,5 +1,153 @@
 [
   {
+    "id": "skill-anidoodle",
+    "kind": "skill",
+    "title": "anidoodle（2.3k+ Star 32 种手绘画风 + 21 种纯代码配乐动画 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源纯代码手绘艺术与动画 Agent Skill（alexgreensh/anidoodle，2.3k+ ★，Apache-2.0）：内置 32 种手绘画风（墨水、粉笔、炭笔、孔版印刷等），每一笔由确定性数学函数生成、跨机复现完全一致；自带 21 种纯代码合成配乐（无需采样），支持一次剪出 16:9 到 9:16 四种画幅成片。",
+    "tags": "手绘动画 / 代码生画 / 32种画风 / 合成配乐 / 多画幅导出 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "anidoodle（32 种手绘画风 + 21 种纯代码配乐动画 Skill）\n\n用途\n让 Claude Code、Codex 等 AI Agent 用纯代码编写非 AI 味的手绘插画、绘画延时过程、解说短片与互动网页艺术。\n\n核心特点\n- 32 种手绘媒介画风，每一笔皆为数学函数，跨设备渲染结果 100% 确定一致\n- 21 种纯代码合成配乐，无需外部音频采样\n- 一次生成即可裁剪输出 16:9 到 9:16 等四种主流发布画幅\n\n许可：Apache-2.0\n官方仓库：https://github.com/alexgreensh/anidoodle",
+    "source": "https://github.com/alexgreensh/anidoodle",
+    "repository": "https://github.com/alexgreensh/anidoodle",
+    "officialUrl": "https://github.com/alexgreensh/anidoodle",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-anidoodle/cover.jpg",
+      "alt": "anidoodle（32 种手绘画风 + 21 种纯代码配乐动画 Skill） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/alexgreensh/anidoodle",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "anidoodle (2.3k+ Star 32-Style Code-Drawn Art & Scored Animation Skill)",
+      "description": "Apache-2.0 AI agent skill (alexgreensh/anidoodle) rendering hand-drawn illustrations, timelapses, and scored films in 32 deterministic styles and 21 synthesized music genres across 16:9 to 9:16 ratios.",
+      "tags": "Hand-drawn Animation / Generative Art / 32 Styles / Procedural Audio / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/alexgreensh/anidoodle#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-blender-mcp",
+    "kind": "website",
+    "title": "Blender MCP（3.6 万+ Star 让 Claude 直接控制 Blender 搭 3D 场景）",
+    "category": "其他",
+    "description": "高星开源 Blender 模型上下文协议插件（ahujasid/mcp-for-blender，3.6 万+ ★，GPL-3.0）：通过 MCP 桥接 Claude 等大模型与 Blender 3D，让 AI Agent 直接在 Blender 里建模、布光、赋材质与搭建完整 3D 动画场景。",
+    "tags": "Blender / MCP / 3D 建模 / Claude / 场景搭建 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "Blender MCP（让 Claude 直接控制 Blender 搭建完整 3D 场景）\n\n用途\n打通 Claude 等大模型与 Blender 3D 软件，通过自然语言提示词直接创建/修改 3D 对象、材质、灯光与摄像机动画。\n\n许可：GPL-3.0\n官方仓库：https://github.com/ahujasid/mcp-for-blender",
+    "source": "https://github.com/ahujasid/mcp-for-blender",
+    "repository": "https://github.com/ahujasid/mcp-for-blender",
+    "officialUrl": "https://github.com/ahujasid/mcp-for-blender",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-blender-mcp/cover.jpg",
+      "alt": "Blender MCP（让 Claude 直接控制 Blender 搭 3D 场景） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/ahujasid/mcp-for-blender",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Blender MCP (36k+ Star Control Blender 3D with Claude & LLMs)",
+      "description": "36k+ star GPL-3.0 MCP integration (ahujasid/mcp-for-blender) letting Claude and LLMs directly create, light, texture, and animate full 3D scenes inside Blender.",
+      "tags": "Blender / MCP / 3D Modeling / Claude / Animation / GPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "GPL-3.0"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/ahujasid/mcp-for-blender#readme",
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "website-rembg",
+    "kind": "website",
+    "title": "rembg（2.5 万+ Star 开源一键 AI 智能抠图去背景工具）",
+    "category": "其他",
+    "description": "GitHub 2.5 万+ Star 的开源 AI 抠图工具（danielgatis/rembg，MIT）：本地离线一键移除图片背景，支持命令行、Python 库、HTTP 服务与批量处理，常用于动画素材准备与电商/设计工作流。",
+    "tags": "一键抠图 / 去背景 / 本地离线 / Python / 图像处理 / MIT",
+    "pricing": "free",
+    "prompt": "rembg（开源一键 AI 智能抠图去背景工具）\n\n用途\n本地快速精准抠除图片背景，支持单张、批量目录处理及 Docker / HTTP API 集成。\n\n许可：MIT\n官方仓库：https://github.com/danielgatis/rembg",
+    "source": "https://github.com/danielgatis/rembg",
+    "repository": "https://github.com/danielgatis/rembg",
+    "officialUrl": "https://github.com/danielgatis/rembg",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-rembg/cover.jpg",
+      "alt": "rembg（开源一键 AI 智能抠图去背景工具） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/danielgatis/rembg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "rembg (25k+ Star Open-Source AI Background Removal Tool)",
+      "description": "25k+ star MIT-licensed local AI background removal tool (danielgatis/rembg) with CLI, Python API, batch processing, and HTTP server support.",
+      "tags": "Background Removal / Cutout / Offline AI / Image Processing / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "MIT"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/danielgatis/rembg#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-real-esrgan",
+    "kind": "website",
+    "title": "Real-ESRGAN（3.7 万+ Star 开源高清超分修复，把糊片变清晰）",
+    "category": "其他",
+    "description": "GitHub 3.7 万+ Star 的经典开源图像与视频超分辨率修复算法（xinntao/Real-ESRGAN，BSD-3-Clause）：专治低分辨率模糊画面、二次元动漫与老旧视频压制噪点，一键放大清晰化出片。",
+    "tags": "超分辨率 / 画质修复 / 视频清晰化 / 动漫放大 / 开源 / BSD-3-Clause",
+    "pricing": "free",
+    "prompt": "Real-ESRGAN（开源高清超分修复，把糊片变清晰）\n\n用途\n对模糊图片、AI 生图或低清动画视频进行高清超分放大与去噪修复，提供通用模型与专门针对动漫的放大模型。\n\n许可：BSD-3-Clause\n官方仓库：https://github.com/xinntao/Real-ESRGAN",
+    "source": "https://github.com/xinntao/Real-ESRGAN",
+    "repository": "https://github.com/xinntao/Real-ESRGAN",
+    "officialUrl": "https://github.com/xinntao/Real-ESRGAN",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-real-esrgan/cover.jpg",
+      "alt": "Real-ESRGAN（开源高清超分修复） 预览图",
+      "width": 1380,
+      "height": 668
+    },
+    "previewSource": "https://github.com/xinntao/Real-ESRGAN",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Real-ESRGAN (37k+ Star Open-Source Image & Video Super-Resolution)",
+      "description": "37k+ star BSD-3-Clause restoration and upscaling toolkit (xinntao/Real-ESRGAN) turning blurry images, anime, and compressed video frames into crisp high-resolution output.",
+      "tags": "Super-Resolution / Upscaling / Video Restoration / Anime / BSD-3-Clause",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "BSD-3-Clause"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/xinntao/Real-ESRGAN#readme",
+    "license": "BSD-3-Clause"
+  },
+  {
     "id": "skill-gemini-frontend-design",
     "kind": "skill",
     "title": "gemini-frontend-design（Google Gemini 官方前端视觉设计 Skill，告别 AI 模板味）",
