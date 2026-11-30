@@ -1,5 +1,42 @@
 [
   {
+    "id": "skill-gemini-frontend-design",
+    "kind": "skill",
+    "title": "gemini-frontend-design（Google Gemini 官方前端视觉设计 Skill，告别 AI 模板味）",
+    "category": "其他",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "Google Gemini 团队官方开源前端设计 Skill（google-gemini/demolab，3.3k+ ★，Apache-2.0）：专为 Gemini 4 Neon 及 Antigravity / 主流 Agent 打造，强调明确视觉主张、定制首屏、字体比例、色彩图像与动效，彻底告别嵌套卡片、药丸按钮等廉价 AI 模板感。",
+    "tags": "Google Gemini / 前端设计 / 去 AI 味 / Antigravity / UI/UX / Agent Skill / Apache-2.0",
+    "pricing": "free",
+    "prompt": "gemini-frontend-design（Google Gemini 官方前端视觉设计 Skill）\n\n用途\n用于设计或重构高完成度网站与 Web 应用，覆盖首屏排版、版式比例、配色体系、定制配图与页面动效，避免千篇一律的嵌套卡片与药丸式廉价 AI 模板感。\n\n核心特性\n- 由主题与需求推导出鲜明的视觉风格，确保首屏即切中页面核心目的\n- 严格把控字体层次、留白比例、色彩对比与动效节奏，并在交付前进行视觉自检\n- 适配 Antigravity、Claude Code、Codex 等主流 AI 编程工具\n\n安装 Skill：npx skills add google-gemini/demolab --skill gemini-frontend-design\n许可：Apache-2.0\n官方仓库：https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design",
+    "source": "https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design",
+    "repository": "https://github.com/google-gemini/demolab",
+    "officialUrl": "https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design",
+    "addedAt": "2026-11-30",
+    "verifiedAt": "2026-11-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-gemini-frontend-design/cover.jpg",
+      "alt": "gemini-frontend-design（Google Gemini 官方前端视觉设计 Skill） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/google-gemini/demolab",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-11-30 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "gemini-frontend-design (Official Google Gemini Frontend Design Skill)",
+      "description": "Official Apache-2.0 frontend design skill from the Google Gemini team (google-gemini/demolab, 3.3k+ stars) focused on tailored visual direction, typography, color, imagery, and motion without generic AI card/pill clutter.",
+      "tags": "Google Gemini / Frontend Design / Anti-slop / Antigravity / UI/UX / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-11-30; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/google-gemini/demolab/blob/main/skills/gemini-frontend-design/SKILL.md",
+    "license": "Apache-2.0"
+  },
+  {
     "id": "website-opengame",
     "kind": "website",
     "title": "OpenGame（3.8k+ Star 开源全栈 AI 游戏创作工作台 / Super Game Agent）",
