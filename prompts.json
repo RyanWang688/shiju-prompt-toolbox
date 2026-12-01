@@ -1,5 +1,284 @@
 [
   {
+    "id": "prompt-gemini4-neon-context-engineering",
+    "kind": "skill",
+    "title": "Gemini 4 Neon & Antigravity 上下文工程实战 Prompt（Philipp Schmid）",
+    "category": "其他",
+    "description": "整理自 Google DeepMind 工程师 Philipp Schmid 的《How my context engineering changed for Gemini 4 Neon》与官方 demolab 实战配置：包含 Neon/Hydrogen/Carbon 模型分级、Thinking Levels 思考深度策略、精简 GEMINI.md 去冗余规则、不可信外部内容隔离以及 deep-research / gemini-frontend-design 协同指令。",
+    "tags": "Gemini 4 Neon / Antigravity / 上下文工程 / GEMINI.md / Prompt 工程 / Google DeepMind",
+    "prompt": "Gemini 4 Neon & Antigravity 上下文工程实战 Prompt（Philipp Schmid）\n\n一、模型分级与 Thinking Levels 策略\n- Neon：日常编码与 Agent 主力\n- Hydrogen：最快最省钱，用于简单对话与轻量 Subagent\n- Carbon：适合长耗时、测试、仿真等可后台等待的开放任务\n- Thinking Levels：medium 用于快速来回讨论；high 用于日常编码与 Agent；xhigh 用于架构设计、深度调试与复杂推理\n\n二、GEMINI.md 上下文精简原则（少即是多）\n- 保持全局 GEMINI.md 简短，去掉冲突的死板负面禁令，让强推理模型依上下文自主判断\n- 工具约束只保留在工具 JSON Schema 中，不与系统指令重复，不喂僵化 few-shot 工具示例\n- 将领域工作流拆成按需加载的轻量 Skill，避免用巨型记忆文档塞满每次请求\n- 阶段切换时写简短交接摘要或新开会话，替代粗糙的上下文压缩\n\n三、推荐协同安装 Skills\nnpx skills add google-gemini/demolab --skill deep-research\nnpx skills add google-gemini/demolab --skill gemini-frontend-design\n\n参考原文：https://www.philschmid.de/gemini-4-neon-context-engineering",
+    "source": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+    "officialUrl": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-gemini4-neon-context-engineering/cover.jpg",
+      "alt": "Philipp Schmid: 5 Habits I changed for Gemini 4 Neon 封面图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 Philipp Schmid 官方博客 OG 图；仅收藏。",
+    "en": {
+      "title": "Gemini 4 Neon & Antigravity Context Engineering Prompt (Philipp Schmid)",
+      "description": "Practical context engineering setup distilled from Google DeepMind engineer Philipp Schmid for Gemini 4 Neon & Antigravity: model/thinking-level routing, lean GEMINI.md rules, untrusted data boundaries, and on-demand skills.",
+      "tags": "Gemini 4 Neon / Antigravity / Context Engineering / GEMINI.md / Prompt",
+      "previewNote": "Official blog OG image captured on 2026-12-01; saved for reference only."
+    },
+    "documentation": "https://www.philschmid.de/gemini-4-neon-context-engineering",
+    "pricing": "free",
+    "skillTopics": [
+      "开发工具"
+    ]
+  },
+  {
+    "id": "skill-deep-research",
+    "kind": "skill",
+    "title": "deep-research（Google Gemini 官方多智能体深度研究 Skill）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "Google Gemini 团队官方开源多智能体深度研究 Skill（google-gemini/demolab，3.3k+ ★，Apache-2.0）：将复杂调研课题拆解为 2–5 个不重叠子方向，并发派出子智能体独立检索与核验一手来源，先查先汇、动态补缺，最终输出带内联引用的结构化深度研究报告。",
+    "tags": "深度研究 / 多智能体并发 / Google Gemini / 信息核验 / Agent Skill / Apache-2.0",
+    "pricing": "free",
+    "prompt": "deep-research（Google Gemini 官方多智能体深度研究 Skill）\n\n用途\n针对复杂主题自动执行多智能体并发检索、核验一手权威来源并合成带完整引用的深度研究报告。\n\n核心流程\n1. 先快速检索摸清全貌，再将复杂课题拆分为 2–5 个互不重叠的子问题\n2. 并发调度研究子智能体分别深挖，优先核验一手原始文档与数据\n3. 遇到超时或卡死自动收口或补派，拒绝猜测或编造未验证数字\n4. 合成结论前置、带内联可点击引用的研究报告\n\n安装 Skill：npx skills add google-gemini/demolab --skill deep-research\n许可：Apache-2.0\n官方仓库：https://github.com/google-gemini/demolab/tree/main/skills/deep-research",
+    "source": "https://github.com/google-gemini/demolab/tree/main/skills/deep-research",
+    "repository": "https://github.com/google-gemini/demolab",
+    "officialUrl": "https://github.com/google-gemini/demolab/tree/main/skills/deep-research",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-deep-research/cover.jpg",
+      "alt": "deep-research（Google Gemini 官方多智能体深度研究 Skill） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/google-gemini/demolab",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "deep-research (Official Google Gemini Multi-Agent Research Skill)",
+      "description": "Official Apache-2.0 multi-agent research skill from Google Gemini (google-gemini/demolab, 3.3k+ stars) spawning parallel subagents to verify primary sources and synthesize cited reports.",
+      "tags": "Deep Research / Multi-Agent / Google Gemini / Primary Sources / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/google-gemini/demolab/blob/main/skills/deep-research/SKILL.md",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-omnivoice",
+    "kind": "website",
+    "title": "OmniVoice（1.7 万+ Star 支持 600+ 语言的零样本语音克隆与 TTS 开源模型）",
+    "category": "其他",
+    "description": "GitHub 1.7 万+ Star 的开源多语言零样本文本转语音（TTS）大模型（k2-fsa/OmniVoice，Apache-2.0）：支持 600+ 种语言，提供高保真语音克隆、按性别/年龄/方言/口音设计的语音合成、非语言控制符（如 [laughter]）以及低至 0.025 的 RTF（比实时快 40 倍）。",
+    "tags": "语音克隆 / TTS / 600+语言 / 零样本合成 / 开源模型 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "OmniVoice（支持 600+ 语言的零样本语音克隆与 TTS 开源模型）\n\n用途\n高质量本地/服务端零样本语音克隆与多语言文本转语音合成，支持语音属性设计与精细情绪/发音控制，推理速度极快（RTF 低至 0.025）。\n\n许可：Apache-2.0\n官方仓库：https://github.com/k2-fsa/OmniVoice",
+    "source": "https://github.com/k2-fsa/OmniVoice",
+    "repository": "https://github.com/k2-fsa/OmniVoice",
+    "officialUrl": "https://github.com/k2-fsa/OmniVoice",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-omnivoice/cover.jpg",
+      "alt": "OmniVoice（1.7 万+ Star 多语言零样本语音克隆与 TTS） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/k2-fsa/OmniVoice",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "OmniVoice (17k+ Star Zero-Shot Voice Cloning & TTS for 600+ Languages)",
+      "description": "17k+ star Apache-2.0 diffusion-language TTS model (k2-fsa/OmniVoice) supporting 600+ languages, zero-shot voice cloning, voice design, and ultra-fast 0.025 RTF inference.",
+      "tags": "Voice Cloning / TTS / 600+ Languages / Zero-Shot / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "topics": [
+      "创作工具"
+    ],
+    "documentation": "https://github.com/k2-fsa/OmniVoice#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-godly",
+    "kind": "website",
+    "title": "Godly（精选高质感动效、转场与排版网页设计灵感库）",
+    "category": "动效灵感",
+    "topics": [
+      "动效灵感"
+    ],
+    "description": "Vibe Coding 审美救星网站（godly.website）：人工精选全球最具设计感与高级交互动效的官网案例，按 Web / 动效（Motion）/ 转场 / 排版 / 品牌分类预览，解决 AI 生成网站千篇一律的审美痛点。",
+    "tags": "网页灵感 / 动效参考 / 转场排版 / Vibe Coding / 审美提升",
+    "pricing": "free",
+    "prompt": "Godly（精选高质感动效、转场与排版网页设计灵感库）\n\n用途\n在用 AI 写网页前先找对标参考，按动效、转场、排版、品牌风格筛选高完成度真实官网，把高级交互参考投喂给编码 Agent。\n\n官网：https://godly.website",
+    "source": "https://godly.website",
+    "officialUrl": "https://godly.website",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-godly/cover.jpg",
+      "alt": "Godly 网页设计与动效灵感库预览图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://godly.website",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自官网 OG 图；仅收藏。",
+    "en": {
+      "title": "Godly (Curated Web Design, Motion & Transition Inspiration)",
+      "description": "Curated gallery of high-craft websites (godly.website) organized by motion, transitions, typography, and branding to elevate Vibe Coding UI quality.",
+      "tags": "Web Inspiration / Motion / Transitions / Typography / Vibe Coding",
+      "previewNote": "Official site OG preview captured on 2026-12-01; saved for reference only."
+    },
+    "documentation": "https://godly.website"
+  },
+  {
+    "id": "website-realtime-colors",
+    "kind": "website",
+    "title": "Realtime Colors（真实网站界面实时预览配色与字体工具）",
+    "category": "设计工具",
+    "topics": [
+      "设计素材"
+    ],
+    "description": "Vibe Coding 配色救星（realtimecolors.com）：直接在完整真实网页布局上实时预览文字、背景、主色、辅色与强调色搭配及字体组合，按一下空格键即可随机切换一套专业配色并一键导出 CSS 变量 / Tailwind 配置。",
+    "tags": "实时配色 / 字体预览 / CSS 变量 / Tailwind / 网页设计 / Vibe Coding",
+    "pricing": "free",
+    "prompt": "Realtime Colors（真实网站界面实时预览配色与字体工具）\n\n用途\n告别盲猜配色，在真实网站落地页模板上实时切换并检验对比度、字体与配色方案（按空格秒换），导出后直接贴给 AI 实现网页主题。\n\n官网：https://realtimecolors.com",
+    "source": "https://realtimecolors.com",
+    "officialUrl": "https://realtimecolors.com",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-realtime-colors/cover.jpg",
+      "alt": "Realtime Colors 实时网页配色预览图",
+      "width": 801,
+      "height": 419
+    },
+    "previewSource": "https://realtimecolors.com",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自官网预览图；仅收藏。",
+    "en": {
+      "title": "Realtime Colors (Live Website Palette & Font Visualizer)",
+      "description": "Visualize color palettes and fonts on a real website layout in real time (realtimecolors.com); press Space to cycle schemes and export CSS/Tailwind tokens.",
+      "tags": "Color Palette / Typography / Live Preview / CSS Variables / Vibe Coding",
+      "previewNote": "Official site preview captured on 2026-12-01; saved for reference only."
+    },
+    "documentation": "https://realtimecolors.com"
+  },
+  {
+    "id": "website-21st-dev",
+    "kind": "website",
+    "title": "21st.dev（12,000+ React / Tailwind 高级组件库，支持复制给 AI Agent）",
+    "category": "组件交互",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "Vibe Coding 组件救星（21st.dev）：收录 12,000+ 由设计工程师打造的 React / Next.js / Tailwind 现代 UI 组件（按钮、卡牌、动态背景、着陆页区块等），支持在线实时交互预览，并可一键复制成 Prompt 或 CLI 命令直接装进你的 AI 编程工具。",
+    "tags": "React 组件 / Tailwind / UI 组件库 / 动态背景 / Vibe Coding / AI Prompt",
+    "pricing": "partial",
+    "prompt": "21st.dev（12,000+ React / Tailwind 高级组件库）\n\n用途\n浏览并实时预览按钮、卡片、Hero 区块、动态背景等高质感 React 组件，一键复制组件 Prompt 或安装指令喂给 Claude Code / Cursor / Antigravity。\n\n官网：https://21st.dev",
+    "source": "https://21st.dev",
+    "officialUrl": "https://21st.dev",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-21st-dev/cover.jpg",
+      "alt": "21st.dev 12,000+ React 组件库预览图",
+      "width": 2400,
+      "height": 1260
+    },
+    "previewSource": "https://21st.dev",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自官网 OG 图；仅收藏。",
+    "en": {
+      "title": "21st.dev (12,000+ Live React Components for AI Coding Agents)",
+      "description": "Community library of 12,000+ live-preview React & Tailwind components built by design engineers (21st.dev), with one-click prompt copy for coding agents.",
+      "tags": "React Components / Tailwind / UI Library / Live Preview / Vibe Coding",
+      "previewNote": "Official site OG preview captured on 2026-12-01; saved for reference only."
+    },
+    "documentation": "https://21st.dev"
+  },
+  {
+    "id": "website-ui-moments",
+    "kind": "website",
+    "title": "UI Moments（18 个零依赖纯 CSS 原创加载动效与微交互实验室）",
+    "category": "组件交互",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "开源纯 CSS 加载动效与微交互画廊（guanmo-ai/ui-moments，347 ★，MIT）：零外部依赖、全手写纯 CSS 实现 18 款高级 Loading 动效（节拍弹跳、点阵波、折叠纸片、翻转沙漏、电平柱、摆锤、骨架屏等），支持实时调节 Size / Color / Speed 参数并一键导出 HTML/CSS 或 React JSX。",
+    "tags": "纯 CSS 动效 / 加载动画 / Loading / 微交互 / React JSX / 零依赖 / MIT",
+    "pricing": "free",
+    "prompt": "UI Moments（18 个零依赖纯 CSS 原创加载动效与微交互实验室）\n\n用途\n替代生硬的浏览器默认菊花转圈或沉重的 GIF/Lottie 文件，直接基于 CSS 自定义属性（CSS Custom Properties）按尺寸、配色与毫秒级周期调参后复制 HTML/CSS 或 React JSX 进项目。\n\n在线体验：https://guanmo-ai.github.io/ui-moments/\n许可：MIT\n官方仓库：https://github.com/guanmo-ai/ui-moments",
+    "source": "https://github.com/guanmo-ai/ui-moments",
+    "repository": "https://github.com/guanmo-ai/ui-moments",
+    "officialUrl": "https://guanmo-ai.github.io/ui-moments/",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-ui-moments/cover.jpg",
+      "alt": "UI Moments 纯 CSS 加载动效与微交互实验室预览图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://github.com/guanmo-ai/ui-moments",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库社交封面图；仅收藏。",
+    "en": {
+      "title": "UI Moments (18 Zero-Dependency Pure CSS Loaders & Micro-Interactions)",
+      "description": "MIT-licensed gallery of 18 original zero-dependency CSS loaders and micro-interactions (guanmo-ai/ui-moments) with live Size/Color/Speed controls and one-click HTML/CSS or React JSX export.",
+      "tags": "Pure CSS / Loading Animation / Micro-interaction / React JSX / MIT",
+      "previewNote": "Official GitHub social preview captured on 2026-12-01; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/guanmo-ai/ui-moments#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "prompt-mobile-feedback-microinteractions",
+    "kind": "prompt",
+    "title": "手机端反馈微交互白话 Prompt 指南（涟漪 / 按压态 / 震动 / 打勾）",
+    "category": "动画动效",
+    "topics": [
+      "App 交互"
+    ],
+    "description": "移动端 Vibe Coding 微交互实战提示词合集：教你用精准大白话告诉 AI 如何实现 4 种高频手机交互反馈——涟漪扩散（0.4s 落点波纹）、按压态（0.96× 缩小加深补偿无悬停）、震动反馈（15ms 轻震不滥用）与成功打勾（绿底画勾 + 0.6s 复原且不改变按钮宽度）。",
+    "tags": "微交互 / 手机端交互 / Ripple / 按压态 / 震动反馈 / Prompt 指南",
+    "prompt": "手机端反馈微交互白话 Prompt 指南（直接复制给 AI）\n\n1. 涟漪扩散（Ripple）\n手指按下按钮时，从实际落点扩散一圈半透明波纹，在按钮圆角内自然淡出，整个过程约 0.4 秒，按钮保持原尺寸。\n\n2. 按压态（Press State）\n按住按钮或卡片时，缩小到原来的 0.96 倍并加深底色，松手后立即弹性恢复，弥补手机没有悬停的体验。\n\n3. 震动反馈（Haptic Feedback）\n切换设置生效时，触发一次短促轻震（约 15 毫秒）；重复点击或操作失败时不震动，不用看屏幕也知道生效了。\n\n4. 成功打勾（Success Checkmark）\n保存完成后，在按钮内部画出一个白色对勾并轻轻弹一下，停留约 0.6 秒后复原按钮，保持按钮宽度不变。",
+    "source": "https://ryanwang688.github.io/shiju-prompt-toolbox/",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-mobile-feedback-microinteractions/cover.jpg",
+      "alt": "手机端反馈微交互白话 Prompt 指南（按压态示例） 预览图",
+      "width": 470,
+      "height": 256
+    },
+    "previewSource": "user-uploaded-screenshot",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 由用户提供教程卡片裁剪保存；仅收藏。",
+    "en": {
+      "title": "Mobile Feedback Micro-Interactions Plain-Language Prompts",
+      "description": "Ready-to-use plain-language prompts for mobile UI micro-interactions: 0.4s Ripple, 0.96x Press State, 15ms Haptic Feedback, and width-stable 0.6s Success Checkmark.",
+      "tags": "Micro-interactions / Mobile UI / Ripple / Press State / Haptics / Prompts",
+      "previewNote": "Cropped from user-supplied guide screenshot on 2026-12-01; saved for reference only.",
+      "prompt": "Mobile Feedback Micro-Interactions Plain-Language Prompts\n\n1. Ripple\nWhen a finger presses the button, radiate a translucent ripple from the exact tap point and fade it out cleanly inside the button's border radius over ~0.4s while keeping the button size unchanged.\n\n2. Press State\nWhile holding down a button or card, scale it down to 0.96x and darken the surface slightly; spring back immediately on release to compensate for the lack of hover on mobile.\n\n3. Haptic Feedback\nTrigger a single crisp light haptic tap (~15ms) when a setting toggle succeeds; do not vibrate on repeated taps or failed actions so the user feels confirmation without looking at the screen.\n\n4. Success Checkmark\nAfter saving completes, draw a white checkmark inside the button with a gentle bounce, hold for ~0.6s, then restore the button while keeping its width constant."
+    }
+  },
+  {
     "id": "skill-finesse-term",
     "kind": "skill",
     "title": "finesse-term（142 条 UI/UX 交互术语对齐与需求翻译 Skill）",
