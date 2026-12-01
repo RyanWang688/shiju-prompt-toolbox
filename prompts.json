@@ -1,5 +1,254 @@
 [
   {
+    "id": "prompt-codingai-motion-4-styles-7",
+    "kind": "prompt",
+    "title": "CodingAI 视频动效第 7 弹：4 种数据/产品展示白话 Prompt（弧盘成字/拉升揭示/急推回弹/光标巡游）",
+    "category": "动画动效",
+    "topics": [
+      "网页特效"
+    ],
+    "description": "Vibe Coding 动效镜头语言实战提示词：用大白话向 AI 精准描述 4 种高质感数据平台与产品宣传片动效——弧盘成字（Countdown Arc Scatter）、拉升揭示（Crane Rise Reveal）、急推回弹（Crash Zoom Punch）与光标巡游（Cursor Flyover）。",
+    "tags": "动效提示词 / 镜头语言 / 弧盘成字 / 光标巡游 / AI 视频 / VibeCoding",
+    "prompt": "CodingAI 视频动效第 7 弹：4 种高质感镜头语言 Prompt\n\n1. 弧盘成字（Countdown Arc Scatter）\n让等大的数字沿圆弧扫过、减速回弹；主数字平移到标题首位，其余数字失焦淡出，文字接续成句。\n\n2. 拉升揭示（Crane Rise Reveal）\n先特写一行数据，再让镜头升起后退，逐行展示完整面板，最后更新目标行状态。\n\n3. 急推回弹（Crash Zoom Punch）\n先用取景框锁定目标，短暂回拉蓄力，再快速推进并轻微回弹，移到侧边留出说明区。\n\n4. 光标巡游（Cursor Flyover）\n光标先到、镜头后跟，依次特写四个模块；每次点击都触发界面变化，最后拉回全景。",
+    "source": "https://ryanwang688.github.io/shiju-prompt-toolbox/",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-codingai-motion-4-styles-7/cover.jpg",
+      "alt": "CodingAI 视频动效第 7 弹：4 种动效示意图",
+      "width": 310,
+      "height": 251
+    },
+    "previewSource": "user-uploaded-screenshot",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 由用户提供教程卡片裁剪保存；仅收藏。",
+    "en": {
+      "title": "CodingAI Video Motion Vol. 7: 4 Camera & UI Motion Prompts",
+      "description": "Four plain-language motion prompts for product & data showcase videos: Countdown Arc Scatter, Crane Rise Reveal, Crash Zoom Punch, and Cursor Flyover.",
+      "tags": "Motion Prompts / Camera Language / Cursor Flyover / AI Video / VibeCoding",
+      "prompt": "CodingAI Video Motion Vol. 7: 4 Camera & UI Motion Prompts\n\n1. Countdown Arc Scatter\nSweep equal-sized numbers along a circular arc with a decelerating bounce; slide the hero number to the start of the headline while fading and blurring the rest out as text completes the sentence.\n\n2. Crane Rise Reveal\nStart with a tight close-up on a single data row, crane the camera upward and pull back to reveal the full panel row by row, then update the target row's status.\n\n3. Crash Zoom Punch\nLock onto the target with a viewfinder frame, pull back briefly to anticipate, punch in fast with a subtle overshoot rebound, then shift to the side to leave room for annotations.\n\n4. Cursor Flyover\nMove the cursor first with the camera trailing closely behind, visiting four modules in sequence; trigger a visible UI state change on each click, then pull back to the full overview.",
+      "previewNote": "Cropped from user-supplied guide screenshot on 2026-12-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-animate",
+    "kind": "skill",
+    "title": "Animate（2.5k+ Star 剪纸/像素/素描 7 种程序化手绘动画 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源程序化动画 Agent Skill（cth9191/animate，2.5k+ ★，MIT）：内置剪纸、像素、素描等 7 种手绘质感程序化画风，可直接为 Claude Code 等生成单文件 Canvas 动画短片，也支持丢入参考图克隆同款风格。",
+    "tags": "手绘动画 / 剪纸像素素描 / 风格克隆 / 单文件 Canvas / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Animate（剪纸/像素/素描 7 种程序化手绘动画 Skill）\n\n用途\n让 Claude Code 等 Agent 用纯代码生成任意风格的程序化短动画（单文件 Canvas 视频），内置剪纸、像素、素描等 7 种风格并支持根据参考图克隆同款画风。\n\n安装 Skill：npx skills add cth9191/animate\n许可：MIT\n官方仓库：https://github.com/cth9191/animate",
+    "source": "https://github.com/cth9191/animate",
+    "repository": "https://github.com/cth9191/animate",
+    "officialUrl": "https://github.com/cth9191/animate",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-animate/cover.jpg",
+      "alt": "Animate Skill 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/cth9191/animate",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Animate (2.5k+ Star Procedural Animation Skill in 7 Styles)",
+      "description": "2.5k+ star MIT-licensed procedural animation skill for Claude Code (cth9191/animate) with papercut, pixel, and sketch styles plus reference-image style cloning.",
+      "tags": "Procedural Animation / Papercut / Pixel / Sketch / Style Cloning / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/cth9191/animate#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-vibe-knowledge-film",
+    "kind": "skill",
+    "title": "Vibe Knowledge Film（1.7k+ Star 抖音爆款极简科普短片一键生成 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源极简科普动画短片 Skill（HeyChengC/vibe-knowledge-film，1.7k+ ★）：专为抖音“Vibe 知识大赏”风格打造，支持深度拆解爆款视频、复刻画风、自动生成导演分镜表并配齐音效，丢入一段文案即可一键出片。",
+    "tags": "科普动画 / Vibe知识大赏 / 分镜拆解 / 自动配音效 / Agent Skill",
+    "pricing": "free",
+    "prompt": "Vibe Knowledge Film（极简科普短片一键生成 Skill）\n\n用途\n丢入一段知识文案或参考爆款视频，自动拆解节奏与画风、生成导演分镜表并自动匹配音效，一键输出极简科普动画短片。\n\n官方仓库：https://github.com/HeyChengC/vibe-knowledge-film",
+    "source": "https://github.com/HeyChengC/vibe-knowledge-film",
+    "repository": "https://github.com/HeyChengC/vibe-knowledge-film",
+    "officialUrl": "https://github.com/HeyChengC/vibe-knowledge-film",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-vibe-knowledge-film/cover.jpg",
+      "alt": "Vibe Knowledge Film Skill 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/HeyChengC/vibe-knowledge-film",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Vibe Knowledge Film (1.7k+ Star Minimalist Explainer Video Skill)",
+      "description": "1.7k+ star agent skill (HeyChengC/vibe-knowledge-film) for minimalist explainer videos: reference teardown, style replication, director storyboarding, and auto sound effects.",
+      "tags": "Explainer Video / Storyboard / Sound Effects / Agent Skill",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only."
+    },
+    "documentation": "https://github.com/HeyChengC/vibe-knowledge-film#readme"
+  },
+  {
+    "id": "skill-mg-styles-15",
+    "kind": "skill",
+    "title": "15 MG Styles（4.2k+ Star 15 套开源商业 MG 动效模板 + 纯代码合成配乐）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源商业级 MG 动效模板合集（Vincentwei1021/mg-styles-15，4.2k+ ★，MIT）：15 套商业动态图形（Motion Graphics）模板源码全开源，连配乐与转场音效也完全由代码合成，零外部采样即可复用。",
+    "tags": "MG 动画 / 商业动效模板 / 代码合成音效 / 开源源码 / MIT",
+    "pricing": "free",
+    "prompt": "15 MG Styles（15 套开源商业 MG 动效模板 + 纯代码合成配乐）\n\n用途\n提供 15 套可直接复用与改写的商业级 MG 动效源码，内置纯代码合成配乐与音效，适合宣传片、数据展示与产品发布动画。\n\n许可：MIT\n官方仓库：https://github.com/Vincentwei1021/mg-styles-15",
+    "source": "https://github.com/Vincentwei1021/mg-styles-15",
+    "repository": "https://github.com/Vincentwei1021/mg-styles-15",
+    "officialUrl": "https://github.com/Vincentwei1021/mg-styles-15",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-mg-styles-15/cover.jpg",
+      "alt": "15 MG Styles 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/Vincentwei1021/mg-styles-15",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "15 MG Styles (4.2k+ Star Open-Source Commercial Motion Templates)",
+      "description": "4.2k+ star MIT collection of 15 commercial motion graphics templates with code-synthesized music and sound effects (Vincentwei1021/mg-styles-15).",
+      "tags": "Motion Graphics / Commercial Templates / Synthesized Audio / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/Vincentwei1021/mg-styles-15#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-manim-skill",
+    "kind": "skill",
+    "title": "Manim Skill（4 角色多智能体数学/物理/论文推导动画 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源 Manim 科普动画 Skill（vumichien/manim-skill，Apache-2.0）：通过 4 角色多智能体协作流程，将想法、学术论文与数学物理公式自动转化为清晰严谨的 Manim 推导演示动画。",
+    "tags": "Manim / 数学物理动画 / 论文可视化 / 公式推导 / Agent Skill / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Manim Skill（4 角色多智能体数学/物理/论文推导动画 Skill）\n\n用途\n面向数学、物理与论文讲解的 Manim 动画工作流，自动规划推导步骤并渲染清晰公式与几何变换动画。\n\n安装 Skill：npx skills add vumichien/manim-skill\n许可：Apache-2.0\n官方仓库：https://github.com/vumichien/manim-skill",
+    "source": "https://github.com/vumichien/manim-skill",
+    "repository": "https://github.com/vumichien/manim-skill",
+    "officialUrl": "https://github.com/vumichien/manim-skill",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-manim-skill/cover.jpg",
+      "alt": "Manim Skill 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/vumichien/manim-skill",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Manim Skill (4-Role Agent Pipeline for Math & Paper Animations)",
+      "description": "Apache-2.0 agent skill (vumichien/manim-skill) converting ideas, papers, and math/physics derivations into clear Manim animations.",
+      "tags": "Manim / Math Animation / Paper Explainer / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/vumichien/manim-skill#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "skill-threejs-skills",
+    "kind": "skill",
+    "title": "Three.js Skills（4.6k+ Star 无需建模打字生成 3D 旋转与发光粒子动效）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "高星 Three.js AI Agent 技能包（CloudAI-X/threejs-skills，4.6k+ ★，MIT）：无需学习 Blender 建模，通过自然语言提示词即可让 AI 精准编写 Three.js 3D 场景、几何旋转、着色器与发光粒子动效。",
+    "tags": "Three.js / 3D 动效 / 发光粒子 / Shader / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Three.js Skills（无需建模打字生成 3D 旋转与发光粒子动效）\n\n用途\n为 Claude Code / Codex / Antigravity 提供系统化的 Three.js 场景搭建、材质灯光、粒子特效与动画控制规范。\n\n安装 Skill：npx skills add CloudAI-X/threejs-skills\n许可：MIT\n官方仓库：https://github.com/CloudAI-X/threejs-skills",
+    "source": "https://github.com/CloudAI-X/threejs-skills",
+    "repository": "https://github.com/CloudAI-X/threejs-skills",
+    "officialUrl": "https://github.com/CloudAI-X/threejs-skills",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-threejs-skills/cover.jpg",
+      "alt": "Three.js Skills 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/CloudAI-X/threejs-skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Three.js Skills (4.6k+ Star 3D Scenes & Glowing Particle Skills)",
+      "description": "4.6k+ star MIT Three.js skill suite (CloudAI-X/threejs-skills) enabling coding agents to build 3D rotating scenes, shaders, and glowing particle effects from text.",
+      "tags": "Three.js / 3D Animation / Particles / Shaders / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-01; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/CloudAI-X/threejs-skills#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-bixiongai",
+    "kind": "website",
+    "title": "笔熊 BiXiongAI（AI 英文极简品牌 Logo 设计与视觉延伸平台）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "专注英文品牌标识的 AI Logo 设计平台（bixiongai.com）：输入品牌名称与描述即可在 1–2 分钟内生成多款极简美学 Logo 概念，支持在线智能编辑、一键去背景与品牌视觉延伸。",
+    "tags": "AI Logo / 品牌设计 / 极简美学 / 英文标志 / 视觉延伸",
+    "pricing": "partial",
+    "prompt": "笔熊 BiXiongAI（AI 英文极简品牌 Logo 设计与视觉延伸平台）\n\n用途\n快速生成英文极简风品牌 Logo，支持按生成强度出图、智能编辑与一键去背景。\n\n官网：https://bixiongai.com",
+    "source": "https://bixiongai.com",
+    "officialUrl": "https://bixiongai.com",
+    "addedAt": "2026-12-01",
+    "verifiedAt": "2026-12-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-bixiongai/cover.jpg",
+      "alt": "笔熊 BiXiongAI 官网预览图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://bixiongai.com",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-01 取自官网 OG 图；仅收藏。",
+    "en": {
+      "title": "BiXiongAI (Minimalist English Brand Logo AI Studio)",
+      "description": "AI logo & brand visual studio (bixiongai.com) generating minimalist English brand marks in ~1 minute with smart editing and background removal.",
+      "tags": "AI Logo / Brand Identity / Minimalist Design",
+      "previewNote": "Official site OG preview captured on 2026-12-01; saved for reference only."
+    },
+    "documentation": "https://bixiongai.com"
+  },
+  {
     "id": "prompt-gemini4-neon-context-engineering",
     "kind": "skill",
     "title": "Gemini 4 Neon & Antigravity 上下文工程实战 Prompt（Philipp Schmid）",
@@ -249,14 +498,14 @@
   {
     "id": "prompt-mobile-feedback-microinteractions",
     "kind": "prompt",
-    "title": "手机端反馈微交互白话 Prompt 指南（涟漪 / 按压态 / 震动 / 打勾）",
+    "title": "手机端 6 种反馈微交互白话 Prompt 指南（涟漪/按压/震动/打勾/数字跳动/抖动报错）",
     "category": "动画动效",
     "topics": [
       "App 交互"
     ],
-    "description": "移动端 Vibe Coding 微交互实战提示词合集：教你用精准大白话告诉 AI 如何实现 4 种高频手机交互反馈——涟漪扩散（0.4s 落点波纹）、按压态（0.96× 缩小加深补偿无悬停）、震动反馈（15ms 轻震不滥用）与成功打勾（绿底画勾 + 0.6s 复原且不改变按钮宽度）。",
-    "tags": "微交互 / 手机端交互 / Ripple / 按压态 / 震动反馈 / Prompt 指南",
-    "prompt": "手机端反馈微交互白话 Prompt 指南（直接复制给 AI）\n\n1. 涟漪扩散（Ripple）\n手指按下按钮时，从实际落点扩散一圈半透明波纹，在按钮圆角内自然淡出，整个过程约 0.4 秒，按钮保持原尺寸。\n\n2. 按压态（Press State）\n按住按钮或卡片时，缩小到原来的 0.96 倍并加深底色，松手后立即弹性恢复，弥补手机没有悬停的体验。\n\n3. 震动反馈（Haptic Feedback）\n切换设置生效时，触发一次短促轻震（约 15 毫秒）；重复点击或操作失败时不震动，不用看屏幕也知道生效了。\n\n4. 成功打勾（Success Checkmark）\n保存完成后，在按钮内部画出一个白色对勾并轻轻弹一下，停留约 0.6 秒后复原按钮，保持按钮宽度不变。",
+    "description": "移动端 Vibe Coding 微交互实战提示词全集：用精准大白话告诉 AI 如何实现 6 种高频手机交互反馈——涟漪扩散（0.4s 落点波纹）、按压态（0.96× 缩小加深）、震动反馈（15ms 轻震）、成功打勾（0.6s 等宽复原）、数字跳动（Count Up 等宽滚入）与抖动报错（Shake 红框轻抖不弹窗）。",
+    "tags": "微交互 / 手机端交互 / Ripple / 按压态 / 震动反馈 / Count Up / Shake / Prompt 指南",
+    "prompt": "手机端 6 种反馈微交互白话 Prompt 指南（直接复制给 AI）\n\n1. 涟漪扩散（Ripple）\n手指按下按钮时，从实际落点扩散一圈半透明波纹，在按钮圆角内自然淡出，整个过程约 0.4 秒，按钮保持原尺寸。\n\n2. 按压态（Press State）\n按住按钮或卡片时，缩小到原来的 0.96 倍并加深底色，松手后立即弹性恢复，弥补手机没有悬停的体验。\n\n3. 震动反馈（Haptic Feedback）\n切换设置生效时，触发一次短促轻震（约 15 毫秒）；重复点击或操作失败时不震动，不用看屏幕也知道生效了。\n\n4. 成功打勾（Success Checkmark）\n保存完成后，在按钮内部画出一个白色对勾并轻轻弹一下，停留约 0.6 秒后复原按钮，保持按钮宽度不变。\n\n5. 数字跳动（Count Up）\n收录数从 20 变成 21 时，旧数字向上移出、新数字从下方平滑滚入，只滚一次，并为数字预留固定等宽位置。\n\n6. 抖动报错（Shake）\n验证码校验失败时，输入框左右小幅抖动两下、边框变红，保留已填内容并在原地提示错误，不弹窗也不换页。",
     "source": "https://ryanwang688.github.io/shiju-prompt-toolbox/",
     "addedAt": "2026-12-01",
     "verifiedAt": "2026-12-01",
@@ -271,11 +520,11 @@
     "previewEvidence": "author-official-site-screenshot",
     "previewNote": "2026-12-01 由用户提供教程卡片裁剪保存；仅收藏。",
     "en": {
-      "title": "Mobile Feedback Micro-Interactions Plain-Language Prompts",
-      "description": "Ready-to-use plain-language prompts for mobile UI micro-interactions: 0.4s Ripple, 0.96x Press State, 15ms Haptic Feedback, and width-stable 0.6s Success Checkmark.",
+      "title": "6 Mobile Feedback Micro-Interactions Plain-Language Prompts",
+      "description": "Complete plain-language prompt guide for 6 mobile UI micro-interactions: Ripple, Press State, Haptic Feedback, Success Checkmark, Count Up, and Shake Error.",
       "tags": "Micro-interactions / Mobile UI / Ripple / Press State / Haptics / Prompts",
       "previewNote": "Cropped from user-supplied guide screenshot on 2026-12-01; saved for reference only.",
-      "prompt": "Mobile Feedback Micro-Interactions Plain-Language Prompts\n\n1. Ripple\nWhen a finger presses the button, radiate a translucent ripple from the exact tap point and fade it out cleanly inside the button's border radius over ~0.4s while keeping the button size unchanged.\n\n2. Press State\nWhile holding down a button or card, scale it down to 0.96x and darken the surface slightly; spring back immediately on release to compensate for the lack of hover on mobile.\n\n3. Haptic Feedback\nTrigger a single crisp light haptic tap (~15ms) when a setting toggle succeeds; do not vibrate on repeated taps or failed actions so the user feels confirmation without looking at the screen.\n\n4. Success Checkmark\nAfter saving completes, draw a white checkmark inside the button with a gentle bounce, hold for ~0.6s, then restore the button while keeping its width constant."
+      "prompt": "6 Mobile Feedback Micro-Interactions Plain-Language Prompts\n\n1. Ripple\nWhen a finger presses the button, radiate a translucent ripple from the exact tap point and fade it out cleanly inside the button's border radius over ~0.4s while keeping the button size unchanged.\n\n2. Press State\nWhile holding down a button or card, scale it down to 0.96x and darken the surface slightly; spring back immediately on release to compensate for the lack of hover on mobile.\n\n3. Haptic Feedback\nTrigger a single crisp light haptic tap (~15ms) when a setting toggle succeeds; do not vibrate on repeated taps or failed actions so the user feels confirmation without looking at the screen.\n\n4. Success Checkmark\nAfter saving completes, draw a white checkmark inside the button with a gentle bounce, hold for ~0.6s, then restore the button while keeping its width constant.\n\n5. Count Up\nWhen a counter changes from 20 to 21, slide the old digit upward out of view and smoothly roll the new digit in from below once, reserving fixed tabular-numeral width so layout never shifts.\n\n6. Shake\nWhen verification code validation fails, shake the input horizontally twice with a red border, preserve the entered digits, and show the error inline without popping a modal or navigating away."
     }
   },
   {
