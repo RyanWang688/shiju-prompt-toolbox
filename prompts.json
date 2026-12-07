@@ -1,5 +1,109 @@
 [
   {
+    "id": "prompt-codingai-motion-4-styles-11",
+    "kind": "prompt",
+    "title": "CodingAI 视频动效第 11 弹：4 种文字与氛围动效 Prompt（乱码轮播/光斑呼吸/渐变转场/文字充能）",
+    "category": "动画动效",
+    "topics": [
+      "网页特效"
+    ],
+    "description": "据 CodingAI 视频第 11 弹的 4 种动效名称整理的白话 Prompt：乱码轮播（Glitch Cycle）、光斑呼吸（Glow Orb Ambient）、渐变转场（Gradient Transition）、文字充能（Gradient Word Sweep），可直接复制给编码 Agent 做产品宣传片与落地页动效。",
+    "tags": "动效提示词 / Glitch / 光斑呼吸 / 渐变转场 / 文字动效 / VibeCoding",
+    "prompt": "CodingAI 视频动效第 11 弹：4 种文字与氛围动效 Prompt（以下描述按截图中的动效名称整理，非原作者逐字文案）\n\n1. 乱码轮播（Glitch Cycle）\n文字在几个词之间轮播切换：切换瞬间字符先变成随机乱码再逐个收敛成目标文字，像信号故障后恢复；节奏稳定，不闪屏过度。\n\n2. 光斑呼吸（Glow Orb Ambient）\n背景放置几团柔和的发光光斑，缓慢呼吸式缩放并轻微漂移，前景卡片保持清晰可读，整体氛围安静有层次。\n\n3. 渐变转场（Gradient Transition）\n切换画面时，用一团彩色渐变从画面中扩散覆盖旧内容，再退去并露出新内容和标题，过渡平滑连贯。\n\n4. 文字充能（Gradient Word Sweep）\n一段文字里的关键词被一道渐变光依次扫过并被“点亮”，扫过后保持高亮色，其余文字保持原色。",
+    "source": "https://ryanwang688.github.io/shiju-prompt-toolbox/",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-codingai-motion-4-styles-11/cover.jpg",
+      "alt": "CodingAI 视频动效第 11 弹：4 种动效示意图",
+      "width": 470,
+      "height": 353
+    },
+    "previewSource": "user-uploaded-screenshot",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 由用户提供教程卡片裁剪保存；仅收藏。",
+    "en": {
+      "title": "CodingAI Video Motion Vol. 11: 4 Text & Ambient Motion Prompts",
+      "description": "Plain-language prompts derived from the four effect names in CodingAI Vol. 11: Glitch Cycle, Glow Orb Ambient, Gradient Transition and Gradient Word Sweep.",
+      "tags": "Motion Prompts / Glitch / Glow Orb / Gradient Transition / Text Motion / VibeCoding",
+      "prompt": "CodingAI Video Motion Vol. 11: 4 Text & Ambient Motion Prompts (descriptions written from the effect names in the screenshot, not the author's verbatim text)\n\n1. Glitch Cycle\nCycle a headline through several words; at each switch the characters first scramble into random glyphs and then settle one by one into the target text, like a signal glitching and recovering. Keep the rhythm steady and avoid excessive flashing.\n\n2. Glow Orb Ambient\nPlace a few soft glowing orbs in the background that breathe in scale and drift slowly, while the foreground card stays crisp and readable for a calm, layered mood.\n\n3. Gradient Transition\nWhen switching scenes, expand a colourful gradient across the old content, then retreat to reveal the new content and title with a smooth, continuous transition.\n\n4. Gradient Word Sweep\nSweep a gradient highlight across the key words of a sentence one by one so they light up and stay highlighted, while the rest of the text keeps its base colour.",
+      "previewNote": "Cropped from user-supplied guide screenshot on 2026-12-08; saved for reference only."
+    }
+  },
+  {
+    "id": "website-files-community",
+    "kind": "website",
+    "title": "Files（4.7 万+ Star 现代化开源 Windows 文件管理器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源现代文件管理器（files-community/Files，4.7 万+ ★，MIT）：用更美观流畅的界面替代 Windows 自带资源管理器，支持标签页与双栏（Ctrl+Shift+S 或右键文件夹“在新窗格中打开”）。仅支持 Windows 10/11；首次冷启动或加载数千张图片时略慢于系统原生窗口，建议先与系统资源管理器并行试用。",
+    "tags": "文件管理器 / Windows / 双栏 / 标签页 / 开源 / MIT",
+    "pricing": "free",
+    "prompt": "Files（4.7 万+ Star 现代化开源 Windows 文件管理器）\n\n开源现代文件管理器（files-community/Files，4.7 万+ ★，MIT）：用更美观流畅的界面替代 Windows 自带资源管理器，支持标签页与双栏（Ctrl+Shift+S 或右键文件夹“在新窗格中打开”）。仅支持 Windows 10/11；首次冷启动或加载数千张图片时略慢于系统原生窗口，建议先与系统资源管理器并行试用。\n\n安装（截图所示）：winget install -e --id FilesCommunity.Files\n另可从官网“Other ways to install”下载免费安装包；微软商店版为赞助渠道。\n\n许可：MIT\n官方仓库：https://github.com/files-community/Files",
+    "source": "https://github.com/files-community/Files",
+    "repository": "https://github.com/files-community/Files",
+    "officialUrl": "https://files.community",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-files-community/cover.jpg",
+      "alt": "Files（4.7 万+ Star 现代化开源 Windows 文件管理器） 预览图",
+      "width": 1337,
+      "height": 402
+    },
+    "previewSource": "https://github.com/files-community/Files",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Files (47k+ Star Modern Open-Source File Manager for Windows)",
+      "description": "MIT-licensed modern file manager for Windows 10/11 (files-community/Files) with tabs and dual panes. Slightly slower on first cold start or very large image folders; try it alongside Explorer first.",
+      "tags": "File Manager / Windows / Dual Pane / Tabs / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/files-community/Files#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-facefusion",
+    "kind": "website",
+    "title": "FaceFusion（3.1 万+ Star 本地运行的开源人脸操控与换脸平台）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源人脸操控平台（facefusion/facefusion，3.1 万+ ★）：本地运行、无需上传数据，支持换脸、口型同步、年龄调整、超分辨率增强与批量处理。属于高风险的人脸合成工具：请只处理你有权使用的素材，不得用于冒充、欺诈或侵犯他人肖像与隐私，并遵守当地法律与平台规则；许可条款请以官方仓库说明为准。",
+    "tags": "换脸 / 口型同步 / 人脸增强 / 本地运行 / 开源",
+    "pricing": "free",
+    "prompt": "FaceFusion（3.1 万+ Star 本地运行的开源人脸操控与换脸平台）\n\n开源人脸操控平台（facefusion/facefusion，3.1 万+ ★）：本地运行、无需上传数据，支持换脸、口型同步、年龄调整、超分辨率增强与批量处理。属于高风险的人脸合成工具：请只处理你有权使用的素材，不得用于冒充、欺诈或侵犯他人肖像与隐私，并遵守当地法律与平台规则；许可条款请以官方仓库说明为准。\n\n使用提示：仅限合法授权素材；严禁用于冒充、欺诈或未经同意的人像合成。\n\n许可：未在仓库元数据中明确声明，请以官方说明为准\n官方仓库：https://github.com/facefusion/facefusion",
+    "source": "https://github.com/facefusion/facefusion",
+    "repository": "https://github.com/facefusion/facefusion",
+    "officialUrl": "https://facefusion.io",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-facefusion/cover.jpg",
+      "alt": "FaceFusion（3.1 万+ Star 本地运行的开源人脸操控与换脸平台） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/facefusion/facefusion",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "FaceFusion (31k+ Star Local Open-Source Face Manipulation Platform)",
+      "description": "Open-source face manipulation platform (facefusion/facefusion) running locally: face swap, lip sync, age editing, enhancement and batch processing. High-misuse tool: only use media you have rights to and follow the law; check the licence in the repo.",
+      "tags": "Face Swap / Lip Sync / Face Enhancement / Local / Open Source",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only."
+    },
+    "documentation": "https://github.com/facefusion/facefusion#readme"
+  },
+  {
     "id": "website-heretic",
     "kind": "website",
     "title": "Heretic（4.6 万+ Star 无需训练的语言模型修改与去审查工具）",
