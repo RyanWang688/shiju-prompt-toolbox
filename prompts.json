@@ -1,5 +1,39 @@
 [
   {
+    "id": "website-teamily",
+    "kind": "website",
+    "title": "Teamily AI（真人与常驻 Agent 同群协作的 AI 原生团队消息平台）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "面向“真人 + 智能体”团队的 AI 原生即时通讯平台（teamily.ai）：在同一个上下文互通的空间里，让你和常驻在线的 Agent 一起完成工作；官网强调连接上下文、持久记忆与自我进化，提供 Web、macOS、Windows、iOS、Android 客户端，并有 Agent 发现页（如网页开发、市场调研、财务助手、幻灯片助手等）。定价与功能请以官网为准。",
+    "tags": "多 Agent 协作 / AI 原生 Messenger / 团队沟通 / 跨端客户端 / 智能体群聊",
+    "pricing": "partial",
+    "prompt": "Teamily AI（真人与常驻 Agent 同群协作的 AI 原生团队消息平台）\n\n面向“真人 + 智能体”团队的 AI 原生即时通讯平台（teamily.ai）：在同一个上下文互通的空间里，让你和常驻在线的 Agent 一起完成工作；官网强调连接上下文、持久记忆与自我进化，提供 Web、macOS、Windows、iOS、Android 客户端，并有 Agent 发现页（如网页开发、市场调研、财务助手、幻灯片助手等）。定价与功能请以官网为准。\n\n官网：https://teamily.ai/",
+    "source": "https://teamily.ai/",
+    "officialUrl": "https://teamily.ai/",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-teamily/cover.jpg",
+      "alt": "Teamily AI 官网社交封面",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://teamily.ai/",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自官网 OG 图；仅收藏。",
+    "en": {
+      "title": "Teamily AI (AI-Native Messenger for Humans and Always-On Agents)",
+      "description": "AI-native messenger (teamily.ai) where people and always-on agents work together in one context-aware space, with connected context, living memory and web, desktop and mobile clients. Check the site for pricing and features.",
+      "tags": "Multi-Agent / AI-Native Messenger / Team Chat / Cross-Platform / Agent Groups",
+      "previewNote": "Official site OG image captured on 2026-12-08; saved for reference only."
+    },
+    "documentation": "https://teamily.ai/"
+  },
+  {
     "id": "prompt-codingai-motion-4-styles-11",
     "kind": "prompt",
     "title": "CodingAI 视频动效第 11 弹：4 种文字与氛围动效 Prompt（乱码轮播/光斑呼吸/渐变转场/文字充能）",
