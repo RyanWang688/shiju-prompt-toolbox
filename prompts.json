@@ -1,5 +1,558 @@
 [
   {
+    "id": "website-heretic",
+    "kind": "website",
+    "title": "Heretic（4.6 万+ Star 无需训练的语言模型修改与去审查工具）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源语言模型修改工具（p-e-w/heretic，4.6 万+ ★，AGPL-3.0）：无需训练，通过对比有害/无害示例定位并移除模型内的拒答机制，也可通过配置减少斜率、幽默、讨好感与回复长度等风格；支持多模态与多种 MoE 架构。使用前请自行确认所用模型许可与当地合规要求。",
+    "tags": "LLM 修改 / 去审查 / 模型编辑 / 开源 / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "Heretic（4.6 万+ Star 无需训练的语言模型修改与去审查工具）\n\n开源语言模型修改工具（p-e-w/heretic，4.6 万+ ★，AGPL-3.0）：无需训练，通过对比有害/无害示例定位并移除模型内的拒答机制，也可通过配置减少斜率、幽默、讨好感与回复长度等风格；支持多模态与多种 MoE 架构。使用前请自行确认所用模型许可与当地合规要求。\n\n许可：AGPL-3.0\n官方仓库：https://github.com/p-e-w/heretic",
+    "source": "https://github.com/p-e-w/heretic",
+    "repository": "https://github.com/p-e-w/heretic",
+    "officialUrl": "https://github.com/p-e-w/heretic",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-heretic/cover.jpg",
+      "alt": "Heretic（4.6 万+ Star 无需训练的语言模型修改与去审查工具） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/p-e-w/heretic",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Heretic (46k+ Star Training-Free LLM Modification & Decensoring Tool)",
+      "description": "AGPL-3.0 tool (p-e-w/heretic) that modifies language models without training by locating and removing refusal behaviour; configurable for style traits too. Check model licences and local rules before use.",
+      "tags": "LLM Editing / Decensoring / Model Modification / AGPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "AGPL-3.0"
+    },
+    "documentation": "https://github.com/p-e-w/heretic#readme",
+    "license": "AGPL-3.0"
+  },
+  {
+    "id": "website-ricoui-blocks",
+    "kind": "website",
+    "title": "RicoUI Blocks（带视觉个性的 React/HTML 动效组件、区块与模板库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "开源动效组件库（ricocc/ricoui-blocks，MIT）：提供带手绘质感与微动效的 React / HTML 组件、页面区块与模板（翻转开关、放大镜、文件夹、进度条、预加载等），可挑选后复制源码继续改造，基于 React + TypeScript + Tailwind。",
+    "tags": "React 组件 / 动效组件 / Tailwind / 模板 / MIT",
+    "pricing": "free",
+    "prompt": "RicoUI Blocks（带视觉个性的 React/HTML 动效组件、区块与模板库）\n\n开源动效组件库（ricocc/ricoui-blocks，MIT）：提供带手绘质感与微动效的 React / HTML 组件、页面区块与模板（翻转开关、放大镜、文件夹、进度条、预加载等），可挑选后复制源码继续改造，基于 React + TypeScript + Tailwind。\n\n许可：MIT\n官方仓库：https://github.com/ricocc/ricoui-blocks",
+    "source": "https://github.com/ricocc/ricoui-blocks",
+    "repository": "https://github.com/ricocc/ricoui-blocks",
+    "officialUrl": "https://blocks.ricoui.com/",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-ricoui-blocks/cover.jpg",
+      "alt": "RicoUI Blocks（带视觉个性的 React/HTML 动效组件、区块与模板库） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/ricocc/ricoui-blocks",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "RicoUI Blocks (Animated React/HTML Components, Blocks & Templates)",
+      "description": "MIT-licensed library of animated React/HTML components, blocks and templates (ricocc/ricoui-blocks) with tactile micro-interactions; copy the source and extend it.",
+      "tags": "React Components / Motion / Tailwind / Templates / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/ricocc/ricoui-blocks#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-stitch-skills",
+    "kind": "skill",
+    "title": "Stitch Skills（1.7 万+ Star 设计稿转 React/RN 代码的 Agent Skills 库）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "Google Labs 官方 Agent Skills 库（google-labs-code/stitch-skills，1.7 万+ ★，Apache-2.0）：配合 Stitch MCP 服务器，覆盖从代码提取设计、生成 Stitch 设计到转换为 React / React Native 组件的流程。注意：需先配置 Stitch MCP 服务器并申请 API key，部分技能之间有依赖，选择性安装时容易漏装。",
+    "tags": "Stitch / 设计转代码 / MCP / React / Agent Skills / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Stitch Skills（1.7 万+ Star 设计稿转 React/RN 代码的 Agent Skills 库）\n\nGoogle Labs 官方 Agent Skills 库（google-labs-code/stitch-skills，1.7 万+ ★，Apache-2.0）：配合 Stitch MCP 服务器，覆盖从代码提取设计、生成 Stitch 设计到转换为 React / React Native 组件的流程。注意：需先配置 Stitch MCP 服务器并申请 API key，部分技能之间有依赖，选择性安装时容易漏装。\n\n安装 Skill：npx skills add google-labs-code/stitch-skills --skill '*'\n前置：先配置 Stitch MCP 服务器并申请 API key；部分技能存在依赖，请完整安装。\n\n许可：Apache-2.0\n官方仓库：https://github.com/google-labs-code/stitch-skills",
+    "source": "https://github.com/google-labs-code/stitch-skills",
+    "repository": "https://github.com/google-labs-code/stitch-skills",
+    "officialUrl": "https://github.com/google-labs-code/stitch-skills",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-stitch-skills/cover.jpg",
+      "alt": "Stitch Skills（1.7 万+ Star 设计稿转 React/RN 代码的 Agent Skills 库） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/google-labs-code/stitch-skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Stitch Skills (17k+ Star Design-to-Code Agent Skills)",
+      "description": "Official Google Labs agent skills library (google-labs-code/stitch-skills) for the Stitch MCP server: extract designs, generate Stitch designs and convert them to React / React Native. Requires a Stitch MCP server and API key; some skills depend on others.",
+      "tags": "Stitch / Design to Code / MCP / React / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/google-labs-code/stitch-skills#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-win11debloat",
+    "kind": "website",
+    "title": "Win11Debloat（6.4 万+ Star Windows 11 一键精简与隐私清理 PowerShell 脚本）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "轻量开源 PowerShell 脚本（Raphire/Win11Debloat，6.4 万+ ★，MIT）：无需安装即可批量移除预装应用、禁用遥测与广告 ID、关闭个性化追踪，并可调整 Copilot、Recall、Click to Do 等 AI 功能及开始菜单、任务栏等系统设置，支持导入导出配置方便多机复用。运行前建议先创建还原点并阅读脚本。",
+    "tags": "Windows 11 / 精简 / 隐私 / PowerShell / 去广告 / MIT",
+    "pricing": "free",
+    "prompt": "Win11Debloat（6.4 万+ Star Windows 11 一键精简与隐私清理 PowerShell 脚本）\n\n轻量开源 PowerShell 脚本（Raphire/Win11Debloat，6.4 万+ ★，MIT）：无需安装即可批量移除预装应用、禁用遥测与广告 ID、关闭个性化追踪，并可调整 Copilot、Recall、Click to Do 等 AI 功能及开始菜单、任务栏等系统设置，支持导入导出配置方便多机复用。运行前建议先创建还原点并阅读脚本。\n\n许可：MIT\n官方仓库：https://github.com/Raphire/Win11Debloat",
+    "source": "https://github.com/Raphire/Win11Debloat",
+    "repository": "https://github.com/Raphire/Win11Debloat",
+    "officialUrl": "https://github.com/Raphire/Win11Debloat",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-win11debloat/cover.jpg",
+      "alt": "Win11Debloat（6.4 万+ Star Windows 11 一键精简与隐私清理 PowerShell 脚本） 预览图",
+      "width": 1919,
+      "height": 1080
+    },
+    "previewSource": "https://github.com/Raphire/Win11Debloat",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Win11Debloat (64k+ Star One-Click Windows 11 Debloat & Privacy Script)",
+      "description": "Lightweight MIT PowerShell script (Raphire/Win11Debloat) to remove preinstalled apps, disable telemetry and ads, and tweak Copilot/Recall and system settings with exportable configs. Create a restore point first.",
+      "tags": "Windows 11 / Debloat / Privacy / PowerShell / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/Raphire/Win11Debloat#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-rederive",
+    "kind": "skill",
+    "title": "rederive（2.3k+ Star 让你真正读懂 AI 写的代码的 Claude Code Skill）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "开源 Claude Code Skill（EricJujianZou/rederive，2.3k+ ★，MIT）：不替你解释代码，而是反过来逐步追问“如果是你会怎么做”，让你把设计思路重新推导一遍，用于面试、代码评审或拆读他人开源仓库。",
+    "tags": "代码理解 / 面试准备 / 代码评审 / Claude Code / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "rederive（2.3k+ Star 让你真正读懂 AI 写的代码的 Claude Code Skill）\n\n开源 Claude Code Skill（EricJujianZou/rederive，2.3k+ ★，MIT）：不替你解释代码，而是反过来逐步追问“如果是你会怎么做”，让你把设计思路重新推导一遍，用于面试、代码评审或拆读他人开源仓库。\n\n安装 Skill：npx skills add EricJujianZou/rederive\n\n许可：MIT\n官方仓库：https://github.com/EricJujianZou/rederive",
+    "source": "https://github.com/EricJujianZou/rederive",
+    "repository": "https://github.com/EricJujianZou/rederive",
+    "officialUrl": "https://github.com/EricJujianZou/rederive",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-rederive/cover.jpg",
+      "alt": "rederive（2.3k+ Star 让你真正读懂 AI 写的代码的 Claude Code Skill） 预览图",
+      "width": 2560,
+      "height": 1280
+    },
+    "previewSource": "https://github.com/EricJujianZou/rederive",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "rederive (2.3k+ Star Learn the Code AI Wrote for You)",
+      "description": "MIT Claude Code skill (EricJujianZou/rederive) that quizzes you to re-derive design decisions instead of explaining code, for interviews, reviews and reading repos.",
+      "tags": "Code Understanding / Interview Prep / Code Review / Claude Code / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/EricJujianZou/rederive#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-huginn",
+    "kind": "website",
+    "title": "Huginn（5 万+ Star 自托管竞品与网页变化监控自动化代理）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源自托管自动化平台（huginn/huginn，5 万+ ★，MIT）：创建代理替你监控价格、上新、网页变化与行业信息，有新动态自动通知，可串联成工作流，适合跨境电商竞品情报监控。",
+    "tags": "监控 / 自动化 / 竞品情报 / 自托管 / MIT",
+    "pricing": "free",
+    "prompt": "Huginn（5 万+ Star 自托管竞品与网页变化监控自动化代理）\n\n开源自托管自动化平台（huginn/huginn，5 万+ ★，MIT）：创建代理替你监控价格、上新、网页变化与行业信息，有新动态自动通知，可串联成工作流，适合跨境电商竞品情报监控。\n\n许可：MIT\n官方仓库：https://github.com/huginn/huginn",
+    "source": "https://github.com/huginn/huginn",
+    "repository": "https://github.com/huginn/huginn",
+    "officialUrl": "https://github.com/huginn/huginn",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-huginn/cover.jpg",
+      "alt": "Huginn（5 万+ Star 自托管竞品与网页变化监控自动化代理） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/huginn/huginn",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Huginn (50k+ Star Self-Hosted Monitoring & Automation Agents)",
+      "description": "MIT self-hosted platform (huginn/huginn) whose agents monitor prices, new listings and page changes and notify you, chainable into workflows.",
+      "tags": "Monitoring / Automation / Competitor Intel / Self-hosted / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/huginn/huginn#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-openrefine",
+    "kind": "website",
+    "title": "OpenRefine（1.2 万+ Star 免费开源脏数据清洗与整理工具）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "免费开源数据处理工具（OpenRefine/OpenRefine，1.2 万+ ★，BSD-3-Clause）：批量清洗、去重、修改属性、统一格式并对接外部数据，替代手动整理大表，适合商品数据治理。",
+    "tags": "数据清洗 / 去重 / 表格整理 / 开源 / BSD-3-Clause",
+    "pricing": "free",
+    "prompt": "OpenRefine（1.2 万+ Star 免费开源脏数据清洗与整理工具）\n\n免费开源数据处理工具（OpenRefine/OpenRefine，1.2 万+ ★，BSD-3-Clause）：批量清洗、去重、修改属性、统一格式并对接外部数据，替代手动整理大表，适合商品数据治理。\n\n许可：BSD-3-Clause\n官方仓库：https://github.com/OpenRefine/OpenRefine",
+    "source": "https://github.com/OpenRefine/OpenRefine",
+    "repository": "https://github.com/OpenRefine/OpenRefine",
+    "officialUrl": "https://github.com/OpenRefine/OpenRefine",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-openrefine/cover.jpg",
+      "alt": "OpenRefine（1.2 万+ Star 免费开源脏数据清洗与整理工具） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/OpenRefine/OpenRefine",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "OpenRefine (12k+ Star Open-Source Messy Data Cleaning Tool)",
+      "description": "Free BSD-3-Clause tool (OpenRefine/OpenRefine) for cleaning, deduplicating and reshaping messy datasets in bulk.",
+      "tags": "Data Cleaning / Deduplication / Spreadsheets / BSD-3-Clause",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "BSD-3-Clause"
+    },
+    "documentation": "https://github.com/OpenRefine/OpenRefine#readme",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "id": "website-listmonk",
+    "kind": "website",
+    "title": "Listmonk（2.4 万+ Star 高性能自托管邮件营销与订阅管理）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "高性能自托管邮件列表与新闻通讯管理器（knadh/listmonk，2.4 万+ ★，AGPL-3.0）：批量发送上新、促销与复购提醒，替代昂贵订阅制邮件服务，单个可执行文件即可部署。",
+    "tags": "邮件营销 / 自托管 / Newsletter / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "Listmonk（2.4 万+ Star 高性能自托管邮件营销与订阅管理）\n\n高性能自托管邮件列表与新闻通讯管理器（knadh/listmonk，2.4 万+ ★，AGPL-3.0）：批量发送上新、促销与复购提醒，替代昂贵订阅制邮件服务，单个可执行文件即可部署。\n\n许可：AGPL-3.0\n官方仓库：https://github.com/knadh/listmonk",
+    "source": "https://github.com/knadh/listmonk",
+    "repository": "https://github.com/knadh/listmonk",
+    "officialUrl": "https://github.com/knadh/listmonk",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-listmonk/cover.jpg",
+      "alt": "Listmonk（2.4 万+ Star 高性能自托管邮件营销与订阅管理） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/knadh/listmonk",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Listmonk (24k+ Star High-Performance Self-Hosted Newsletter Manager)",
+      "description": "High-performance self-hosted newsletter and mailing list manager (knadh/listmonk, AGPL-3.0) for launches, promos and reminders without costly SaaS fees.",
+      "tags": "Email Marketing / Self-hosted / Newsletter / AGPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "AGPL-3.0"
+    },
+    "documentation": "https://github.com/knadh/listmonk#readme",
+    "license": "AGPL-3.0"
+  },
+  {
+    "id": "website-node-red",
+    "kind": "website",
+    "title": "Node-RED（2.4 万+ Star 拖拽节点式低代码自动化中枢）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源低代码事件驱动编程工具（Node-RED/node-red，2.4 万+ ★，Apache-2.0）：浏览器中拖拽节点即可串联订单、商品、库存、数据库、第三方 API 与消息通知，是业务自动化的编排中枢。",
+    "tags": "低代码 / 自动化 / 工作流 / API / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Node-RED（2.4 万+ Star 拖拽节点式低代码自动化中枢）\n\n开源低代码事件驱动编程工具（Node-RED/node-red，2.4 万+ ★，Apache-2.0）：浏览器中拖拽节点即可串联订单、商品、库存、数据库、第三方 API 与消息通知，是业务自动化的编排中枢。\n\n许可：Apache-2.0\n官方仓库：https://github.com/Node-RED/node-red",
+    "source": "https://github.com/Node-RED/node-red",
+    "repository": "https://github.com/Node-RED/node-red",
+    "officialUrl": "https://github.com/Node-RED/node-red",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-node-red/cover.jpg",
+      "alt": "Node-RED（2.4 万+ Star 拖拽节点式低代码自动化中枢） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/Node-RED/node-red",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Node-RED (24k+ Star Low-Code Flow-Based Automation Hub)",
+      "description": "Apache-2.0 low-code event-driven tool (Node-RED/node-red): wire orders, inventory, databases, APIs and notifications by dragging nodes.",
+      "tags": "Low-code / Automation / Workflows / APIs / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/Node-RED/node-red#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-voicebox",
+    "kind": "website",
+    "title": "Voicebox（6.2 万+ Star 本地运行的开源 AI 语音工作室）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源本地 AI 语音工作室（jamiepine/voicebox，6.2 万+ ★，MIT）：克隆任意声音、生成语音、语音听写到任意应用，还能让 AI 助手用你的声音说话，完整语音输入输出栈跑在自己电脑上，解压即用。",
+    "tags": "语音克隆 / TTS / 听写 / 本地运行 / MIT",
+    "pricing": "free",
+    "prompt": "Voicebox（6.2 万+ Star 本地运行的开源 AI 语音工作室）\n\n开源本地 AI 语音工作室（jamiepine/voicebox，6.2 万+ ★，MIT）：克隆任意声音、生成语音、语音听写到任意应用，还能让 AI 助手用你的声音说话，完整语音输入输出栈跑在自己电脑上，解压即用。\n\n许可：MIT\n官方仓库：https://github.com/jamiepine/voicebox",
+    "source": "https://github.com/jamiepine/voicebox",
+    "repository": "https://github.com/jamiepine/voicebox",
+    "officialUrl": "https://github.com/jamiepine/voicebox",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-voicebox/cover.jpg",
+      "alt": "Voicebox（6.2 万+ Star 本地运行的开源 AI 语音工作室） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/jamiepine/voicebox",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Voicebox (62k+ Star Local Open-Source AI Voice Studio)",
+      "description": "MIT local AI voice studio (jamiepine/voicebox): clone voices, generate speech, dictate into any app and let agents speak in your voice.",
+      "tags": "Voice Cloning / TTS / Dictation / Local / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/jamiepine/voicebox#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "skill-fast-anything",
+    "kind": "skill",
+    "title": "fast-anything（6.9k+ Star 只把 5% 慢函数移植到 Rust 的 Agent 加速工具）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "开源性能优化工具（EL4CTEO/fast-anything，6.9k+ ★，Apache-2.0）：剖析应用找出最耗时的少数热点函数，录制真实调用，让编码智能体只把这些函数移植到 Rust，回放校验结果一致后再替换，整个过程可逆；支持 Python、Node、Go、Java 等多语言，并提供 Claude Code 插件与 MCP 服务器。",
+    "tags": "性能优化 / Rust / 热点函数 / Claude Code / MCP / Apache-2.0",
+    "pricing": "free",
+    "prompt": "fast-anything（6.9k+ Star 只把 5% 慢函数移植到 Rust 的 Agent 加速工具）\n\n开源性能优化工具（EL4CTEO/fast-anything，6.9k+ ★，Apache-2.0）：剖析应用找出最耗时的少数热点函数，录制真实调用，让编码智能体只把这些函数移植到 Rust，回放校验结果一致后再替换，整个过程可逆；支持 Python、Node、Go、Java 等多语言，并提供 Claude Code 插件与 MCP 服务器。\n\n官方仓库与文档：https://github.com/EL4CTEO/fast-anything （官网 https://fastanything.com ）\n\n许可：Apache-2.0\n官方仓库：https://github.com/EL4CTEO/fast-anything",
+    "source": "https://github.com/EL4CTEO/fast-anything",
+    "repository": "https://github.com/EL4CTEO/fast-anything",
+    "officialUrl": "https://fastanything.com",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-fast-anything/cover.jpg",
+      "alt": "fast-anything（6.9k+ Star 只把 5% 慢函数移植到 Rust 的 Agent 加速工具） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/EL4CTEO/fast-anything",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "fast-anything (6.9k+ Star Port Only the Slow 5% to Rust)",
+      "description": "Apache-2.0 tool (EL4CTEO/fast-anything) that profiles an app, records real calls, has your agent port only hot functions to Rust, verifies parity and swaps reversibly; ships a Claude Code plugin and MCP server.",
+      "tags": "Performance / Rust / Hot Functions / Claude Code / MCP / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/EL4CTEO/fast-anything#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-forma",
+    "kind": "website",
+    "title": "Forma（1.2 万+ Star 纯 Rust 重写的轻量无头 Blender，给 AI 智能体做 3D 建模）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源纯 Rust 无头建模引擎（wrong-nebula/forma，1.2 万+ ★，GPL-3.0）：把 Blender 的网格建模、布尔运算与出图预览换成一个仅约 1.2–1.7MB 的二进制，用声明式管道命令写模型，可导出 GLB、PNG、SVG；无需安装 Blender 或配置 Python，可通过 MCP 接入。仅支持多面体网格，早期项目接口可能变化。",
+    "tags": "3D 建模 / Rust / 无头 Blender / MCP / AI 智能体 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "Forma（1.2 万+ Star 纯 Rust 重写的轻量无头 Blender，给 AI 智能体做 3D 建模）\n\n开源纯 Rust 无头建模引擎（wrong-nebula/forma，1.2 万+ ★，GPL-3.0）：把 Blender 的网格建模、布尔运算与出图预览换成一个仅约 1.2–1.7MB 的二进制，用声明式管道命令写模型，可导出 GLB、PNG、SVG；无需安装 Blender 或配置 Python，可通过 MCP 接入。仅支持多面体网格，早期项目接口可能变化。\n\n许可：GPL-3.0\n官方仓库：https://github.com/wrong-nebula/forma",
+    "source": "https://github.com/wrong-nebula/forma",
+    "repository": "https://github.com/wrong-nebula/forma",
+    "officialUrl": "https://github.com/wrong-nebula/forma",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-forma/cover.jpg",
+      "alt": "Forma（1.2 万+ Star 纯 Rust 重写的轻量无头 Blender，给 AI 智能体做 3D 建模） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/wrong-nebula/forma",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Forma (12k+ Star Pure-Rust Headless Blender for AI Agents)",
+      "description": "GPL-3.0 pure-Rust headless modeler (wrong-nebula/forma): polyhedral mesh modeling via pipeline commands with GLB/PNG/SVG export; no Blender or Python needed. Early-stage; no NURBS.",
+      "tags": "3D Modeling / Rust / Headless Blender / MCP / GPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "GPL-3.0"
+    },
+    "documentation": "https://github.com/wrong-nebula/forma#readme",
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "skill-blender-skills",
+    "kind": "skill",
+    "title": "blender-skills（5.1k+ Star 把 Blender 专业 3D 流程封装成 Agent Skills）",
+    "category": "其他",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "开源 Blender Agent Skills 合集（EL4CTEO/blender-skills，5.1k+ ★，MIT）：把建模、贴图、绑定、动画、灯光、渲染导出乃至天气与物理模拟等专业流程封装为技能，可装进 Claude Code、Codex、Cursor 等，说需求即可生成 3D 内容；需要较新版本的 Blender。",
+    "tags": "Blender / 3D / Agent Skills / 建模动画渲染 / MIT",
+    "pricing": "free",
+    "prompt": "blender-skills（5.1k+ Star 把 Blender 专业 3D 流程封装成 Agent Skills）\n\n开源 Blender Agent Skills 合集（EL4CTEO/blender-skills，5.1k+ ★，MIT）：把建模、贴图、绑定、动画、灯光、渲染导出乃至天气与物理模拟等专业流程封装为技能，可装进 Claude Code、Codex、Cursor 等，说需求即可生成 3D 内容；需要较新版本的 Blender。\n\n官方仓库：https://github.com/EL4CTEO/blender-skills\n\n许可：MIT\n官方仓库：https://github.com/EL4CTEO/blender-skills",
+    "source": "https://github.com/EL4CTEO/blender-skills",
+    "repository": "https://github.com/EL4CTEO/blender-skills",
+    "officialUrl": "https://github.com/EL4CTEO/blender-skills",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-blender-skills/cover.jpg",
+      "alt": "blender-skills（5.1k+ Star 把 Blender 专业 3D 流程封装成 Agent Skills） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/EL4CTEO/blender-skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "blender-skills (5.1k+ Star Professional Blender Workflows as Agent Skills)",
+      "description": "MIT collection (EL4CTEO/blender-skills) packaging Blender modeling, texturing, rigging, animation, lighting and rendering as agent skills for Claude Code, Codex and Cursor.",
+      "tags": "Blender / 3D / Agent Skills / Rendering / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/EL4CTEO/blender-skills#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-cloakbrowser",
+    "kind": "website",
+    "title": "CloakBrowser（3.5 万+ Star 通过机器人检测的隐形 Chromium 浏览器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源隐形 Chromium（CloakHQ/CloakBrowser，3.5 万+ ★，MIT）：在源码层面修改浏览器指纹，可作为 Playwright / Puppeteer 的替代方案，让 AI Agent 访问网页时更少被机器人检测拦截。仅限在遵守目标网站条款与法律的前提下用于合法的自动化与测试。",
+    "tags": "隐形浏览器 / Playwright / 反检测 / 网页自动化 / MIT",
+    "pricing": "free",
+    "prompt": "CloakBrowser（3.5 万+ Star 通过机器人检测的隐形 Chromium 浏览器）\n\n开源隐形 Chromium（CloakHQ/CloakBrowser，3.5 万+ ★，MIT）：在源码层面修改浏览器指纹，可作为 Playwright / Puppeteer 的替代方案，让 AI Agent 访问网页时更少被机器人检测拦截。仅限在遵守目标网站条款与法律的前提下用于合法的自动化与测试。\n\n许可：MIT\n官方仓库：https://github.com/CloakHQ/CloakBrowser",
+    "source": "https://github.com/CloakHQ/CloakBrowser",
+    "repository": "https://github.com/CloakHQ/CloakBrowser",
+    "officialUrl": "https://cloakbrowser.dev/",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-cloakbrowser/cover.jpg",
+      "alt": "CloakBrowser（3.5 万+ Star 通过机器人检测的隐形 Chromium 浏览器） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/CloakHQ/CloakBrowser",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "CloakBrowser (35k+ Star Stealth Chromium for Agents)",
+      "description": "MIT stealth Chromium (CloakHQ/CloakBrowser) with source-level fingerprint changes, a Playwright/Puppeteer replacement for agent browsing. Use only lawfully and within site terms.",
+      "tags": "Stealth Browser / Playwright / Anti-detection / Automation / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/CloakHQ/CloakBrowser#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-maidong-ktv",
+    "kind": "website",
+    "title": "麦动 KTV（开源电视 KTV 点歌应用，Android TV / 机顶盒本地 karaoke）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源电视 KTV 点歌应用（GitHub 上星标最高的 maidong-ktv 仓库之一，许可未明确声明）：安装到安卓电视或机顶盒后，电视显示点歌大屏，手机扫码点歌、遥控器操作，据介绍无开机广告、无需会员。仓库存在多个镜像，使用前请核对来源与许可。",
+    "tags": "KTV / 电视点歌 / Android TV / 机顶盒 / 开源",
+    "pricing": "free",
+    "prompt": "麦动 KTV（开源电视 KTV 点歌应用，Android TV / 机顶盒本地 karaoke）\n\n开源电视 KTV 点歌应用（GitHub 上星标最高的 maidong-ktv 仓库之一，许可未明确声明）：安装到安卓电视或机顶盒后，电视显示点歌大屏，手机扫码点歌、遥控器操作，据介绍无开机广告、无需会员。仓库存在多个镜像，使用前请核对来源与许可。\n\n许可：未明确声明\n官方仓库：https://github.com/ktv668899/maidong-ktv",
+    "source": "https://github.com/ktv668899/maidong-ktv",
+    "repository": "https://github.com/ktv668899/maidong-ktv",
+    "officialUrl": "https://gitee.com/weishilong/maidong-ktv",
+    "addedAt": "2026-12-08",
+    "verifiedAt": "2026-12-08",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-maidong-ktv/cover.jpg",
+      "alt": "麦动 KTV（开源电视 KTV 点歌应用，Android TV / 机顶盒本地 karaoke） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/ktv668899/maidong-ktv",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-08 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Maidong KTV (Open-Source Android TV Karaoke App)",
+      "description": "Open-source TV karaoke app for Android TV and set-top boxes: big-screen song queue, phone QR song requests and remote control. Several mirrors exist and licence is unspecified; verify before use.",
+      "tags": "KTV / Karaoke / Android TV / Open Source",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-08; saved for reference only."
+    },
+    "documentation": "https://github.com/ktv668899/maidong-ktv#readme"
+  },
+  {
     "id": "prompt-codingai-motion-4-styles-7",
     "kind": "prompt",
     "title": "CodingAI 视频动效第 7 弹：4 种数据/产品展示白话 Prompt（弧盘成字/拉升揭示/急推回弹/光标巡游）",
