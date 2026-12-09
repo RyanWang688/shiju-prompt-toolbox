@@ -1,5 +1,190 @@
 [
   {
+    "id": "skill-claude-bughunter",
+    "kind": "skill",
+    "title": "Claude-BugHunter（3.7 万+ Star 漏洞赏金与红队的 Claude Code 技能包）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "自包含的 Claude Code 技能包（elementalsouls/Claude-BugHunter，3.7 万+ ★，MIT）：面向漏洞赏金与外部红队工作，提供分阶段的狩猎流程、按关键词自动触发的技能、681 条已披露报告模式、企业身份与基础设施攻击矩阵，并集成 Burp MCP。仅可用于你已获得明确授权的目标、漏洞赏金范围内资产或公开靶场，严禁用于未授权测试。",
+    "tags": "漏洞赏金 / 红队 / 安全研究 / Burp MCP / Claude Code / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Claude-BugHunter（3.7 万+ Star 漏洞赏金与红队的 Claude Code 技能包）\n\n自包含的 Claude Code 技能包（elementalsouls/Claude-BugHunter，3.7 万+ ★，MIT）：面向漏洞赏金与外部红队工作，提供分阶段的狩猎流程、按关键词自动触发的技能、681 条已披露报告模式、企业身份与基础设施攻击矩阵，并集成 Burp MCP。仅可用于你已获得明确授权的目标、漏洞赏金范围内资产或公开靶场，严禁用于未授权测试。\n\n使用提示：仅限授权目标、赏金范围内资产或公开靶场；严禁未授权测试。\n\n许可：MIT\n官方仓库：https://github.com/elementalsouls/Claude-BugHunter",
+    "source": "https://github.com/elementalsouls/Claude-BugHunter",
+    "repository": "https://github.com/elementalsouls/Claude-BugHunter",
+    "officialUrl": "https://elementalsouls.github.io/Claude-BugHunter/",
+    "addedAt": "2026-12-09",
+    "verifiedAt": "2026-12-09",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-claude-bughunter/cover.jpg",
+      "alt": "Claude-BugHunter（3.7 万+ Star 漏洞赏金与红队的 Claude Code 技能包） 预览图",
+      "width": 3840,
+      "height": 1600
+    },
+    "previewSource": "https://github.com/elementalsouls/Claude-BugHunter",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Claude-BugHunter (37k+ Star Bug Bounty & Red-Team Skill Bundle for Claude Code)",
+      "description": "Self-contained MIT Claude Code skill bundle (elementalsouls/Claude-BugHunter) for bug bounty and external red-team work: phased hunting workflow, keyword-triggered skills, 681 disclosed-report patterns and Burp MCP integration. Use only on targets you are authorised to test.",
+      "tags": "Bug Bounty / Red Team / Security Research / Burp MCP / Claude Code / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-09; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/elementalsouls/Claude-BugHunter#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-autoclip",
+    "kind": "website",
+    "title": "AutoClip（2.3 万+ Star 开源本地优先 AI 长视频切片工具，OpusClip 替代）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源本地优先 AI 剪辑工具（zhouxiaoka/autoclip，2.3 万+ ★，MIT）：把视频、链接或直播转成可直接发布的短片段，面向播客、访谈与游戏直播，支持智能重构图、字幕、封面与标题生成，内置给 AI Agent 用的 MCP；零订阅、无付费墙。",
+    "tags": "视频切片 / OpusClip 替代 / 本地优先 / 自动字幕 / MCP / MIT",
+    "pricing": "free",
+    "prompt": "AutoClip（2.3 万+ Star 开源本地优先 AI 长视频切片工具，OpusClip 替代）\n\n开源本地优先 AI 剪辑工具（zhouxiaoka/autoclip，2.3 万+ ★，MIT）：把视频、链接或直播转成可直接发布的短片段，面向播客、访谈与游戏直播，支持智能重构图、字幕、封面与标题生成，内置给 AI Agent 用的 MCP；零订阅、无付费墙。\n\n许可：MIT\n官方仓库：https://github.com/zhouxiaoka/autoclip",
+    "source": "https://github.com/zhouxiaoka/autoclip",
+    "repository": "https://github.com/zhouxiaoka/autoclip",
+    "officialUrl": "https://autoclip.tv/",
+    "addedAt": "2026-12-09",
+    "verifiedAt": "2026-12-09",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-autoclip/cover.jpg",
+      "alt": "AutoClip（2.3 万+ Star 开源本地优先 AI 长视频切片工具，OpusClip 替代） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/zhouxiaoka/autoclip",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "AutoClip (23k+ Star Open-Source Local-First AI Video Clipper)",
+      "description": "MIT local-first AI clipping tool (zhouxiaoka/autoclip) that turns videos, links and streams into ready-to-post clips with smart reframing, captions, covers, titles and an MCP server for agents.",
+      "tags": "Video Clipping / OpusClip Alternative / Local-first / Captions / MCP / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-09; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/zhouxiaoka/autoclip#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-openui-thesys",
+    "kind": "website",
+    "title": "OpenUI（2.2 万+ Star 生成式 UI 的开放标准与全栈框架）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "框架无关的生成式 UI 全栈框架（thesysdev/openui，2.2 万+ ★，MIT）：围绕紧凑、流式优先的 OpenUI Lang，核心运行时支持 React、Vue、Svelte、Angular、SwiftUI 与 Jetpack Compose，还能把同一输出渲染到 Slack、Teams、Discord、Telegram、WhatsApp；README 称相比 JSON 最多省 67% token。注意：GitHub 上另有同名的 wandb/openui，本条目指 thesysdev 这个仓库。",
+    "tags": "生成式 UI / OpenUI Lang / 流式渲染 / React / 开放标准 / MIT",
+    "pricing": "free",
+    "prompt": "OpenUI（2.2 万+ Star 生成式 UI 的开放标准与全栈框架）\n\n框架无关的生成式 UI 全栈框架（thesysdev/openui，2.2 万+ ★，MIT）：围绕紧凑、流式优先的 OpenUI Lang，核心运行时支持 React、Vue、Svelte、Angular、SwiftUI 与 Jetpack Compose，还能把同一输出渲染到 Slack、Teams、Discord、Telegram、WhatsApp；README 称相比 JSON 最多省 67% token。注意：GitHub 上另有同名的 wandb/openui，本条目指 thesysdev 这个仓库。\n\n许可：MIT\n官方仓库：https://github.com/thesysdev/openui",
+    "source": "https://github.com/thesysdev/openui",
+    "repository": "https://github.com/thesysdev/openui",
+    "officialUrl": "https://www.openui.com",
+    "addedAt": "2026-12-09",
+    "verifiedAt": "2026-12-09",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-openui-thesys/cover.jpg",
+      "alt": "OpenUI（2.2 万+ Star 生成式 UI 的开放标准与全栈框架） 预览图",
+      "width": 1680,
+      "height": 800
+    },
+    "previewSource": "https://github.com/thesysdev/openui",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "OpenUI (22k+ Star Open Standard & Framework for Generative UI)",
+      "description": "Framework-agnostic MIT generative UI framework (thesysdev/openui) built on a compact streaming-first language with React, Vue, Svelte, Angular, SwiftUI and Compose runtimes and chat-channel renderers. Not the same project as wandb/openui.",
+      "tags": "Generative UI / OpenUI Lang / Streaming / React / Open Standard / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-09; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/thesysdev/openui#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-crossdesk",
+    "kind": "website",
+    "title": "CrossDesk（1.3 万+ Star 轻量跨平台开源远程桌面）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "轻量跨平台开源远程桌面（kunkundi/crossdesk，1.3 万+ ★，GPL-3.0）：支持电脑、浏览器、手机与终端互相远控，并提供 DeskHub 统一查看和控制多台桌面，另有 Web 客户端。",
+    "tags": "远程桌面 / 跨平台 / 远控 / Web 客户端 / 开源 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "CrossDesk（1.3 万+ Star 轻量跨平台开源远程桌面）\n\n轻量跨平台开源远程桌面（kunkundi/crossdesk，1.3 万+ ★，GPL-3.0）：支持电脑、浏览器、手机与终端互相远控，并提供 DeskHub 统一查看和控制多台桌面，另有 Web 客户端。\n\n许可：GPL-3.0\n官方仓库：https://github.com/kunkundi/crossdesk",
+    "source": "https://github.com/kunkundi/crossdesk",
+    "repository": "https://github.com/kunkundi/crossdesk",
+    "officialUrl": "https://www.crossdesk.cn",
+    "addedAt": "2026-12-09",
+    "verifiedAt": "2026-12-09",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-crossdesk/cover.jpg",
+      "alt": "CrossDesk（1.3 万+ Star 轻量跨平台开源远程桌面） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/kunkundi/crossdesk",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "CrossDesk (13k+ Star Lightweight Cross-Platform Remote Desktop)",
+      "description": "Lightweight GPL-3.0 cross-platform remote desktop (kunkundi/crossdesk) for computers, browsers, mobile and terminals, with DeskHub for managing multiple desktops and a web client.",
+      "tags": "Remote Desktop / Cross-Platform / Web Client / Open Source / GPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-09; saved for reference only.",
+      "license": "GPL-3.0"
+    },
+    "documentation": "https://github.com/kunkundi/crossdesk#readme",
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "website-winc",
+    "kind": "website",
+    "title": "Winc（2.8k+ Star 国人新作 Rust 自研渲染引擎的极速轻量桌面编辑器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "用 Rust 和自研 UI 工具包 CPUI 写的桌面编辑器（DEEIX-AI/Winc，2.8k+ ★，GPL-3.0）：念作 wink，README 给出的 macOS 实测为冷启动到首帧 95 ms、打开 100 MB 文件时内存 35 MB、打开 3.9 GB / 4100 万行文件 154 ms；支持多光标、查找替换、分屏等，界面有简体中文。性能数据来自作者自测，随硬件而异。",
+    "tags": "代码编辑器 / Rust / 轻量 / 极速启动 / 简体中文 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "Winc（2.8k+ Star 国人新作 Rust 自研渲染引擎的极速轻量桌面编辑器）\n\n用 Rust 和自研 UI 工具包 CPUI 写的桌面编辑器（DEEIX-AI/Winc，2.8k+ ★，GPL-3.0）：念作 wink，README 给出的 macOS 实测为冷启动到首帧 95 ms、打开 100 MB 文件时内存 35 MB、打开 3.9 GB / 4100 万行文件 154 ms；支持多光标、查找替换、分屏等，界面有简体中文。性能数据来自作者自测，随硬件而异。\n\n许可：GPL-3.0\n官方仓库：https://github.com/DEEIX-AI/Winc",
+    "source": "https://github.com/DEEIX-AI/Winc",
+    "repository": "https://github.com/DEEIX-AI/Winc",
+    "officialUrl": "https://winc.si",
+    "addedAt": "2026-12-09",
+    "verifiedAt": "2026-12-09",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-winc/cover.jpg",
+      "alt": "Winc（2.8k+ Star 国人新作 Rust 自研渲染引擎的极速轻量桌面编辑器） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/DEEIX-AI/Winc",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Winc (2.8k+ Star Fast Lightweight Desktop Editor in Rust)",
+      "description": "Desktop editor (DEEIX-AI/Winc, GPL-3.0) built with Rust and its own CPUI toolkit: 95 ms cold start, 35 MB with a 100 MB file open and a 3.9 GB file in 154 ms (author-measured on macOS), multi-cursor, split panes, Simplified Chinese UI.",
+      "tags": "Code Editor / Rust / Lightweight / Fast Startup / GPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-09; saved for reference only.",
+      "license": "GPL-3.0"
+    },
+    "documentation": "https://github.com/DEEIX-AI/Winc#readme",
+    "license": "GPL-3.0"
+  },
+  {
     "id": "website-teamily",
     "kind": "website",
     "title": "Teamily AI（真人与常驻 Agent 同群协作的 AI 原生团队消息平台）",
@@ -41,29 +226,35 @@
     "topics": [
       "网页特效"
     ],
-    "description": "据 CodingAI 视频第 11 弹的 4 种动效名称整理的白话 Prompt：乱码轮播（Glitch Cycle）、光斑呼吸（Glow Orb Ambient）、渐变转场（Gradient Transition）、文字充能（Gradient Word Sweep），可直接复制给编码 Agent 做产品宣传片与落地页动效。",
-    "tags": "动效提示词 / Glitch / 光斑呼吸 / 渐变转场 / 文字动效 / VibeCoding",
-    "prompt": "CodingAI 视频动效第 11 弹：4 种文字与氛围动效 Prompt（以下描述按截图中的动效名称整理，非原作者逐字文案）\n\n1. 乱码轮播（Glitch Cycle）\n文字在几个词之间轮播切换：切换瞬间字符先变成随机乱码再逐个收敛成目标文字，像信号故障后恢复；节奏稳定，不闪屏过度。\n\n2. 光斑呼吸（Glow Orb Ambient）\n背景放置几团柔和的发光光斑，缓慢呼吸式缩放并轻微漂移，前景卡片保持清晰可读，整体氛围安静有层次。\n\n3. 渐变转场（Gradient Transition）\n切换画面时，用一团彩色渐变从画面中扩散覆盖旧内容，再退去并露出新内容和标题，过渡平滑连贯。\n\n4. 文字充能（Gradient Word Sweep）\n一段文字里的关键词被一道渐变光依次扫过并被“点亮”，扫过后保持高亮色，其余文字保持原色。",
+    "description": "据 CodingAI 视频第 11 弹的 4 种动效整理并真正做成了可交互预览：乱码轮播（Glitch Cycle）、光斑呼吸（Glow Orb Ambient）、渐变转场（Gradient Transition）、文字充能（Gradient Word Sweep）。打开详情即可直接看到 4 个动效实时循环，可暂停、重播和 0.5× 慢放；下方 Prompt 的参数与演示一致，可直接复制给编码 Agent。",
+    "tags": "动效提示词 / 可交互预览 / Glitch / 光斑呼吸 / 渐变转场 / 文字动效 / VibeCoding",
+    "prompt": "请用零依赖的原生 HTML + CSS + JavaScript 做一个「4 种文字与氛围动效」演示页：深色背景，2×2 网格（窄屏单列），每格 16:10，时间轴由同一个 requestAnimationFrame 时钟驱动，并提供「暂停 / 全部重播 / 0.5× 慢放」按钮，点击任一格可单独重播；系统开启「减少动效」时默认暂停在静态帧。\n\n01 乱码轮播（Glitch Cycle）\n等宽粗体大写短语在 LONG BEST GRID → LAUNCH FILM → SHOT RECIPES → CODE MOTION 间轮播，每句 2.6 秒：0–0.75 秒内字符从左到右（每字间隔 0.05 秒）由随机乱码逐个收敛成正确字符；中段静止，偶发 1–2 帧红/青 RGB 错位（各偏移约 2.5px）并轻微抖动；2.05 秒起字符再次乱码并切到下一句。顶部显示 STEP n/4，底部细进度条同步，背景加极淡扫描线。\n\n02 光斑呼吸（Glow Orb Ambient）\n深蓝底色上放三团紫 / 青蓝 / 青绿模糊光斑（blur 34px、mix-blend-mode: screen），各自缓慢漂移，并以约 5 秒周期呼吸（缩放 0.82–1.2、透明度 0.5–0.9）。中央是毛玻璃卡片「Launch film」，卡片外发光随光斑明暗变化，下方有 36 根随机起伏的波形条和 00:00–00:40 循环计时。\n\n03 渐变转场（Gradient Transition）\n标题 Focus → Flow → Frame 轮换，每轮 3.8 秒：粉紫径向渐变团从指定圆心（依次为中心 / 左上 / 右下）膨胀铺满画面（约 1.3 秒，easeInOutCubic），旧标题在 26%–40% 进度淡出并上移模糊；覆盖峰值时切换标题，渐变团再收缩退去（约 1.3 秒），新标题在 46%–64% 淡入并从下方 14px 归位；右下角显示 01 / 03。\n\n04 文字充能（Gradient Word Sweep）\n句子「Supercharged product films made with video-shotcraft」逐词淡入并上移；0.6 秒起一道光按阅读顺序扫过每个词（2.4 秒扫完）：普通词被扫到时短暂提亮发光后回到原色，关键词（Supercharged、video-shotcraft）被蓝→紫→粉→金渐变从左到右「充满」并保持；最后 0.5 秒整体淡出后循环，总长 4.8 秒。",
     "source": "https://ryanwang688.github.io/shiju-prompt-toolbox/",
     "addedAt": "2026-12-08",
-    "verifiedAt": "2026-12-08",
+    "verifiedAt": "2026-12-09",
     "preview": {
-      "type": "image",
-      "src": "assets/prompt-codingai-motion-4-styles-11/cover.jpg",
-      "alt": "CodingAI 视频动效第 11 弹：4 种动效示意图",
-      "width": 470,
-      "height": 353
+      "type": "animation",
+      "src": "assets/prompt-codingai-motion-4-styles-11/preview.html",
+      "alt": "CodingAI 第 11 弹 4 种动效（乱码轮播、光斑呼吸、渐变转场、文字充能）可交互预览"
     },
-    "previewSource": "user-uploaded-screenshot",
-    "previewEvidence": "author-official-site-screenshot",
-    "previewNote": "2026-12-08 由用户提供教程卡片裁剪保存；仅收藏。",
+    "previewEvidence": "handcrafted-interactive-demo",
+    "previewNote": "根据截图中的动效名称与画面效果手工编写的原生 HTML/CSS/JS 交互演示：4 个动效实时循环，可暂停、重播、0.5× 慢放；不是原作者源码。",
     "en": {
       "title": "CodingAI Video Motion Vol. 11: 4 Text & Ambient Motion Prompts",
-      "description": "Plain-language prompts derived from the four effect names in CodingAI Vol. 11: Glitch Cycle, Glow Orb Ambient, Gradient Transition and Gradient Word Sweep.",
-      "tags": "Motion Prompts / Glitch / Glow Orb / Gradient Transition / Text Motion / VibeCoding",
-      "prompt": "CodingAI Video Motion Vol. 11: 4 Text & Ambient Motion Prompts (descriptions written from the effect names in the screenshot, not the author's verbatim text)\n\n1. Glitch Cycle\nCycle a headline through several words; at each switch the characters first scramble into random glyphs and then settle one by one into the target text, like a signal glitching and recovering. Keep the rhythm steady and avoid excessive flashing.\n\n2. Glow Orb Ambient\nPlace a few soft glowing orbs in the background that breathe in scale and drift slowly, while the foreground card stays crisp and readable for a calm, layered mood.\n\n3. Gradient Transition\nWhen switching scenes, expand a colourful gradient across the old content, then retreat to reveal the new content and title with a smooth, continuous transition.\n\n4. Gradient Word Sweep\nSweep a gradient highlight across the key words of a sentence one by one so they light up and stay highlighted, while the rest of the text keeps its base colour.",
-      "previewNote": "Cropped from user-supplied guide screenshot on 2026-12-08; saved for reference only."
-    }
+      "description": "Interactive live preview of the four CodingAI Vol. 11 effects — Glitch Cycle, Glow Orb Ambient, Gradient Transition and Gradient Word Sweep — with pause, replay and 0.5× slow-mo. The prompt below uses the same parameters as the demo.",
+      "tags": "Motion Prompts / Interactive Preview / Glitch / Glow Orb / Gradient Transition / Text Motion / VibeCoding",
+      "prompt": "Build a zero-dependency vanilla HTML + CSS + JavaScript demo page of \"4 text & ambient motion effects\": dark background, 2×2 grid (single column on narrow screens), each cell 16:10, one shared requestAnimationFrame clock, with Pause / Replay all / 0.5× slow-mo buttons and click-a-cell-to-replay; when the OS asks for reduced motion, start paused on a static frame.\n\n01 Glitch Cycle\nBold monospace uppercase phrases cycle LONG BEST GRID → LAUNCH FILM → SHOT RECIPES → CODE MOTION, 2.6s each: during 0–0.75s characters resolve left to right (0.05s apart) from random glyphs into the real letters; mid-phase holds still with an occasional 1–2 frame red/cyan RGB split (~2.5px each) and slight jitter; from 2.05s the characters scramble again and switch to the next phrase. Show STEP n/4 on top, a thin synced progress bar at the bottom and very faint scanlines.\n\n02 Glow Orb Ambient\nOn a deep-blue base place three blurred orbs (violet / sky-blue / teal; blur 34px, mix-blend-mode: screen) drifting slowly and breathing on a ~5s cycle (scale 0.82–1.2, opacity 0.5–0.9). A frosted-glass \"Launch film\" card sits in the middle, its outer glow pulsing with the orbs, plus 36 jittering waveform bars and a looping 00:00–00:40 timer.\n\n03 Gradient Transition\nTitles Focus → Flow → Frame rotate, 3.8s per round: a pink-violet radial gradient blob expands from a set origin (centre / top-left / bottom-right in turn) to cover the frame (~1.3s, easeInOutCubic) while the old title fades up and blurs out at 26%–40%; at full cover swap the title, then the blob shrinks away (~1.3s) and the new title fades in at 46%–64% rising 14px into place; show 01 / 03 in the corner.\n\n04 Gradient Word Sweep\nThe sentence \"Supercharged product films made with video-shotcraft\" fades in word by word; from 0.6s a sweep passes over each word in reading order (2.4s total): normal words briefly brighten and glow then return to base colour, while the keywords (Supercharged, video-shotcraft) are \"charged\" left-to-right with a blue→violet→pink→gold gradient and stay filled; fade everything out over the last 0.5s and loop, 4.8s total.",
+      "previewNote": "Hand-built vanilla HTML/CSS/JS demo based on the effect names and look in the screenshot; all four effects loop live with pause, replay and 0.5× slow-mo. Not the original author's source."
+    },
+    "cardPreview": {
+      "type": "image",
+      "src": "assets/prompt-codingai-motion-4-styles-11/cover.png",
+      "alt": "CodingAI 第 11 弹 4 种动效预览截图",
+      "width": 1200,
+      "height": 900
+    },
+    "sourceNote": "动效名称取自 CodingAI 视频第 11 弹截图；演示为按名称与画面还原的原创实现，具体参数为本站自拟。",
+    "sourceCode": "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>CodingAI 第 11 弹 · 4 种文字与氛围动效（可交互预览）</title>\n<style>\n:root{\n  --bg:#07060c;--panel:#0d0b16;--line:rgba(255,255,255,.12);--ink:#f4f3fa;--mute:#8d8aa3;\n  --green:#35ff8a;--pink:#ff4fb6;--u:6px;\n  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;\n  --sans:-apple-system,BlinkMacSystemFont,\"Segoe UI\",\"PingFang SC\",\"Microsoft YaHei\",sans-serif;\n}\n*{box-sizing:border-box}\nhtml,body{margin:0;min-height:100%}\nbody{background:radial-gradient(1200px 600px at 50% -10%,#1a1030 0,var(--bg) 62%) fixed;color:var(--ink);font-family:var(--sans)}\n.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px 4px}\n.bar h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em}\n.bar h1 small{color:var(--mute);font-weight:500;margin-left:8px}\n.ctrl{display:flex;flex-wrap:wrap;gap:8px}\nbutton{font:600 12px var(--sans);color:var(--ink);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;transition:background .15s,transform .15s}\nbutton:hover{background:rgba(255,255,255,.14)}\nbutton:active{transform:scale(.96)}\nbutton[aria-pressed=\"true\"]{background:var(--green);color:#04130a;border-color:transparent}\nbutton:focus-visible,.stage:focus-visible{outline:2px solid var(--green);outline-offset:2px}\n.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px 18px 6px}\n@media(max-width:640px){.grid{grid-template-columns:1fr}}\n.cell{display:flex;flex-direction:column;gap:7px;min-width:0}\n.lab{display:flex;align-items:baseline;gap:8px;font-size:13px}\n.lab i{font:700 11px var(--mono);color:var(--green);border:1px solid var(--green);border-radius:4px;padding:1px 5px;font-style:normal}\n.lab b{color:var(--pink)}\n.lab span{color:var(--green);font-weight:700}\n.stage{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:pointer;isolation:isolate;user-select:none}\n.stage:hover{border-color:rgba(255,255,255,.32)}\n.stage::after{content:\"↺ 点击重播\";position:absolute;right:10px;top:9px;z-index:9;font:600 10px var(--sans);color:#fff;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}\n.stage:hover::after,.stage:focus-visible::after{opacity:1}\n.foot{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;font:10px var(--mono);color:rgba(255,255,255,.45);z-index:5}\n.note{padding:6px 20px 18px;font-size:12px;color:var(--mute);line-height:1.6}\n\n/* 01 Glitch Cycle */\n.s1{background:radial-gradient(110% 90% at 20% 10%,#2b1458 0,#120a24 55%,#0a0716 100%)}\n.s1::before{content:\"\";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px);z-index:1}\n.s1-head{position:absolute;left:12px;right:12px;top:10px;display:flex;justify-content:space-between;font:10px var(--mono);letter-spacing:.14em;color:rgba(200,185,255,.55);z-index:3}\n.s1-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*5.2) var(--mono);letter-spacing:.1em;color:#ece8ff;white-space:nowrap;z-index:3}\n.s1-text u{text-decoration:none;color:#ff7ac8;opacity:.9}\n.s1-bar{position:absolute;left:12px;right:12px;bottom:26px;height:2px;background:rgba(255,255,255,.12);z-index:3}\n.s1-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#8b5cf6,#ff4fb6)}\n\n/* 02 Glow Orb Ambient */\n.s2{background:#07091a}\n.orb{position:absolute;left:50%;top:50%;width:62%;aspect-ratio:1;margin:-31% 0 0 -31%;border-radius:50%;filter:blur(34px);mix-blend-mode:screen;will-change:transform,opacity}\n.o1{background:radial-gradient(circle,#7c3aed 0,rgba(124,58,237,0) 68%)}\n.o2{background:radial-gradient(circle,#38bdf8 0,rgba(56,189,248,0) 68%)}\n.o3{background:radial-gradient(circle,#2dd4bf 0,rgba(45,212,191,0) 68%)}\n.card2{position:absolute;left:50%;top:50%;width:62%;transform:translate(-50%,-52%);padding:12px 14px 12px;border-radius:14px;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.05));border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);z-index:3}\n.c2top{display:flex;align-items:center;gap:6px;font:600 calc(var(--u)*1.5) var(--sans);color:rgba(255,255,255,.7)}\n.c2top .dot{width:calc(var(--u)*1.6);height:calc(var(--u)*1.6);border-radius:4px;background:linear-gradient(135deg,#38bdf8,#a78bfa)}\n.c2title{margin-top:calc(var(--u)*1.2);font:700 calc(var(--u)*4.4) var(--sans);letter-spacing:-.01em;color:#fff}\n.c2sub{margin-top:2px;font:500 calc(var(--u)*1.5) var(--sans);color:rgba(255,255,255,.6)}\n.c2row{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-top:calc(var(--u)*1.4)}\n.wave{flex:1;height:calc(var(--u)*4);display:flex;align-items:center;gap:2px}\n.wave i{flex:1;height:100%;border-radius:2px;background:linear-gradient(180deg,#bae6fd,#6366f1);transform-origin:center;will-change:transform}\n.c2time{font:700 calc(var(--u)*3) var(--mono);color:#fff;font-variant-numeric:tabular-nums}\n\n/* 03 Gradient Transition */\n.s3{background:radial-gradient(120% 90% at 30% 20%,#2a0f4a 0,#0c0716 66%)}\n.blob{position:absolute;border-radius:50%;background:radial-gradient(closest-side,#ff7ae0 0%,#b44cff 38%,#6a2bd1 62%,rgba(60,20,140,0) 100%);transform:scale(0);will-change:transform;z-index:1}\n.t3{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:700 calc(var(--u)*7.4) var(--sans);letter-spacing:-.02em;color:#fff;text-shadow:0 4px 30px rgba(0,0,0,.35);z-index:3;will-change:opacity,transform,filter}\n\n/* 04 Gradient Word Sweep */\n.s4{background:radial-gradient(100% 80% at 70% 90%,#1a1233 0,#09080f 70%)}\n.t4{position:absolute;inset:0;margin:0;padding:0 9%;display:flex;flex-wrap:wrap;gap:0 .3em;align-content:center;justify-content:center;text-align:center;font:700 calc(var(--u)*4.6) var(--sans);letter-spacing:-.01em;line-height:1.28;z-index:3}\n.t4 .w{display:inline-block;position:relative;color:rgba(233,232,242,.74);will-change:transform,opacity}\n.t4 .kw::after{content:attr(data-t);position:absolute;left:0;top:0;white-space:nowrap;background:linear-gradient(90deg,#7dd3fc,#c084fc 45%,#fb7185 75%,#fbbf24);-webkit-background-clip:text;background-clip:text;color:transparent;clip-path:inset(0 calc((1 - var(--c,0)) * 100%) 0 0)}\n\n@media(prefers-reduced-motion:reduce){button{transition:none}.stage::after{transition:none}}\n</style>\n</head>\n<body>\n<div class=\"bar\">\n  <h1>CodingAI 第 11 弹 · 4 种文字与氛围动效<small>Live Preview</small></h1>\n  <div class=\"ctrl\">\n    <button id=\"bPlay\" type=\"button\">暂停 / Pause</button>\n    <button id=\"bReplay\" type=\"button\">全部重播 / Replay</button>\n    <button id=\"bSlow\" type=\"button\" aria-pressed=\"false\">0.5× 慢放 / Slow-mo</button>\n  </div>\n</div>\n\n<div class=\"grid\">\n  <div class=\"cell\">\n    <div class=\"lab\"><i>01</i><b>乱码轮播</b><span>Glitch Cycle</span></div>\n    <div class=\"stage s1\" data-i=\"0\" role=\"button\" tabindex=\"0\" aria-label=\"重播 乱码轮播 Glitch Cycle\">\n      <div class=\"s1-head\"><span>CODINGAI / LAUNCH-FILM</span><span id=\"s1step\">STEP 1/4</span></div>\n      <div class=\"s1-text\" id=\"s1text\"></div>\n      <div class=\"s1-bar\"><i id=\"s1bar\"></i></div>\n      <div class=\"foot\"><span>scramble → resolve → hold</span><span>2.6s / phrase</span></div>\n    </div>\n  </div>\n  <div class=\"cell\">\n    <div class=\"lab\"><i>02</i><b>光斑呼吸</b><span>Glow Orb Ambient</span></div>\n    <div class=\"stage s2\" data-i=\"1\" role=\"button\" tabindex=\"0\" aria-label=\"重播 光斑呼吸 Glow Orb Ambient\">\n      <div class=\"orb o1\"></div><div class=\"orb o2\"></div><div class=\"orb o3\"></div>\n      <div class=\"card2\">\n        <div class=\"c2top\"><span class=\"dot\"></span>video-shotcraft</div>\n        <div class=\"c2title\">Launch film</div>\n        <div class=\"c2sub\">Cinematic product film · 30–60s</div>\n        <div class=\"c2row\"><div class=\"wave\" id=\"wave\"></div><div class=\"c2time\" id=\"c2time\">00:00</div></div>\n      </div>\n      <div class=\"foot\"><span>orbs breathe · card glows</span><span>loop</span></div>\n    </div>\n  </div>\n  <div class=\"cell\">\n    <div class=\"lab\"><i>03</i><b>渐变转场</b><span>Gradient Transition</span></div>\n    <div class=\"stage s3\" data-i=\"2\" role=\"button\" tabindex=\"0\" aria-label=\"重播 渐变转场 Gradient Transition\">\n      <div class=\"blob\" id=\"blob\"></div>\n      <div class=\"t3\" id=\"t3\">Focus</div>\n      <div class=\"foot\"><span>gradient wipe · swap title</span><span id=\"s3n\">01 / 03</span></div>\n    </div>\n  </div>\n  <div class=\"cell\">\n    <div class=\"lab\"><i>04</i><b>文字充能</b><span>Gradient Word Sweep</span></div>\n    <div class=\"stage s4\" data-i=\"3\" role=\"button\" tabindex=\"0\" aria-label=\"重播 文字充能 Gradient Word Sweep\">\n      <p class=\"t4\" id=\"t4\"></p>\n      <div class=\"foot\"><span>sweep → charge keywords</span><span>4.8s / loop</span></div>\n    </div>\n  </div>\n</div>\n<div class=\"note\">点击任意动效可单独重播；右上按钮可暂停、全部重播或 0.5× 慢放。这是根据动效名称与画面效果编写的原创实现（原生 HTML/CSS/JS，无外部依赖），不是原作者源码。</div>\n\n<script>\n(function(){\n  'use strict';\n  var $=function(s){return document.querySelector(s)};\n  var clamp=function(x,a,b){a=a===undefined?0:a;b=b===undefined?1:b;return Math.min(b,Math.max(a,x))};\n  var ease=function(x){return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};\n  var sm=function(a,b,x){x=clamp((x-a)/(b-a));return x*x*(3-2*x)};\n  function hash(n){n=(n^61)^(n>>>16);n=n+(n<<3);n=n^(n>>>4);n=Math.imul(n,0x27d4eb2d);n=n^(n>>>15);return(n>>>0)/4294967296}\n  function esc(c){return c==='<'?'&lt;':c==='>'?'&gt;':c==='&'?'&amp;':c}\n\n  /* 01 Glitch Cycle */\n  var PH=['LONG BEST GRID','LAUNCH FILM','SHOT RECIPES','CODE MOTION'];\n  var GL='!<>-_\\\\/[]{}=+*^?#%&$@0123456789';\n  var s1t=$('#s1text'),s1s=$('#s1step'),s1b=$('#s1bar');\n  function R1(t){\n    t=Math.max(0,t);\n    var P=2.6,k=Math.floor(t/P),l=t-k*P,txt=PH[k%PH.length],h='';\n    for(var i=0;i<txt.length;i++){\n      var c=txt.charAt(i);\n      if(c===' '){h+='&nbsp;';continue}\n      var scr=l<0.1+i*0.05||l>2.05+i*0.02;\n      if(scr){h+='<u>'+esc(GL.charAt(Math.floor(hash(i*131+Math.floor(l*26)+k*977)*GL.length)))+'</u>'}\n      else h+=c;\n    }\n    var g=(1-sm(0,0.9,l))+sm(2.05,2.5,l);\n    if(l>1&&l<2&&hash(Math.floor(l*16)+k*31)>0.9)g+=0.7;\n    g=Math.min(1,g);\n    var jit=(hash(Math.floor(l*40)+k)-.5)*5*g;\n    s1t.innerHTML=h;\n    s1t.style.textShadow=(-2.5*g).toFixed(2)+'px 0 rgba(255,60,140,.9),'+(2.5*g).toFixed(2)+'px 0 rgba(60,220,255,.9),0 0 '+(10+14*g).toFixed(1)+'px rgba(170,120,255,.55)';\n    s1t.style.transform='translateX('+jit.toFixed(2)+'px)';\n    s1s.textContent='STEP '+(k%PH.length+1)+'/'+PH.length;\n    s1b.style.width=(l/P*100).toFixed(2)+'%';\n  }\n\n  /* 02 Glow Orb Ambient */\n  var orbs=[].slice.call(document.querySelectorAll('.orb')),wave=$('#wave'),c2=document.querySelector('.card2'),c2t=$('#c2time');\n  for(var wi=0;wi<36;wi++)wave.appendChild(document.createElement('i'));\n  var bars=[].slice.call(wave.children);\n  var OC=[[-22,-14,0,.9],[24,10,2.1,1.1],[0,24,4.2,.8]];\n  function R2(t){\n    t=Math.max(0,t);\n    orbs.forEach(function(o,i){\n      var c=OC[i],x=c[0]+9*Math.sin(t*.55*c[3]+c[2]),y=c[1]+7*Math.cos(t*.43*c[3]+c[2]*1.3),b=.5+.5*Math.sin(t*1.25*c[3]+c[2]);\n      o.style.transform='translate('+x.toFixed(2)+'%,'+y.toFixed(2)+'%) scale('+(.82+.38*b).toFixed(3)+')';\n      o.style.opacity=(.5+.4*b).toFixed(3);\n    });\n    var br=.5+.5*Math.sin(t*1.25);\n    c2.style.boxShadow='0 0 '+(26+26*br).toFixed(1)+'px rgba(110,190,255,'+(.16+.16*br).toFixed(3)+'),inset 0 1px 0 rgba(255,255,255,.18)';\n    bars.forEach(function(b,i){\n      var a=Math.abs(Math.sin(t*3.1+i*.62))*(.45+.55*Math.abs(Math.sin(t*1.3+i*1.7)));\n      b.style.transform='scaleY('+(.12+.88*a).toFixed(3)+')';\n    });\n    c2t.textContent='00:'+('0'+Math.floor((t*4)%41)).slice(-2);\n  }\n\n  /* 03 Gradient Transition */\n  var stage3=document.querySelector('.s3'),blob=$('#blob'),t3=$('#t3'),s3n=$('#s3n');\n  var TT=['Focus','Flow','Frame'],C3=[[.5,.5],[.18,.3],[.82,.7]],W3=640,H3=400,BS=2000;\n  function measure(){\n    var st=document.querySelector('.stage');\n    document.documentElement.style.setProperty('--u',(st.clientWidth/100).toFixed(3)+'px');\n    W3=stage3.clientWidth;H3=stage3.clientHeight;BS=Math.hypot(W3,H3)*2.4;\n    blob.style.width=BS+'px';blob.style.height=BS+'px';\n  }\n  function R3(t){\n    t=Math.max(0,t);\n    var P=3.8,k=Math.floor(t/P),l=t-k*P,p=l/P,c=C3[k%3],s=0;\n    if(p<.34)s=ease(p/.34);else if(p<.46)s=1;else if(p<.8)s=1-ease((p-.46)/.34);\n    blob.style.left=(c[0]*W3-BS/2).toFixed(1)+'px';\n    blob.style.top=(c[1]*H3-BS/2).toFixed(1)+'px';\n    blob.style.transform='scale('+s.toFixed(4)+')';\n    var cur=p<.40?k%3:(k+1)%3,o=1,y=0,bl=0,q;\n    if(p>=.26&&p<.40){q=sm(.26,.40,p);o=1-q;bl=q*10;y=-10*q}\n    else if(p>=.40&&p<.46){o=0}\n    else if(p>=.46&&p<.64){q=sm(.46,.64,p);o=q;y=14*(1-q);bl=(1-q)*10}\n    t3.textContent=TT[cur];\n    t3.style.opacity=o.toFixed(3);\n    t3.style.transform='translateY('+y.toFixed(2)+'px)';\n    t3.style.filter='blur('+bl.toFixed(2)+'px)';\n    s3n.textContent=('0'+(cur+1)).slice(-2)+' / 03';\n  }\n\n  /* 04 Gradient Word Sweep */\n  var TK=[['Supercharged',1],['product',0],['films',0],['made',0],['with',0],['video-shotcraft',1]];\n  var t4=$('#t4');\n  t4.innerHTML=TK.map(function(w){return '<span class=\"w'+(w[1]?' kw':'')+'\" data-t=\"'+w[0]+'\">'+w[0]+'</span>'}).join('');\n  var ws=[].slice.call(t4.children);\n  function R4(t){\n    t=Math.max(0,t);\n    var P=4.8,l=t%P,n=ws.length,sweep=(l-.6)/2.4*n,fade=1-sm(P-.55,P-.05,l);\n    ws.forEach(function(w,i){\n      var ap=sm(.05+i*.06,.4+i*.06,l),c=clamp(sweep-i),pulse=Math.sin(Math.PI*c);\n      w.style.opacity=(ap*fade).toFixed(3);\n      w.style.transform='translateY('+((1-ap)*10).toFixed(2)+'px)';\n      if(TK[i][1]){w.style.setProperty('--c',c.toFixed(3));w.style.textShadow='0 0 '+(16*pulse).toFixed(1)+'px rgba(170,140,255,'+(.85*pulse).toFixed(2)+')'}\n      else{w.style.color='rgba(233,232,242,'+(.74+.26*pulse).toFixed(3)+')';w.style.textShadow='0 0 '+(18*pulse).toFixed(1)+'px rgba(150,130,255,'+(.9*pulse).toFixed(2)+')'}\n    });\n  }\n\n  /* Global clock: pause / slow-mo / per-stage replay */\n  var R=[R1,R2,R3,R4],off=[0,0,0,0],T=0,speed=1,paused=false,last=performance.now();\n  var bPlay=$('#bPlay'),bSlow=$('#bSlow'),bReplay=$('#bReplay');\n  function renderAll(){for(var i=0;i<4;i++)R[i](T-off[i])}\n  function setPaused(v){paused=v;bPlay.textContent=v?'播放 / Play':'暂停 / Pause'}\n  var q=new URLSearchParams(location.search),qt=parseFloat(q.get('t'));\n  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;\n  if(!isNaN(qt)){T=qt;setPaused(true)}else if(reduce){T=0.95;setPaused(true)}\n  bPlay.addEventListener('click',function(){setPaused(!paused)});\n  bReplay.addEventListener('click',function(){off=[T,T,T,T];setPaused(false);renderAll()});\n  bSlow.addEventListener('click',function(){var on=bSlow.getAttribute('aria-pressed')!=='true';bSlow.setAttribute('aria-pressed',String(on));speed=on?.5:1});\n  [].slice.call(document.querySelectorAll('.stage')).forEach(function(s){\n    function go(){off[+s.dataset.i]=T;if(paused)setPaused(false);renderAll()}\n    s.addEventListener('click',go);\n    s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});\n  });\n  window.addEventListener('resize',function(){measure();renderAll()});\n  measure();renderAll();\n  function frame(now){\n    var dt=Math.min(.05,(now-last)/1000);last=now;\n    if(!paused&&!document.hidden){T+=dt*speed;renderAll()}\n    requestAnimationFrame(frame);\n  }\n  requestAnimationFrame(frame);\n})();\n</script>\n</body>\n</html>\n"
   },
   {
     "id": "website-files-community",
