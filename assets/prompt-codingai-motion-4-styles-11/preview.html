@@ -12,8 +12,8 @@
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 }
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
-body{background:radial-gradient(1200px 600px at 50% -10%,#1a1030 0,var(--bg) 62%) fixed;color:var(--ink);font-family:var(--sans)}
+html,body{margin:0;height:100%}
+body{display:flex;flex-direction:column;background:radial-gradient(1200px 600px at 50% -10%,#1a1030 0,var(--bg) 62%) fixed;color:var(--ink);font-family:var(--sans)}
 .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:14px 18px 4px}
 .bar h1{margin:0;font-size:15px;font-weight:700;letter-spacing:.02em}
 .bar h1 small{color:var(--mute);font-weight:500;margin-left:8px}
@@ -23,19 +23,20 @@ button:hover{background:rgba(255,255,255,.14)}
 button:active{transform:scale(.96)}
 button[aria-pressed="true"]{background:var(--green);color:#04130a;border-color:transparent}
 button:focus-visible,.stage:focus-visible{outline:2px solid var(--green);outline-offset:2px}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px 18px 6px}
-@media(max-width:640px){.grid{grid-template-columns:1fr}}
-.cell{display:flex;flex-direction:column;gap:7px;min-width:0}
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:10px 14px;padding:8px 18px 6px}
+@media(max-width:640px){.grid{flex:none;grid-template-columns:1fr;grid-template-rows:none}.stage{flex:none!important;aspect-ratio:16/10}}
+@media(max-height:520px){.note{display:none}}
+.cell{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
 .lab{display:flex;align-items:baseline;gap:8px;font-size:13px}
 .lab i{font:700 11px var(--mono);color:var(--green);border:1px solid var(--green);border-radius:4px;padding:1px 5px;font-style:normal}
 .lab b{color:var(--pink)}
 .lab span{color:var(--green);font-weight:700}
-.stage{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:pointer;isolation:isolate;user-select:none}
+.stage{position:relative;flex:1;min-height:0;border-radius:14px;overflow:hidden;background:var(--panel);border:1px solid var(--line);cursor:pointer;isolation:isolate;user-select:none}
 .stage:hover{border-color:rgba(255,255,255,.32)}
 .stage::after{content:"↺ 点击重播";position:absolute;right:10px;top:9px;z-index:9;font:600 10px var(--sans);color:#fff;background:rgba(0,0,0,.5);padding:3px 8px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
 .stage:hover::after,.stage:focus-visible::after{opacity:1}
 .foot{position:absolute;left:12px;right:12px;bottom:9px;display:flex;justify-content:space-between;font:10px var(--mono);color:rgba(255,255,255,.45);z-index:5}
-.note{padding:6px 20px 18px;font-size:12px;color:var(--mute);line-height:1.6}
+.note{padding:4px 20px 12px;font-size:11px;color:var(--mute);line-height:1.5}
 
 /* 01 Glitch Cycle */
 .s1{background:radial-gradient(110% 90% at 20% 10%,#2b1458 0,#120a24 55%,#0a0716 100%)}
@@ -188,7 +189,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid var(--green);outline
   var TT=['Focus','Flow','Frame'],C3=[[.5,.5],[.18,.3],[.82,.7]],W3=640,H3=400,BS=2000;
   function measure(){
     var st=document.querySelector('.stage');
-    document.documentElement.style.setProperty('--u',(st.clientWidth/100).toFixed(3)+'px');
+    document.documentElement.style.setProperty('--u',(Math.min(st.clientWidth,st.clientHeight*1.6)/100).toFixed(3)+'px');
     W3=stage3.clientWidth;H3=stage3.clientHeight;BS=Math.hypot(W3,H3)*2.4;
     blob.style.width=BS+'px';blob.style.height=BS+'px';
   }
