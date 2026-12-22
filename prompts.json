@@ -1,5 +1,85 @@
 [
   {
+    "id": "website-motion-dev",
+    "kind": "website",
+    "pricing": "free",
+    "resourceType": "GitHub 项目",
+    "title": "Motion（原 Framer Motion，网页动画库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "面向 React、JavaScript 和 Vue 的开源动画库（原名 Framer Motion）：弹簧、手势、布局过渡、滚动联动和时间线都内置，适合给网页和组件加入顺滑的交互动效。",
+    "tags": "网页动画 / React / Vue / JavaScript / 弹簧 / 手势 / Framer Motion / MIT",
+    "prompt": "Motion（原 Framer Motion，网页动画库）\n\n面向 React、JavaScript 和 Vue 的开源动画库（原名 Framer Motion）：弹簧、手势、布局过渡、滚动联动和时间线都内置，适合给网页和组件加入顺滑的交互动效。\n\n官方示例页列有 450+ 个示例，其中 110+ 个带分步教程。README 还提供免费的 /motion Agent Skill 和文档 MCP，可让 Claude Code 等编程代理查到最新用法。核心库免费；Motion+（部分示例源码、高级 API 和工具）需付费。2026-12-22 核实：更新日志最新版本为 15.0.3（2026-12-11）。\n\n许可：MIT（核心库；Motion+ 为付费内容）\n官网：https://motion.dev/\n官方仓库：https://github.com/motiondivision/motion",
+    "source": "https://motion.dev/",
+    "repository": "https://github.com/motiondivision/motion",
+    "officialUrl": "https://motion.dev/",
+    "documentation": "https://motion.dev/docs/react",
+    "license": "MIT（核心库；Motion+ 为付费内容）",
+    "addedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-motion-dev/concept.png",
+      "alt": "Motion（原 Framer Motion，网页动画库） 概念示意图（根据项目说明绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/motiondivision/motion#readme",
+    "previewNote": "概念示意图：根据官方 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "Motion (formerly Framer Motion, web animation library)",
+      "description": "Open-source animation library for React, JavaScript and Vue, formerly Framer Motion. Springs, gestures, layout transitions, scroll-linked effects and timelines are built in, which suits smooth interactions for pages and components.",
+      "tags": "Web animation / React / Vue / JavaScript / Springs / Gestures / Framer Motion / MIT",
+      "notes": "The official site lists 450+ examples, over 110 with step-by-step tutorials. The README also offers a free /motion agent skill and a docs MCP server for coding agents such as Claude Code. The core library is free; Motion+ (some example source, premium APIs and tools) is paid. Checked on 2026-12-22: the latest changelog entry is 15.0.3 (2026-12-11).",
+      "license": "MIT (core library; Motion+ is paid)",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or output; a real preview is still pending."
+    }
+  },
+  {
+    "id": "website-friction",
+    "kind": "website",
+    "pricing": "free",
+    "resourceType": "GitHub 项目",
+    "title": "Friction（开源动态图形软件）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源的桌面动态图形软件，用来制作矢量和位图动画，成品可用于网页和视频；适合做 Logo 动画、片头和图形动效。",
+    "tags": "动态图形 / 2D 动画 / 矢量动画 / SVG / 关键帧 / 桌面软件 / GPL-3.0",
+    "prompt": "Friction（开源动态图形软件）\n\n开源的桌面动态图形软件，用来制作矢量和位图动画，成品可用于网页和视频；适合做 Logo 动画、片头和图形动效。\n\n基于开源项目 enve 开发，官方提供 Linux、Windows、macOS 的构建说明。2026-12-22 核实：1.0.0 正式版发布于 2026-11-08；GitHub 约 1.9k Star（页面副本日期 2026-10-30）。\n\n许可：GPL-3.0-only\n官网：https://friction.graphics/\n官方仓库：https://github.com/friction2d/friction",
+    "source": "https://friction.graphics/",
+    "repository": "https://github.com/friction2d/friction",
+    "officialUrl": "https://friction.graphics/",
+    "documentation": "https://friction.graphics/documentation",
+    "license": "GPL-3.0-only",
+    "addedAt": "2026-12-22",
+    "verifiedAt": "2026-12-22",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-friction/concept.png",
+      "alt": "Friction（开源动态图形软件） 概念示意图（根据项目说明绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/friction2d/friction#readme",
+    "previewNote": "概念示意图：根据官方 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "Friction (open-source motion graphics app)",
+      "description": "Open-source desktop motion graphics app for creating vector and raster animations for web and video. A good fit for logo animations, intros and graphic motion.",
+      "tags": "Motion graphics / 2D animation / Vector animation / SVG / Keyframes / Desktop app / GPL-3.0",
+      "notes": "Based on the open-source project enve, with official build guides for Linux, Windows and macOS. Checked on 2026-12-22: stable 1.0.0 was released on 2026-11-08; about 1.9k GitHub stars (page copy dated 2026-10-30).",
+      "license": "GPL-3.0-only",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or output; a real preview is still pending."
+    }
+  },
+  {
     "id": "skill-claude-bughunter",
     "kind": "skill",
     "title": "Claude-BugHunter（3.7 万+ Star 漏洞赏金与红队的 Claude Code 技能包）",
