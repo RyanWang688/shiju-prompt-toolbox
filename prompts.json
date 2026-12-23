@@ -1,5 +1,85 @@
 [
   {
+    "id": "website-daisyui",
+    "kind": "website",
+    "pricing": "free",
+    "resourceType": "GitHub 项目",
+    "title": "daisyUI（Tailwind CSS 组件类名库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "开源的 Tailwind CSS 插件：用 btn 这类简短的语义化类名就能写出按钮、卡片等常用组件，不绑定前端框架，并内置多套主题，适合快速搭出统一好看的页面。",
+    "tags": "Tailwind CSS / CSS 组件 / 主题 / 界面设计 / 不限框架 / Claude Code / MIT",
+    "prompt": "daisyUI（Tailwind CSS 组件类名库）\n\n开源的 Tailwind CSS 插件：用 btn 这类简短的语义化类名就能写出按钮、卡片等常用组件，不绑定前端框架，并内置多套主题，适合快速搭出统一好看的页面。\n\n另有免费的官方 Skill，教 Claude Code 等编程代理按 daisyUI 的写法生成界面；Skill 本身不会替项目安装 CSS，项目仍需先装好 daisyUI。核心库免费；官网另售模板，以及 Dashboard、Charts 两个付费 Skill。2026-12-23 核实：官网显示版本 5.8.3、约 4.3 万 Star，主题菜单列有 35 套主题。\n\n许可：MIT（核心库；官网另售付费模板与 Skill）\n官网：https://daisyui.com/\n官方仓库：https://github.com/saadeghi/daisyui",
+    "source": "https://daisyui.com/",
+    "repository": "https://github.com/saadeghi/daisyui",
+    "officialUrl": "https://daisyui.com/",
+    "documentation": "https://daisyui.com/docs/intro/",
+    "license": "MIT（核心库；官网另售付费模板与 Skill）",
+    "addedAt": "2026-12-23",
+    "verifiedAt": "2026-12-23",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-daisyui/concept.png",
+      "alt": "daisyUI（Tailwind CSS 组件类名库） 概念示意图（根据项目说明绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://daisyui.com/docs/intro/",
+    "previewNote": "概念示意图：根据官网说明绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "daisyUI (component class names for Tailwind CSS)",
+      "description": "Open-source Tailwind CSS plugin that gives you short semantic class names such as btn for buttons, cards and other common components. It works with any framework and includes many themes, which suits building consistent pages quickly.",
+      "tags": "Tailwind CSS / CSS components / Themes / UI design / Framework-agnostic / Claude Code / MIT",
+      "notes": "A free official skill teaches Claude Code and other coding agents to write daisyUI markup. The skill does not install the CSS, so the project still needs daisyUI itself. The core library is free; the site also sells templates plus paid Dashboard and Charts skills. Checked on 2026-12-23: the site shows version 5.8.3, about 43k stars and 35 themes in the theme menu.",
+      "license": "MIT (core library; paid templates and skills sold separately)",
+      "previewNote": "Concept illustration drawn from the official website — not a real interface or output; a real preview is still pending."
+    }
+  },
+  {
+    "id": "website-magicui-mcp",
+    "kind": "website",
+    "pricing": "free",
+    "resourceType": "GitHub 项目",
+    "title": "Magic UI MCP（让 AI 编辑器调用动效组件库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "Magic UI 官方的开源 MCP 服务：让 Claude Code、Cursor 等工具直接查询 Magic UI 的 React 动效组件，拿到源码、示例和安装方式，适合用 AI 写带动效的官网和落地页。",
+    "tags": "MCP / React / Tailwind CSS / 动效组件 / 落地页 / Claude Code / Cursor / MIT",
+    "prompt": "Magic UI MCP（让 AI 编辑器调用动效组件库）\n\nMagic UI 官方的开源 MCP 服务：让 Claude Code、Cursor 等工具直接查询 Magic UI 的 React 动效组件，拿到源码、示例和安装方式，适合用 AI 写带动效的官网和落地页。\n\n服务只读取组件注册表，不需要手动翻文档复制代码。基础组件和 MCP 免费；Magic UI Pro 的高级组件与模板需付费。2026-12-23 核实：MCP 仓库 236 Star，npm 包最新版本 2.1.2，最近更新于 2026-12-19。\n\n许可：MIT（MCP 服务；Magic UI Pro 为付费内容）\n官网：https://magicui.design/docs/mcp\n官方仓库：https://github.com/magicuidesign/mcp",
+    "source": "https://magicui.design/docs/mcp",
+    "repository": "https://github.com/magicuidesign/mcp",
+    "officialUrl": "https://magicui.design/docs/mcp",
+    "documentation": "https://magicui.design/docs/mcp",
+    "license": "MIT（MCP 服务；Magic UI Pro 为付费内容）",
+    "addedAt": "2026-12-23",
+    "verifiedAt": "2026-12-23",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-magicui-mcp/concept.png",
+      "alt": "Magic UI MCP（让 AI 编辑器调用动效组件库） 概念示意图（根据项目说明绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/magicuidesign/mcp#readme",
+    "previewNote": "概念示意图：根据官方 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "Magic UI MCP (animated components for AI editors)",
+      "description": "The official open-source MCP server for Magic UI. Claude Code, Cursor and similar tools can look up its animated React components and get source, examples and install details, which suits building animated websites and landing pages with AI.",
+      "tags": "MCP / React / Tailwind CSS / Animated components / Landing pages / Claude Code / Cursor / MIT",
+      "notes": "The server only reads the component registry, so there is no need to copy code from the docs by hand. The core components and the MCP server are free; Magic UI Pro components and templates are paid. Checked on 2026-12-23: the MCP repository has 236 stars, and the npm package is at 2.1.2, last updated on 2026-12-19.",
+      "license": "MIT (MCP server; Magic UI Pro is paid)",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or output; a real preview is still pending."
+    }
+  },
+  {
     "id": "website-motion-dev",
     "kind": "website",
     "pricing": "free",
