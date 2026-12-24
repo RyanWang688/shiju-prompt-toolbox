@@ -1,5 +1,85 @@
 [
   {
+    "id": "skill-gpt-image2-skill",
+    "kind": "skill",
+    "title": "GPT Image2 Skill（生图提示词图库 + 反推提示词）",
+    "category": "其他",
+    "skillTopics": [
+      "图像创作",
+      "视觉设计"
+    ],
+    "description": "开源的 GPT Image 生图技能包：带一个分类提示词图库，可以让 Claude Code、Codex 生成或编辑图片，也能从一张参考图反推提示词，适合做海报、信息图、插画和科研配图。",
+    "tags": "生图提示词 / GPT Image / 反推提示词 / 海报 / 信息图 / Claude Code / Codex / MIT",
+    "pricing": "partial",
+    "prompt": "GPT Image2 Skill（生图提示词图库 + 反推提示词）\n\n开源的 GPT Image 生图技能包：带一个分类提示词图库，可以让 Claude Code、Codex 生成或编辑图片，也能从一张参考图反推提示词，适合做海报、信息图、插画和科研配图。\n\n包含 gpt-image（生成与编辑）和 get-prompt-from-image（从图片提取提示词）两个 Skill，另有命令行工具。只看图库免费；实际出图需要自己的 OpenAI API Key，按 OpenAI 用量计费。2026-12-24 核实：README 标明 171 条提示词、31 个分类，图库更新于 2026-11-09；仓库页面显示约 5.9k Star（2026-10-27 的页面存档）。图库的图片和社区模板保留各自的作者与来源署名，转用前请看原条目。\n\n许可：MIT（图库图片与社区模板保留各自来源署名）\n官方仓库：https://github.com/wuyoscar/GPT-Image2-Skill",
+    "source": "https://github.com/wuyoscar/GPT-Image2-Skill",
+    "repository": "https://github.com/wuyoscar/GPT-Image2-Skill",
+    "officialUrl": "https://github.com/wuyoscar/GPT-Image2-Skill",
+    "documentation": "https://github.com/wuyoscar/GPT-Image2-Skill#readme",
+    "license": "MIT（图库图片与社区模板保留各自来源署名）",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-gpt-image2-skill/concept.png",
+      "alt": "GPT Image2 Skill（生图提示词图库 + 反推提示词） 概念示意图（根据项目说明绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/wuyoscar/GPT-Image2-Skill#readme",
+    "previewNote": "概念示意图：根据官方 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "GPT Image2 Skill (prompt gallery + prompt extraction)",
+      "description": "An open-source GPT Image skill pack with a categorised prompt gallery. Claude Code or Codex can generate and edit images with it, or extract a prompt from a reference picture. Useful for posters, infographics, illustrations and research figures.",
+      "tags": "Image prompts / GPT Image / Prompt extraction / Posters / Infographics / Claude Code / Codex / MIT",
+      "notes": "It contains two skills, gpt-image (generate and edit) and get-prompt-from-image (extract a prompt from a picture), plus a command-line tool. Browsing the gallery is free; generating images needs your own OpenAI API key and is billed by OpenAI. Checked on 2026-12-24: the README lists 171 prompts in 31 categories, last updated on 2026-11-09; the repository page showed about 5.9k stars (page copy from 2026-10-27). Gallery images and community templates keep their own credits, so check the original entry before reusing them.",
+      "license": "MIT (gallery images and community templates keep their own credits)",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or output; a real preview is still pending."
+    }
+  },
+  {
+    "id": "skill-design-motion-principles",
+    "kind": "skill",
+    "title": "Design Motion Principles（界面动效制作与审查）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "视觉设计"
+    ],
+    "description": "开源的界面动效 Skill：可以让 AI 编程助手制作带动效的交互组件，也能检查现有动画，指出用得不合适或该加却没加的地方，并输出带循环演示的 HTML 报告。",
+    "tags": "界面动效 / 微交互 / 动效审查 / 减少动态效果 / Claude Code / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Design Motion Principles（界面动效制作与审查）\n\n开源的界面动效 Skill：可以让 AI 编程助手制作带动效的交互组件，也能检查现有动画，指出用得不合适或该加却没加的地方，并输出带循环演示的 HTML 报告。\n\n分“制作”和“审查”两种模式，会先看项目类型和动画出现的频率，再决定动效的轻重，并要求每个动画都照顾“减少动态效果”设置。内容提炼自 Emil Kowalski、Jakub Krehel、Jhey Tompkins 公开发表的作品，作者声明未经三人撰写或背书。2026-12-24 核实：仓库页面显示约 1.6k Star、22 次提交（2026-11-13 的页面存档），最近更新日期未能查到。\n\n许可：MIT\n官方仓库：https://github.com/kylezantos/design-motion-principles",
+    "source": "https://github.com/kylezantos/design-motion-principles",
+    "repository": "https://github.com/kylezantos/design-motion-principles",
+    "officialUrl": "https://github.com/kylezantos/design-motion-principles",
+    "documentation": "https://github.com/kylezantos/design-motion-principles#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-design-motion-principles/concept.png",
+      "alt": "Design Motion Principles（界面动效制作与审查） 概念示意图（根据项目说明绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/kylezantos/design-motion-principles#readme",
+    "previewNote": "概念示意图：根据官方 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "Design Motion Principles (build and audit UI motion)",
+      "description": "An open-source UI motion skill. It helps AI coding agents build interactive components with purposeful animation, or audit existing animations for misuse and missing motion, then writes an HTML report with looping demos.",
+      "tags": "UI motion / Micro-interactions / Motion audit / Reduced motion / Claude Code / Agent Skill / MIT",
+      "notes": "It has a create mode and an audit mode. Both look at the project type and how often an animation appears before deciding how much motion fits, and every animation must respect the reduced-motion setting. The guidance is distilled from the published work of Emil Kowalski, Jakub Krehel and Jhey Tompkins, and the author states it is not written or endorsed by them. Checked on 2026-12-24: the repository page showed about 1.6k stars and 22 commits (page copy from 2026-11-13); the latest update date could not be confirmed.",
+      "license": "MIT",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or output; a real preview is still pending."
+    }
+  },
+  {
     "id": "website-daisyui",
     "kind": "website",
     "pricing": "free",
