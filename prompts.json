@@ -1,5 +1,377 @@
 [
   {
+    "id": "website-siyuan",
+    "kind": "website",
+    "title": "思源笔记 SiYuan（开源本地优先双链知识工作空间）",
+    "category": "写作表达",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源、隐私优先、支持自托管的双链笔记与知识工作空间，支持块级引用、Markdown 所见即所得编辑、全局关系图谱与全平台同步，让人与 AI 智能体在同一知识库协作。AGPL-3.0 协议，47,825 Stars，2026-12-24 仍有更新。",
+    "tags": "双链笔记 / 知识库 / 本地优先 / 自托管 / 写作 / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "用途：本地优先、支持 Docker 自托管的块级双链笔记与个人知识库工作空间。\n状态：开源活跃（47,825 Stars，最近更新 2026-12-24）。\n许可：AGPL-3.0。\n官网：https://b3log.org/siyuan\n官方仓库：https://github.com/siyuan-note/siyuan",
+    "source": "https://b3log.org/siyuan",
+    "officialUrl": "https://b3log.org/siyuan",
+    "repository": "https://github.com/siyuan-note/siyuan",
+    "license": "AGPL-3.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-siyuan/cover.jpg",
+      "alt": "思源笔记 SiYuan 桌面端与移动端界面预览图",
+      "width": 1400,
+      "height": 814
+    },
+    "previewSource": "https://b3log.org/siyuan/static/feature0.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方项目页（b3log.org/siyuan/static/feature0.png，2026-12-25 获取）。",
+    "en": {
+      "title": "SiYuan (Open-Source Local-First Knowledge Workspace)",
+      "description": "Open-source, privacy-first, self-hostable block-based knowledge base with bidirectional links, WYSIWYG Markdown, global graph view and human-agent collaboration. AGPL-3.0, 47,825 Stars, updated 2026-12-24.",
+      "tags": "Notes / Knowledge Base / Local-First / Self-Hosted / Writing / AGPL-3.0",
+      "notes": "Local-first and self-hostable block-level outliner & bidirectional knowledge workspace.\nStatus: Actively maintained (47,825 Stars, last pushed 2026-12-24).\nLicense: AGPL-3.0.",
+      "previewNote": "Official preview image fetched from b3log.org/siyuan/static/feature0.png on 2026-12-25.",
+      "license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "website-docmost",
+    "kind": "website",
+    "title": "Docmost（开源实时协作 Wiki 与团队文档知识库）",
+    "category": "写作表达",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源团队协作 Wiki 与文档软件（Confluence / Notion 开源替代方案），支持多人实时协同编辑、空间权限管理、表格/看板视图与图表嵌入，可 Docker 一键自托管。AGPL-3.0 协议，22,736 Stars，2026-12-24 仍有更新。",
+    "tags": "团队 Wiki / 协同文档 / 知识库 / 自托管 / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "用途：开源自托管的多人实时协作团队 Wiki 与知识文档平台。\n状态：开源活跃（22,736 Stars，最近更新 2026-12-24）。\n许可：AGPL-3.0。\n官网：https://docmost.com\n官方仓库：https://github.com/docmost/docmost",
+    "source": "https://docmost.com",
+    "officialUrl": "https://docmost.com",
+    "repository": "https://github.com/docmost/docmost",
+    "license": "AGPL-3.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-docmost/cover.jpg",
+      "alt": "Docmost 文档编辑器与实时批注界面预览图",
+      "width": 1400,
+      "height": 826
+    },
+    "previewSource": "https://docmost.com/screenshots/editor.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://docmost.com/screenshots/editor.png 的官方界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Docmost (Open-Source Collaborative Wiki & Documentation)",
+      "description": "Open-source collaborative wiki and documentation platform (self-hostable alternative to Confluence and Notion) with real-time editing, spaces, comments and permissions. AGPL-3.0, 22,736 Stars, updated 2026-12-24.",
+      "tags": "Wiki / Documentation / Collaboration / Self-Hosted / AGPL-3.0",
+      "notes": "Self-hostable real-time collaborative wiki and team documentation workspace.\nStatus: Actively maintained (22,736 Stars, last pushed 2026-12-24).\nLicense: AGPL-3.0.",
+      "previewNote": "Official editor screenshot fetched from https://docmost.com/screenshots/editor.png on 2026-12-25.",
+      "license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "website-karakeep",
+    "kind": "website",
+    "title": "Karakeep（开源自托管全能书签与 AI 自动标签应用）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "自托管的全能书签与稍后阅读应用，支持保存网页链接、笔记与图片，内置网页快照归档、全文检索与基于 AI 的自动打标分类。AGPL-3.0 协议，31,463 Stars，2026-12-24 仍有更新。",
+    "tags": "书签管理 / 自托管 / AI 标签 / 全文检索 / 知识收集 / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "用途：自托管收集网页链接、笔记与图片，并通过 AI 自动打标与全文检索管理个人灵感库。\n状态：开源活跃（31,463 Stars，最近更新 2026-12-24）。\n许可：AGPL-3.0。\n官网：https://karakeep.com\n官方仓库：https://github.com/karakeep-app/karakeep",
+    "source": "https://karakeep.com",
+    "officialUrl": "https://karakeep.com",
+    "repository": "https://github.com/karakeep-app/karakeep",
+    "license": "AGPL-3.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-karakeep/cover.jpg",
+      "alt": "Karakeep 书签瀑布流看板官方界面截图",
+      "width": 1400,
+      "height": 875
+    },
+    "previewSource": "https://github.com/karakeep-app/karakeep/blob/main/screenshots/homepage.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 screenshots/homepage.png 界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Karakeep (Self-Hosted Bookmark-Everything App with AI Tagging)",
+      "description": "Self-hostable bookmark-everything app for links, notes and images featuring automatic AI-based tagging and full-text search. AGPL-3.0, 31,463 Stars, updated 2026-12-24.",
+      "tags": "Bookmarks / Self-Hosted / AI Tagging / Full-Text Search / AGPL-3.0",
+      "notes": "Self-hosted bookmarking workspace for links, notes and images with AI auto-tagging and full-text search.\nStatus: Actively maintained (31,463 Stars, last pushed 2026-12-24).\nLicense: AGPL-3.0.",
+      "previewNote": "Official screenshot fetched from the karakeep-app/karakeep repository (screenshots/homepage.png) on 2026-12-25.",
+      "license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "website-paperless-ngx",
+    "kind": "website",
+    "title": "Paperless-ngx（开源自托管文档扫描 OCR 与归档系统）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "社区维护的开源文档数字化管理系统，可自动监听收件目录、对 PDF 与扫描件执行 OCR 文字识别、自动匹配标签与通信方，并建立可全文搜索的私有电子档案库。GPL-3.0 协议，49,647 Stars，2026-12-24 仍有更新。",
+    "tags": "文档管理 / OCR / 自托管 / PDF 归档 / 效率工具 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "用途：将发票、合同、账单与扫描件自动 OCR 识别、分类打标并全文检索归档的自托管文档库。\n状态：开源活跃（49,647 Stars，最近更新 2026-12-24）。\n许可：GPL-3.0。\n官网：https://docs.paperless-ngx.com/\n官方仓库：https://github.com/paperless-ngx/paperless-ngx",
+    "source": "https://docs.paperless-ngx.com/",
+    "officialUrl": "https://docs.paperless-ngx.com/",
+    "repository": "https://github.com/paperless-ngx/paperless-ngx",
+    "license": "GPL-3.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-paperless-ngx/cover.jpg",
+      "alt": "Paperless-ngx 文档网格卡片与筛选界面截图",
+      "width": 1400,
+      "height": 1020
+    },
+    "previewSource": "https://github.com/paperless-ngx/paperless-ngx/blob/main/docs/assets/screenshots/documents-smallcards.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/assets/screenshots/documents-smallcards.png 界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Paperless-ngx (Open-Source Document Management & OCR Archive)",
+      "description": "Community-supported self-hosted document management system that scans, OCRs, indexes, tags and archives all your PDFs and paper documents. GPL-3.0, 49,647 Stars, updated 2026-12-24.",
+      "tags": "Document Management / OCR / Self-Hosted / PDF Archive / GPL-3.0",
+      "notes": "Self-hosted document management system to scan, OCR, tag and archive paperless documents.\nStatus: Actively maintained (49,647 Stars, last pushed 2026-12-24).\nLicense: GPL-3.0.",
+      "previewNote": "Official screenshot fetched from paperless-ngx/paperless-ngx (docs/assets/screenshots/documents-smallcards.png) on 2026-12-25.",
+      "license": "GPL-3.0"
+    }
+  },
+  {
+    "id": "website-uptime-kuma",
+    "kind": "website",
+    "title": "Uptime Kuma（高颜值开源自托管服务监控面板）",
+    "category": "界面设计",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "高颜值且轻量易用的自托管服务状态监控工具，支持 HTTP(s)、TCP、Ping、DNS 与 Docker 容器监控，提供公开状态页、证书到期提醒与数十种通知渠道。MIT 协议，95,900 Stars，2026-12-24 仍有更新。",
+    "tags": "服务监控 / 自托管 / 状态页 / 运维面板 / MIT",
+    "pricing": "free",
+    "prompt": "用途：自托管网站、API、端口与 Docker 容器运行状态监控，并生成公开状态页与实时告警。\n状态：开源活跃（95,900 Stars，最近更新 2026-12-24）。\n许可：MIT。\n官网：https://uptime.kuma.pet\n官方仓库：https://github.com/louislam/uptime-kuma",
+    "source": "https://uptime.kuma.pet",
+    "officialUrl": "https://uptime.kuma.pet",
+    "repository": "https://github.com/louislam/uptime-kuma",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-uptime-kuma/cover.jpg",
+      "alt": "Uptime Kuma 监控仪表盘官方界面截图",
+      "width": 1024,
+      "height": 641
+    },
+    "previewSource": "https://uptime.kuma.pet/img/light.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://uptime.kuma.pet/img/light.jpg 官方截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Uptime Kuma (Fancy Self-Hosted Monitoring Tool)",
+      "description": "Sleek self-hosted monitoring tool supporting HTTP(s), TCP, Ping, DNS and Docker checks with public status pages, certificate alerts and multi-channel notifications. MIT License, 95,900 Stars, updated 2026-12-24.",
+      "tags": "Monitoring / Self-Hosted / Status Page / DevOps / MIT",
+      "notes": "Self-hosted uptime monitoring dashboard with status pages and multi-channel alerts.\nStatus: Actively maintained (95,900 Stars, last pushed 2026-12-24).\nLicense: MIT.",
+      "previewNote": "Official screenshot fetched from https://uptime.kuma.pet/img/light.jpg on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-coolify",
+    "kind": "website",
+    "title": "Coolify（开源自托管 PaaS 应用与服务部署平台）",
+    "category": "界面设计",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源可自托管的 PaaS 云平台（Vercel、Heroku 与 Netlify 开源替代方案），支持在自有服务器上零配置部署静态网站、全栈应用、数据库以及 360+ 一键安装服务。Apache-2.0 协议，68,645 Stars，2026-12-24 仍有更新。",
+    "tags": "PaaS / 自托管 / 容器部署 / Vercel 替代 / 运维效率 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "用途：在自己的 VPS 或服务器上搭建可视化部署平台，自动完成 Git 推送构建、HTTPS 证书与数据库运维。\n状态：开源活跃（68,645 Stars，最近更新 2026-12-24）。\n许可：Apache-2.0。\n官网：https://coolify.io\n官方仓库：https://github.com/coollabsio/coolify",
+    "source": "https://coolify.io",
+    "officialUrl": "https://coolify.io",
+    "repository": "https://github.com/coollabsio/coolify",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-coolify/cover.jpg",
+      "alt": "Coolify 控制台项目与服务器管理界面截图",
+      "width": 1400,
+      "height": 788
+    },
+    "previewSource": "https://github.com/coollabsio/coolify/blob/main/.github/assets/screenshots/dashboard-light.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 .github/assets/screenshots/dashboard-light.png 控制台截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Coolify (Open-Source Self-Hostable PaaS Alternative)",
+      "description": "Open-source, self-hostable PaaS alternative to Vercel, Heroku and Netlify for deploying static sites, full-stack apps, databases and 360+ one-click services on your own servers. Apache-2.0, 68,645 Stars, updated 2026-12-24.",
+      "tags": "PaaS / Self-Hosted / Deployment / DevOps / Apache-2.0",
+      "notes": "Self-hostable PaaS platform for deploying apps, databases and one-click services on your own servers.\nStatus: Actively maintained (68,645 Stars, last pushed 2026-12-24).\nLicense: Apache-2.0.",
+      "previewNote": "Official dashboard screenshot fetched from coollabsio/coolify (.github/assets/screenshots/dashboard-light.png) on 2026-12-25.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "website-losslesscut",
+    "kind": "website",
+    "title": "LosslessCut（开源跨平台无损音视频极速剪辑软件）",
+    "category": "动画动效",
+    "topics": [
+      "创作工具",
+      "实用软件"
+    ],
+    "description": "基于 FFmpeg 打造的跨平台开源无损音视频剪辑利器，无需耗时重编码即可秒级完成长视频切片、无损合并、音轨/字幕提取与批量导出，适合视频创作者与录屏整理。GPL-2.0 协议，47,525 Stars，2026-12-16 仍有更新。",
+    "tags": "视频剪辑 / 无损裁剪 / FFmpeg / 桌面软件 / 创作工具 / GPL-2.0",
+    "pricing": "free",
+    "prompt": "用途：跨平台（Windows/macOS/Linux）无重编码秒级裁剪、拼接大体积视频与音频，保留原始画质。\n状态：开源活跃（47,525 Stars，最近更新 2026-12-16）。\n许可：GPL-2.0。\n官网：https://losslesscut.app/\n官方仓库：https://github.com/mifi/lossless-cut",
+    "source": "https://losslesscut.app/",
+    "officialUrl": "https://losslesscut.app/",
+    "repository": "https://github.com/mifi/lossless-cut",
+    "license": "GPL-2.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-losslesscut/cover.jpg",
+      "alt": "LosslessCut 时间轴分段剪辑界面官方截图",
+      "width": 1200,
+      "height": 759
+    },
+    "previewSource": "https://static.mifi.no/media/InHeghy_4DwVeujK/2000.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 README 展示截图（static.mifi.no，2026-12-25 获取）。",
+    "en": {
+      "title": "LosslessCut (Cross-Platform Lossless Video & Audio Editor)",
+      "description": "FFmpeg-powered Swiss army knife for lossless video and audio trimming, merging and track extraction without re-encoding. GPL-2.0, 47,525 Stars, updated 2026-12-16.",
+      "tags": "Video Editor / Lossless / FFmpeg / Desktop App / GPL-2.0",
+      "notes": "Cross-platform desktop tool for ultra-fast lossless cutting, merging and track extraction on video/audio.\nStatus: Actively maintained (47,525 Stars, last pushed 2026-12-16).\nLicense: GPL-2.0.",
+      "previewNote": "Official screenshot from the mifi/lossless-cut README (static.mifi.no), fetched on 2026-12-25.",
+      "license": "GPL-2.0"
+    }
+  },
+  {
+    "id": "website-meetily",
+    "kind": "website",
+    "title": "Meetily（开源隐私优先的本地 AI 会议纪要与转录软件）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "支持 Windows、macOS 与 Linux 的开源本地 AI 会议助手，无需邀请机器人入群，直接在本地设备通过 Whisper/Parakeet 实时转录语音、区分说话人并生成结构化会议纪要。MIT 协议，33,700 Stars，2026-12-17 仍有更新。",
+    "tags": "AI 会议纪要 / 本地转录 / 隐私优先 / 桌面软件 / Whisper / MIT",
+    "pricing": "free",
+    "prompt": "用途：在本地电脑离线完成线上会议录音、实时语音转文字、说话人分离与会议摘要整理。\n状态：开源活跃（33,700 Stars，最近更新 2026-12-17）。\n许可：MIT。\n官网：https://meetily.ai\n官方仓库：https://github.com/Zackriya-Solutions/meetily",
+    "source": "https://meetily.ai",
+    "officialUrl": "https://meetily.ai",
+    "repository": "https://github.com/Zackriya-Solutions/meetily",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-meetily/cover.jpg",
+      "alt": "Meetily 本地实时会议转录桌面应用截图",
+      "width": 1400,
+      "height": 963
+    },
+    "previewSource": "https://github.com/Zackriya-Solutions/meetily/blob/main/docs/home.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/home.png 桌面应用界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Meetily (Privacy-First Local AI Meeting Note Taker)",
+      "description": "Open-source desktop AI meeting assistant for Windows, macOS and Linux using on-device Whisper/Parakeet transcription and speaker diarization with no meeting bot. MIT License, 33,700 Stars, updated 2026-12-17.",
+      "tags": "Meeting Notes / Local AI / Transcription / Privacy-First / MIT",
+      "notes": "On-device AI meeting capture, real-time transcription, speaker diarization and summarization.\nStatus: Actively maintained (33,700 Stars, last pushed 2026-12-17).\nLicense: MIT.",
+      "previewNote": "Official app screenshot fetched from Zackriya-Solutions/meetily (docs/home.png) on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-picgo",
+    "kind": "website",
+    "title": "PicGo（面向创作者的高效开源桌面图床上传工具）",
+    "category": "其他",
+    "topics": [
+      "实用软件",
+      "创作工具"
+    ],
+    "description": "广受技术博主与内容创作者欢迎的开源桌面图床客户端，支持 Obsidian、Typora、VS Code 与 60+ 图床后端（S3、GitHub、Cloudflare R2、阿里云 OSS 等），截图或粘贴即刻上传并生成 Markdown 链接。MIT 协议，27,606 Stars，2026-12-17 仍有更新。",
+    "tags": "图床工具 / 写作效率 / Markdown / 桌面软件 / 插件生态 / MIT",
+    "pricing": "free",
+    "prompt": "用途：粘贴或拖拽图片一键上传至 S3、GitHub、Cloudflare R2 等 60+ 图床并自动复制 Markdown/HTML 链接。\n状态：开源活跃（27,606 Stars，最近更新 2026-12-17）。\n许可：MIT。\n官网：https://picgo.app/\n官方仓库：https://github.com/Molunerfinn/PicGo",
+    "source": "https://picgo.app/",
+    "officialUrl": "https://picgo.app/",
+    "repository": "https://github.com/Molunerfinn/PicGo",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-picgo/cover.jpg",
+      "alt": "PicGo 3.0 桌面图床主界面截图",
+      "width": 800,
+      "height": 446
+    },
+    "previewSource": "https://github.com/Molunerfinn/PicGo/blob/dev/assets/picgo-v3.gif",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/picgo-v3.gif 界面展示帧（2026-12-25 获取）。",
+    "en": {
+      "title": "PicGo (Open-Source Desktop Image Uploader for Creators)",
+      "description": "Open-source image uploader for Obsidian, Typora and VS Code supporting 60+ hosting providers (S3, GitHub, Cloudflare R2, Aliyun OSS and more). Paste, upload and copy Markdown links instantly. MIT License, 27,606 Stars, updated 2026-12-17.",
+      "tags": "Image Uploader / Markdown / Writing Productivity / Desktop App / MIT",
+      "notes": "Desktop image uploader with plugin ecosystem and 60+ storage backends for writers and creators.\nStatus: Actively maintained (27,606 Stars, last pushed 2026-12-17).\nLicense: MIT.",
+      "previewNote": "Frame extracted from official PicGo v3 showcase (assets/picgo-v3.gif) on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-iina",
+    "kind": "website",
+    "title": "IINA（开源现代 macOS 视频与媒体播放器）",
+    "category": "动画动效",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "专为 macOS 设计的现代开源媒体播放器，基于强大的 mpv 内核打造原生毛玻璃界面、触控板手势、画中画、在线字幕与 JavaScript 插件商店生态，兼顾极简美感与全格式解码能力。GPL-3.0 协议，47,674 Stars，2026-12-24 仍有更新。",
+    "tags": "视频播放器 / macOS / mpv / 插件生态 / 开源软件 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "用途：macOS 平台高颜值、全格式支持的开源视频与音频播放器，支持插件扩展与画中画。\n状态：开源活跃（47,674 Stars，最近更新 2026-12-24）。\n许可：GPL-3.0。\n官网：https://iina.io\n官方仓库：https://github.com/iina/iina",
+    "source": "https://iina.io",
+    "officialUrl": "https://iina.io",
+    "repository": "https://github.com/iina/iina",
+    "license": "GPL-3.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-iina/cover.jpg",
+      "alt": "IINA macOS 插件商店官方界面截图",
+      "width": 1400,
+      "height": 1210
+    },
+    "previewSource": "https://iina.io/img/blog/150-release/plugin-store.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://iina.io/img/blog/150-release/plugin-store.png 官方截图（2026-12-25 获取）。",
+    "en": {
+      "title": "IINA (The Modern Open-Source Media Player for macOS)",
+      "description": "Modern macOS video and media player built on mpv with native frosted-glass UI, Picture-in-Picture, trackpad gestures, online subtitles and a JavaScript plugin system. GPL-3.0, 47,674 Stars, updated 2026-12-24.",
+      "tags": "Media Player / macOS / mpv / Plugins / Open Source / GPL-3.0",
+      "notes": "Native modern macOS media player powered by mpv with plugin ecosystem.\nStatus: Actively maintained (47,674 Stars, last pushed 2026-12-24).\nLicense: GPL-3.0.",
+      "previewNote": "Official screenshot fetched from https://iina.io/img/blog/150-release/plugin-store.png on 2026-12-25.",
+      "license": "GPL-3.0"
+    }
+  },
+  {
     "id": "prompt-motion-prompt-ui-24",
     "kind": "prompt",
     "title": "Motion Prompt：24 个 UI 组件与交互术语提示词",
