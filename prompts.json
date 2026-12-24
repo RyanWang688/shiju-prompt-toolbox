@@ -1,5 +1,295 @@
 [
   {
+    "id": "prompt-motion-prompt-ui-24",
+    "kind": "prompt",
+    "title": "Motion Prompt：24 个 UI 组件与交互术语提示词",
+    "category": "界面设计",
+    "topics": [
+      "卡片交互",
+      "按钮交互",
+      "导航设计"
+    ],
+    "description": "来自开源项目 Motion Prompt（MIT 协议，3,076 Stars，2026-11-25 更新）的 UI 组件提示词表（#049–072）。收录 24 个常见界面组件与交互术语及直接发给 AI 的需求示例，帮助 Vibe Coding 时准确说出组件名称与行为。",
+    "tags": "UI 提示词 / 组件术语 / 交互设计 / MIT / Motion Prompt",
+    "prompt": "来源：showheyohtaki/motion-prompt（作者：Shohei Ohtaki，MIT License，2026）\nhttps://github.com/showheyohtaki/motion-prompt/blob/main/packs/ui/README.zh-Hans.md\n\n<!-- 由 tools/build.mjs 根据 meta.json 生成。请编辑 meta.json，不要直接修改本文件。 -->\n\n# UI 组件\n\n24 个术语 · #049–072 · 分类 `ui` · 语言: [English](README.md) / [Español](README.es.md) / [日本語](README.ja.md) / [繁體中文](README.zh-Hant.md)\n\n找到名称后直接告诉 AI。补充时长、幅度和运动对象，可以更接近你想要的效果。\n\n## 浮层与展开\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#049](https://showheyohtaki.github.io/motion-prompt/#049) | **模态对话框** | Modal dialog | 打开浮窗并暂时阻止操作背景 | 点击删除按钮后显示模态确认对话框，页面变暗约 40%，用 0.3 s 淡入并略微放大。 |\n| [#050](https://showheyohtaki.github.io/motion-prompt/#050) | **抽屉面板** | Drawer (Off-canvas) | 从屏幕侧边滑出的面板 | 点击菜单按钮后从左侧打开抽屉，宽度占屏幕 40%，用 0.4 s 滑入，页面略微变暗。 |\n| [#051](https://showheyohtaki.github.io/motion-prompt/#051) | **底部面板** | Bottom sheet | 从屏幕底部升起的面板 | 点击查看详情后弹出高度占屏幕 40% 的底部面板，0.4 s 升起，向下拖动关闭。 |\n| [#052](https://showheyohtaki.github.io/motion-prompt/#052) | **折叠面板** | Accordion | 点击标题展开或收起内容 | 把常见问题做成折叠面板，点击后在 0.35 s 内展开，箭头旋转 180°。 |\n| [#053](https://showheyohtaki.github.io/motion-prompt/#053) | **下拉选择框** | Dropdown (select) | 点击字段展开选项列表 | 把地区字段做成下拉选择框，0.25 s 展开下方选项，选中后回填并收起。 |\n| [#054](https://showheyohtaki.github.io/motion-prompt/#054) | **文字提示** | Tooltip | 悬停时显示简短说明 | 给问号图标加文字提示，悬停 0.2 s 后在上方显示，移开即隐藏。 |\n| [#055](https://showheyohtaki.github.io/motion-prompt/#055) | **气泡卡片** | Popover | 点击后显示指向触发按钮的小面板 | 给详情按钮加右侧气泡卡片，0.3 s 展开，点击确定关闭。 |\n| [#056](https://showheyohtaki.github.io/motion-prompt/#056) | **轻提示** | Toast notification | 短消息出现后自动消失 | 保存后在右下显示已保存轻提示，0.35 s 从右侧滑入，2 s 后自动消失。 |\n\n## 切换与输入\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#057](https://showheyohtaki.github.io/motion-prompt/#057) | **标签页** | Tabs | 点击标签切换内容面板 | 价格页顶部放三个标签页，下划线用 0.25 s 滑动，内容用 0.2 s 叠化。 |\n| [#058](https://showheyohtaki.github.io/motion-prompt/#058) | **轮播图** | Carousel | 横向滑动切换展示项 | 把顶部图片做成轮播图，右箭头每次用 0.4 s 切一张，下方显示位置圆点。 |\n| [#059](https://showheyohtaki.github.io/motion-prompt/#059) | **开关** | Toggle switch | 切换设置的开启与关闭状态 | 通知设置使用开关，滑块用 0.2 s 移动，开启时轨道变蓝。 |\n| [#060](https://showheyohtaki.github.io/motion-prompt/#060) | **分段控制器** | Segmented control | 一排相连按钮用于切换视图 | 图表上方加日、周、月分段控制器，选中背景用 0.25 s 滑动，图表同步变化。 |\n| [#061](https://showheyohtaki.github.io/motion-prompt/#061) | **筛选标签** | Filter chips | 点击小标签组合筛选条件 | 列表上方加入筛选标签，选中后打勾并变蓝，0.15 s 内更新列表。 |\n| [#062](https://showheyohtaki.github.io/motion-prompt/#062) | **范围滑块** | Range slider | 双滑块选择最小值与最大值 | 价格筛选改用范围滑块：两个滑块，拖动时在气泡中显示各自数值。 |\n| [#063](https://showheyohtaki.github.io/motion-prompt/#063) | **步进器** | Stepper (+/−) | 通过加减按钮逐次修改数值 | 数量字段使用步进器，加减每次变化 1，数字每次用 0.25 s 轻弹一下。 |\n| [#064](https://showheyohtaki.github.io/motion-prompt/#064) | **分页** | Pagination | 通过页码切换列表页面 | 搜索结果下方加分页，当前页蓝色圆圈用 0.2 s 移动，并替换列表内容。 |\n\n## 导航与状态反馈\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#065](https://showheyohtaki.github.io/motion-prompt/#065) | **汉堡菜单** | Hamburger menu | 三横线图标点击后展开菜单 | 移动端页头右侧放汉堡菜单，点击后用 0.3 s 变成 ×，菜单从顶部展开。 |\n| [#066](https://showheyohtaki.github.io/motion-prompt/#066) | **面包屑导航** | Breadcrumbs | 显示页面层级位置的链接路径 | 文章上方加首页 › 课程 › 网页设计面包屑，当前页加粗且不作为链接。 |\n| [#067](https://showheyohtaki.github.io/motion-prompt/#067) | **巨型菜单** | Mega menu | 主导航展开的宽幅分组链接面板 | 给页头的“产品”加上巨型菜单：悬停后用 0.25 s 展开全宽面板，包含三列链接和一张图。 |\n| [#068](https://showheyohtaki.github.io/motion-prompt/#068) | **步骤指示器** | Step indicator | 显示流程的当前步骤与进度 | 注册表单顶部放信息、确认、支付、完成四步指示器，已完成步骤显示勾。 |\n| [#069](https://showheyohtaki.github.io/motion-prompt/#069) | **骨架屏** | Skeleton screen | 加载时以灰色块预示内容布局 | 列表加载时显示骨架屏，灰块形状对应内容，每 0.9 s 从左向右扫一道光。 |\n| [#070](https://showheyohtaki.github.io/motion-prompt/#070) | **加载转圈** | Spinner | 旋转圆环表示等待 | 发送时在表单上方显示每秒转一圈多的加载圆环，完成后换成蓝色勾。 |\n| [#071](https://showheyohtaki.github.io/motion-prompt/#071) | **徽标** | Badge | 用小圆点或数字显示数量 | 页头铃铛上显示未读数徽标，数量增加时弹跳 0.3 s，打开后消失。 |\n| [#072](https://showheyohtaki.github.io/motion-prompt/#072) | **空状态** | Empty state | 列表没有内容时显示的界面 | 列表为空时显示空状态：线描图标、“暂无内容”和添加按钮，用 0.35 s 淡入。 |\n\n点击编号可打开动态示例。单个术语的时间、缓动数值与参考代码位于： `api/v1/en/e/<id>.txt` ([#049](../../api/v1/en/e/049.txt)).\n\n[全部分类](../README.md)",
+    "source": "https://github.com/showheyohtaki/motion-prompt/blob/main/packs/ui/README.zh-Hans.md",
+    "repository": "https://github.com/showheyohtaki/motion-prompt",
+    "officialUrl": "https://showheyohtaki.github.io/motion-prompt/",
+    "license": "MIT License (Copyright (c) 2026 Shohei Ohtaki)",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-motion-prompt-ui-24/cover.jpg",
+      "alt": "Motion Prompt 官方封面图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://github.com/showheyohtaki/motion-prompt/blob/main/assets/og.png",
+    "previewEvidence": "author-official-repo-image",
+    "previewNote": "官方仓库 assets/og.png 封面图（MIT License，作者 Shohei Ohtaki）。逐项动态演示见官方画廊。",
+    "en": {
+      "title": "Motion Prompt: 24 UI Component & Interaction Prompts",
+      "description": "The UI pack (#049–072) from the MIT-licensed open-source project Motion Prompt (3,076 Stars, updated 2026-11-25). Covers 24 UI component names with plain-language AI prompt examples for accurate interface design requests.",
+      "tags": "UI Prompts / Components / Interaction / MIT / Motion Prompt",
+      "prompt": "Source: showheyohtaki/motion-prompt (Author: Shohei Ohtaki, MIT License, 2026)\nhttps://github.com/showheyohtaki/motion-prompt/blob/main/packs/ui/README.md\n\n<!-- Generated by tools/build.mjs from meta.json. Edit meta.json, not this file. -->\n\n# UI component names\n\n24 names · #049–072 · pack `ui` · Languages: [Español](README.es.md) / [日本語](README.ja.md) / [简体中文](README.zh-Hans.md) / [繁體中文](README.zh-Hant.md)\n\nFind the name, then say it to your AI. Add how long, how strong and what moves, and the result gets closer to what you had in mind.\n\n## Opening & overlays\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#049](https://showheyohtaki.github.io/motion-prompt/#049) | **Modal dialog** | A window opens in the middle while the page behind dims | When the delete button is pressed, show a confirmation in a modal dialog. Dim the page about 40% and fade it in over 0.3 s with a slight scale-up. |\n| [#050](https://showheyohtaki.github.io/motion-prompt/#050) | **Drawer (Off-canvas)** | A menu panel slides in from the side of the screen | Open a drawer from the left when the menu button is pressed: 40% of the screen wide, sliding in over 0.4 s, with the page slightly dimmed. |\n| [#051](https://showheyohtaki.github.io/motion-prompt/#051) | **Bottom sheet** | A panel slides up from the bottom of the screen | Show the details in a bottom sheet when \"View details\" is tapped: 40% of the screen tall, rising over 0.4 s, closing when dragged down. |\n| [#052](https://showheyohtaki.github.io/motion-prompt/#052) | **Accordion** | Click a heading to show or hide its content | Make the FAQ an accordion: the clicked item opens over 0.35 s and its arrow turns 180°. |\n| [#053](https://showheyohtaki.github.io/motion-prompt/#053) | **Dropdown (select)** | Click a field to drop a list of options below it | Make the prefecture field a dropdown: open the options below it in 0.25 s and close it with the value filled in once one is picked. |\n| [#054](https://showheyohtaki.github.io/motion-prompt/#054) | **Tooltip** | Hover over something to show a short label | Add a tooltip to the \"?\" icon: show the note above it 0.2 s after hover, and hide it when the cursor leaves. |\n| [#055](https://showheyohtaki.github.io/motion-prompt/#055) | **Popover** | Click a button to open a small panel pointing at it | Attach a popover to the \"Details\" button: clicking opens a small panel to its right over 0.3 s, and OK closes it. |\n| [#056](https://showheyohtaki.github.io/motion-prompt/#056) | **Toast notification** | A short message appears in a corner and goes away on its own | After saving, show \"Saved\" as a toast at the bottom right: slide it in from the right in 0.35 s and dismiss it automatically after 2 s. |\n\n## Choosing & switching\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#057](https://showheyohtaki.github.io/motion-prompt/#057) | **Tabs** | Click a label to switch which panel is shown | Put three tabs at the top of the pricing page. On click, slide the underline over 0.25 s and cross-fade the content in 0.2 s. |\n| [#058](https://showheyohtaki.github.io/motion-prompt/#058) | **Carousel** | Slides that move sideways to show one item at a time | Turn the top images into a carousel: the right arrow moves one slide in 0.4 s, with position dots below. |\n| [#059](https://showheyohtaki.github.io/motion-prompt/#059) | **Toggle switch** | Flip a setting on or off | Put a toggle switch on each notification setting: the knob slides in 0.2 s and the track turns blue when on. |\n| [#060](https://showheyohtaki.github.io/motion-prompt/#060) | **Segmented control** | A row of joined buttons that switches the view | Put a Day / Week / Month segmented control above the chart: the selected background slides over 0.25 s and the chart changes with it. |\n| [#061](https://showheyohtaki.github.io/motion-prompt/#061) | **Filter chips** | Small pills you click to add or remove a filter | Add filter chips above the list: a clicked chip gets a check mark and turns blue, and the list filters within 0.15 s. |\n| [#062](https://showheyohtaki.github.io/motion-prompt/#062) | **Range slider** | Two handles on one track pick a minimum and a maximum | Make the price filter a range slider with two handles, showing each value in a bubble while it is dragged. |\n| [#063](https://showheyohtaki.github.io/motion-prompt/#063) | **Stepper (+/−)** | Plus and minus buttons that change a number by one | Make the quantity field a stepper: + and − change it by one, and the number pops slightly for 0.25 s on each press. |\n| [#064](https://showheyohtaki.github.io/motion-prompt/#064) | **Pagination** | Numbered buttons that move between pages | Add pagination under the search results: the current page is a blue circle that moves in 0.2 s on click, and the list is replaced. |\n\n## Navigation & status\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#065](https://showheyohtaki.github.io/motion-prompt/#065) | **Hamburger menu** | A three-line icon that opens the menu | Put a hamburger menu at the right of the mobile header: on tap, morph the three lines into × in 0.3 s and drop the menu down from the top. |\n| [#066](https://showheyohtaki.github.io/motion-prompt/#066) | **Breadcrumbs** | A trail of links showing where the page sits in the site | Add breadcrumbs above the article: \"Home › Courses › Web design\", with the current page in bold and not linked. |\n| [#067](https://showheyohtaki.github.io/motion-prompt/#067) | **Mega menu** | A wide panel of grouped links that opens from the main menu | Give \"Products\" in the header a mega menu: on hover, drop a full-width panel in 0.25 s with three columns of links and an image. |\n| [#068](https://showheyohtaki.github.io/motion-prompt/#068) | **Step indicator** | Shows which step of a process you are on | Add a step indicator above the sign-up form with four steps: Details, Review, Payment, Done; completed steps show a check. |\n| [#069](https://showheyohtaki.github.io/motion-prompt/#069) | **Skeleton screen** | Grey shapes stand in for content while it loads | While the list loads, show a skeleton screen: grey blocks in the shape of the content, with a shine sweeping left to right every 0.9 s. |\n| [#070](https://showheyohtaki.github.io/motion-prompt/#070) | **Spinner** | A spinning circle that means \"please wait\" | While sending, show a spinner over the form, turning a little over once per second, then replace it with a blue check when done. |\n| [#071](https://showheyohtaki.github.io/motion-prompt/#071) | **Badge** | A small dot with a number showing a count | Add a badge to the bell in the header to show the unread count: it pops for 0.3 s each time the count goes up and disappears when opened. |\n| [#072](https://showheyohtaki.github.io/motion-prompt/#072) | **Empty state** | The screen shown when there is nothing to list yet | When the list is empty, show an empty state: a line icon, \"Nothing here yet\" and an add button, fading in over 0.35 s. |\n\nEach number opens the moving sample in the gallery. Timings, easing values and reference code for one name: `api/v1/en/e/<id>.txt` ([#049](../../api/v1/en/e/049.txt)).\n\n[All packs](../README.md)",
+      "previewNote": "Official repository cover assets/og.png (MIT License, by Shohei Ohtaki). See the official gallery for live samples.",
+      "license": "MIT License (Copyright (c) 2026 Shohei Ohtaki)"
+    }
+  },
+  {
+    "id": "prompt-motion-prompt-lp-24",
+    "kind": "prompt",
+    "title": "Motion Prompt：24 个落地页滚动与网页动效提示词（LP 第 2 弹）",
+    "category": "动画动效",
+    "topics": [
+      "网页特效"
+    ],
+    "description": "来自开源项目 Motion Prompt（MIT 协议，3,076 Stars，2026-11-25 更新）的落地页与网页特效第 2 弹（lp2）提示词表。涵盖时间轴滚动动画、堆叠卡片、背景色切换、隐藏顶栏、Scrollspy 目录联动、滚动放大等 24 个常见网页动效及 AI 需求示例。",
+    "tags": "落地页动效 / 滚动交互 / 网页特效 / MIT / Motion Prompt",
+    "prompt": "来源：showheyohtaki/motion-prompt（作者：Shohei Ohtaki，MIT License，2026）\nhttps://github.com/showheyohtaki/motion-prompt/blob/main/packs/lp2/README.zh-Hans.md\n\n<!-- 由 tools/build.mjs 根据 meta.json 生成。请编辑 meta.json，不要直接修改本文件。 -->\n\n# 落地页与网页效果（第 2 弹）\n\n24 个术语 · #145–168 · 分类 `lp2` · 语言: [English](README.md) / [Español](README.es.md) / [日本語](README.ja.md) / [繁體中文](README.zh-Hant.md)\n\n找到名称后直接告诉 AI。补充时长、幅度和运动对象，可以更接近你想要的效果。\n\n![落地页与网页效果（第 2 弹） — 示例](../../assets/preview-lp2.gif)\n\n## 滚动效果\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#145](https://showheyohtaki.github.io/motion-prompt/#145) | **滚动时间轴** | Timeline on scroll | 滚动时时间轴的线条随之延伸 | 把公司沿革做成滚动时间轴：竖线随滚动延伸，线到达哪一年就依次显示该年内容。 |\n| [#146](https://showheyohtaki.github.io/motion-prompt/#146) | **滚动文字显现** | Scroll text reveal | 随着阅读，文字逐字变深 | 给理念文案加上滚动文字显现：初始为浅灰色，随滚动逐字加深。 |\n| [#147](https://showheyohtaki.github.io/motion-prompt/#147) | **堆叠卡片** | Stacking cards | 滚动时卡片层层叠起 | 把服务的三个步骤做成堆叠卡片：滚动时下一张从下方升起，每张比前一张错开 12 px 叠上去。 |\n| [#148](https://showheyohtaki.github.io/motion-prompt/#148) | **滚动切换背景色** | Background color change on scroll | 按区块切换页面背景色 | 给各区块加上滚动切换背景色：滚动时从早晨区块的奶油色平滑过渡到夜晚的藏蓝色，再到假日的浅蓝色。 |\n| [#149](https://showheyohtaki.github.io/motion-prompt/#149) | **滚动隐藏页头** | Hide-on-scroll header | 向下滚动时隐藏，向上滚动时出现 | 把页头做成滚动隐藏页头：向下滚动时用 0.3 s 向上隐藏，只要稍微向上滚动就重新出现。 |\n| [#150](https://showheyohtaki.github.io/motion-prompt/#150) | **滚动监听** | Scrollspy | 目录高亮当前阅读的章节 | 给文章目录加上滚动监听：当前阅读章节的条目显示为朱红色，切换用时 0.25 s。 |\n| [#151](https://showheyohtaki.github.io/motion-prompt/#151) | **回到顶部按钮** | Back-to-top button | 往下滚动后出现，点击回到顶部 | 给文章页加上回到顶部按钮：稍微滚动后显示在右下角，点击后用 0.6 s 滚回顶部。 |\n| [#152](https://showheyohtaki.github.io/motion-prompt/#152) | **滚动放大** | Zoom on scroll | 图片随滚动放大至铺满屏幕 | 首屏照片做成滚动放大：中央的小照片随滚动放大到铺满视口，完全展开后叠上标题。 |\n\n## 鼠标与输入交互\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#153](https://showheyohtaki.github.io/motion-prompt/#153) | **3D 倾斜** | 3D tilt on hover | 卡片随光标方向立体倾斜 | 给会员卡加上 3D 倾斜：随光标位置最大倾斜 18°，反光也跟着移动。 |\n| [#154](https://showheyohtaki.github.io/motion-prompt/#154) | **聚光灯悬停** | Spotlight hover | 只有光标周围变亮 | 给特色卡片加上聚光灯悬停：在深色卡片上只照亮光标周围半径约 120 px 的范围，边框也一起发光。 |\n| [#155](https://showheyohtaki.github.io/motion-prompt/#155) | **悬停切换图片** | Image swap on hover | 悬停时换成另一张照片 | 给商品列表加上悬停切换图片：光标停在卡片上时，用 0.3 s 叠化为背面照片。 |\n| [#156](https://showheyohtaki.github.io/motion-prompt/#156) | **悬停文字翻滚** | Text roll on hover | 文字向上翻转并替换 | 给主导航加上悬停文字翻滚：光标悬停时文字逐字向上翻出，每字间隔 0.035 s，同样的朱红色文字从下方翻入。 |\n| [#157](https://showheyohtaki.github.io/motion-prompt/#157) | **悬停图片预览** | Hover image reveal | 悬停列表项时显示对应照片 | 把设施列表做成悬停图片预览：光标停在某行时，用 0.25 s 在光标旁显示该行照片，并跟随光标移动。 |\n| [#158](https://showheyohtaki.github.io/motion-prompt/#158) | **浮动标签** | Floating label | 开始输入时标签上移 | 表单输入框使用浮动标签：获得焦点时，标签用 0.24 s 缩小并移到边框顶线上。 |\n| [#159](https://showheyohtaki.github.io/motion-prompt/#159) | **实时校验** | Inline validation | 输入时即时显示对错 | 给联系表单加上实时校验：邮箱地址未输完整时显示红色“格式不正确”，正确后显示绿色对勾。 |\n| [#160](https://showheyohtaki.github.io/motion-prompt/#160) | **加载按钮** | Loading button | 点击后在按钮内显示加载中到完成 | 把提交按钮做成加载按钮：点击后用 0.3 s 收缩成圆形并显示加载圆环，完成后变成绿色对勾和“完成”。 |\n\n## 亮点展示\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#161](https://showheyohtaki.github.io/motion-prompt/#161) | **视图过渡** | View transition (shared element) | 列表中的照片直接展开为详情页 | 从作品列表进入详情页时使用视图过渡：被点击的照片用 0.6 s 直接放大到详情页顶部。 |\n| [#162](https://showheyohtaki.github.io/motion-prompt/#162) | **灯箱** | Lightbox | 点击图片后在变暗的背景上放大 | 让施工案例照片可以在灯箱中查看：点击后背景变暗、照片在中央放大，用左右箭头切换上一张和下一张。 |\n| [#163](https://showheyohtaki.github.io/motion-prompt/#163) | **图片热点** | Hotspots | 点击图片上的圆点显示说明 | 给商品照片加上图片热点：在特色部位放置脉动的圆点，点击后用 0.25 s 弹出说明气泡。 |\n| [#164](https://showheyohtaki.github.io/motion-prompt/#164) | **倒计时** | Countdown timer | 显示距截止时间的剩余时间并递减 | 给活动截止时间加上倒计时：以时:分:秒显示，每次数字变化时新数字用 0.3 s 从下方滚入。 |\n| [#165](https://showheyohtaki.github.io/motion-prompt/#165) | **动态形状分隔线** | Animated shape divider | 持续摆动的波浪形区块分隔线 | 在首屏与下一节之间加入动态形状分隔线：叠放两层白色波浪，缓慢地反向持续摆动。 |\n| [#166](https://showheyohtaki.github.io/motion-prompt/#166) | **点赞动画** | Like button animation | 点击后爱心迸发弹出 | 给帖子的点赞按钮加上点赞动画：点击后爱心填充红色并弹到 1.45×，周围散开小颗粒，数字加 1。 |\n| [#167](https://showheyohtaki.github.io/motion-prompt/#167) | **向下滚动提示** | Scroll-down cue | 持续循环、引导向下滚动的动画 | 在首屏下方加入向下滚动提示：鼠标轮廓内的小圆点约每 1.5 s 向下移动并消失，循环播放。 |\n| [#168](https://showheyohtaki.github.io/motion-prompt/#168) | **背景视频** | Background video | 首屏背景中播放视频 | 首屏使用背景视频：静音循环播放，左侧叠加深色渐变，保证标题清晰可读。 |\n\n点击编号可打开动态示例。单个术语的时间、缓动数值与参考代码位于： `api/v1/en/e/<id>.txt` ([#145](../../api/v1/en/e/145.txt)).\n\n[全部分类](../README.md)",
+    "source": "https://github.com/showheyohtaki/motion-prompt/blob/main/packs/lp2/README.zh-Hans.md",
+    "repository": "https://github.com/showheyohtaki/motion-prompt",
+    "officialUrl": "https://showheyohtaki.github.io/motion-prompt/",
+    "license": "MIT License (Copyright (c) 2026 Shohei Ohtaki)",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-motion-prompt-lp-24/cover.jpg",
+      "alt": "Motion Prompt 落地页演出第 2 弹 01–08 官方预览帧",
+      "width": 480,
+      "height": 540
+    },
+    "previewSource": "https://github.com/showheyohtaki/motion-prompt/blob/main/assets/preview-lp2.gif",
+    "previewEvidence": "author-official-repo-image",
+    "previewNote": "从官方仓库 assets/preview-lp2.gif（1.83 MB）抽取并压缩的静态预览帧（MIT License，作者 Shohei Ohtaki）。",
+    "en": {
+      "title": "Motion Prompt: 24 Landing Page & Scroll Effect Prompts (LP Part 2)",
+      "description": "The lp2 pack from the MIT-licensed open-source project Motion Prompt (3,076 Stars, updated 2026-11-25). Covers 24 scroll and landing page effects — timeline on scroll, stacking cards, background color change, hide-on-scroll header, scrollspy, zoom on scroll and more.",
+      "tags": "Landing Page / Scroll Effects / Web Effects / MIT / Motion Prompt",
+      "prompt": "Source: showheyohtaki/motion-prompt (Author: Shohei Ohtaki, MIT License, 2026)\nhttps://github.com/showheyohtaki/motion-prompt/blob/main/packs/lp2/README.md\n\n<!-- Generated by tools/build.mjs from meta.json. Edit meta.json, not this file. -->\n\n# Landing page & web effects, part 2\n\n24 names · #145–168 · pack `lp2` · Languages: [Español](README.es.md) / [日本語](README.ja.md) / [简体中文](README.zh-Hans.md) / [繁體中文](README.zh-Hant.md)\n\nFind the name, then say it to your AI. Add how long, how strong and what moves, and the result gets closer to what you had in mind.\n\n![Landing page & web effects, part 2 — preview](../../assets/preview-lp2.gif)\n\n## Scroll effects\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#145](https://showheyohtaki.github.io/motion-prompt/#145) | **Timeline on scroll** | A timeline line grows as you scroll | Turn the company history into a timeline on scroll: grow the vertical line with the scroll and reveal each year as the line reaches it. |\n| [#146](https://showheyohtaki.github.io/motion-prompt/#146) | **Scroll text reveal** | Text darkens letter by letter as you scroll | Add a scroll text reveal to the concept statement: start in light gray and darken it one character at a time as the page scrolls. |\n| [#147](https://showheyohtaki.github.io/motion-prompt/#147) | **Stacking cards** | Cards stack on top of each other on scroll | Show the three service steps as stacking cards: on scroll, each card slides up and stacks 12 px below the top of the one before. |\n| [#148](https://showheyohtaki.github.io/motion-prompt/#148) | **Background color change on scroll** | The page background changes color by section | Add a background color change on scroll: blend smoothly from cream for the morning section to navy for night and light blue for the holiday section. |\n| [#149](https://showheyohtaki.github.io/motion-prompt/#149) | **Hide-on-scroll header** | Hides on scroll down, returns on scroll up | Make the header hide on scroll: slide it up out of view over 0.3 s when scrolling down, and bring it back as soon as the user scrolls up. |\n| [#150](https://showheyohtaki.github.io/motion-prompt/#150) | **Scrollspy** | Highlights the current section in the menu | Add scrollspy to the article's table of contents: highlight the item for the section being read in orange, switching over 0.25 s. |\n| [#151](https://showheyohtaki.github.io/motion-prompt/#151) | **Back-to-top button** | Appears lower down and returns you to the top | Add a back-to-top button to the article page: show it at the bottom right once the reader has scrolled a little, and scroll to the top in 0.6 s when clicked. |\n| [#152](https://showheyohtaki.github.io/motion-prompt/#152) | **Zoom on scroll** | An image grows to fill the screen as you scroll | Use zoom on scroll for the hero image: grow the small centered photo to fill the viewport as the user scrolls, then fade a headline in over it. |\n\n## Mouse & input interactions\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#153](https://showheyohtaki.github.io/motion-prompt/#153) | **3D tilt on hover** | The card tilts in 3D following the cursor | Add a 3D tilt on hover to the member card: tilt it up to 18° following the cursor, with a moving glare. |\n| [#154](https://showheyohtaki.github.io/motion-prompt/#154) | **Spotlight hover** | Only the area around the cursor lights up | Add a spotlight hover to the feature cards: on the dark cards, light up only a circle of about 120 px around the cursor and make the borders glow too. |\n| [#155](https://showheyohtaki.github.io/motion-prompt/#155) | **Image swap on hover** | Hovering swaps the photo for another shot | Add an image swap on hover to the product grid: cross-fade to the back view over 0.3 s when the cursor is on a card. |\n| [#156](https://showheyohtaki.github.io/motion-prompt/#156) | **Text roll on hover** | Letters roll up and swap on hover | Give the main menu a text roll on hover: the letters roll up one by one, 0.035 s apart, revealing the same word in orange from below. |\n| [#157](https://showheyohtaki.github.io/motion-prompt/#157) | **Hover image reveal** | Hovering a list item shows its photo | Turn the property list into a hover image reveal: when the cursor is on a row, show its photo beside the cursor over 0.25 s and let it follow the cursor. |\n| [#158](https://showheyohtaki.github.io/motion-prompt/#158) | **Floating label** | The label floats up when you start typing | Use floating labels in the form: on focus, shrink each label and move it onto the top border over 0.24 s. |\n| [#159](https://showheyohtaki.github.io/motion-prompt/#159) | **Inline validation** | Shows right or wrong while you type | Add inline validation to the contact form: while the email address is incomplete show a red \"invalid format\" message, and switch to a green check once it is valid. |\n| [#160](https://showheyohtaki.github.io/motion-prompt/#160) | **Loading button** | Shows loading, then done, inside the button | Make the submit button a loading button: on click, shrink it to a circle with a spinner over 0.3 s, then turn it green with a check and \"Done\". |\n\n## Showcase effects\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#161](https://showheyohtaki.github.io/motion-prompt/#161) | **View transition (shared element)** | A list photo expands into the detail page | Use a view transition from the works list to the detail page: the clicked photo should grow into the top of the detail page over 0.6 s. |\n| [#162](https://showheyohtaki.github.io/motion-prompt/#162) | **Lightbox** | Opens an image large over a dimmed page | Let visitors view the case-study photos in a lightbox: on click, dim the page and enlarge the photo in the center, with arrows to go to the previous or next photo. |\n| [#163](https://showheyohtaki.github.io/motion-prompt/#163) | **Hotspots** | Dots on an image open notes when clicked | Add hotspots to the product photo: put pulsing dots on the key features and open a tooltip over 0.25 s when one is clicked. |\n| [#164](https://showheyohtaki.github.io/motion-prompt/#164) | **Countdown timer** | Counts down the time left to a deadline | Add a countdown timer for the campaign deadline: hours, minutes and seconds, with each changing digit rolling in from below over 0.3 s. |\n| [#165](https://showheyohtaki.github.io/motion-prompt/#165) | **Animated shape divider** | A wavy section divider that keeps moving | Add an animated shape divider between the hero and the next section: two white wave layers drifting slowly in opposite directions. |\n| [#166](https://showheyohtaki.github.io/motion-prompt/#166) | **Like button animation** | The heart pops with a burst when liked | Add a like button animation to posts: fill the heart red, bounce it up to 1.45×, scatter a few small particles and count up by one. |\n| [#167](https://showheyohtaki.github.io/motion-prompt/#167) | **Scroll-down cue** | A looping cue that invites you to scroll down | Add a scroll-down cue below the hero: a dot inside a mouse outline slides down and fades about every 1.5 s, on repeat. |\n| [#168](https://showheyohtaki.github.io/motion-prompt/#168) | **Background video** | A video plays behind the hero section | Give the hero a background video: muted and looping, with a dark gradient on the left so the headline stays readable. |\n\nEach number opens the moving sample in the gallery. Timings, easing values and reference code for one name: `api/v1/en/e/<id>.txt` ([#145](../../api/v1/en/e/145.txt)).\n\n[All packs](../README.md)",
+      "previewNote": "Static frame extracted and compressed from the official assets/preview-lp2.gif (1.83 MB, MIT License, by Shohei Ohtaki).",
+      "license": "MIT License (Copyright (c) 2026 Shohei Ohtaki)"
+    }
+  },
+  {
+    "id": "prompt-motion-prompt-artstyle-24",
+    "kind": "prompt",
+    "title": "Motion Prompt：24 个 AI 图像艺术风格提示词",
+    "category": "其他",
+    "topics": [
+      "图像创作"
+    ],
+    "description": "来自开源项目 Motion Prompt（MIT 协议，3,076 Stars，2026-11-25 更新）的艺术风格（artstyle）提示词表。整理 24 种常用于 AI 图像生成的绘画与视觉风格名称、含义与提问示例，方便快速控制出图画风。",
+    "tags": "图像提示词 / 艺术风格 / AI 绘画 / MIT / Motion Prompt",
+    "prompt": "来源：showheyohtaki/motion-prompt（作者：Shohei Ohtaki，MIT License，2026）\nhttps://github.com/showheyohtaki/motion-prompt/blob/main/packs/artstyle/README.zh-Hans.md\n\n<!-- 由 tools/build.mjs 根据 meta.json 生成。请编辑 meta.json，不要直接修改本文件。 -->\n\n# 图像生成常用的画风名称\n\n24 个术语 · #193–216 · 分类 `artstyle` · 语言: [English](README.md) / [Español](README.es.md) / [日本語](README.ja.md) / [繁體中文](README.zh-Hant.md)\n\n找到名称后直接告诉 AI。补充时长、幅度和运动对象，可以更接近你想要的效果。\n\n## 绘画与版画\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#193](https://showheyohtaki.github.io/motion-prompt/#193) | **水彩画** | Watercolor | 颜色晕染、留出纸白的淡雅画 | 用水彩画画一只在窗边睡觉的猫，保留晕染和纸的留白，只用淡色。 |\n| [#194](https://showheyohtaki.github.io/motion-prompt/#194) | **厚涂油画** | Impasto oil painting | 颜料堆厚，笔触清晰可见 | 用厚涂油画画一瓶向日葵，让堆起的笔触和刮刀痕迹清晰可见。 |\n| [#195](https://showheyohtaki.github.io/motion-prompt/#195) | **水墨画** | Ink wash painting (sumi-e) | 只用墨色浓淡与晕染来画 | 用水墨画画雾中的山和小船，只用一种墨的浓淡和晕染，不用颜色。 |\n| [#196](https://showheyohtaki.github.io/motion-prompt/#196) | **浮世绘木版画** | Ukiyo-e woodblock print | 轮廓线加平涂色块的木版画 | 用浮世绘木版画画傍晚的港口小镇：细墨轮廓线、平涂色块，天空从上往下渐淡。 |\n| [#197](https://showheyohtaki.github.io/motion-prompt/#197) | **点彩画** | Pointillism | 用一个个小色点排列成画 | 用点彩画画公园的长椅和树，点要大到看得清，不用线条。 |\n| [#198](https://showheyohtaki.github.io/motion-prompt/#198) | **彩色铅笔画** | Colored pencil drawing | 细笔触层层叠加，可见纸纹 | 用彩色铅笔画画早餐的面包和咖啡，用细线层层叠涂，露出纸纹。 |\n| [#199](https://showheyohtaki.github.io/motion-prompt/#199) | **麻胶版画** | Linocut print | 刻版印出的粗黑白线条 | 用麻胶版画画骑自行车的人，只用黑白，不要灰色，保留粗糙的刻刀痕迹。 |\n| [#200](https://showheyohtaki.github.io/motion-prompt/#200) | **彩绘玻璃** | Stained glass | 黑色铅条分隔的透光彩色玻璃 | 把一只展翅的鸟做成彩绘玻璃，用粗黑铅条分隔，光透过彩色玻璃。 |\n\n## 平面设计风格\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#201](https://showheyohtaki.github.io/motion-prompt/#201) | **波普艺术** | Pop art | 原色色块、粗黑轮廓加少量网点 | 用波普艺术画一个汉堡：平涂原色、粗黑轮廓，背景加少量网点。 |\n| [#202](https://showheyohtaki.github.io/motion-prompt/#202) | **霓虹灯招牌** | Neon sign | 在暗墙上用发光灯管勾出形状 | 把一个咖啡杯做成霓虹灯招牌：暗色砖墙上只用发光灯管的线条，让光晕开。 |\n| [#203](https://showheyohtaki.github.io/motion-prompt/#203) | **装饰艺术（Art Deco）** | Art Deco | 金与黑、放射直线与左右对称 | 用装饰艺术风格画酒店入口海报：以金和黑为主，放射状直线和左右对称装饰，不放文字。 |\n| [#204](https://showheyohtaki.github.io/motion-prompt/#204) | **新艺术运动（Art Nouveau）** | Art Nouveau | 以花草曲线勾边的装饰风格 | 用新艺术运动风格设计茶叶罐标签：以藤蔓和花朵的流动曲线勾边，用暗土黄和橄榄绿。 |\n| [#205](https://showheyohtaki.github.io/motion-prompt/#205) | **Risograph 孔版印刷** | Risograph print | 两三种油墨略微错位叠印 | 用 Risograph 孔版印刷做唱片店传单：只用黄色和青绿两种油墨，让版的错位和油墨颗粒看得见。 |\n| [#206](https://showheyohtaki.github.io/motion-prompt/#206) | **层叠纸雕** | Layered paper art | 彩纸剪开层层叠放，靠阴影做出纵深 | 用层叠纸雕做海底的鱼和珊瑚：叠很多层剪好的彩纸，用层间阴影做出纵深。 |\n| [#207](https://showheyohtaki.github.io/motion-prompt/#207) | **扁平插画** | Flat illustration | 只有平涂色块，没有线条和阴影 | 用扁平插画画居家办公的人：不要轮廓线、阴影和渐变，只用平涂色块。 |\n| [#208](https://showheyohtaki.github.io/motion-prompt/#208) | **线稿** | Line art | 只用单色线条，不上色 | 用线稿画老街景：只用一支深蓝色笔的细线，不上色，不画阴影面。 |\n\n## 数字、立体与材质\n\n| 编号 | 名称 | 英文名 | 含义 | 向 AI 提出需求的示例 |\n|---|---|---|---|---|\n| [#209](https://showheyohtaki.github.io/motion-prompt/#209) | **像素画** | Pixel art | 用方格像素画出的游戏风 | 用像素画画勇者和宝箱：正面的平面画，低分辨率，方格清晰可见。 |\n| [#210](https://showheyohtaki.github.io/motion-prompt/#210) | **体素艺术** | Voxel art | 用小立方体堆成的3D | 用体素艺术做一座有灯塔的小岛：全部用小立方体搭成，稍微俯视，每个面都有明暗。 |\n| [#211](https://showheyohtaki.github.io/motion-prompt/#211) | **低多边形（Low poly）** | Low poly | 用三角面拼成的3D | 用低多边形做山和湖的风景：只用无缝拼接的三角面，每个面明暗不同。 |\n| [#212](https://showheyohtaki.github.io/motion-prompt/#212) | **纸模型** | Papercraft | 纸张折叠粘贴组成的立体模型 | 用纸模型做一个小动物园：用彩色卡纸折叠组装，拍成能看到折痕和粘贴边的照片风。 |\n| [#213](https://showheyohtaki.github.io/motion-prompt/#213) | **黏土动画风** | Clay animation style | 用黏土捏成、留着指纹的立体造型 | 把早餐餐桌做成黏土动画风：用黏土模型，保留指纹和黏土质感。 |\n| [#214](https://showheyohtaki.github.io/motion-prompt/#214) | **刺绣** | Embroidery | 用彩线在布上绣出图案 | 用刺绣做一枚季节花朵的布章：用彩线绣在布上，让针脚和布纹看得见。 |\n| [#215](https://showheyohtaki.github.io/motion-prompt/#215) | **合成器浪潮（Synthwave）** | Synthwave | 80年代风的霓虹网格与条纹夕阳 | 用合成器浪潮风格画一辆在海边公路上的跑车：紫色和青色的霓虹网格地面，加一颗带横条纹的大夕阳。 |\n| [#216](https://showheyohtaki.github.io/motion-prompt/#216) | **蓝图** | Blueprint | 蓝底白线的设计图 | 把新椅子的构想画成蓝图：蓝底白色细线，加少量尺寸线和辅助线。 |\n\n点击编号可打开动态示例。单个术语的时间、缓动数值与参考代码位于： `api/v1/en/e/<id>.txt` ([#193](../../api/v1/en/e/193.txt)).\n\n[全部分类](../README.md)",
+    "source": "https://github.com/showheyohtaki/motion-prompt/blob/main/packs/artstyle/README.zh-Hans.md",
+    "repository": "https://github.com/showheyohtaki/motion-prompt",
+    "officialUrl": "https://showheyohtaki.github.io/motion-prompt/",
+    "license": "MIT License (Copyright (c) 2026 Shohei Ohtaki)",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-motion-prompt-artstyle-24/cover.jpg",
+      "alt": "Motion Prompt 官方封面图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://github.com/showheyohtaki/motion-prompt/blob/main/assets/og.png",
+    "previewEvidence": "author-official-repo-image",
+    "previewNote": "官方仓库 assets/og.png 封面图（MIT License，作者 Shohei Ohtaki）。具体风格示例见官方画廊。",
+    "en": {
+      "title": "Motion Prompt: 24 Art Style Prompts for Image Generation",
+      "description": "The artstyle pack from the MIT-licensed open-source project Motion Prompt (3,076 Stars, updated 2026-11-25). Lists 24 art and illustration styles with concise definitions and AI prompt examples.",
+      "tags": "Image Prompts / Art Styles / AI Art / MIT / Motion Prompt",
+      "prompt": "Source: showheyohtaki/motion-prompt (Author: Shohei Ohtaki, MIT License, 2026)\nhttps://github.com/showheyohtaki/motion-prompt/blob/main/packs/artstyle/README.md\n\n<!-- Generated by tools/build.mjs from meta.json. Edit meta.json, not this file. -->\n\n# Art styles for image generation\n\n24 names · #193–216 · pack `artstyle` · Languages: [Español](README.es.md) / [日本語](README.ja.md) / [简体中文](README.zh-Hans.md) / [繁體中文](README.zh-Hant.md)\n\nFind the name, then say it to your AI. Add how long, how strong and what moves, and the result gets closer to what you had in mind.\n\n## Painting & printmaking\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#193](https://showheyohtaki.github.io/motion-prompt/#193) | **Watercolor** | A pale painting with soft bleeds and white paper showing | A cat asleep on a windowsill as a watercolor, with soft bleeds, white paper left showing and only pale colors. |\n| [#194](https://showheyohtaki.github.io/motion-prompt/#194) | **Impasto oil painting** | Thick paint with visible brush and knife marks | A vase of sunflowers as an impasto oil painting, with thick paint and visible brush and palette-knife marks. |\n| [#195](https://showheyohtaki.github.io/motion-prompt/#195) | **Ink wash painting (sumi-e)** | Painted only with shades and washes of black ink | Misty mountains and a small boat as an ink wash painting: one black ink in light and dark washes, no color. |\n| [#196](https://showheyohtaki.github.io/motion-prompt/#196) | **Ukiyo-e woodblock print** | A woodblock print with outlines and flat colors | A harbor town at dusk as an ukiyo-e woodblock print: thin black outlines, flat colors, and a sky that fades from the top down. |\n| [#197](https://showheyohtaki.github.io/motion-prompt/#197) | **Pointillism** | Painted with small dots of color placed side by side | A park bench and trees in pointillism, with clearly visible dots and no lines. |\n| [#198](https://showheyohtaki.github.io/motion-prompt/#198) | **Colored pencil drawing** | Fine pencil strokes layered over textured paper | Breakfast bread and coffee as a colored pencil drawing, built from layered fine strokes with the paper texture showing. |\n| [#199](https://showheyohtaki.github.io/motion-prompt/#199) | **Linocut print** | Bold black-and-white lines cut into a block | A person riding a bicycle as a linocut print: black and white only, no gray, with rough marks from the carving. |\n| [#200](https://showheyohtaki.github.io/motion-prompt/#200) | **Stained glass** | Glowing colored glass divided by black lead lines | A bird with spread wings as stained glass, divided by thick black lead lines, with light shining through the colored glass. |\n\n## Graphic styles\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#201](https://showheyohtaki.github.io/motion-prompt/#201) | **Pop art** | Primary-color areas, bold black outlines and a few halftone dots | A hamburger as pop art: flat primary colors, bold black outlines and a few halftone dots in the background. |\n| [#202](https://showheyohtaki.github.io/motion-prompt/#202) | **Neon sign** | Shapes drawn with glowing tubes on a dark wall | A coffee cup as a neon sign: only glowing tube lines on a dark brick wall, with the light softly spilling. |\n| [#203](https://showheyohtaki.github.io/motion-prompt/#203) | **Art Deco** | Gold and black, radiating straight lines and symmetry | A hotel entrance as an Art Deco poster: mostly gold and black, radiating straight lines and symmetrical ornament, no text. |\n| [#204](https://showheyohtaki.github.io/motion-prompt/#204) | **Art Nouveau** | Ornament framed by flowing curves of plants and flowers | A tea tin label in Art Nouveau: framed with flowing curves of vines and flowers, in muted ochre and olive. |\n| [#205](https://showheyohtaki.github.io/motion-prompt/#205) | **Risograph print** | Two or three inks overlapping slightly out of register | A record shop flyer as a Risograph print: only yellow and teal ink, with visible misregistration and ink grain. |\n| [#206](https://showheyohtaki.github.io/motion-prompt/#206) | **Layered paper art** | Cut colored paper stacked in layers, with shadows giving depth | Fish and coral under the sea as layered paper art: many layers of cut colored paper, with the shadows between them giving depth. |\n| [#207](https://showheyohtaki.github.io/motion-prompt/#207) | **Flat illustration** | Flat fills only, with no outlines or shading | A person working from home as a flat illustration: no outlines, no shadows, no gradients, only flat fills. |\n| [#208](https://showheyohtaki.github.io/motion-prompt/#208) | **Line art** | Drawn only with lines in one color, no fill | An old street as line art: only fine lines in one dark navy pen, with no fill and no shaded areas. |\n\n## Digital, 3D & materials\n\n| # | Name | What it is | How to ask an AI |\n|---|---|---|---|\n| [#209](https://showheyohtaki.github.io/motion-prompt/#209) | **Pixel art** | Game-style pictures drawn in visible square pixels | A hero and a treasure chest as pixel art: a flat, front-facing picture at low resolution with clearly visible pixels. |\n| [#210](https://showheyohtaki.github.io/motion-prompt/#210) | **Voxel art** | 3D built from small stacked cubes | A small island with a lighthouse as voxel art: everything built from small cubes, seen slightly from above, with light and shade on each face. |\n| [#211](https://showheyohtaki.github.io/motion-prompt/#211) | **Low poly** | 3D built from flat triangular faces | A mountain lake landscape in low poly: only seamless triangular faces, each with its own shade. |\n| [#212](https://showheyohtaki.github.io/motion-prompt/#212) | **Papercraft** | Paper folded and glued into 3D models | A small zoo in papercraft: folded and assembled from colored card stock, photographed so the folds and glue tabs show. |\n| [#213](https://showheyohtaki.github.io/motion-prompt/#213) | **Clay animation style** | Clay models with fingerprints still visible | A breakfast table in clay animation style: clay models with fingerprints and the texture of the clay left visible. |\n| [#214](https://showheyohtaki.github.io/motion-prompt/#214) | **Embroidery** | A picture stitched into fabric with colored thread | A seasonal flower patch in embroidery: colored thread stitched into fabric, with the stitches and the weave of the cloth visible. |\n| [#215](https://showheyohtaki.github.io/motion-prompt/#215) | **Synthwave** | 1980s-style neon grid and striped sunset | A sports car on a coastal road in synthwave: a purple and cyan neon grid for the ground and a big sunset with horizontal stripes. |\n| [#216](https://showheyohtaki.github.io/motion-prompt/#216) | **Blueprint** | A technical drawing in white lines on blue | A new chair idea as a blueprint: fine white lines on blue, with a few dimension and construction lines. |\n\nEach number opens the moving sample in the gallery. Timings, easing values and reference code for one name: `api/v1/en/e/<id>.txt` ([#193](../../api/v1/en/e/193.txt)).\n\n[All packs](../README.md)",
+      "previewNote": "Official repository cover assets/og.png (MIT License, by Shohei Ohtaki). See the official gallery for visual style examples.",
+      "license": "MIT License (Copyright (c) 2026 Shohei Ohtaki)"
+    }
+  },
+  {
+    "id": "website-shadcn-ui",
+    "kind": "website",
+    "title": "shadcn/ui（开源可定制 React + Tailwind 无障碍组件库）",
+    "category": "界面设计",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "现代前端设计系统的事实标准：不是黑盒 npm 包，而是通过 CLI 将无障碍、可组合的组件源码直接复制到你的项目中，完全掌控样式与交互。MIT 协议，131,484 Stars，2026-12-24 仍有更新。",
+    "tags": "组件库 / React / Tailwind / 设计系统 / 无障碍 / MIT",
+    "prompt": "用途：为 React / Next.js 项目提供可复制粘贴、完全可定制的无障碍 UI 组件源码。\n状态：开源活跃（131,484 Stars，最近更新 2026-12-24）。\n许可：MIT。\n来源：https://ui.shadcn.com",
+    "source": "https://ui.shadcn.com",
+    "officialUrl": "https://ui.shadcn.com",
+    "repository": "https://github.com/shadcn-ui/ui",
+    "license": "MIT License",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-shadcn-ui/cover.jpg",
+      "alt": "shadcn/ui 官方封面图",
+      "width": 1200,
+      "height": 628
+    },
+    "previewSource": "https://ui.shadcn.com",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://ui.shadcn.com 的官方 og:image（2026-12-24 获取）。",
+    "en": {
+      "title": "shadcn/ui (Accessible, Composable React + Tailwind Components)",
+      "description": "Open-source component collection that copies composable, accessible UI primitives directly into your codebase so you own and customize every line. MIT License, 131,484 Stars, updated 2026-12-24.",
+      "tags": "Components / React / Tailwind / Design System / Accessibility / MIT",
+      "notes": "Copy-and-own accessible UI components for React and Next.js projects.\nStatus: Actively maintained (131,484 Stars, last pushed 2026-12-24).\nLicense: MIT.",
+      "previewNote": "Official og:image fetched from https://ui.shadcn.com on 2026-12-24.",
+      "license": "MIT License"
+    }
+  },
+  {
+    "id": "website-lucide",
+    "kind": "website",
+    "title": "Lucide（开源统一风格 SVG 图标库）",
+    "category": "界面设计",
+    "topics": [
+      "设计素材"
+    ],
+    "description": "社区维护的开源线性 SVG 图标库（拾句本站侧边栏图标也源自 Lucide），线条统一、支持 React/Vue/HTML/CDN 按需引入。ISC 协议（部分源自 Feather 为 MIT），26,720 Stars，2026-12-23 更新。",
+    "tags": "图标库 / SVG / 设计素材 / 开源 / ISC",
+    "prompt": "用途：为网页与应用提供风格统一、可按需引入的开源矢量图标。\n状态：开源活跃（26,720 Stars，最近更新 2026-12-23）。\n许可：ISC（部分图标沿用 Feather MIT 许可）。\n来源：https://lucide.dev",
+    "source": "https://lucide.dev",
+    "officialUrl": "https://lucide.dev",
+    "repository": "https://github.com/lucide-icons/lucide",
+    "license": "ISC License (with Feather MIT portions)",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-lucide/cover.jpg",
+      "alt": "Lucide 开源图标库官方封面图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://lucide.dev/og.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://lucide.dev/og.png（2026-12-24 获取）。",
+    "en": {
+      "title": "Lucide (Open-Source Consistent SVG Icon Library)",
+      "description": "Community-maintained open-source icon toolkit (also used in this toolbox sidebar) with consistent stroke weight and tree-shakeable packages. ISC License, 26,720 Stars, updated 2026-12-23.",
+      "tags": "Icons / SVG / Design Assets / Open Source / ISC",
+      "notes": "Clean, consistent open-source vector icons for web and app interfaces.\nStatus: Actively maintained (26,720 Stars, last pushed 2026-12-23).\nLicense: ISC (with Feather MIT portions).",
+      "previewNote": "Official og.png fetched from https://lucide.dev on 2026-12-24.",
+      "license": "ISC License (with Feather MIT portions)"
+    }
+  },
+  {
+    "id": "website-logseq",
+    "kind": "website",
+    "title": "Logseq（开源本地优先双链知识库与大纲笔记）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "注重隐私、本地优先的开源大纲笔记与双链知识管理软件，支持 Markdown/Org-mode、PDF 批注、白板与闪卡复习，适合长篇写作资料整理与学习效率提升。AGPL-3.0 协议，46,046 Stars，2026-12-24 更新。",
+    "tags": "笔记软件 / 双链知识库 / 本地优先 / 开源效率 / AGPL-3.0",
+    "prompt": "用途：本地优先的大纲笔记、双链知识图谱、PDF 批注与闪卡学习工具。\n状态：开源活跃（46,046 Stars，最近更新 2026-12-24）。\n许可：AGPL-3.0。\n来源：https://logseq.com",
+    "source": "https://logseq.com",
+    "officialUrl": "https://logseq.com",
+    "repository": "https://github.com/logseq/logseq",
+    "license": "AGPL-3.0",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-logseq/cover.jpg",
+      "alt": "Logseq 官方横幅预览图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://asset.logseq.com/static/img/social-banner-230118.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://logseq.com 的官方 og:image（2026-12-24 获取）。",
+    "en": {
+      "title": "Logseq (Open-Source Local-First Knowledge Base & Outliner)",
+      "description": "Privacy-first, open-source outliner and knowledge management platform supporting local Markdown/Org files, PDF annotations, whiteboards and flashcards. AGPL-3.0, 46,046 Stars, updated 2026-12-24.",
+      "tags": "Notes / Knowledge Base / Local-First / Productivity / AGPL-3.0",
+      "notes": "Local-first outlining, backlinks, PDF annotation and spaced-repetition flashcards.\nStatus: Actively maintained (46,046 Stars, last pushed 2026-12-24).\nLicense: AGPL-3.0.",
+      "previewNote": "Official og:image fetched from https://logseq.com on 2026-12-24.",
+      "license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "website-echarts",
+    "kind": "website",
+    "title": "Apache ECharts（开源交互式数据可视化图表库）",
+    "category": "界面设计",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "Apache 基金会开源的强大 JavaScript 图表与数据可视化库，支持折线、面积、地图、关系图、大数据流畅渲染与细腻的默认动画，示例丰富且中文文档完善。Apache-2.0 协议，68,035 Stars，2026-12-15 更新。",
+    "tags": "图表库 / 数据可视化 / 前端开发 / Apache-2.0",
+    "prompt": "用途：在网页与后台系统中快速构建可交互、带动画的各类数据图表与大屏可视化。\n状态：开源活跃（68,035 Stars，最近更新 2026-12-15）。\n许可：Apache-2.0。\n来源：https://echarts.apache.org",
+    "source": "https://echarts.apache.org",
+    "officialUrl": "https://echarts.apache.org",
+    "repository": "https://github.com/apache/echarts",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-echarts/cover.jpg",
+      "alt": "Apache ECharts 渐变堆叠面积图官方示例",
+      "width": 600,
+      "height": 450
+    },
+    "previewSource": "https://echarts.apache.org/examples/data/thumb/area-stack-gradient.webp",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方示例库 area-stack-gradient 缩略图（2026-12-24 获取）。",
+    "en": {
+      "title": "Apache ECharts (Interactive Data Visualization Library)",
+      "description": "Powerful Apache open-source charting and visualization library with smooth animations, maps, graphs and extensive live examples. Apache-2.0, 68,035 Stars, updated 2026-12-15.",
+      "tags": "Charts / Data Visualization / Frontend / Apache-2.0",
+      "notes": "Build interactive, animated charts and dashboards in JavaScript.\nStatus: Actively maintained (68,035 Stars, last pushed 2026-12-15).\nLicense: Apache-2.0.",
+      "previewNote": "Official example thumbnail (area-stack-gradient) fetched from echarts.apache.org on 2026-12-24.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "website-pagekin",
+    "kind": "website",
+    "title": "Pagekin（原 AI Novel Writer，开源长篇小说 AI 写作桌面软件）",
+    "category": "写作表达",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "专为长篇连载与中文小说创作设计的开源桌面软件，支持世界观设定、角色卡片、章节蓝图、伏笔追踪与版本历史管理，可接入自定义模型。GPL-3.0 协议，3,526 Stars，2026-12-24 更新。",
+    "tags": "小说写作 / 长篇连载 / 桌面软件 / 中文写作 / GPL-3.0",
+    "prompt": "用途：面向长篇小说作者的开源桌面工作台，覆盖设定、角色名单、蓝图、伏笔与正文写作。\n状态：开源活跃（3,526 Stars，最近更新 2026-12-24）。\n许可：GPL-3.0。\n来源：https://www.orz.md/ai-novel-writer/",
+    "source": "https://www.orz.md/ai-novel-writer/",
+    "officialUrl": "https://www.orz.md/ai-novel-writer/",
+    "repository": "https://github.com/EthanYoQ/Pagekin",
+    "license": "GPL-3.0",
+    "addedAt": "2026-12-24",
+    "verifiedAt": "2026-12-24",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-pagekin/cover.jpg",
+      "alt": "Pagekin 中文界面角色名单官方截图",
+      "width": 1200,
+      "height": 749
+    },
+    "previewSource": "https://www.orz.md/assets/shots/pagekin-ai-sample-1.3.2/02-cast-zh.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://www.orz.md/ai-novel-writer/ 的中文界面实机截图（角色名单视图，2026-12-24 获取）。",
+    "en": {
+      "title": "Pagekin (Open-Source Long-Form AI Novel Writing Desktop App)",
+      "description": "Open-source desktop workbench built for long-form and Chinese novel writing, featuring cast management, worldbuilding, chapter blueprints, foreshadowing tracking and version history. GPL-3.0, 3,526 Stars, updated 2026-12-24.",
+      "tags": "Novel Writing / Long-Form / Desktop App / Chinese Writing / GPL-3.0",
+      "notes": "Desktop workbench for long-form fiction with cast cards, plot/foreshadowing tracking and blueprints.\nStatus: Actively maintained (3,526 Stars, last pushed 2026-12-24).\nLicense: GPL-3.0.",
+      "previewNote": "Official Chinese UI screenshot (cast view) from https://www.orz.md/ai-novel-writer/ fetched on 2026-12-24.",
+      "license": "GPL-3.0"
+    }
+  },
+  {
     "id": "prompt-motion-prompt-motion-24",
     "kind": "prompt",
     "title": "Motion Prompt：24 个动态图形动效术语与提示词（入场/运动细节/转场）",
