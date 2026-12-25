@@ -1,5 +1,84 @@
 [
   {
+    "id": "website-novelwriter",
+    "kind": "website",
+    "title": "novelWriter（开源长篇小说写作编辑器）",
+    "category": "写作表达",
+    "topics": [
+      "创作工具",
+      "实用软件"
+    ],
+    "description": "专为写长篇小说设计的开源纯文本编辑器：把章节、场景、人物和地点拆成许多小文档来组织，支持梗概、注释和交叉引用；自带简体中文界面，支持 Windows、macOS 和 Linux。GPL-3.0 协议，最新版 26.3 发布于 2026-11-30。",
+    "tags": "小说写作 / 长篇 / 纯文本 / 桌面软件 / 本地存储 / GPL-3.0",
+    "pricing": "free",
+    "prompt": "用途：用许多小文档组织长篇小说的章节、场景、人物与设定，语法类似 Markdown。\n特点：正文存为可读的纯文本文件，适合用 Git 做版本管理，也适合网盘同步；安装包内含简体中文语言文件。\n状态：最新版 26.3（PyPI，2026-11-30 发布）；GitHub 页面显示约 3.2k Stars（页面快照 2026-11-18）。\n许可：主程序 GPL-3.0-or-later，随附素材另有 Apache-2.0、ISC、MIT 许可。\n官网：https://novelwriter.io\n文档：https://docs.novelwriter.io\n官方仓库：https://github.com/saga-soft/novelWriter\n仅收录公开说明，未安装或运行。",
+    "source": "https://novelwriter.io",
+    "officialUrl": "https://novelwriter.io",
+    "repository": "https://github.com/saga-soft/novelWriter",
+    "license": "GPL-3.0-or-later",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-novelwriter/concept.png",
+      "alt": "novelWriter 概念示意图（根据 README 绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/saga-soft/novelWriter",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "novelWriter (Open-Source Editor for Long-Form Fiction)",
+      "description": "An open-source plain text editor built for novels: organize chapters, scenes, characters and places as many small documents, with synopses, comments and cross-references. Ships a Simplified Chinese interface and runs on Windows, macOS and Linux. GPL-3.0; latest version 26.3 released 2026-11-30.",
+      "tags": "Novel Writing / Long-Form / Plain Text / Desktop App / Local Files / GPL-3.0",
+      "notes": "Organizes a novel's chapters, scenes, characters and notes as many small documents with a Markdown-like syntax.\nText is stored as readable plain text files, which suits Git and file sync. Simplified Chinese language files are included.\nStatus: version 26.3 (PyPI, 2026-11-30); about 3.2k Stars on GitHub (page snapshot 2026-11-18).\nLicense: GPL-3.0-or-later for the app; bundled assets also use Apache-2.0, ISC and MIT.\nRecorded from public documentation; not installed or run.",
+      "previewNote": "Concept illustration drawn from the README — not a real interface or output; a real preview is still pending.",
+      "license": "GPL-3.0-or-later"
+    },
+    "documentation": "https://docs.novelwriter.io"
+  },
+  {
+    "id": "website-graphite",
+    "kind": "website",
+    "title": "Graphite（开源节点式 2D 矢量图形编辑器）",
+    "category": "界面设计",
+    "topics": [
+      "创作工具",
+      "设计素材"
+    ],
+    "description": "把图层和节点结合起来的开源 2D 矢量编辑器：形状、重复图案和填色都能非破坏式地反复调整，适合做程序化图案、插画和海报素材。浏览器里就能用，目前处于 Alpha 阶段。Apache-2.0 / MIT 双许可。",
+    "tags": "矢量设计 / 程序化图案 / 节点编辑 / 插画 / 浏览器可用 / Apache-2.0 / MIT",
+    "pricing": "free",
+    "prompt": "用途：用图层加节点的方式制作矢量插画与程序化图案，修改参数即可重新生成效果。\n状态：Alpha 阶段；网页版可用，Windows / macOS / Linux 桌面版据官网处于候选发布阶段。官网预告了 12 月更新（页面快照 2026-12-24）；GitHub 页面显示约 28.1k Stars（页面快照 2026-12-06）。\n许可：Apache-2.0 或 MIT，可任选其一。\n官网：https://graphite.art/\n网页编辑器：https://editor.graphite.art\n官方仓库：https://github.com/GraphiteEditor/Graphite\n仅收录公开说明，未安装或运行。",
+    "source": "https://graphite.art/",
+    "officialUrl": "https://graphite.art/",
+    "repository": "https://github.com/GraphiteEditor/Graphite",
+    "license": "Apache-2.0 OR MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-graphite/concept.png",
+      "alt": "Graphite 概念示意图（根据 README 绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://github.com/GraphiteEditor/Graphite",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "Graphite (Open-Source Node-Based 2D Vector Editor)",
+      "description": "An open-source 2D vector editor that combines layers with nodes, so shapes, repeating patterns and fills stay editable. Good for procedural patterns, illustrations and poster assets. Runs in the browser; currently in alpha. Dual-licensed Apache-2.0 / MIT.",
+      "tags": "Vector Design / Procedural Patterns / Node Editing / Illustration / Browser App / Apache-2.0 / MIT",
+      "notes": "Create vector illustrations and procedural patterns with layers and nodes; change a parameter to regenerate the result.\nStatus: alpha. The web app is available; the official site describes the Windows, macOS and Linux desktop apps as release candidates and previews a December update (page snapshot 2026-12-24). About 28.1k Stars on GitHub (page snapshot 2026-12-06).\nLicense: Apache-2.0 or MIT, at your option.\nRecorded from public documentation; not installed or run.",
+      "previewNote": "Concept illustration drawn from the README — not a real interface or output; a real preview is still pending.",
+      "license": "Apache-2.0 OR MIT"
+    }
+  },
+  {
     "id": "skill-emilkowalski-skills",
     "kind": "skill",
     "title": "Emil Kowalski Design Engineering Skills（设计师与工程师技能包）",

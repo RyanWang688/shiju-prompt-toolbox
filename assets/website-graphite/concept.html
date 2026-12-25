@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Graphite · 概念示意图</title><link rel="stylesheet" href="../concept-art-20261028.css"></head>
+<body style="--h:44"><main class="board"><section class="copy"><span class="kicker">CONCEPT · 概念示意</span><h1>Graphite</h1><p class="sub">图层与节点结合的开源 2D 矢量图形编辑器</p><ul class="facts"><li>非破坏式编辑，参数随时可改</li><li>节点程序化生成图案</li><li>网页版可直接使用（Alpha 阶段）</li></ul></section>
+<section class="stage">
+<div class="win" style="height:640px;display:grid;grid-template-rows:44px 1fr 220px">
+ <div class="bar"><i></i><i></i><i></i><span>程序化图案示意</span></div>
+ <div style="display:grid;place-items:center;background:#ece9df"><svg id="art" width="500" height="340" viewBox="0 0 500 340"></svg></div>
+ <div style="position:relative;border-top:2px solid #191919;background:radial-gradient(#ffffff22 1.4px,transparent 1.6px) 0 0/22px 22px,#1b1b1f">
+  <svg width="100%" height="100%" viewBox="0 0 760 216" preserveAspectRatio="xMidYMid meet" font-family="Noto Sans CJK SC,sans-serif" font-size="20" font-weight="700"><g fill="none" stroke="#ffd43b" stroke-width="4"><path d="M160 108H214M354 108H408M548 108H602"/></g>
+  <g fill="#fff"><rect x="20" y="68" width="140" height="80" rx="12"/><rect x="214" y="68" width="140" height="80" rx="12"/><rect x="408" y="68" width="140" height="80" rx="12"/></g><rect x="602" y="68" width="140" height="80" rx="12" fill="#ffd43b"/>
+  <g fill="#191919" text-anchor="middle"><text x="90" y="115">花瓣形状</text><text x="284" y="115">环形重复</text><text x="478" y="115">渐变填色</text><text x="672" y="115">输出画布</text></g></svg></div>
+</div></section>
+<footer class="badge"><b>概念示意图</b><span>根据 README 绘制，不是真实界面或运行结果</span><span>Concept illustration — not a real screenshot</span></footer></main>
+<script>let s='<rect width="500" height="340" rx="10" fill="#fffdf6"/>';for(const [n,r,c] of [[24,150,42],[18,112,20],[12,74,350]])for(let i=0;i<n;i++)s+=`<ellipse cx="250" cy="${170-r/2}" rx="${r/7}" ry="${r/2}" fill="hsl(${c+i*2} 90% 58%)" fill-opacity=".62" stroke="#191919" stroke-width="1.2" transform="rotate(${i*360/n} 250 170)"/>`;document.getElementById('art').innerHTML=s+'<circle cx="250" cy="170" r="15" fill="#191919"/>'</script></body></html>
