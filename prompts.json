@@ -1,5 +1,393 @@
 [
   {
+    "id": "skill-emilkowalski-skills",
+    "kind": "skill",
+    "title": "Emil Kowalski Design Engineering Skills（设计师与工程师技能包）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "动画视频",
+      "开发工具"
+    ],
+    "description": "由知名设计工程师 Emil Kowalski 开源的 Agent Skills 集合（MIT，67,970 Stars，2026-12-17 更新），沉淀面向设计师与前端工程师的交互细节、动效手感与界面工程规范，适合在 Claude Code / Codex 中提升产品 UI 完成度。",
+    "tags": "设计工程 / 交互动效 / 前端 UI / Claude Code / Codex / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Emil Kowalski Design Engineering Skills（设计师与工程师技能包）\n\n面向设计师与工程师的开源 Agent Skills 集合，覆盖交互质感、动效曲线与 UI 细节规范，帮助 AI 编程助手写出更有设计感的前端界面。\n\n状态：67,970 Stars，最近更新 2026-12-17。\n许可：MIT。\n官网：https://aiforui.dev/skills\n官方仓库：https://github.com/emilkowalski/skills",
+    "source": "https://github.com/emilkowalski/skills",
+    "repository": "https://github.com/emilkowalski/skills",
+    "officialUrl": "https://aiforui.dev/skills",
+    "documentation": "https://github.com/emilkowalski/skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-emilkowalski-skills/cover.jpg",
+      "alt": "Emil Kowalski Skills 官方品牌图标预览图",
+      "width": 1200,
+      "height": 675
+    },
+    "previewSource": "https://github.com/emilkowalski/skills",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 README 顶部展示图（2026-12-25 获取）。",
+    "en": {
+      "title": "Emil Kowalski Skills (for Designers & Engineers)",
+      "description": "Open-source agent skills bundle by Emil Kowalski focused on design engineering, UI craft and motion polish for designers and frontend engineers. MIT License, 67,970 Stars, updated 2026-12-17.",
+      "tags": "Design Engineering / Motion / Frontend UI / Claude Code / Agent Skill / MIT",
+      "notes": "Skills for designers and engineers covering interface craft, interaction quality and motion polish.\nStatus: 67,970 Stars, last pushed 2026-12-17.\nLicense: MIT.",
+      "previewNote": "Official README header graphic from emilkowalski/skills, fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-huashu-design",
+    "kind": "skill",
+    "title": "Huashu Design（花生设计 · HTML 原生全能设计 Skill）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "图像创作",
+      "动画视频"
+    ],
+    "description": "面向 Claude Code / Codex / Cursor 的 HTML 原生设计 Skill（MIT，32,810 Stars，2026-12-25 更新）：一句话交付网页、App 原型、App Store 宣传图、小红书图文、可编辑 PPTX、动画与信息图，内置 92 种带样张的风格库并采用“六选三方向”提案流程。",
+    "tags": "视觉设计 / 网页原型 / 小红书图文 / PPTX / 信息图 / Claude Code / MIT",
+    "pricing": "free",
+    "prompt": "Huashu Design（花生设计 · HTML 原生全能设计 Skill）\n\n在 Agent 中输入一句话需求，即可交付网页、App 原型、App Store 宣传图、小红书图文、可编辑 PPTX、动画与信息图；内置 92 种带样张风格库，支持多方向提案筛选。\n\n状态：32,810 Stars，最近更新 2026-12-25。\n许可：MIT。\n官网：https://www.huasheng.ai/skills/huashu-design/\n官方仓库：https://github.com/alchaincyf/huashu-design",
+    "source": "https://github.com/alchaincyf/huashu-design",
+    "repository": "https://github.com/alchaincyf/huashu-design",
+    "officialUrl": "https://www.huasheng.ai/skills/huashu-design/",
+    "documentation": "https://github.com/alchaincyf/huashu-design#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-huashu-design/cover.jpg",
+      "alt": "Huashu Design 官方演示样张：可编辑汇报 PPTX 页面预览",
+      "width": 1400,
+      "height": 793
+    },
+    "previewSource": "https://github.com/alchaincyf/huashu-design/releases/download/v4.1.0/case-4.1-deck.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 Release v4.1.0 真实案例样张（case-4.1-deck.jpg，2026-12-25 获取）。",
+    "en": {
+      "title": "Huashu Design (HTML-Native Design Skill for Agents)",
+      "description": "HTML-native design skill for Claude Code, Codex and Cursor delivering web pages, app prototypes, App Store visuals, Xiaohongshu posts, editable PPTX decks, animations and infographics with a 92-style library. MIT License, 32,810 Stars, updated 2026-12-25.",
+      "tags": "Visual Design / Prototypes / PPTX / Infographics / Claude Code / MIT",
+      "notes": "Generate deliverable websites, app prototypes, social cards, editable PPTX decks, animations and infographics from a single prompt, backed by 92 sampled styles.\nStatus: 32,810 Stars, last pushed 2026-12-25.\nLicense: MIT.",
+      "previewNote": "Official showcase sample from release v4.1.0 (case-4.1-deck.jpg), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-huashu-art-motion",
+    "kind": "skill",
+    "title": "Huashu Art Motion（艺术动画 Skill · 用代码让画动起来）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "图像创作"
+    ],
+    "description": "开源艺术动画 Agent Skill（MIT，9,062 Stars，2026-12-22 更新）：内置 35 种艺术风格与 9 种解说语法，让你的 Coding Agent 用代码编写吉卜力水彩、梵高星空、波普艺术等可动画面与动画短片。",
+    "tags": "艺术动画 / 代码动画 / 视觉风格 / 解说视频 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Huashu Art Motion（艺术动画 Skill）\n\n内置 35 种艺术风格与 9 种解说语法，指导 Coding Agent 用代码将静态艺术风格转化为会动的插画与解说动画。\n\n状态：9,062 Stars，最近更新 2026-12-22。\n许可：MIT。\n官网：https://www.huasheng.ai/skills/huashu-art-motion/\n官方仓库：https://github.com/alchaincyf/huashu-art-motion",
+    "source": "https://github.com/alchaincyf/huashu-art-motion",
+    "repository": "https://github.com/alchaincyf/huashu-art-motion",
+    "officialUrl": "https://www.huasheng.ai/skills/huashu-art-motion/",
+    "documentation": "https://github.com/alchaincyf/huashu-art-motion#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-huashu-art-motion/cover.jpg",
+      "alt": "Huashu Art Motion 官方真实样片拼图封面",
+      "width": 1400,
+      "height": 931
+    },
+    "previewSource": "https://github.com/alchaincyf/huashu-art-motion/blob/main/assets/showcase/hero.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/showcase/hero.png 真实样片封面（2026-12-25 获取）。",
+    "en": {
+      "title": "Huashu Art Motion (Code-Driven Art Animation Skill)",
+      "description": "Open-source animation skill featuring 35 art styles and 9 explainer grammars so coding agents can turn artworks into moving animations with code. MIT License, 9,062 Stars, updated 2026-12-22.",
+      "tags": "Art Animation / Code Motion / Explainer Video / Agent Skill / MIT",
+      "notes": "35 art styles and 9 narrative explainer grammars enabling coding agents to produce animated illustrations programmatically.\nStatus: 9,062 Stars, last pushed 2026-12-22.\nLicense: MIT.",
+      "previewNote": "Official showcase frame from alchaincyf/huashu-art-motion (assets/showcase/hero.png), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-drama-skills",
+    "kind": "skill",
+    "title": "Drama Skills（AI 短剧与漫剧制作 Agent 技能包）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "写作创作"
+    ],
+    "description": "开源 AI 短剧与漫剧制作全流程技能包（MIT，6,226 Stars，2026-12-24 更新）：适配 Claude Code / Codex，涵盖小说改剧本、视觉设定、镜头分镜表、节奏条检查、生图/生视频提示词与剪辑成片工作流。",
+    "tags": "AI 短剧 / 漫剧制作 / 小说改剧本 / 分镜表 / 视频提示词 / MIT",
+    "pricing": "free",
+    "prompt": "Drama Skills（AI 短剧与漫剧制作 Agent 技能包）\n\n覆盖小说改剧本、视觉设定、分镜规划、景别节奏分析、生图/生视频提示词与剪辑成片的 AI 短剧制作技能集，适配 Claude Code / Codex 等工具。\n\n状态：6,226 Stars，最近更新 2026-12-24。\n许可：MIT。\n官网：https://zenstory.ai/zh/drama-skills\n官方仓库：https://github.com/zenstory-ai/drama-skills",
+    "source": "https://github.com/zenstory-ai/drama-skills",
+    "repository": "https://github.com/zenstory-ai/drama-skills",
+    "officialUrl": "https://zenstory.ai/zh/drama-skills",
+    "documentation": "https://github.com/zenstory-ai/drama-skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-drama-skills/cover.jpg",
+      "alt": "Drama Skills 分镜看板与节奏条中文界面预览图",
+      "width": 1400,
+      "height": 875
+    },
+    "previewSource": "https://github.com/zenstory-ai/drama-skills/blob/main/docs/assets/dashboard-zh.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/assets/dashboard-zh.png 真实中文界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Drama Skills (AI Short Drama & Motion Comic Agent Pack)",
+      "description": "Agent skill suite for AI short dramas and motion comics covering novel-to-script adaptation, visual bibles, storyboards, image/video prompts and final assembly. MIT License, 6,226 Stars, updated 2026-12-24.",
+      "tags": "AI Short Drama / Motion Comics / Storyboard / Scriptwriting / MIT",
+      "notes": "End-to-end production skills for AI short dramas and motion comics compatible with Claude Code and Codex.\nStatus: 6,226 Stars, last pushed 2026-12-24.\nLicense: MIT.",
+      "previewNote": "Official Chinese dashboard screenshot from zenstory-ai/drama-skills (docs/assets/dashboard-zh.png), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-shuohao-skills",
+    "kind": "skill",
+    "title": "Shuohao Skills（AI 短剧全链路创作技能集）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "动画视频"
+    ],
+    "description": "开源 AI 短剧制作技能集合（Apache-2.0，7,989 Stars，2026-12-21 更新）：拆解角色档案、改编大纲、场景与道具美术设定、剧本编写与分镜切分，可直接运行在 Claude Code 与 Codex 中。",
+    "tags": "短剧创作 / 角色设定 / 改编大纲 / 剧本 / 分镜 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Shuohao Skills（AI 短剧全链路创作技能集）\n\n面向 AI 短剧制作的开源技能包：拆角色、排改编大纲、出场景与道具美术设定、写剧本与切分镜，适配 Claude Code 与 Codex。\n\n状态：7,989 Stars，最近更新 2026-12-21。\n许可：Apache-2.0。\n官网：https://studio.reelbenchai.com\n官方仓库：https://github.com/eternityspring/shuohao-skills",
+    "source": "https://github.com/eternityspring/shuohao-skills",
+    "repository": "https://github.com/eternityspring/shuohao-skills",
+    "officialUrl": "https://studio.reelbenchai.com",
+    "documentation": "https://github.com/eternityspring/shuohao-skills#readme",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-shuohao-skills/cover.jpg",
+      "alt": "Shuohao Skills 官方工作台预览图",
+      "width": 1400,
+      "height": 829
+    },
+    "previewSource": "https://github.com/eternityspring/shuohao-skills/blob/main/assets/reelbench-first-screen-en.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/reelbench-first-screen-en.png 展示图（2026-12-25 获取）。",
+    "en": {
+      "title": "Shuohao Skills (Agent Skills for AI Short-Drama Production)",
+      "description": "Open-source skill collection for AI short-drama production: character bibles, adaptation outlines, art bibles, screenplays and storyboards for Claude Code and Codex. Apache-2.0, 7,989 Stars, updated 2026-12-21.",
+      "tags": "Short Drama / Character Bible / Outline / Screenplay / Storyboard / Apache-2.0",
+      "notes": "Structured agent skills for turning stories into character bibles, outlines, art bibles, screenplays and storyboards.\nStatus: 7,989 Stars, last pushed 2026-12-21.\nLicense: Apache-2.0.",
+      "previewNote": "Official showcase image from eternityspring/shuohao-skills (assets/reelbench-first-screen-en.png), fetched on 2026-12-25.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "skill-planning-with-files",
+    "kind": "skill",
+    "title": "Planning with Files（PWF · AI 编程代理文件化规划 Skill）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "开源 Markdown 文件化规划技能（MIT，28,785 Stars，2026-12-23 更新）：用 task_plan.md / findings.md / progress.md 管理长任务，在上下文重置后无缝恢复进度、隔离并行任务并记录测试验证结果，兼容 Claude Code、Codex、Cursor 等。",
+    "tags": "任务规划 / 上下文管理 / Markdown / Claude Code / Codex / MIT",
+    "pricing": "free",
+    "prompt": "Planning with Files（PWF · AI 编程代理文件化规划 Skill）\n\n通过 task_plan.md、findings.md、progress.md 等持久化 Markdown 文件为 AI 编码代理提供跨会话规划能力，支持上下文重置续作、并行任务隔离与测试记录。\n\n状态：28,785 Stars，最近更新 2026-12-23。\n许可：MIT。\n官网：https://planningwithfiles.tech/\n官方仓库：https://github.com/OthmanAdi/planning-with-files",
+    "source": "https://github.com/OthmanAdi/planning-with-files",
+    "repository": "https://github.com/OthmanAdi/planning-with-files",
+    "officialUrl": "https://planningwithfiles.tech/",
+    "documentation": "https://github.com/OthmanAdi/planning-with-files#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-planning-with-files/cover.jpg",
+      "alt": "Planning with Files 官方冬日主题横幅图",
+      "width": 1400,
+      "height": 467
+    },
+    "previewSource": "https://github.com/OthmanAdi/planning-with-files/blob/master/media/pwf-winter.webp",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 media/pwf-winter.webp 横幅图（2026-12-25 获取）。",
+    "en": {
+      "title": "Planning with Files (PWF Markdown Planning Skill)",
+      "description": "Markdown-based planning skill for AI coding agents that lets you resume after context resets, isolate parallel tasks and log verification results. Works with Claude Code, Codex, Cursor, Copilot and more. MIT License, 28,785 Stars, updated 2026-12-23.",
+      "tags": "Task Planning / Context Management / Markdown / Claude Code / MIT",
+      "notes": "Persists task plans, findings and progress in Markdown files so agents can reliably resume across sessions.\nStatus: 28,785 Stars, last pushed 2026-12-23.\nLicense: MIT.",
+      "previewNote": "Official banner from OthmanAdi/planning-with-files (media/pwf-winter.webp), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-darwin-skill",
+    "kind": "skill",
+    "title": "达尔文.skill（Skill 自主评估与进化优化系统）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "受 Autoresearch 启发的 Claude Code 自主 Skill 优化系统（MIT，7,446 Stars，2026-12-24 更新）：围绕“评估 → 改进 → 测试 → 保留或回滚”闭环持续迭代你的 SKILL.md，适合需要系统打磨提示词与技能质量的开发者。",
+    "tags": "元技能 / Skill 优化 / 自动化评估 / Claude Code / MIT",
+    "pricing": "free",
+    "prompt": "达尔文.skill（Skill 自主评估与进化优化系统）\n\n通过“评估 → 改进 → 测试 → 保留或回滚”自动化循环持续优化已有 Skill 的表现与稳定性。\n\n状态：7,446 Stars，最近更新 2026-12-24。\n许可：MIT。\n官网：https://www.huasheng.ai/skills/darwin-skill/\n官方仓库：https://github.com/alchaincyf/darwin-skill",
+    "source": "https://github.com/alchaincyf/darwin-skill",
+    "repository": "https://github.com/alchaincyf/darwin-skill",
+    "officialUrl": "https://www.huasheng.ai/skills/darwin-skill/",
+    "documentation": "https://github.com/alchaincyf/darwin-skill#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-darwin-skill/cover.jpg",
+      "alt": "达尔文.skill 官方评估迭代动图首帧",
+      "width": 840,
+      "height": 473
+    },
+    "previewSource": "https://github.com/alchaincyf/darwin-skill/blob/master/assets/hero.gif",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/hero.gif 展示帧（2026-12-25 获取）。",
+    "en": {
+      "title": "Darwin Skill (Autonomous Skill Optimization System)",
+      "description": "Autoresearch-inspired autonomous skill optimizer for Claude Code running an evaluate, improve, test, and keep-or-revert loop. MIT License, 7,446 Stars, updated 2026-12-24.",
+      "tags": "Meta-Skill / Optimization / Evaluation / Claude Code / MIT",
+      "notes": "Iteratively evaluates, improves, tests and keeps or reverts edits to your SKILL.md files.\nStatus: 7,446 Stars, last pushed 2026-12-24.\nLicense: MIT.",
+      "previewNote": "Frame from official alchaincyf/darwin-skill hero GIF (assets/hero.gif), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-ai-research-skills",
+    "kind": "skill",
+    "title": "AI Research Skills（8 阶段科研工作流 SKILL.md 目录）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "description": "通用科研工作流 SKILL.md 目录（MIT，766 Stars，2026-12-23 更新）：覆盖文献发现、对比找 Gap、研究设计、实验验证、可视化、论文撰写与审稿返修 8 个阶段，并附项目记忆与跨代理委派能力，兼容 Claude Code / Codex / Gemini / Cursor。",
+    "tags": "科研写作 / 文献综述 / 论文工作流 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "AI Research Skills（8 阶段科研工作流 SKILL.md 目录）\n\n面向学术研究与论文写作的通用技能目录：文献综述、研究设计、项目记忆、实验验证、论文撰稿与审稿答复。\n\n状态：766 Stars，最近更新 2026-12-23。\n许可：MIT。\n官方仓库：https://github.com/WenyuChiou/ai-research-skills",
+    "source": "https://github.com/WenyuChiou/ai-research-skills",
+    "repository": "https://github.com/WenyuChiou/ai-research-skills",
+    "officialUrl": "https://github.com/WenyuChiou/ai-research-skills",
+    "documentation": "https://github.com/WenyuChiou/ai-research-skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ai-research-skills/cover.jpg",
+      "alt": "AI Research Skills 8 阶段科研工作流官方示意图",
+      "width": 1400,
+      "height": 788
+    },
+    "previewSource": "https://github.com/WenyuChiou/ai-research-skills/blob/main/docs/img/readme-hero.en.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/img/readme-hero.en.png 工作流总览图（2026-12-25 获取）。",
+    "en": {
+      "title": "AI Research Skills (8-Stage Research Workflow Catalog)",
+      "description": "Universal SKILL.md catalog covering literature review, gap analysis, research design, validation, visualization, manuscript drafting and peer-review rebuttal for Claude Code, Codex, Gemini and Cursor. MIT License, 766 Stars, updated 2026-12-23.",
+      "tags": "Research / Literature Review / Academic Writing / SKILL.md / MIT",
+      "notes": "8-stage research workflow skills with resumable orchestration, project memory and multi-agent routing.\nStatus: 766 Stars, last pushed 2026-12-23.\nLicense: MIT.",
+      "previewNote": "Official workflow hero image from WenyuChiou/ai-research-skills (docs/img/readme-hero.en.png), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-claude-code-templates",
+    "kind": "skill",
+    "title": "Claude Code Templates（开源 Skill 与组件注册中心）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "开源 Claude Code 组件注册中心与 CLI 工具（MIT，35,214 Stars，2026-12-24 更新）：汇集数百个开箱即用的 Skills、Agents、Commands、Hooks、MCPs 与配置模板，支持搜索筛选、安全扫描标注与一键安装。",
+    "tags": "Skill 目录 / CLI / Claude Code / MCP / Agent 模板 / MIT",
+    "pricing": "free",
+    "prompt": "Claude Code Templates（开源 Skill 与组件注册中心）\n\n集中检索、浏览并一键安装 Claude Code 的 Skills、Agents、Commands、Hooks、MCPs 与配置模板。\n\n状态：35,214 Stars，最近更新 2026-12-24。\n许可：MIT。\n官网：https://www.aitmpl.com\n官方仓库：https://github.com/davila7/claude-code-templates",
+    "source": "https://github.com/davila7/claude-code-templates",
+    "repository": "https://github.com/davila7/claude-code-templates",
+    "officialUrl": "https://www.aitmpl.com",
+    "documentation": "https://github.com/davila7/claude-code-templates#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-claude-code-templates/cover.jpg",
+      "alt": "Claude Code Templates 官方暗色组件目录界面截图",
+      "width": 1400,
+      "height": 788
+    },
+    "previewSource": "https://github.com/davila7/claude-code-templates/blob/main/docs/images/readme/aitmpl-catalog-dark.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/images/readme/aitmpl-catalog-dark.png 界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Claude Code Templates (Open-Source Skills & Component Registry)",
+      "description": "Open-source registry and CLI for Claude Code components including skills, agents, commands, hooks, MCPs, settings and mods. MIT License, 35,214 Stars, updated 2026-12-24.",
+      "tags": "Skill Registry / CLI / Claude Code / MCP / Templates / MIT",
+      "notes": "Browse and install ready-to-use skills, agents, hooks, commands and MCP integrations via web catalog or CLI.\nStatus: 35,214 Stars, last pushed 2026-12-24.\nLicense: MIT.",
+      "previewNote": "Official catalog screenshot from davila7/claude-code-templates (docs/images/readme/aitmpl-catalog-dark.png), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-skills-manager",
+    "kind": "skill",
+    "title": "Skills Manager（跨 50+ AI 工具的 Agent Skills 桌面管理器）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "轻量开源桌面应用（MIT，8,243 Stars，2026-12-25 更新）：统一管理、同步、分类和更新 Claude Code、Codex、Cursor、Copilot、Gemini CLI 等 50+ AI 编码工具中的 Skills，告别多目录手动复制。",
+    "tags": "Skill 管理 / 桌面应用 / 多工具同步 / Claude Code / Codex / MIT",
+    "pricing": "free",
+    "prompt": "Skills Manager（跨 50+ AI 工具的 Agent Skills 桌面管理器）\n\n集中管理本地与 Git 安装的 Agent Skills，支持预设分组、更新检测与一键同步到 Claude Code、Codex、Cursor、Gemini CLI 等 50+ 工具。\n\n状态：8,243 Stars，最近更新 2026-12-25。\n许可：MIT。\n官网：https://skillsmanager.dev\n官方仓库：https://github.com/xingkongliang/skills-manager",
+    "source": "https://github.com/xingkongliang/skills-manager",
+    "repository": "https://github.com/xingkongliang/skills-manager",
+    "officialUrl": "https://skillsmanager.dev",
+    "documentation": "https://github.com/xingkongliang/skills-manager#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-25",
+    "verifiedAt": "2026-12-25",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-skills-manager/cover.jpg",
+      "alt": "Skills Manager 桌面端技能库管理界面截图",
+      "width": 1400,
+      "height": 836
+    },
+    "previewSource": "https://github.com/xingkongliang/skills-manager/blob/main/assets/demo/library.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/demo/library.png 桌面界面截图（2026-12-25 获取）。",
+    "en": {
+      "title": "Skills Manager (Desktop Manager for AI Agent Skills)",
+      "description": "Lightweight desktop app to organize, update and sync AI agent skills across 50+ coding tools including Claude Code, Codex, Cursor, Copilot and Gemini CLI. MIT License, 8,243 Stars, updated 2026-12-25.",
+      "tags": "Skill Manager / Desktop App / Sync / Claude Code / Codex / MIT",
+      "notes": "Centralize local, Git and skills.sh agent skills with presets, update checks and multi-tool syncing.\nStatus: 8,243 Stars, last pushed 2026-12-25.\nLicense: MIT.",
+      "previewNote": "Official app screenshot from xingkongliang/skills-manager (assets/demo/library.png), fetched on 2026-12-25.",
+      "license": "MIT"
+    }
+  },
+  {
     "id": "website-siyuan",
     "kind": "website",
     "title": "思源笔记 SiYuan（开源本地优先双链知识工作空间）",
