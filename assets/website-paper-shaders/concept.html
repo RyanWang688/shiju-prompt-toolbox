@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Paper Shaders · 概念示意图</title><link rel="stylesheet" href="../concept-art-20261028.css"></head>
+<body style="--h:44"><main class="board"><section class="copy"><span class="kicker">CONCEPT · 概念示意</span><h1>Paper<br>Shaders</h1><p class="sub">可直接放进 React 页面的开源着色器组件</p><ul class="facts"><li>网格渐变、半调、抖动、水波等效果</li><li>颜色、速度、扭曲用参数调整</li><li>Apache-2.0 许可</li></ul></section>
+<section class="stage">
+<div class="win" style="height:640px;display:grid;grid-template-rows:44px 1fr">
+ <div class="bar"><i></i><i></i><i></i><span>着色器效果示意</span></div>
+ <div id="grid" style="display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;padding:16px;background:#ece9df;min-height:0"></div>
+</div></section>
+<footer class="badge"><b>概念示意图</b><span>根据 README 绘制，不是真实界面或运行结果</span><span>Concept illustration — not a real screenshot</span></footer></main>
+<script>
+// 自行绘制的示意图案，未使用 Paper Shaders 的代码
+const mix=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t),cl=v=>Math.max(0,Math.min(1,v));
+const pts=[[.1,.15,[255,212,59]],[.85,.2,[255,107,74]],[.3,.85,[88,72,235]],[.9,.9,[40,190,190]]];
+const field=(x,y)=>{const u=x+.09*Math.sin(y*7),v=y+.09*Math.cos(x*8);let s=0,c=[0,0,0];for(const p of pts){const w=1/((u-p[0])**2+(v-p[1])**2+.03)**1.6;s+=w;c=c.map((k,i)=>k+p[2][i]*w)}return c.map(k=>k/s)};
+const ball=(x,y)=>{const dx=(x-.5)*1.35,dy=y-.5,r=Math.hypot(dx,dy)/.4;return r<1?cl(.12+.9*(-dx*1.2-dy*1.4+Math.sqrt(1-r*r)*.75)):0};
+const B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const fx=[['网格渐变','Mesh Gradient',(x,y)=>field(x,y)],
+['半调网点','Halftone Dots',(x,y,px,py)=>{const s=16,gx=(Math.floor(px/s)+.5)*s,gy=(Math.floor(py/s)+.5)*s,t=cl(1-Math.hypot(gx/W-.35,gy/H-.35)*1.1);return Math.hypot(px-gx,py-gy)<t*s*.62?[25,25,25]:[255,212,59]}],
+['抖动','Dithering',(x,y,px,py)=>{const a=Math.floor(px/5),b=Math.floor(py/5);return ball(a*5/W,b*5/H)>(B[(b%4)*4+a%4]+.5)/16?[255,243,205]:[27,27,46]}],
+['水波','Water',(x,y)=>{const r=Math.hypot((x-.5)*1.35,y-.5),k=.5+.5*Math.sin(r*46+Math.sin(x*9)*.8+Math.sin(y*8)*.8);return mix(mix([12,92,150],[66,186,214],y),[235,252,255],k**5*.75)}]];
+const W=720,H=500;
+for(const [zh,en,f] of fx){const d=document.createElement('div');d.style.cssText='position:relative;overflow:hidden;border-radius:14px;border:2px solid #191919;min-height:0';const c=document.createElement('canvas');c.width=W;c.height=H;c.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:cover';const g=c.getContext('2d'),m=g.createImageData(W,H);for(let y=0;y<H;y++)for(let x=0;x<W;x++){const o=f(x/W,y/H,x,y),i=(y*W+x)*4;m.data[i]=o[0];m.data[i+1]=o[1];m.data[i+2]=o[2];m.data[i+3]=255}g.putImageData(m,0,0);const l=document.createElement('span');l.textContent=zh+' · '+en;l.style.cssText='position:absolute;left:12px;bottom:12px;background:#fff;color:#191919;border-radius:8px;padding:5px 11px;font-size:18px;font-weight:700';d.append(c,l);document.getElementById('grid').append(d)}
+</script></body></html>

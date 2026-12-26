@@ -1,5 +1,45 @@
 [
   {
+    "id": "website-paper-shaders",
+    "kind": "website",
+    "title": "Paper Shaders（开源网页着色器组件）",
+    "category": "界面设计",
+    "topics": [
+      "组件动画库",
+      "设计素材"
+    ],
+    "description": "设计工具 Paper 开源的一套网页着色器：网格渐变、半调网点、抖动、液态金属、水波、纸张纹理等约 30 种效果，以 React 组件直接放进页面，颜色、速度和扭曲用参数调整。适合做官网首屏背景、卡片质感和海报底图。Apache-2.0 许可。",
+    "tags": "着色器 / 网格渐变 / 半调 / 动态背景 / React / Apache-2.0",
+    "pricing": "free",
+    "prompt": "用途：给网页加动态背景与材质效果，用 React 组件和参数控制，不必自己写着色器。\n效果：网格渐变、半调网点、抖动、液态金属、水波、玻璃棱纹、纸张纹理、体积光等。\n状态：React 包 0.0.84，发布于 2026-12-02（npm 登记信息）；仍是 0.x 版本，升级前先看更新日志。\n许可：Apache-2.0，附带 NOTICE 文件，再分发时需一并保留。\n官网：https://shaders.paper.design\n官方仓库：https://github.com/paper-design/shaders\nnpm：https://www.npmjs.com/package/@paper-design/shaders-react\n依据官方 npm 包的说明、许可和文件清单收录；本次未能打开官网页面，未安装或运行。",
+    "source": "https://shaders.paper.design",
+    "officialUrl": "https://shaders.paper.design",
+    "repository": "https://github.com/paper-design/shaders",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-26",
+    "verifiedAt": "2026-12-26",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-paper-shaders/concept.png",
+      "alt": "Paper Shaders 概念示意图（根据 README 绘制，非真实界面）",
+      "width": 1380,
+      "height": 900
+    },
+    "previewStatus": "concept",
+    "previewEvidence": "concept-from-readme",
+    "conceptBasis": "https://www.npmjs.com/package/@paper-design/shaders-react",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果；真实预览待补。",
+    "en": {
+      "title": "Paper Shaders (Open-Source Web Shader Components)",
+      "description": "Open-source web shaders from the design tool Paper: about 30 effects including mesh gradients, halftone dots, dithering, liquid metal, water and paper texture. Drop them in as React components and adjust color, speed and distortion with props. Good for hero backgrounds, card textures and poster art. Apache-2.0.",
+      "tags": "Shaders / Mesh Gradient / Halftone / Animated Background / React / Apache-2.0",
+      "notes": "Adds animated backgrounds and material effects to web pages through React components and props, with no shader code to write.\nEffects include mesh gradient, halftone dots, dithering, liquid metal, water, fluted glass, paper texture and god rays.\nStatus: React package 0.0.84, published 2026-12-02 (npm registry). Still 0.x, so check the changelog before upgrading.\nLicense: Apache-2.0 with a NOTICE file that must be kept when redistributing.\nRecorded from the official npm package's README, license and file list; the official site could not be opened this time, and nothing was installed or run.",
+      "previewNote": "Concept illustration drawn from the README — not a real interface or output; a real preview is still pending.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://www.npmjs.com/package/@paper-design/shaders-react"
+  },
+  {
     "id": "website-novelwriter",
     "kind": "website",
     "title": "novelWriter（开源长篇小说写作编辑器）",
