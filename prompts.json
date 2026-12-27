@@ -1,5 +1,118 @@
 [
   {
+    "id": "website-read-frog",
+    "kind": "website",
+    "title": "陪读蛙 Read Frog（开源 AI 双语阅读与闪词卡）",
+    "category": "写作表达",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "边看外文网页边学语言的开源浏览器扩展：网页双语对照、划词翻译、视频字幕与 PDF、EPUB 翻译，遇到的生词可存成闪词卡按间隔重复复习。",
+    "tags": "AI 翻译 / 双语对照 / 语言学习 / 闪词卡 / 浏览器扩展 / GPL-3.0",
+    "pricing": "partial",
+    "prompt": "用途：读外文资料时显示双语对照，并把生词、例句和笔记变成闪词卡复习。\n翻译范围：网页、选中的句子、PDF、EPUB，以及 YouTube、X、Netflix 字幕。\n模型：可接入 20 多家 AI 服务商（如 OpenAI、DeepSeek、Claude、Gemini、Ollama），也有免费的 Google 与微软翻译。\n浏览器：Chrome、Edge、Firefox。\n费用：扩展开源，官网另有付费方案，价格以官网为准。\n状态：10,799 Stars，2026-12-27 仍有更新。\n许可：GPL-3.0。\n官网：https://www.readfrog.app\n官方仓库：https://github.com/mengxi-ream/read-frog",
+    "source": "https://www.readfrog.app",
+    "officialUrl": "https://www.readfrog.app",
+    "repository": "https://github.com/mengxi-ream/read-frog",
+    "license": "GPL-3.0",
+    "addedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-read-frog/cover.jpg",
+      "alt": "陪读蛙官方功能图：上方为双语对照与仅译文模式，下方为闪词卡复习",
+      "width": 1440,
+      "height": 960
+    },
+    "previewSource": "https://raw.githubusercontent.com/mengxi-ream/read-frog/HEAD/assets/readme/en/bilingual.webp",
+    "previewEvidence": "author-official-repo-image",
+    "previewNote": "取自官方仓库 README 的双语对照与闪词卡两张功能图，上下拼合并压缩（2026-12-27 获取）。",
+    "en": {
+      "title": "Read Frog (Open-Source AI Bilingual Reading & Flashcards)",
+      "description": "An open-source browser extension for learning languages while you read: bilingual web pages, selection translation, video subtitle, PDF and EPUB translation, plus flashcards with spaced repetition.",
+      "tags": "AI Translation / Bilingual / Language Learning / Flashcards / Browser Extension / GPL-3.0",
+      "notes": "Shows bilingual text while you read foreign-language material and turns new words, examples and notes into flashcards.\nTranslates web pages, selected sentences, PDF, EPUB, and YouTube, X and Netflix subtitles.\nConnects to 20+ AI providers such as OpenAI, DeepSeek, Claude, Gemini and Ollama; free Google and Microsoft translation is also available.\nAvailable for Chrome, Edge and Firefox.\nThe extension is open source; the official site also offers paid plans, so check there for prices.\nStatus: 10,799 Stars, updated 2026-12-27.\nLicense: GPL-3.0.",
+      "previewNote": "Two feature images from the official README (bilingual mode and flashcards), stacked and compressed; fetched 2026-12-27.",
+      "license": "GPL-3.0"
+    },
+    "documentation": "https://www.readfrog.app/en/docs/learning"
+  },
+  {
+    "id": "website-readest",
+    "kind": "website",
+    "title": "Readest（开源跨平台电子书阅读器）",
+    "category": "写作表达",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源的沉浸式电子书阅读器，支持 EPUB、PDF、MOBI、TXT 等格式，可划线批注、双书分屏对照、翻译和朗读，并在各平台间同步进度与笔记。",
+    "tags": "电子书 / 阅读 / 批注 / 分屏对照 / 朗读 / 跨平台 / AGPL-3.0",
+    "prompt": "用途：读书、做划线笔记，适合精读、拆文和对照阅读。\n格式：EPUB、PDF、MOBI、AZW3、FB2、CBZ、TXT、HTML、Markdown。\n功能：全文搜索、高亮与批注、双书分屏、词典与维基查词、DeepL 和 Yandex 翻译、朗读、有声书，可与 KOReader 同步。\n平台：桌面、手机和网页版（https://web.readest.com）。\n状态：27,809 Stars，2026-12-27 仍有更新。\n许可：AGPL-3.0。\n官网：https://readest.com\n官方仓库：https://github.com/readest/readest",
+    "source": "https://readest.com",
+    "officialUrl": "https://readest.com",
+    "repository": "https://github.com/readest/readest",
+    "license": "AGPL-3.0",
+    "addedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-readest/cover.jpg",
+      "alt": "Readest 官方横幅图，右侧为带目录批注与高亮的阅读界面",
+      "width": 1600,
+      "height": 637
+    },
+    "previewSource": "https://raw.githubusercontent.com/readest/readest/HEAD/data/screenshots/landing_all_platforms.png",
+    "previewEvidence": "author-official-repo-image",
+    "previewNote": "取自官方仓库 README 横幅图，已压缩（2026-12-27 获取）。",
+    "en": {
+      "title": "Readest (Open-Source Cross-Platform Ebook Reader)",
+      "description": "An open-source immersive ebook reader for EPUB, PDF, MOBI, TXT and more, with highlights and notes, split-screen parallel reading, translation, read-aloud, and progress and note sync across platforms.",
+      "tags": "Ebooks / Reading / Annotation / Parallel Read / Text-to-Speech / Cross-Platform / AGPL-3.0",
+      "notes": "For reading and annotating books; suits close reading, story analysis and side-by-side comparison.\nFormats: EPUB, PDF, MOBI, AZW3, FB2, CBZ, TXT, HTML and Markdown.\nFeatures: full-text search, highlights and notes, split-screen reading, dictionary and Wikipedia lookup, DeepL and Yandex translation, text-to-speech, audiobooks, and KOReader sync.\nPlatforms: desktop, mobile and web (https://web.readest.com).\nStatus: 27,809 Stars, updated 2026-12-27.\nLicense: AGPL-3.0.",
+      "previewNote": "Banner image from the official README, compressed; fetched 2026-12-27.",
+      "license": "AGPL-3.0"
+    }
+  },
+  {
+    "id": "website-harper",
+    "kind": "website",
+    "title": "Harper（开源离线英文语法检查）",
+    "category": "写作表达",
+    "topics": [
+      "实用软件",
+      "创作工具"
+    ],
+    "description": "在本机运行的英文语法与拼写检查工具，文字不上传服务器，可装进 Chrome、Firefox、Obsidian、VS Code 等。目前只支持英文。",
+    "tags": "英文写作 / 语法检查 / 离线 / 隐私 / Obsidian / 浏览器扩展 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "用途：写英文邮件、文档、README 或笔记时即时检查语法和拼写，并给出一键替换建议。\n特点：检查在本机完成，文字不离开设备；README 称检查一篇文档只需毫秒级时间。\n接入：Chrome、Firefox、Obsidian、VS Code、Neovim、Helix、Emacs、Zed，也有 harper.js 供开发者调用。\n限制：目前只支持英文，不检查中文。\n状态：18,634 Stars，2026-12-26 仍有更新。\n许可：Apache-2.0。\n官网：https://writewithharper.com\n官方仓库：https://github.com/Automattic/harper",
+    "source": "https://writewithharper.com",
+    "officialUrl": "https://writewithharper.com",
+    "repository": "https://github.com/Automattic/harper",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-27",
+    "verifiedAt": "2026-12-27",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-harper/cover.jpg",
+      "alt": "Harper 在 Obsidian 中标出冠词错误并给出替换建议的截图",
+      "width": 1316,
+      "height": 595
+    },
+    "previewSource": "https://raw.githubusercontent.com/Automattic/harper/HEAD/docs/images/obsidian_screenshot.webp",
+    "previewEvidence": "author-official-repo-image",
+    "previewNote": "取自官方仓库 Obsidian 文档的插件截图，已转为 JPG（2026-12-27 获取）。",
+    "en": {
+      "title": "Harper (Open-Source Offline English Grammar Checker)",
+      "description": "An English grammar and spelling checker that runs on your own device, so your text is never uploaded. Works in Chrome, Firefox, Obsidian, VS Code and more. English only for now.",
+      "tags": "English Writing / Grammar Check / Offline / Privacy / Obsidian / Browser Extension / Apache-2.0",
+      "notes": "Checks grammar and spelling as you write English emails, documents, READMEs or notes, and offers one-click replacements.\nChecking happens on your device; the README says linting a document takes milliseconds.\nIntegrations: Chrome, Firefox, Obsidian, VS Code, Neovim, Helix, Emacs and Zed, plus harper.js for developers.\nLimitation: English only for now.\nStatus: 18,634 Stars, updated 2026-12-26.\nLicense: Apache-2.0.",
+      "previewNote": "Plugin screenshot from the Obsidian page in the official repository docs, converted to JPG; fetched 2026-12-27.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://writewithharper.com/docs/integrations/obsidian"
+  },
+  {
     "id": "website-paper-shaders",
     "kind": "website",
     "title": "Paper Shaders（开源网页着色器组件）",
