@@ -29,6 +29,8 @@ for item in items:
         assert preview['type'] in ('image', 'animation', 'video')
         path = (root / preview['src']).resolve()
         assert path.is_relative_to((root / 'assets').resolve()) and path.is_file()
+import prompt_guides
+prompt_guides.prepare(items)
 data = json.dumps(items, ensure_ascii=False).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
 import sys
 sys.path.insert(0, str(root))
