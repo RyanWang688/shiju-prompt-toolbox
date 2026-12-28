@@ -1,5 +1,391 @@
 [
   {
+    "id": "skill-live2d-forge",
+    "kind": "skill",
+    "title": "Live2D Forge（单图转 Live2D 绑定全流程 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "图像创作"
+    ],
+    "description": "开源单图转 Live2D 管线技能包（MIT，717 Stars，2026-12-24 更新）：提供 SKILL.md、六个 Pion CLI 命令与 7 项自动校验器，帮助 AI Agent 从单张立绘完成拆层、骨骼绑定与预览导出。",
+    "tags": "Live2D / 单图绑定 / 二次元动画 / SKILL.md / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Live2D Forge（单图转 Live2D 绑定全流程 Skill）\n\n通过 SKILL.md 流程与 Pion CLI 命令把单张角色立绘转换为可交互的 Live2D 模型，并附带 7 项质量校验。\n\n状态：717 Stars，最近更新 2026-12-24。\n许可：MIT。\n官网：https://live2d-forge.pages.dev\n官方仓库：https://github.com/pengx17/live2d-forge",
+    "source": "https://github.com/pengx17/live2d-forge",
+    "repository": "https://github.com/pengx17/live2d-forge",
+    "officialUrl": "https://live2d-forge.pages.dev",
+    "documentation": "https://github.com/pengx17/live2d-forge#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-live2d-forge/cover.jpg",
+      "alt": "Live2D Forge 官方 greenhouse 立绘绑定演示图",
+      "width": 960,
+      "height": 1280
+    },
+    "previewSource": "https://github.com/pengx17/live2d-forge/blob/main/assets/readme/hero_live_greenhouse.webp",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/readme/hero_live_greenhouse.webp 演示图（2026-12-28 获取）。",
+    "en": {
+      "title": "Live2D Forge (Single-Image to Live2D Pipeline Skill)",
+      "description": "Open-source single-image to Live2D pipeline combining SKILL.md, six Pion CLI commands and a 7-check verifier for automated character rigging. MIT License, 717 Stars, updated 2026-12-24.",
+      "tags": "Live2D / Character Rigging / Animation / SKILL.md / MIT",
+      "notes": "Converts a single character illustration into a rigged Live2D asset using SKILL.md and CLI tooling with 7 automated checks.\nStatus: 717 Stars, last pushed 2026-12-24.\nLicense: MIT.",
+      "previewNote": "Official showcase image from pengx17/live2d-forge (assets/readme/hero_live_greenhouse.webp), fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-oh-my-design",
+    "kind": "skill",
+    "title": "oh-my-design（500+ 企业设计系统接入 Skill）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "开发工具"
+    ],
+    "description": "开源设计系统技能包（MIT，685 Stars，2026-12-21 更新）：一行命令为 AI 编程代理接入 500+ 经过质量分级的公司 DESIGN.md 设计令牌与组件规范，生成视觉统一、来源可溯源的 UI。",
+    "tags": "设计系统 / DESIGN.md / UI 规范 / 前端开发 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "oh-my-design（500+ 企业设计系统接入 Skill）\n\n一行命令安装 500+ 经过质量分级的公司设计系统参考（含颜色、字号、圆角、组件规范），让 AI Coding Agent 直接产出高一致性界面。\n\n状态：685 Stars，最近更新 2026-12-21。\n许可：MIT。\n官网：https://oh-my-design.kr\n官方仓库：https://github.com/kwakseongjae/oh-my-design",
+    "source": "https://github.com/kwakseongjae/oh-my-design",
+    "repository": "https://github.com/kwakseongjae/oh-my-design",
+    "officialUrl": "https://oh-my-design.kr",
+    "documentation": "https://github.com/kwakseongjae/oh-my-design#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-oh-my-design/cover.jpg",
+      "alt": "oh-my-design 官方 DESIGN.md 令牌预览演示图",
+      "width": 960,
+      "height": 549
+    },
+    "previewSource": "https://github.com/kwakseongjae/oh-my-design/blob/main/docs/readme/genui-en.webp",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/readme/genui-en.webp 演示图（2026-12-28 获取）。",
+    "en": {
+      "title": "oh-my-design (500+ Design Systems for AI Coding Agents)",
+      "description": "Install 500+ quality-graded company design systems and DESIGN.md tokens with one command so your AI coding agent builds consistent, sourced UI. MIT License, 685 Stars, updated 2026-12-21.",
+      "tags": "Design System / DESIGN.md / UI Tokens / Agent Skill / MIT",
+      "notes": "Gives coding agents structured DESIGN.md tokens sourced from real product design systems.\nStatus: 685 Stars, last pushed 2026-12-21.\nLicense: MIT.",
+      "previewNote": "Official preview from kwakseongjae/oh-my-design (docs/readme/genui-en.webp), fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-ecommerce-visual-copywriting",
+    "kind": "skill",
+    "title": "电商视觉文案设计 SOP Skill",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "图像创作",
+      "写作创作"
+    ],
+    "description": "开源电商视觉与文案全流程 SOP Skill（MIT，1,959 Stars，2026-12-22 更新）：兼容 Claude Code / Codex / Cursor 等 SKILL.md 代理，按资深电商设计师方法论输出主图构图、卖点提炼、场景提示词与商品视觉方案。",
+    "tags": "电商设计 / 视觉文案 / 商品主图 / SOP / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "电商视觉文案设计 SOP Skill\n\n让电商设计新手借助 Claude / Codex / Cursor 等代理，按资深设计经验完成商品卖点拆解、文案排版与视觉图生成提示词。\n\n状态：1,959 Stars，最近更新 2026-12-22。\n许可：MIT。\n官方仓库：https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+    "source": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+    "repository": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+    "officialUrl": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill",
+    "documentation": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ecommerce-visual-copywriting/cover.jpg",
+      "alt": "电商视觉文案设计 SOP Skill 官方案例图",
+      "width": 720,
+      "height": 720
+    },
+    "previewSource": "https://github.com/feichanggege/ecommerce-visual-copywriting-skill/blob/main/assets/showcase/thumbs/figure-desktop-scene-thumb.jpg",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/showcase/thumbs/figure-desktop-scene-thumb.jpg 案例样张（2026-12-28 获取）。",
+    "en": {
+      "title": "E-Commerce Visual & Copywriting SOP Skill",
+      "description": "Open-source SOP skill for e-commerce product visuals and marketing copy, compatible with Claude, Codex, Cursor and any SKILL.md agent. MIT License, 1,959 Stars, updated 2026-12-22.",
+      "tags": "E-Commerce / Visual Design / Copywriting / SOP / SKILL.md / MIT",
+      "notes": "Structured workflow turning product briefs into high-converting visual concepts, layout specs and copywriting.\nStatus: 1,959 Stars, last pushed 2026-12-22.\nLicense: MIT.",
+      "previewNote": "Official showcase sample from feichanggege/ecommerce-visual-copywriting-skill, fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-huashu-md-html",
+    "kind": "skill",
+    "title": "Huashu MD↔HTML（Markdown 与精美网页双向流水线 Skill）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "视觉设计"
+    ],
+    "description": "开源文档格式双向转换 Skill（MIT，967 Stars，2026-12-23 更新）：封装 markitdown + Pandoc + html-to-markdown，一站式实现“万物转 Markdown / Markdown 转精美排版 HTML / HTML 转 Markdown”。",
+    "tags": "Markdown / HTML 排版 / 文档转换 / 写作发布 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Huashu MD↔HTML（Markdown 与精美网页双向流水线 Skill）\n\n一站式文档流水线：万物→md / md→精美排版的 html / html→md，封装 markitdown、Pandoc 与 html-to-markdown。\n\n状态：967 Stars，最近更新 2026-12-23。\n许可：MIT。\n官网：https://www.huasheng.ai/skills/huashu-md-html/\n官方仓库：https://github.com/alchaincyf/huashu-md-html",
+    "source": "https://github.com/alchaincyf/huashu-md-html",
+    "repository": "https://github.com/alchaincyf/huashu-md-html",
+    "officialUrl": "https://www.huasheng.ai/skills/huashu-md-html/",
+    "documentation": "https://github.com/alchaincyf/huashu-md-html#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-huashu-md-html/cover.jpg",
+      "alt": "Huashu MD↔HTML 官方演示动图首帧",
+      "width": 960,
+      "height": 540
+    },
+    "previewSource": "https://github.com/alchaincyf/huashu-md-html/blob/main/demos/v3-hara-hero.gif",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 demos/v3-hara-hero.gif 展示帧（2026-12-28 获取）。",
+    "en": {
+      "title": "Huashu MD↔HTML (Markdown & Styled HTML Pipeline Skill)",
+      "description": "Bidirectional document pipeline skill wrapping markitdown, Pandoc and html-to-markdown: convert anything to Markdown, Markdown to styled HTML, or HTML back to Markdown. MIT License, 967 Stars, updated 2026-12-23.",
+      "tags": "Markdown / HTML / Document Pipeline / Publishing / MIT",
+      "notes": "Three-in-one pipeline for turning files into Markdown and rendering Markdown into editorial HTML pages.\nStatus: 967 Stars, last pushed 2026-12-23.\nLicense: MIT.",
+      "previewNote": "Frame from official demo GIF (demos/v3-hara-hero.gif) in alchaincyf/huashu-md-html, fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-microsoft-skillopt",
+    "kind": "skill",
+    "title": "Microsoft SkillOpt（文本空间 Agent Skill 优化器）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "微软开源的文本空间 Skill 优化框架（MIT，20,359 Stars，2026-12-28 更新）：在冻结大模型参数的前提下，通过轨迹分析、有界编辑与验证门控自动迭代训练可复用的自然语言技能文档。",
+    "tags": "Skill 优化 / 自动化训练 / 微软开源 / 评估门控 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Microsoft SkillOpt（文本空间 Agent Skill 优化器）\n\n面向冻结 LLM 的文本空间优化器：将技能文档视为可训练参数，通过有界修订与留出集门控稳定提升 Agent 技能表现。\n\n状态：20,359 Stars，最近更新 2026-12-28。\n许可：MIT。\n官网：https://aka.ms/skillopt\n官方仓库：https://github.com/microsoft/SkillOpt",
+    "source": "https://github.com/microsoft/SkillOpt",
+    "repository": "https://github.com/microsoft/SkillOpt",
+    "officialUrl": "https://aka.ms/skillopt",
+    "documentation": "https://github.com/microsoft/SkillOpt#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-microsoft-skillopt/cover.jpg",
+      "alt": "Microsoft SkillOpt 文本空间优化原理示意图",
+      "width": 1400,
+      "height": 696
+    },
+    "previewSource": "https://github.com/microsoft/SkillOpt/blob/main/skillopt-assets/teaser-1.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自微软官方仓库 skillopt-assets/teaser-1.png 原理图（2026-12-28 获取）。",
+    "en": {
+      "title": "Microsoft SkillOpt (Text-Space Skill Optimizer)",
+      "description": "Open-source text-space optimizer from Microsoft that trains reusable natural-language skills for frozen LLMs using bounded edits and held-out selection gates. MIT License, 20,359 Stars, updated 2026-12-28.",
+      "tags": "Skill Optimization / LLM / Evaluation / Microsoft / MIT",
+      "notes": "Treats skill documents as optimizable text-space parameters with trajectory-derived edits and validation gates.\nStatus: 20,359 Stars, last pushed 2026-12-28.\nLicense: MIT.",
+      "previewNote": "Official diagram from microsoft/SkillOpt (skillopt-assets/teaser-1.png), fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-aris-research",
+    "kind": "skill",
+    "title": "ARIS · Auto-Research-In-Sleep（自主 ML 科研技能包）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "description": "轻量纯 Markdown 自主科研技能包（MIT，21,394 Stars，2026-12-24 更新）：支持多 Agent 对抗式审查与夜间自动化实验工作流，覆盖选题、实验设计、结果验证与论文撰写。",
+    "tags": "自主科研 / 机器学习 / 论文写作 / 多代理审查 / Markdown / MIT",
+    "pricing": "free",
+    "prompt": "ARIS · Auto-Research-In-Sleep（自主 ML 科研技能包）\n\n纯 Markdown 编写的轻量级科研自动化技能集，支持执行代理与评审代理协作推进机器学习研究流程。\n\n状态：21,394 Stars，最近更新 2026-12-24。\n许可：MIT。\n官方仓库：https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "source": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "repository": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "officialUrl": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+    "documentation": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-aris-research/cover.jpg",
+      "alt": "ARIS 科研自动化终端演示图",
+      "width": 1400,
+      "height": 762
+    },
+    "previewSource": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/docs/aris-code-banner.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 docs/aris-code-banner.png 终端展示图（2026-12-28 获取）。",
+    "en": {
+      "title": "ARIS · Auto-Research-In-Sleep (ML Research Skills)",
+      "description": "Lightweight Markdown-only skills for autonomous ML research workflows with adversarial multi-agent execution and review loops. MIT License, 21,394 Stars, updated 2026-12-24.",
+      "tags": "ML Research / Multi-Agent / Academic Writing / Markdown / MIT",
+      "notes": "Markdown-based autonomous research workflow pairing an executor agent with an independent reviewer agent.\nStatus: 21,394 Stars, last pushed 2026-12-24.\nLicense: MIT.",
+      "previewNote": "Official banner from wanshuiyin/Auto-claude-code-research-in-sleep (docs/aris-code-banner.png), fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-ratchet",
+    "kind": "skill",
+    "title": "Ratchet（给 CLAUDE.md / SKILL.md 做类型检查与护栏验证）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "Rust 编写的轻量 Skill / 规则检查工具（MIT，618 Stars，2026-12-27 更新）：扫描 CLAUDE.md、AGENTS.md 与 SKILL.md 中的死链和未校验断言，并将文本规则转化为可执行的确定性护栏。",
+    "tags": "SKILL.md 检查 / 规则护栏 / Rust CLI / Claude Code / 开发工具 / MIT",
+    "pricing": "free",
+    "prompt": "Ratchet（给 CLAUDE.md / SKILL.md 做类型检查与护栏验证）\n\n静态检查 AI 规则文件里的断链与风险指令，并用极低延迟的确定性钩子在工具调用前强制执行项目规范。\n\n状态：618 Stars，最近更新 2026-12-27。\n许可：MIT。\n官方仓库：https://github.com/itsthecsguy/ratchet",
+    "source": "https://github.com/itsthecsguy/ratchet",
+    "repository": "https://github.com/itsthecsguy/ratchet",
+    "officialUrl": "https://github.com/itsthecsguy/ratchet",
+    "documentation": "https://github.com/itsthecsguy/ratchet#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ratchet/cover.jpg",
+      "alt": "Ratchet CLI 检查与规则拦截效果横幅图",
+      "width": 1400,
+      "height": 438
+    },
+    "previewSource": "https://github.com/itsthecsguy/ratchet/blob/main/assets/banner-light.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/banner-light.png 演示横幅（2026-12-28 获取）。",
+    "en": {
+      "title": "Ratchet (Typecheck & Enforce Your Skills and Agent Rules)",
+      "description": "Fast Rust binary that lints CLAUDE.md, AGENTS.md and SKILL.md files and turns written guardrails into deterministic runtime rules. MIT License, 618 Stars, updated 2026-12-27.",
+      "tags": "Linter / Guardrails / SKILL.md / Rust CLI / Claude Code / MIT",
+      "notes": "Detects broken references and unchecked claims in agent instruction files and enforces deterministic tool hooks.\nStatus: 618 Stars, last pushed 2026-12-27.\nLicense: MIT.",
+      "previewNote": "Official banner from itsthecsguy/ratchet (assets/banner-light.png), fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-zhangxuefeng",
+    "kind": "skill",
+    "title": "张雪峰.skill（高考志愿 / 考研 / 职业规划实战思维框架）",
+    "category": "写作表达",
+    "skillTopics": [
+      "求职效率"
+    ],
+    "description": "开源规划决策类 Agent Skill（MIT，10,954 Stars，2026-12-22 更新）：将高考志愿填报、考研择校与职业路径选择拆解为结构化提问与权衡框架，辅助生成更务实的学业与求职分析。",
+    "tags": "职业规划 / 考研 / 志愿填报 / 决策框架 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "张雪峰.skill（高考志愿 / 考研 / 职业规划实战思维框架）\n\n面向高考志愿、考研与职业规划的结构化思考 Skill，帮助梳理就业导向、院校专业权衡与避坑清单。\n\n状态：10,954 Stars，最近更新 2026-12-22。\n许可：MIT。\n官方仓库：https://github.com/alchaincyf/zhangxuefeng-skill",
+    "source": "https://github.com/alchaincyf/zhangxuefeng-skill",
+    "repository": "https://github.com/alchaincyf/zhangxuefeng-skill",
+    "officialUrl": "https://github.com/alchaincyf/zhangxuefeng-skill",
+    "documentation": "https://github.com/alchaincyf/zhangxuefeng-skill#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-zhangxuefeng/cover.jpg",
+      "alt": "张雪峰.skill 官方展示动图首帧",
+      "width": 1200,
+      "height": 676
+    },
+    "previewSource": "https://github.com/alchaincyf/zhangxuefeng-skill/blob/main/assets/hero.gif",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官方仓库 assets/hero.gif 展示帧（2026-12-28 获取）。",
+    "en": {
+      "title": "Zhang Xuefeng Skill (Career & Study Planning Framework)",
+      "description": "Open-source decision framework skill for college major selection, graduate school applications and pragmatic career planning. MIT License, 10,954 Stars, updated 2026-12-22.",
+      "tags": "Career Planning / Study Advice / Decision Framework / MIT",
+      "notes": "Structured Chinese-context reasoning skill for evaluating majors, graduate programs and career trade-offs.\nStatus: 10,954 Stars, last pushed 2026-12-22.\nLicense: MIT.",
+      "previewNote": "Frame from official assets/hero.gif in alchaincyf/zhangxuefeng-skill, fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-microsoft-skills",
+    "kind": "skill",
+    "title": "Microsoft Agent Skills（微软官方 SDK 技能与 MCP 集合）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "微软官方维护的 Coding Agent 技能仓库（MIT，3,385 Stars，2026-12-25 更新）：汇集官方 SDK 的 Skills、MCP 服务器、自定义 Agents 与 AGENTS.md 实践，通过按需注入上下文减少幻觉与上下文污染。",
+    "tags": "微软官方 / Agent Skills / MCP / SDK 文档 / 开发工具 / MIT",
+    "pricing": "free",
+    "prompt": "Microsoft Agent Skills（微软官方 SDK 技能与 MCP 集合）\n\n提供面向微软云与开发 SDK 的官方 Agent Skills、MCP 服务器与自定义 Agent 模板，帮助编码代理精准引用权威文档。\n\n状态：3,385 Stars，最近更新 2026-12-25。\n许可：MIT。\n官网：https://microsoft.github.io/skills/\n官方仓库：https://github.com/microsoft/skills",
+    "source": "https://github.com/microsoft/skills",
+    "repository": "https://github.com/microsoft/skills",
+    "officialUrl": "https://microsoft.github.io/skills/",
+    "documentation": "https://github.com/microsoft/skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-microsoft-skills/cover.jpg",
+      "alt": "Microsoft Agent Skills 官方架构示意图",
+      "width": 1400,
+      "height": 788
+    },
+    "previewSource": "https://github.com/microsoft/skills/blob/main/.github/assets/agent-skills-image.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自微软官方仓库 .github/assets/agent-skills-image.png 架构图（2026-12-28 获取）。",
+    "en": {
+      "title": "Microsoft Agent Skills (Official SDK Skills & MCP Servers)",
+      "description": "Official Microsoft repository of Skills, MCP servers, custom agents and AGENTS.md guidance to ground coding agents in accurate SDK docs. MIT License, 3,385 Stars, updated 2026-12-25.",
+      "tags": "Microsoft / Agent Skills / MCP / SDKs / Coding Agents / MIT",
+      "notes": "Selective context injection using domain-specific skills and MCP servers for reliable AI-assisted engineering.\nStatus: 3,385 Stars, last pushed 2026-12-25.\nLicense: MIT.",
+      "previewNote": "Official architecture graphic from microsoft/skills (.github/assets/agent-skills-image.png), fetched on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-agentic-awesome-skills",
+    "kind": "skill",
+    "title": "Agentic Awesome Skills（4,000+ 可复用 AI Agent 技能总库）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "超大规模开源 Agent Skills 仓库（MIT，55,521 Stars，2026-12-27 更新）：收录 4,009+ 可复用技能，兼容 Claude Code、Codex、Cursor 与 Gemini CLI，并附带 AAS Core 本地目录检索、CLI 与 MCP。",
+    "tags": "Skill 合集 / Claude Code / Codex / Gemini CLI / MCP / MIT",
+    "pricing": "free",
+    "prompt": "Agentic Awesome Skills（4,000+ 可复用 AI Agent 技能总库）\n\n面向 Claude Code、Codex、Cursor 与 Gemini CLI 的超大规模开源技能目录，支持本地发现、校验与安装预览。\n\n状态：55,521 Stars，最近更新 2026-12-27。\n许可：MIT。\n官网：https://aaskills.tech/\n官方仓库：https://github.com/sickn33/agentic-awesome-skills",
+    "source": "https://github.com/sickn33/agentic-awesome-skills",
+    "repository": "https://github.com/sickn33/agentic-awesome-skills",
+    "officialUrl": "https://aaskills.tech/",
+    "documentation": "https://github.com/sickn33/agentic-awesome-skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-agentic-awesome-skills/cover.jpg",
+      "alt": "Agentic Awesome Skills 官方社交封面图",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://aaskills.tech/social-card.png",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "取自官网 https://aaskills.tech/ 的官方 og:image（2026-12-28 获取）。",
+    "en": {
+      "title": "Agentic Awesome Skills (4,000+ Reusable AI Agent Skills)",
+      "description": "Open-source catalog of 4,009+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI, complete with AAS Core local discovery, CLI and MCP. MIT License, 55,521 Stars, updated 2026-12-27.",
+      "tags": "Skill Catalog / Claude Code / Codex / Gemini CLI / MCP / MIT",
+      "notes": "Search, choose, validate and preview reusable SKILL.md playbooks across major coding agents.\nStatus: 55,521 Stars, last pushed 2026-12-27.\nLicense: MIT.",
+      "previewNote": "Official og:image fetched from https://aaskills.tech/social-card.png on 2026-12-28.",
+      "license": "MIT"
+    }
+  },
+  {
     "id": "website-read-frog",
     "kind": "website",
     "title": "陪读蛙 Read Frog（开源 AI 双语阅读与闪词卡）",
