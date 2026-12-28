@@ -10,7 +10,24 @@ for(let y=3;y<29;y++)for(let x=3;x<29;x++){const r=Math.hypot(x-16,y-16),a=Math.
 for(const [x,y,o] of [[23,5,.75],[21,7,.25],[25,10,.5],[27,8,.8],[22,13,.2],[24,16,.35],[28,13,.45],[25,20,.4]]){const rect=document.createElementNS('http://www.w3.org/2000/svg','rect');for(const [k,v] of Object.entries({x,y,width:.84,height:.84,opacity:o}))rect.setAttribute(k,v);document.getElementById('moon-pixels').append(rect)}
 let p=0,target=0,start=0,startX=0,dragging=false,moved=false,frame=0,from=0,began=0,travel=0;
 const clamp=x=>Math.max(0,Math.min(1,x));
-function paint(){control.style.setProperty('--edge',22-50*p);control.style.setProperty('--light-angle',`${180*p}deg`);thumb.style.transform=`translate3d(${p*travel}px,0,0)`;railDay.style.opacity=p;dayGlass.style.opacity=p;nightLight.style.opacity=1-p;dayLight.style.opacity=p;moon.style.opacity=1-p;sun.style.opacity=p;moon.style.transform=`scale(${1-p*.14}) rotate(${p*-12}deg)`;sun.style.transform=`scale(${.86+p*.14}) rotate(${(1-p)*12}deg)`}
+const demoPart=Number(new URLSearchParams(location.search).get('part'));
+let readout;
+let paints=0;
+if(location.search.includes('part=')){
+ readout=document.createElement('output');
+ document.querySelector('.download').hidden=true;
+ document.querySelector('.label').textContent=(english?['Drag or tap','Day / night','Thumb position','Render frames','Tab · Space · ← →','Inspect five positions']:['拖动或点击','昼夜外观','拖动观察光圈位置','实际绘制帧数','Tab · 空格 · 方向键','检查五个位置'])[demoPart];
+ readout.style.cssText='position:fixed;bottom:6px;left:50%;transform:translateX(-50%);white-space:nowrap;font:12px monospace;color:#888';
+ document.body.append(readout);
+ if(demoPart===5)for(const value of [0,.25,.5,.75,1]){
+  const b=document.createElement('button');b.textContent=value;b.style.cssText='border:none;border-radius:6px;padding:6px;margin:2px;cursor:pointer';b.onclick=()=>{cancelAnimationFrame(frame);frame=0;p=value;paint()};readout.append(b)
+ }
+}
+function paint(){
+ if(demoPart===2)readout.textContent='p = '+p.toFixed(2)+'   ·   '+(180*p).toFixed(1)+'°';
+ if(demoPart===3)readout.textContent='frames   '+(++paints);
+ if(demoPart===4)readout.textContent='aria-checked = '+control.getAttribute('aria-checked');
+ control.style.setProperty('--edge',22-50*p);control.style.setProperty('--light-angle',`${180*p}deg`);thumb.style.transform=`translate3d(${p*travel}px,0,0)`;railDay.style.opacity=p;dayGlass.style.opacity=p;nightLight.style.opacity=1-p;dayLight.style.opacity=p;moon.style.opacity=1-p;sun.style.opacity=p;moon.style.transform=`scale(${1-p*.14}) rotate(${p*-12}deg)`;sun.style.transform=`scale(${.86+p*.14}) rotate(${(1-p)*12}deg)`}
 function measure(){travel=Math.max(0,control.clientWidth-thumb.offsetWidth-20);paint()}
 function tick(now){const t=Math.min(1,(now-began)/620),e=1-Math.pow(1-t,4);p=from+(target-from)*e;paint();if(t<1)frame=requestAnimationFrame(tick);else{p=target;paint();frame=0}}
 function settle(next){cancelAnimationFrame(frame);frame=0;target=next;document.body.dataset.day=String(next===1);control.setAttribute('aria-checked',String(next===0));control.setAttribute('aria-label',english?(next?'Switch to night mode':'Switch to day mode'):(next?'切换到夜间模式':'切换到日间模式'));if(reduced.matches){p=next;paint();return}from=p;began=performance.now();frame=requestAnimationFrame(tick)}
@@ -20,5 +37,5 @@ control.addEventListener('pointerup',()=>{if(!dragging)return;dragging=false;set
 control.addEventListener('pointercancel',()=>{dragging=false;settle(target)});
 control.addEventListener('keydown',e=>{if([' ','Enter','ArrowLeft','ArrowRight','Home','End'].includes(e.key)){e.preventDefault();settle(['ArrowLeft','Home'].includes(e.key)?0:['ArrowRight','End'].includes(e.key)?1:1-target)}});
 control.addEventListener('click',e=>{if(e.detail===0&&!dragging)settle(1-target)});
-new ResizeObserver(measure).observe(control);measure();settle(0);
+new ResizeObserver(measure).observe(control);measure();settle(demoPart===1?1:0);
 </script></body></html>

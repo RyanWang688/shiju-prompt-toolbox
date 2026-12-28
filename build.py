@@ -1,5 +1,6 @@
 """Embed the curated collection so index.html works offline as well as on a server."""
 import json
+import base64
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -29,6 +30,24 @@ for item in items:
         assert preview['type'] in ('image', 'animation', 'video')
         path = (root / preview['src']).resolve()
         assert path.is_relative_to((root / 'assets').resolve()) and path.is_file()
+# Standalone guide players keep the sandbox intact when opened from file://.
+players = root / 'assets/guide-preview'
+shell = (players / 'player.template.html').read_text(encoding='utf8')
+for pack in sorted(players.glob('*.js')):
+    code = pack.read_text(encoding='utf8')
+    if pack.stem == 'artstyle':
+        images = {'img/' + f.name: 'data:image/webp;base64,' + base64.b64encode(f.read_bytes()).decode()
+                  for f in sorted((players / 'img').glob('*.webp'))}
+        code = 'const embeddedImages=' + json.dumps(images) + ';' + code
+    if pack.stem == 'tools':
+        icons = {name: 'data:image/svg+xml;base64,' + base64.b64encode(
+            (root / 'assets/icons' / (name + '.svg')).read_bytes()).decode()
+            for name in ('bookmark', 'heart', 'layout-grid', 'globe')}
+        code = 'const embeddedIcons=' + json.dumps(icons) + ';' + code
+    assert '</script' not in code.lower()
+    html = shell.replace('/* PLAYER_CODE */', code)
+    pack.with_suffix('.html').write_text(html, encoding='utf8', newline='\n')
+
 import prompt_guides
 prompt_guides.prepare(items)
 data = json.dumps(items, ensure_ascii=False).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')

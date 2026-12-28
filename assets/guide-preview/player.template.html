@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾句 · Live preview</title>
+<style>
+*{box-sizing:border-box}body{margin:0;height:100dvh;display:grid;grid-template-rows:minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);color:#191919;font:14px/1.5 system-ui,sans-serif;background:#f5f5f3}
+main{min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}
+canvas{display:block;max-width:100%;max-height:100%;object-fit:contain;position:absolute}
+footer{display:flex;gap:10px;align-items:center;padding:7px 12px;border-top:1px solid #0001;background:white;font:12px system-ui}
+input{width:0;min-width:0;accent-color:#222;flex:1}button{cursor:pointer;border:none;border-radius:8px;background:#eee;padding:7px 12px;color:inherit;font:inherit}
+button:focus-visible{outline:3px solid #ffbe22}button:hover{background:#ffda50;color:#151515}
+.panel{width:min(92%,510px);background:white;border-radius:16px;box-shadow:0 6px 22px #2221;padding:16px;overflow-wrap:anywhere}
+h3,p{margin:0 0 9px}strong{font-weight:650}.primary{background:#151515;color:white;padding:12px 24px;font-weight:600}
+#caption{flex:1;color:#555}small{color:#666}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+pre{font:14px/1.5 ui-monospace,monospace;white-space:pre-wrap;margin:8px 0;color:#f7df92}
+@media(max-width:420px){body{font-size:13px}footer{font-size:11px;gap:6px;padding:6px;flex-wrap:wrap}footer:has(input) #caption{flex-basis:100%!important}footer input{width:50px}.panel{padding:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<main></main><footer><span id="caption"></span><button id="again"></button></footer>
+<script>
+'use strict';
+const qs=new URLSearchParams(location.search),en=qs.get('lang')==='en',t=(zh,eng)=>en?eng:zh;
+document.documentElement.lang=en?'en':'zh-CN';
+const area=document.querySelector('main'),caption=document.querySelector('#caption'),again=document.querySelector('#again');
+const kind=qs.get('pack'),i=Number(qs.get('part')),choice=Number(qs.get('choice')),styleNumber=String(i+1).padStart(2,'0');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+again.textContent=t('重播','Replay');again.onclick=()=>location.reload();
+
+function movie(w,h,cycle,draw){
+ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+ canvas.width=w*2;canvas.height=h*2;area.append(canvas);
+ const bar=document.createElement('input');bar.type='range';bar.min=0;bar.step=.01;bar.max=cycle;bar.setAttribute('aria-label',t('进度','Timeline'));
+ caption.after(bar);caption.style.flex='none';
+ const play=document.createElement('button');bar.after(play);
+ let pos=reduce?cycle*.72:0,last=performance.now(),raf;
+ function paint(){
+   ctx.save();ctx.scale(2,2);ctx.clearRect(0,0,w,h);draw(ctx,w,h,pos);ctx.restore();bar.value=pos;
+ }
+ function tick(now){pos=(pos+Math.max(0,Math.min(.08,(now-last)/1000)))%cycle;last=now;paint();raf=requestAnimationFrame(tick)}
+ function run(on){cancelAnimationFrame(raf);raf=0;last=performance.now();play.textContent=on?t('暂停','Pause'):t('播放','Play');if(on)raf=requestAnimationFrame(tick)}
+ play.onclick=()=>run(!raf);bar.oninput=()=>{run(false);pos=Math.min(cycle-.001,+bar.value);paint()};again.onclick=()=>{pos=0;run(true)};
+ paint();run(!reduce)
+}
+const MotionPrompt={async pack(id,init){
+ try{const p=init();await p.ready;caption.textContent='© Shohei Ohtaki';movie(p.width,p.height,p.cycle,p.cells[i])}
+ catch(e){area.textContent=t('预览素材加载失败','Assets unavailable');console.error(e)}
+}};
+</script>
+<script>/* PLAYER_CODE */</script></html>

@@ -101,6 +101,14 @@
 </main>
 <div class="veil" id="veil">JACARANDA</div>
 
+<script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+ document.documentElement.lang='en';
+ document.title='Jacaranda Corner · Sydney';
+ document.querySelectorAll('.zh,button small').forEach(el=>el.remove());
+ document.querySelector('.hint').textContent='Drag to explore · Scroll or pinch to zoom';
+}
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';

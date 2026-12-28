@@ -187,8 +187,15 @@ button:focus-visible,.stage:focus-visible{outline:2px solid var(--green);outline
   /* 03 Gradient Transition */
   var stage3=document.querySelector('.s3'),blob=$('#blob'),t3=$('#t3'),s3n=$('#s3n');
   var TT=['Focus','Flow','Frame'],C3=[[.5,.5],[.18,.3],[.82,.7]],W3=640,H3=400,BS=2000;
+  const focusIndex=new URLSearchParams(location.search).get('part');
+  if (/^[0-3]$/.test(focusIndex||'')) {
+    document.querySelectorAll('.cell').forEach((el,i)=>{if(i!==Number(focusIndex))el.style.display='none'});
+    const style=document.createElement('style');
+    style.textContent='.bar,.lab,.note{display:none!important}.grid{display:grid!important;grid-template:100% / 100%;height:100%;padding:0;gap:0}.cell,.stage{height:100%;width:100%;aspect-ratio:auto!important}';
+    document.head.append(style);
+  }
   function measure(){
-    var st=document.querySelector('.stage');
+    var st=document.querySelectorAll('.stage')[Number(focusIndex)]||document.querySelector('.stage');
     document.documentElement.style.setProperty('--u',(Math.min(st.clientWidth,st.clientHeight*1.6)/100).toFixed(3)+'px');
     W3=stage3.clientWidth;H3=stage3.clientHeight;BS=Math.hypot(W3,H3)*2.4;
     blob.style.width=BS+'px';blob.style.height=BS+'px';
@@ -231,8 +238,23 @@ button:focus-visible,.stage:focus-visible{outline:2px solid var(--green);outline
   /* Global clock: pause / slow-mo / per-stage replay */
   var R=[R1,R2,R3,R4],off=[0,0,0,0],T=0,speed=1,paused=false,last=performance.now();
   var bPlay=$('#bPlay'),bSlow=$('#bSlow'),bReplay=$('#bReplay');
-  function renderAll(){for(var i=0;i<4;i++)R[i](T-off[i])}
-  function setPaused(v){paused=v;bPlay.textContent=v?'播放 / Play':'暂停 / Pause'}
+  function renderAll(){
+    if(focusIndex!==null&&/^[0-3]$/.test(focusIndex)){R[+focusIndex](T-off[+focusIndex]);return}
+    for(var i=0;i<4;i++)R[i](T-off[i])
+  }
+  const english=new URLSearchParams(location.search).get('lang')==='en';
+  if(english){
+    document.documentElement.lang='en';
+    document.title='CodingAI 11 · Text and ambient motion';
+    document.querySelector('h1').firstChild.nodeValue=document.title;
+    document.querySelectorAll('.lab').forEach(label=>{
+      label.querySelector('b').hidden=true;
+      label.nextElementSibling.setAttribute('aria-label','Replay '+label.querySelector('span').textContent)
+    });
+    bPlay.textContent='Pause';bReplay.textContent='Replay all';bSlow.textContent='0.5× Slow motion';
+    document.querySelector('.note').textContent='Select a scene to replay. Use the controls to pause, restart or slow down. Hand-built with HTML, CSS and JavaScript.';
+  }
+  function setPaused(v){paused=v;bPlay.textContent=english?(v?'Play':'Pause'):(v?'播放 / Play':'暂停 / Pause')}
   var q=new URLSearchParams(location.search),qt=parseFloat(q.get('t'));
   var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   if(!isNaN(qt)){T=qt;setPaused(true)}else if(reduce){T=0.95;setPaused(true)}
@@ -247,7 +269,7 @@ button:focus-visible,.stage:focus-visible{outline:2px solid var(--green);outline
   window.addEventListener('resize',function(){measure();renderAll()});
   measure();renderAll();
   function frame(now){
-    var dt=Math.min(.05,(now-last)/1000);last=now;
+    var dt=Math.max(0,Math.min(.05,(now-last)/1000));last=now;
     if(!paused&&!document.hidden){T+=dt*speed;renderAll()}
     requestAnimationFrame(frame);
   }
