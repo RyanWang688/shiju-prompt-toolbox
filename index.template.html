@@ -467,7 +467,7 @@ $('multiDoneBtn')?.addEventListener('click',exitMultiSelect);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&multiSelectMode&&!$('detail').open)exitMultiSelect()});
 $('multiCopyBtn')?.addEventListener('click',async()=>{if(!selectedIds.size){toast(tr('请先点击卡片选择要安装的 Skill 或提示词'));return}const list=items.filter(i=>selectedIds.has(i.id));const payload=window.ShijuDrag?.buildBatchDragPayload(list,{getLang:()=>lang,tx,resourceLinks});if(!payload)return;try{await navigator.clipboard.writeText(payload.text);toast(tr('已复制 {n} 项批量指令').replace('{n}',list.length))}catch{toast(tr('复制失败，请选中内容手动复制。'))}});
 renderMultiDock();
-const linkedGuide=items.find(i=>i.guide&&'#'+i.id===location.hash);
+const linkedGuide=items.find(i=>(i.guide||i.id==='floral-paper-pinwheel')&&'#'+i.id===location.hash);
 
 moveLangThumb(false);{const firstSync=syncLikes(true),firstPaint=()=>transitionCards(()=>{applyLanguage();if(linkedGuide)showDetail(linkedGuide)},true);if(likesState==='loading'&&!likeCounts.size)Promise.race([firstSync,new Promise(r=>setTimeout(r,1200))]).finally(firstPaint);else firstPaint();firstSync.then(changed=>changed&&refreshRanking())}
 </script></body></html>
