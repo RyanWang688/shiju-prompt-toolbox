@@ -1,5 +1,83 @@
 [
   {
+    "id": "skill-mengto-skills",
+    "kind": "skill",
+    "title": "MengTo Skills（网页动效与 3D 场景技能合集）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "动画视频"
+    ],
+    "description": "设计师 Meng To 开源的 Agent 技能合集（MIT）：把他做落地页、网页游戏和短片时的方法拆成单个 SKILL.md，例如悬停粒子消散、滚动鱼眼推拉、3D 平面图开场、水墨标题。适合让 AI 做有质感的官网首屏和 Three.js 场景。",
+    "tags": "网页动效 / Three.js / 落地页 / 滚动动画 / 3D 场景 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "MengTo Skills（网页动效与 3D 场景技能合集）\n\n把单个技能的 SKILL.md 链接连同要做的页面或场景交给 Claude Code、Codex 或 Cursor 即可使用，不必整套安装。README 给出了 Exuvia、Folvra、Saltmere、Cloud Pass 等成品页，以及每页对应的技能。\n\n状态：约 14.4k Stars，README 列有 12 月 10 日的新增内容（2026-12-28 核实）。\n许可：MIT。\n官方仓库：https://github.com/MengTo/Skills",
+    "source": "https://github.com/MengTo/Skills",
+    "repository": "https://github.com/MengTo/Skills",
+    "officialUrl": "https://github.com/MengTo/Skills",
+    "documentation": "https://github.com/MengTo/Skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-mengto-skills/cover.jpg",
+      "alt": "MengTo Skills 作者作品拼图：Exuvia、Folvra、Saltmere 与 Cloud Pass 四个网页",
+      "width": 1200,
+      "height": 677
+    },
+    "previewSource": "https://github.com/MengTo/Skills/raw/main/assets/landing-page-skills.gif",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "作者真实示例：截自官方仓库 README 的封面动图 landing-page-skills.gif 的一帧（2026-12-28 截取），不是本次运行结果。",
+    "en": {
+      "title": "MengTo Skills (Web Motion and 3D Scene Skills)",
+      "description": "An MIT-licensed set of agent skills by designer Meng To, drawn from his landing pages, browser games and films. Individual SKILL.md files cover effects such as hover particle dissolve, scroll fisheye dolly zoom, 3D floorplan intros and ink brush headings.",
+      "tags": "Web Motion / Three.js / Landing Page / Scroll Animation / 3D Scene / Agent Skill / MIT",
+      "notes": "Give one linked SKILL.md to Claude Code, Codex or Cursor along with the page or scene you want to build. The README pairs finished pages with the skills behind them.\nStatus: about 14.4k Stars; the README lists additions dated Dec 10 (checked 2026-12-28).\nLicense: MIT.",
+      "previewNote": "Author's own example: one frame of landing-page-skills.gif from the official README, captured on 2026-12-28. Not output from a run of ours.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-visual-explainer",
+    "kind": "skill",
+    "title": "Visual Explainer（把复杂说明变成网页图解）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "开发工具"
+    ],
+    "description": "让 AI 不再用字符画解释问题的开源 Skill（MIT）：把系统架构、代码差异、方案评审和数据表生成为独立 HTML 网页或幻灯片，图解可以逐步播放。适合看懂项目、评审改动和做讲解材料。",
+    "tags": "图解 / 架构图 / 代码评审 / HTML 幻灯片 / 流程图 / Agent Skill / MIT",
+    "pricing": "free",
+    "prompt": "Visual Explainer（把复杂说明变成网页图解）\n\n提供 /diff-review、/plan-review、/generate-slides 等命令，也可以直接说“画出登录流程图”。结果是能在浏览器打开的单个 HTML 文件；常规使用不需要构建，导出视频和 PPTX 需要另装依赖。\n\n状态：约 12k Stars，共 110 次提交（2026-12-28 核实）。\n许可：MIT。\n官方仓库：https://github.com/nicobailon/visual-explainer",
+    "source": "https://github.com/nicobailon/visual-explainer",
+    "repository": "https://github.com/nicobailon/visual-explainer",
+    "officialUrl": "https://github.com/nicobailon/visual-explainer",
+    "documentation": "https://github.com/nicobailon/visual-explainer#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-28",
+    "verifiedAt": "2026-12-28",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-visual-explainer/cover.jpg",
+      "alt": "Visual Explainer 生成的任务队列状态机图解，带逐步播放控件",
+      "width": 1200,
+      "height": 808
+    },
+    "previewSource": "https://github.com/nicobailon/visual-explainer/raw/main/replay.gif",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "作者真实示例：截自官方仓库 README 的演示动图 replay.gif 的一帧（2026-12-28 截取），不是本次运行结果。",
+    "en": {
+      "title": "Visual Explainer (Turn Complex Output into Visual Web Pages)",
+      "description": "An MIT-licensed agent skill that replaces ASCII diagrams with self-contained HTML pages or slide decks for architecture, code diffs, plan reviews and data tables, including diagrams you can step through.",
+      "tags": "Diagrams / Architecture / Code Review / HTML Slides / Flowchart / Agent Skill / MIT",
+      "notes": "Includes commands such as /diff-review, /plan-review and /generate-slides, or simply ask for a diagram. Normal use has no build step; video and PPTX export need extra dependencies.\nStatus: about 12k Stars, 110 commits (checked 2026-12-28).\nLicense: MIT.",
+      "previewNote": "Author's own example: one frame of replay.gif from the official README, captured on 2026-12-28. Not output from a run of ours.",
+      "license": "MIT"
+    }
+  },
+  {
     "id": "skill-live2d-forge",
     "kind": "skill",
     "title": "Live2D Forge（单图转 Live2D 绑定全流程 Skill）",
