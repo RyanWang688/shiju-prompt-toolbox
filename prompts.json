@@ -1,5 +1,190 @@
 [
   {
+    "id": "website-argus",
+    "kind": "website",
+    "title": "Argus（4.1 万+ Star 秒开 Windows 现代任务管理器，Rust + GPUI）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源免费的 Windows 任务管理器替代工具（Ray-lea/Argus，4.1 万+ ★，AGPL-3.0）：冷启动约 0.7 秒，远快于系统自带任务管理器；默认开启 30 天资源占用历史记录，可点曲线回溯高占用进程；把被占用无法删除的文件拖入窗口即可快速排查解锁；原生中文界面、无遥测，支持 Win10/Win11。",
+    "tags": "Windows / 任务管理器 / 历史监控 / 文件解锁 / Rust / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "Argus（4.1 万+ Star 秒开 Windows 现代任务管理器，Rust + GPUI）\n\n开源免费的 Windows 任务管理器替代工具（Ray-lea/Argus，4.1 万+ ★，AGPL-3.0）：冷启动约 0.7 秒，远快于系统自带任务管理器；默认开启 30 天资源占用历史记录，可点曲线回溯高占用进程；把被占用无法删除的文件拖入窗口即可快速排查解锁；原生中文界面、无遥测，支持 Win10/Win11。\n\n官网：https://argustask.com\n\n许可：AGPL-3.0\n官方仓库：https://github.com/Ray-lea/Argus",
+    "source": "https://github.com/Ray-lea/Argus",
+    "repository": "https://github.com/Ray-lea/Argus",
+    "officialUrl": "https://argustask.com",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-argus/cover.jpg",
+      "alt": "Argus（4.1 万+ Star 秒开 Windows 现代任务管理器，Rust + GPUI） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/Ray-lea/Argus",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-29 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Argus (41k+ Star Instant-Start Modern Windows Task Manager)",
+      "description": "AGPL-3.0 modern Windows task manager built with Rust and GPUI (Ray-lea/Argus): ~0.7s cold start, 30-day resource history, drag-and-drop file lock inspection, native Chinese UI and zero telemetry.",
+      "tags": "Windows / Task Manager / History / File Locks / Rust / AGPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-29; saved for reference only.",
+      "license": "AGPL-3.0"
+    },
+    "documentation": "https://github.com/Ray-lea/Argus#readme",
+    "license": "AGPL-3.0"
+  },
+  {
+    "id": "website-langbot",
+    "kind": "website",
+    "title": "LangBot（2.7 万+ Star 接入微信/QQ/飞书/钉钉的开源 AI 机器人平台）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源聊天软件 AI 机器人平台（langbot-app/LangBot，2.7 万+ ★，Apache-2.0）：支持接入微信、QQ、飞书、钉钉等主流应用，可导入产品手册、价目表与 FAQ 知识库实现群聊自动答疑和定时提醒；兼容 DeepSeek、通义千问及本地 Ollama，提供 Mac 与 Windows 桌面版，无需 Docker 即可开箱运行。",
+    "tags": "AI 机器人 / 微信 / QQ / 飞书 / 钉钉 / 知识库 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "LangBot（2.7 万+ Star 接入微信/QQ/飞书/钉钉的开源 AI 机器人平台）\n\n开源聊天软件 AI 机器人平台（langbot-app/LangBot，2.7 万+ ★，Apache-2.0）：支持接入微信、QQ、飞书、钉钉等主流应用，可导入产品手册、价目表与 FAQ 知识库实现群聊自动答疑和定时提醒；兼容 DeepSeek、通义千问及本地 Ollama，提供 Mac 与 Windows 桌面版，无需 Docker 即可开箱运行。\n\n文档：https://langbot.app/docs\n\n许可：Apache-2.0\n官方仓库：https://github.com/langbot-app/LangBot",
+    "source": "https://github.com/langbot-app/LangBot",
+    "repository": "https://github.com/langbot-app/LangBot",
+    "officialUrl": "https://space.langbot.app/cloud",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-langbot/cover.jpg",
+      "alt": "LangBot（2.7 万+ Star 接入微信/QQ/飞书/钉钉的开源 AI 机器人平台） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/langbot-app/LangBot",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-29 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "LangBot (27k+ Star Open-Source Chat AI Agent Platform)",
+      "description": "Apache-2.0 platform (langbot-app/LangBot) bringing AI agents with workflows, plugins and knowledge bases into WeChat, QQ, Feishu, DingTalk and more, supporting DeepSeek, Qwen and local Ollama with desktop installers.",
+      "tags": "AI Bot / Chat Agents / Knowledge Base / Ollama / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-29; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/langbot-app/LangBot#readme",
+    "license": "Apache-2.0"
+  },
+  {
+    "id": "website-homedroid",
+    "kind": "website",
+    "title": "Homedroid（5.2k+ Star 免 Root 把旧安卓手机变成低功耗家庭服务器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源旧手机改造工具（sudiptacmd/homedroid，5.2k+ ★，GPL-3.0）：只需安装一个 APK 并点击启动，无需 Root，即可把 Android 8.0+ 旧手机变成低功耗家庭服务器——支持 SSH、私有网盘、Jellyfin 硬件转码影音库、照片自动备份、广告过滤、网页管理后台、本地 AI 环境与监控摄像头。",
+    "tags": "旧手机改造 / 家庭服务器 / 免 Root / 私有网盘 / Jellyfin / GPL-3.0",
+    "pricing": "free",
+    "prompt": "Homedroid（5.2k+ Star 免 Root 把旧安卓手机变成低功耗家庭服务器）\n\n开源旧手机改造工具（sudiptacmd/homedroid，5.2k+ ★，GPL-3.0）：只需安装一个 APK 并点击启动，无需 Root，即可把 Android 8.0+ 旧手机变成低功耗家庭服务器——支持 SSH、私有网盘、Jellyfin 硬件转码影音库、照片自动备份、广告过滤、网页管理后台、本地 AI 环境与监控摄像头。\n\n官网：https://sudiptacmd.github.io/homedroid/\n\n许可：GPL-3.0\n官方仓库：https://github.com/sudiptacmd/homedroid",
+    "source": "https://github.com/sudiptacmd/homedroid",
+    "repository": "https://github.com/sudiptacmd/homedroid",
+    "officialUrl": "https://sudiptacmd.github.io/homedroid/",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-homedroid/cover.jpg",
+      "alt": "Homedroid（5.2k+ Star 免 Root 把旧安卓手机变成低功耗家庭服务器） 预览图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/sudiptacmd/homedroid",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-29 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Homedroid (5.2k+ Star Turn an Old Android Phone Into a Home Server)",
+      "description": "GPL-3.0 no-root APK (sudiptacmd/homedroid) turning an old Android 8.0+ phone into a low-power home server with SSH, web hosting, hardware-transcoded Jellyfin, backups, ad-blocking and a web dashboard.",
+      "tags": "Home Server / Android / No-root / Jellyfin / Self-hosted / GPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-29; saved for reference only.",
+      "license": "GPL-3.0"
+    },
+    "documentation": "https://github.com/sudiptacmd/homedroid#readme",
+    "license": "GPL-3.0"
+  },
+  {
+    "id": "website-llmfit",
+    "kind": "website",
+    "title": "llmfit（4.2 万+ Star 一条命令检测电脑能跑哪些本地大模型）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源终端硬件检测工具（AlexsJones/llmfit，4.2 万+ ★，MIT）：自动读取 CPU、内存、显卡与显存配置，为数百个主流本地大模型按质量、速度与可装下性综合打分；支持手动模拟目标显存，提前评估升级显卡后的模型运行能力。",
+    "tags": "本地大模型 / 显存检测 / CLI / 硬件适配 / 开源 / MIT",
+    "pricing": "free",
+    "prompt": "llmfit（4.2 万+ Star 一条命令检测电脑能跑哪些本地大模型）\n\n开源终端硬件检测工具（AlexsJones/llmfit，4.2 万+ ★，MIT）：自动读取 CPU、内存、显卡与显存配置，为数百个主流本地大模型按质量、速度与可装下性综合打分；支持手动模拟目标显存，提前评估升级显卡后的模型运行能力。\n\n许可：MIT\n官方仓库：https://github.com/AlexsJones/llmfit",
+    "source": "https://github.com/AlexsJones/llmfit",
+    "repository": "https://github.com/AlexsJones/llmfit",
+    "officialUrl": "https://github.com/AlexsJones/llmfit",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-llmfit/cover.jpg",
+      "alt": "llmfit（4.2 万+ Star 一条命令检测电脑能跑哪些本地大模型） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/AlexsJones/llmfit",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-29 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "llmfit (42k+ Star Find Which Local LLMs Fit Your Hardware)",
+      "description": "MIT CLI tool (AlexsJones/llmfit) that reads your CPU, RAM and GPU/VRAM to score hundreds of models on quality, speed and fit, with target-VRAM simulation before upgrading hardware.",
+      "tags": "Local LLM / VRAM / CLI / Hardware Fit / MIT",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-29; saved for reference only.",
+      "license": "MIT"
+    },
+    "documentation": "https://github.com/AlexsJones/llmfit#readme",
+    "license": "MIT"
+  },
+  {
+    "id": "website-genoffice",
+    "kind": "website",
+    "title": "GenOffice（1.6 万+ Star Genspark 开源本地 AI 办公套件 + Agent CLI/Skill）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "Genspark 开源的 AI 原生办公套件（genspark-ai/genoffice，1.6 万+ ★，Apache-2.0）：原生打开和编辑 Word、Excel、PPT、PDF、Markdown 与 HTML；侧边栏集成 AI 助手，修改支持历史审阅与回退；文件本地存储，自带 CLI 与 Agent Skill 供 Claude Code / Codex / Cursor 操作真实文档，支持自带 API Key（DeepSeek / Kimi / 豆包等），提供 Win / macOS / Linux 免费安装包。",
+    "tags": "AI 办公套件 / Word / Excel / PPT / PDF / 本地存储 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "GenOffice（1.6 万+ Star Genspark 开源本地 AI 办公套件 + Agent CLI/Skill）\n\nGenspark 开源的 AI 原生办公套件（genspark-ai/genoffice，1.6 万+ ★，Apache-2.0）：原生打开和编辑 Word、Excel、PPT、PDF、Markdown 与 HTML；侧边栏集成 AI 助手，修改支持历史审阅与回退；文件本地存储，自带 CLI 与 Agent Skill 供 Claude Code / Codex / Cursor 操作真实文档，支持自带 API Key（DeepSeek / Kimi / 豆包等），提供 Win / macOS / Linux 免费安装包。\n\n官网：https://genoffice.ai/\n\n许可：Apache-2.0\n官方仓库：https://github.com/genspark-ai/genoffice",
+    "source": "https://github.com/genspark-ai/genoffice",
+    "repository": "https://github.com/genspark-ai/genoffice",
+    "officialUrl": "https://genoffice.ai/",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-genoffice/cover.jpg",
+      "alt": "GenOffice（1.6 万+ Star Genspark 开源本地 AI 办公套件 + Agent CLI/Skill） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/genspark-ai/genoffice",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2026-12-29 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "GenOffice (16k+ Star Open-Source AI Office Suite by Genspark)",
+      "description": "Free Apache-2.0 AI office suite (genspark-ai/genoffice) for Docs, Sheets, Slides, PDF, Markdown and HTML with a sidebar AI assistant, edit history/rollback, local storage, BYOK API keys and an agent CLI/skill for Claude Code, Codex and Cursor.",
+      "tags": "AI Office Suite / Docs / Sheets / Slides / PDF / BYOK / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2026-12-29; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/genspark-ai/genoffice#readme",
+    "license": "Apache-2.0"
+  },
+  {
     "id": "skill-mengto-skills",
     "kind": "skill",
     "title": "MengTo Skills（网页动效与 3D 场景技能合集）",
