@@ -1,5 +1,27 @@
 [
   {
+    "id": "prompt-100x-first-principles-optimization",
+    "kind": "prompt",
+    "title": "百倍性能突破 · 第一性原理系统重构 Prompt（土豆姐）",
+    "category": "效率与工程",
+    "topics": [
+      "后台布局"
+    ],
+    "description": "用于把 AI 编码助手从“局部小修小补”切换到“第一性原理架构审查”模式：不加资源、不降标准，基于真实代码与运行数据找出 100 倍性能极限，先输出带证据、收益评估与验证方法的方案，且暂不改动代码。",
+    "tags": "性能优化 / 第一性原理 / 系统架构 / 代码审查 / AI 编程 / 百倍 Prompt",
+    "prompt": "我希望在不增加资源、不牺牲任何功能、正确性、稳定性和可维护性的前提下，把这个系统的【XX能力】提升 100 倍。请从第一性原理出发重新审视整个系统，允许质疑现有架构、技术选型和实现方式。基于真实的代码和运行数据寻找真正的性能极限。先充分探索，给我一份有证据、有收益评估、有验证方法的方案，暂时不要修改代码。",
+    "source": "https://ryanwang688.github.io/shiju-prompt-toolbox/",
+    "sourceNote": "用户提供，来源注明为“土豆姐的百倍 Prompt”。",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "en": {
+      "title": "100x First-Principles System Optimization Prompt",
+      "description": "Shifts coding agents from incremental patching to first-principles architecture review: target a 100x gain without adding resources or sacrificing correctness, grounded in real code and runtime data, with an evidence-backed plan before touching code.",
+      "tags": "Performance / First Principles / Architecture / Code Review / AI Coding / 100x Prompt",
+      "prompt": "Without adding resources or sacrificing any features, correctness, stability, or maintainability, I want to improve this system's [XX capability] by 100x. Re-examine the entire system from first principles—you are free to question the existing architecture, technology choices, and implementation. Use real code and runtime data to find the true performance limits. Explore thoroughly first and give me a proposal backed by evidence, estimated gains, and verification methods. Do not modify any code yet."
+    }
+  },
+  {
     "id": "website-argus",
     "kind": "website",
     "title": "Argus（4.1 万+ Star 秒开 Windows 现代任务管理器，Rust + GPUI）",
