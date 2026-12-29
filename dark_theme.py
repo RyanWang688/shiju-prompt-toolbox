@@ -132,7 +132,7 @@ html[data-theme=dark] .dashboard .card .card-body :is(h2,.description,.preview-c
 html[data-theme=dark] .dashboard .card .card-body h2,html[data-theme=dark] .dashboard .card .card-body .visit-site{color:#fefeff}
 html[data-theme=dark] .dashboard .card .card-body .description{color:#b2b2bd}
 html[data-theme=dark] .dashboard .card .card-body .meta>span{color:#9f9fa9}
-html[data-theme=dark] .dashboard .card .card-body :is(.card-foot>span,.preview-credit){color:#82828d}
+html[data-theme=dark] .dashboard .card .card-body :is(.card-foot>span,.preview-credit){color:#9999a4}
 html[data-theme=dark] .dashboard .card .card-body .visit-site{border-color:#fefeff59}
 html[data-theme=dark] .dashboard .card .card-body .card-foot{border-top-color:#8080803d}
 /* Empty favorites in dark: same layers as cards; the warm accents stay, mini cards dim a little. */
