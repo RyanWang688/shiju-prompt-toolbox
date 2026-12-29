@@ -17,6 +17,12 @@ for(const [n,x] of items.entries()){
   assert.equal(original[n].id,label);
   assert.equal(original[n].prompt,x.prompt);
   if(kind==='prompt'){
+    if(x.refinement){
+      assert(x.en.refinement?.trim() && x.refinement.trim(),label+' bilingual refinement');
+      assert(x.cardPreview?.src && existsSync(new URL(x.cardPreview.src,import.meta.url)),label+' cover');
+      if(x.guide)for(const row of [x,x.en])for(const part of row.guide)
+        assert(part.text.includes(row.refinement),label+' refinement missing from guide');
+    }
     assert(!bodies.has(x.prompt.trim()),label);bodies.add(x.prompt.trim());
   }else{
     assert.match(x.source,/^https?:\/\//,label);

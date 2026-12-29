@@ -79,5 +79,9 @@ def prepare(items):
         parts = excerpts(item['id'], item['prompt'], False)
         if parts:
             translations = excerpts(item['id'], item['en']['prompt'], True)
+            if item['id'] == 'shared-element-transition' and item.get('refinement'):
+                for rows, entry in ((parts, item), (translations, item['en'])):
+                    for part in rows:
+                        part['text'] += '\n\n' + entry['refinement']
             assert len(parts) == len(translations)
             item['guide'], item['en']['guide'] = parts, translations

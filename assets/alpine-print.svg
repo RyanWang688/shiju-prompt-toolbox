@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#84b4ce"/><stop offset=".76" stop-color="#ffe9be"/></linearGradient>
+ <linearGradient id="water" x2="0" y2="1"><stop stop-color="#84bdc0"/><stop offset="1" stop-color="#12505c"/></linearGradient>
+ <pattern id="waves" width="96" height="11" patternUnits="userSpaceOnUse"><path stroke="#ffefb8" opacity=".56" d="M2 2h40m18 4h29M34 9h18"/></pattern>
+ <pattern id="screen" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".65" fill="#232c35" opacity=".19"/></pattern>
+ <path id="fir" d="M0 0l-5 14 3-2-7 14 5-2-9 15 10-3-1 6h7v-6l9 3-7-14 4 1-7-14 4 2z"/>
+ <g id="row"><use href="#fir" y="7"/><use href="#fir" x="14" y="14"/><use href="#fir" x="25"/><use href="#fir" x="38" y="10"/><use href="#fir" x="53" y="19"/></g>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v440H0z"/>
+<circle cx="605" cy="119" r="80" fill="#ffe7a2"/>
+<path fill="#fff6df" opacity=".75" d="M47 99h322l-91-7-65 1-43-11-39 8zm411 33h271l-35-7-68 2-59-10-25 8z"/>
+<path fill="#7891a5" d="M0 155l115-53 98 62 49-16 132 66 90-42 51 8 65-40 75 26 125-77v221H0z"/>
+<path fill="#36546c" d="M0 245l121-37 142 16L410 96l23 8 35-46 46 75 22-7 53 74 20-4 96 77H0z"/>
+<path fill="#ffefd2" d="M307 185L410 96l23 8 35-46 46 75 22-7 25 34-41-18 17 37-50-57 9 31-27-33-61 71 35-70-50 41 9-29z"/>
+<path fill="#19394b" d="M0 94l105 69 26-2 71 48 100 28 150 42H0zm800 58-59 23-84 53-42 5-128 51h313z"/>
+<path fill="url(#water)" d="M0 271h800v169H0z"/>
+<path fill="url(#waves)" d="M240 271h412v169H240z"/>
+<path fill="#11505b" d="M0 170l167 60 208 47-104 17L0 310zm800 52-262 53 262 68z"/>
+<g fill="#102f38"><path d="M0 243l356 76-128 60 263 61H0zm800 72-98 26-93 40-173 59h364z"/>
+<use href="#row" transform="translate(52 107) scale(4)"/><use href="#row" transform="translate(220 231) scale(1.85)"/><use href="#row" transform="translate(697 261) scale(2)"/><use href="#row" transform="translate(590 351)"/></g>
+<path fill="#ff7847" d="M487 271v49h-31z"/><path fill="#fff5de" d="M490 284l22 36h-22z"/><path fill="#102f38" d="M451 323h68l-10 7h-47z"/>
+<path fill="url(#screen)" d="M0 0h800v440H0z"/>
+</svg>

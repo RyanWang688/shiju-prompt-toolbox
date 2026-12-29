@@ -1,0 +1,82 @@
+/* Shared presentation for the older, locally authored studies. Scope every
+   frame rule so standalone app, menu and chart geometry remains intact. */
+body[data-study]{-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+body[data-study="motion"]{background:#f3f3f1}
+#stage>.side .metric strong{letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+#stage>.side .metric small,#stage>header .kicker{letter-spacing:1.5px;font-weight:600}
+#stage>header .badge{background:none;border:0;padding:4px 0;font-size:12px;color:#555}
+#stage>header .badge:before{content:"";display:inline-block;width:7px;height:7px;margin-right:7px;border-radius:50%;background:#e2ad00}
+#stage>.side button:not(:disabled){font-weight:600;border-radius:10px;border-color:#b7b7b4;transition:background-color .18s,box-shadow .18s}
+#stage>.side button:not(:disabled):hover{background:#ffd43b;color:#131313;box-shadow:0 2px 7px #0001}
+#stage>.screen{box-shadow:0 12px 28px -18px #0b172738,0 2px 5px #14223908}
+#stage>.side .note{line-height:1.7}
+body[data-study="motion"] #stage>.side .metric{border-color:#1517191c}
+body[data-study="motion"] #stage>.screen{border-color:#15213315}
+#stage>.screen:has(.phone){background:radial-gradient(ellipse at 50% 32%,#666a71,#26282c 70%,#191a1d)}
+#stage .phone{box-shadow:0 1px 0 2px #9fa0a3,0 3px 0 4px #191a1c,0 23px 42px #0006}
+#stage>.screen:has(.canvas){background-color:#fdfdfd}
+#stage .menu{box-shadow:0 12px 30px -8px #11182729,0 2px 6px #181e260c}
+#stage .opt:focus-visible{outline-offset:-3px}
+#stage .screen :is(.slide,.stack-card,#feature,#player,.face) .art,
+#stage #trail .art,#stage .spot-art,#stage .landscape,#stage .screen #tilt{
+ background-image:linear-gradient(100deg,#0a243cc9,transparent 82%),url("alpine-print.svg");
+ background-size:cover;background-position:center;color:white}
+#stage .screen #tilt{border-color:#0003;box-shadow:0 22px 32px -14px #0413226b,inset 0 0 0 1px #ffffff4a}
+#stage .screen #tilt .kicker{color:#ffffffe0}
+#stage .screen #tilt .board{background:repeating-linear-gradient(90deg,#20292e 0 7px,#313939 7px 8px);box-shadow:3px 6px 6px #0004,inset -4px 0 1px #0006;border:2px solid #e9d495}
+#stage .screen #tilt .glare{z-index:1}
+#stage .screen .slide:nth-child(2n) .art,#stage .stack-card:nth-child(2n) .art,#stage .spot:nth-child(2n) .spot-art,#stage .tile:nth-child(2n) .landscape{filter:hue-rotate(155deg) saturate(.8);background-position:70% 45%;background-size:130% auto}
+#stage .screen .slide:nth-child(3n) .art,#stage .spot:nth-child(3n) .spot-art,#stage .tile:nth-child(3n) .landscape{filter:grayscale(.85);background-position:30% 25%;background-size:170% auto}
+#stage .slide,#stage .scene-button{border-color:#0002;box-shadow:0 10px 20px -12px #03122140}
+#stage .screen:has(#tilt,#track,#stack,#player,#feature){background:linear-gradient(135deg,#eef0f1,#dde3e5)}
+#stage .screen:has(#like){background:radial-gradient(ellipse at center,#fff,#fff2f4)}
+#stage #like{box-shadow:0 9px 22px -9px #96153730,0 1px 3px #78102412}
+#stage .screen:has(#jelly){background:radial-gradient(circle at 50% 50%,white,#eff7f0)}
+#stage #knob{box-shadow:inset 0 -2px 4px #12361a18,0 3px 9px #10201338}
+#stage .press-wrap{background:linear-gradient(#0b223e78,#061a30be),url("alpine-print.svg") center/cover;color:white}
+#stage .press-wrap :is(.kicker,p){color:#fff}
+#stage .chart-head{font-variant-numeric:tabular-nums}
+#stage .screen:has(#odometer){background:repeating-linear-gradient(0deg,#20202009 0 1px,transparent 1px 40px),#fff}
+#stage .screen:has(#odometer) svg{filter:drop-shadow(0 5px 3px #1d2d491f)}
+#stage .screen:has(.glow-scene){background:radial-gradient(ellipse,#373328,#121316)}
+#stage .glow-card{background-image:repeating-radial-gradient(ellipse at 120% 70%,transparent 0 9px,#ffd43b11 10px 11px)}
+body[data-study="dark"] #stage>.screen{background:linear-gradient(145deg,#30323a,#202127);border-color:#ffffff20;box-shadow:0 14px 34px #0003}
+body[data-study="dark"] #stage .pill{border:1px solid #ffffff09}
+body[data-study="dashboard"] .panel{box-shadow:inset 0 0 0 1px #0000000a,0 5px 14px -10px #0b151c30}
+body[data-study="dashboard"] .value{font-weight:550;letter-spacing:-.035em}
+body[data-study="dashboard"] .panel small{letter-spacing:.065em}
+body[data-study="dashboard"] .panel .chart{background:repeating-linear-gradient(0deg,#15263b10 0 1px,transparent 1px 25%)}
+body[data-study="dashboard"] .panel .chart i{border-radius:5px 5px 1px 1px}
+body[data-study="dashboard"] .heading h1{letter-spacing:-.035em}
+.right .meeting{gap:8px;justify-content:space-between;border-radius:10px;box-shadow:0 1px 2px #1018200a}
+.right .meeting b{font-weight:650;font-size:1.1em}
+.right .meeting em{font-style:normal;font-size:.95em}
+.right .day{border-bottom:1px solid #17182026;padding-bottom:9px}
+.right .meeting.later{background:#f0eee8;margin-top:12px}
+@media(min-height:500px) and (min-width:680px){
+ .right .meeting{padding:18px;min-height:116px;font-size:14px}
+ .right .meeting.later{margin-top:24px}
+ .right .planner{gap:18px}
+ .right .planner>div{padding:0 8px 24px;background:repeating-linear-gradient(0deg,#1124370a 0 1px,transparent 1px 52px)}
+}
+@media(prefers-reduced-motion:reduce){#stage>.side button:not(:disabled){transition:none}}
+
+#stage .shoes i[class*="scene-"],#stage .app .scene-snow:is(.recs i,.goods i),#stage .phone:has(.recs) .scene-snow{background:#edece7 center/contain no-repeat url('studio-shoe.svg')}
+#stage .phone:has(.recs) .scene-dusk{background:#e7d9c6 center/contain no-repeat url('studio-coffee.svg')}
+#stage .shoes i:nth-child(2){filter:sepia(.5)}
+#stage .shoes i:nth-child(3){filter:hue-rotate(140deg)}
+#stage .shoes i:nth-child(4){filter:grayscale(1)}
+#stage .screen #flip .face.front{background:linear-gradient(95deg,#102331eb,transparent),url('alpine-print.svg') center/cover;color:#fff;border-color:#10324b}
+#stage .screen #flip .face.front:after{opacity:.45}
+#stage .screen .scene-lake{background:center/cover url('alpine-print.svg')}
+#stage .press-wrap #press{color:#191919}
+
+#stage.stacked-study{width:612px;height:auto;padding:16px;grid-template-columns:580px;gap:20px}
+#stage.stacked-study header{height:auto}
+#stage.stacked-study h1{font-size:34px}
+#stage.stacked-study .side{display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:0}
+#stage.stacked-study .side .metric{margin:0}
+#stage.stacked-study .metric small{font-size:18px}
+#stage.stacked-study .side :is(.note,button,input,label){grid-column:1/-1;margin:0;font-size:24px}
+#stage.stacked-study .side button{min-height:80px}
+#stage.stacked-study .hint{position:static;font-size:17px}

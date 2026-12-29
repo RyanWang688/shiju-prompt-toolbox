@@ -8,7 +8,7 @@
 .menu{max-height:250px;overflow-y:auto}.lim{padding:8px 10px 4px;font-size:11px;color:#b45309}
 .opt .box{width:16px;height:16px;border:1.5px solid #c9c9c9;border-radius:5px;display:grid;place-items:center}.opt[aria-selected=true] .box{background:#191919;border-color:#191919}
 .opt[aria-selected=true] .box::after{content:'';width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;rotate:-45deg;margin-top:-2px}.opt .tick{display:none}
-</style></head><body><main id="stage"><header><div><div class="kicker">SHIJU / DROPDOWN 07</div><h1>多选标签</h1></div><span class="badge">交互演示</span></header><section class="screen"><div class="canvas" id="canvas">
+</style><link rel="stylesheet" href="../demo-studio.css"></head><body data-study="motion"><main id="stage"><header><div><div class="kicker">SHIJU / DROPDOWN 07</div><h1>多选标签</h1></div><span class="badge">交互演示</span></header><section class="screen"><div class="canvas" id="canvas">
 <h3>筛选课程</h3><p class="sub">按学科多选，最多 6 个</p>
 <p class="cap" id="lab">学科</p><div class="wrap"><div class="field tagbox" id="box"><span id="chips" style="display:contents"></span><input id="q" role="combobox" aria-expanded="false" aria-controls="menu" aria-labelledby="lab" autocomplete="off" placeholder="搜索或输入新标签…"><button type="button" class="clear" id="clear" aria-label="清除全部" hidden>✕</button></div></div>
 <ul class="menu" id="menu" role="listbox" aria-multiselectable="true" aria-labelledby="lab" hidden></ul>

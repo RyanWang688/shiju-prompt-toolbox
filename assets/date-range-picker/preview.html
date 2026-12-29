@@ -10,7 +10,7 @@
 .canvas .d.in{--b:#fff3c4}.canvas .d.edge{--b:#191919;color:#fff;border-radius:8px;z-index:1}.canvas .d.preview{--b:#fffae6}
 .foot{display:flex;align-items:center;gap:8px;margin-top:12px;padding-top:12px;border-top:1px solid #f0f0f0;font-size:12px;color:#7a7a7a}.foot .sp{flex:1}
 .canvas .foot .ghost-btn,.canvas .foot .primary-btn{min-height:32px;padding:0 12px;font-size:12px}.canvas .foot .primary-btn:disabled{--b:#bdbdbd;cursor:not-allowed}
-</style></head><body><main id="stage"><header><div><div class="kicker">SHIJU / DROPDOWN 05</div><h1>日期范围选择</h1></div><span class="badge">交互演示</span></header><section class="screen"><div class="canvas" id="canvas">
+</style><link rel="stylesheet" href="../demo-studio.css"></head><body data-study="motion"><main id="stage"><header><div><div class="kicker">SHIJU / DROPDOWN 05</div><h1>日期范围选择</h1></div><span class="badge">交互演示</span></header><section class="screen"><div class="canvas" id="canvas">
 <h3>考勤报表</h3><p class="sub">选择统计周期</p>
 <p class="cap" id="lab">日期范围</p><div class="wrap"><button type="button" class="field" id="btn" aria-haspopup="dialog" aria-expanded="false" aria-labelledby="lab val"><svg class="cal" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2.5"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span class="val" id="val"><span class="ph">开始日期 – 结束日期</span></span></button></div>
 <div class="pop" id="pop" role="dialog" aria-label="选择日期范围" hidden><div class="presets"><button type="button" data-p="0">今天</button><button type="button" data-p="6">最近 7 天</button><button type="button" data-p="29">最近 30 天</button></div><div class="months" id="months"></div>
