@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Writing Style Skill · 概念示意图</title><link rel="stylesheet" href="../concept-art-20261028.css"></head>
+<body style="--h:145"><main class="board"><section class="copy"><span class="kicker">CONCEPT · 概念示意</span><h1>Writing Style Skill</h1><p class="sub">从人工改稿差异中自动提炼个人文风的闭环 Skill</p><ul class="facts"><li>对比 AI 初稿与你的终稿 Diff</li><li>自动提取 P0/P1/P2 置信度规则</li><li>MIT 开源 · 支持一键回滚备份</li></ul></section>
+<section class="stage"><div class="col"><div class="flow" style="--cols:3">
+<div class="step"><b>AI 写初稿</b><small>按当前 SKILL.md 撰文</small></div>
+<div class="step hot"><b>人工改定稿</b><small>修改到符合个人语气</small></div>
+<div class="step"><b>自动提炼规则</b><small>分析两版差异更新规则</small></div>
+</div><div class="win term" style="margin-top:22px"><div class="bar"><i></i><i></i><i></i><span>scripts/observe.py &amp; improve.py</span></div><pre><span class="p">$</span> python3 scripts/observe.py record-original draft.md
+<span class="p">$</span> python3 scripts/observe.py record-final final.md
+<span class="p">$</span> python3 scripts/improve.py auto --skill .
+<span class="ok">✓</span> 仅保留 P0 高置信度规则写入 SKILL.md（修改前自动备份）</pre></div></div></section>
+<footer class="badge"><b>概念示意图</b><span>根据 README 绘制，不是真实界面或运行结果</span><span>Concept illustration — not a real screenshot</span></footer></main></body></html>
