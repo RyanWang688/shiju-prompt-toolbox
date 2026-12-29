@@ -81,9 +81,14 @@
       if (subject == null) return null;
       return subject.split(/[,，。;；]/)[0].replace(/^(?:一下|从零开始)\s*|\s*(?:入门|教程|课程|的?方法|的?工具|for beginners)$/g,'').trim();
     }
+    // "无需学习 Blender" and "without learning Blender" describe a shortcut,
+    // not a lesson. Keep affirmative clauses elsewhere in the same field.
+    function teachingText(text) {
+      return text.replace(/(?:无需|无须|不必|不用|不需要|免去|\b(?:without|no need to|do not need to|don't need to)\b)[^，。；,;!！?\n]*/g, ' ');
+    }
     function teachesSubject(item, subject, direct) {
       if (!subject) return false;
-      const [title, tags, description] = itemText(item);
+      const [title, tags, description] = itemText(item).map(teachingText);
       // Require the topic in the educational resource's identity. A language
       // used to implement a tool or a GitHub star count is not its curriculum.
       const education = /练习|陪练|背单词|课程|教材|教程|教学|入门|\b(?:tutors?|courses?|tutorials?|lessons?|textbooks?|trainer|practice)\b/;
@@ -98,7 +103,7 @@
     function lessonPattern(subject) {
       const escaped = subject.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       const topic = /^[a-z0-9_.+-]+$/.test(subject) ? '(?<![a-z0-9])' + escaped + '(?![a-z0-9])' : escaped;
-      return new RegExp('(?:学习|练习|教授|学会|系统学习|\\b(?:learn|study|course on|introduction to) )\\s*' + topic +
+      return new RegExp('(?:学习|练习|教授|学会|\\b(?:learn|study|course on|introduction to) )\\s*' + topic +
         '|' + topic + '\\s*(?:教程|课程|入门|教学|陪练|学习(?!资料)|(?:tutorials?|courses?|lessons?)\\b)');
     }
     function detectIntent(query) {
@@ -131,7 +136,7 @@
       const distinct = hits.filter(t => !hits.some(longer => longer.length > t.length && longer.includes(t)));
       // Explicit instruction in the description is stronger evidence than
       // an incidental mention, even in a small pool of similar resources.
-      const lessonInDescription = intent.lesson?.test(fields[2]);
+      const lessonInDescription = intent.lesson?.test(teachingText(fields[2]));
       const scored = distinct.map(t => ({ term: t, score: (intent.weights.get(t) || 1) *
         (hasTerm(fields[0], t) || (lessonInDescription && t === intent.subject) ? 12 : hasTerm(fields[1], t) ? 9 : 5) }));
       scored.sort((a, b) => b.score - a.score);

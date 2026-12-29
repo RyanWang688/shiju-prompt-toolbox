@@ -40,7 +40,7 @@ for (const q of ['我想系统学习 Python','如何自学Python','Python 入门
 }
 for (const [q, bad] of [['学习 GitHub','website-typewords'],['学习 GitHub','website-chinatextbook'],
   ['学习 JavaScript','website-stringtune'],['学习视频剪辑','website-deeptutor'],
-  ['学习 CSS','skill-modern-web-guidance'],['学习编程','skill-notebooklm-py']]) {
+  ['学习 CSS','skill-modern-web-guidance'],['学习编程','skill-notebooklm-py'],['学习 Blender','skill-threejs-skills']]) {
   assert.ok(!candidates(api,q).has(bad),q);
 }
 for (const [q, expected] of [['学习 Three.js','website-threejs-journey'],['learn WebGL','website-threejs-journey'],
@@ -54,6 +54,7 @@ const samples = [
   {id:'lesson',title:'Byte School',description:'Learn Python from scratch'},
   {id:'other',title:'Git tutorial',description:'Built using Python'},
   {id:'js',title:'JavaScript course'},
+  {id:'shortcut',title:'Automation',description:'无需学习 Python。No need to learn Python.'},
   {id:'bot',title:'机器人助手'}
 ];
 const school = setup(samples,{domains:[],presets:[],stages:data.stages,
