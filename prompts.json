@@ -1,5 +1,85 @@
 [
   {
+    "id": "skill-iart-motion-skills",
+    "kind": "skill",
+    "title": "iArt Motion Skills（讲解片、图表动画与动效视频 Skill 合集）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "56 个动效与视频 Agent Skills（MIT，3,876★）：主仓库含讲解视频、仓库发布片、图表动画、动态信息图、口播配画面和动画原则等 10 个核心 Skill，其余按主题分包。适合让 AI 编码助手用代码制作讲解片与数据动画。",
+    "tags": "动效视频 / 讲解片 / 图表动画 / Remotion / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "iArt Motion Skills（讲解片、图表动画与动效视频 Skill 合集）\n\n56 个动效与视频 Agent Skills（MIT，3,876★）：主仓库含讲解视频、仓库发布片、图表动画、动态信息图、口播配画面和动画原则等 10 个核心 Skill，其余按主题分包。适合让 AI 编码助手用代码制作讲解片与数据动画。\n\n用法：运行 npx skills add iart-ai/motion-skills 安装；npx iart-motion 可打开本地预览工作台，点选画面提修改意见。纯代码影片不需要 API key；旁白和配图可选配 ElevenLabs、Gemini 的 key。托管 MCP 服务属于 iArt 付费方案，不用也能在本地制作。\n\n状态：3,876 Stars，最近更新 2026-12-09（2026-12-29 核实）。\n许可：MIT。\n官方仓库：https://github.com/iart-ai/motion-skills",
+    "source": "https://github.com/iart-ai/motion-skills",
+    "repository": "https://github.com/iart-ai/motion-skills",
+    "officialUrl": "https://github.com/iart-ai/motion-skills",
+    "documentation": "https://github.com/iart-ai/motion-skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-iart-motion-skills/concept.png",
+      "alt": "iArt Motion Skills 概念示意图：列出核心动效 Skill 与安装命令",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/iart-ai/motion-skills#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-29 制作）。",
+    "en": {
+      "title": "iArt Motion Skills (Explainers, Animated Charts and Motion Video)",
+      "description": "56 MIT-licensed agent skills for motion graphics and video (3,876 stars). The main repo holds 10 core skills, including explainers, repo launch videos, chart animation, animated infographics and animation principles; the rest ship as themed packs.",
+      "tags": "Motion Video / Explainers / Chart Animation / Remotion / SKILL.md / MIT",
+      "notes": "Install with npx skills add iart-ai/motion-skills; npx iart-motion opens a local preview studio with click-to-mark feedback. Code-only films need no API keys; ElevenLabs and Gemini keys are optional for narration and pictures. The hosted MCP service needs a paid iArt plan and is not required for local work.\nStatus: 3,876 stars, last pushed 2026-12-09 (verified 2026-12-29).\nLicense: MIT.",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-29).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/iart-ai/motion-skills#readme"
+  },
+  {
+    "id": "skill-charlie-motion-graphics",
+    "kind": "skill",
+    "title": "Motion Graphics Skills（Charlie Hills 发布片与动态图形 Skill 套装）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "Charlie Hills 开源的动态图形 Skills（MIT，1,191★）：从品牌资料、动效简报到发布片、讲解片、动态图表、3D 片头和竖版导出，画面全部由代码生成。适合制作产品宣传片、数据动画和社交媒体短片。",
+    "tags": "动态图形 / 产品宣传片 / 动态图表 / 竖版视频 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Motion Graphics Skills（Charlie Hills 发布片与动态图形 Skill 套装）\n\nCharlie Hills 开源的动态图形 Skills（MIT，1,191★）：从品牌资料、动效简报到发布片、讲解片、动态图表、3D 片头和竖版导出，画面全部由代码生成。适合制作产品宣传片、数据动画和社交媒体短片。\n\n用法：运行 npx skills add charlie947/motion-graphics-skills 安装，先用 brand-intake 整理品牌规范，再选 launch-video、animated-chart 等 Skill。README 说明无需 API key；导出 MP4 需要 HyperFrames，或 ffmpeg 加 Chrome。写实人脸仍需图像模型，Logo 与截图要用自己的素材。\n\n状态：1,191 Stars，最近更新 2026-12-27（2026-12-29 核实）。\n许可：MIT。\n官方仓库：https://github.com/charlie947/motion-graphics-skills",
+    "source": "https://github.com/charlie947/motion-graphics-skills",
+    "repository": "https://github.com/charlie947/motion-graphics-skills",
+    "officialUrl": "https://github.com/charlie947/motion-graphics-skills",
+    "documentation": "https://github.com/charlie947/motion-graphics-skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-29",
+    "verifiedAt": "2026-12-29",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-charlie-motion-graphics/concept.png",
+      "alt": "Motion Graphics Skills 概念示意图：列出品牌整理、发布片、图表与导出 Skill",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/charlie947/motion-graphics-skills#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-29 制作）。",
+    "en": {
+      "title": "Motion Graphics Skills by Charlie Hills",
+      "description": "MIT-licensed motion graphics skills (1,191 stars) covering brand intake, motion briefs, launch videos, explainers, animated charts, 3D title sequences and vertical export, with every frame drawn in code.",
+      "tags": "Motion Graphics / Launch Videos / Animated Charts / Vertical Video / SKILL.md / MIT",
+      "notes": "Install with npx skills add charlie947/motion-graphics-skills. Start with brand-intake, then pick a skill such as launch-video or animated-chart. The README says no API key is needed; MP4 export needs HyperFrames, or ffmpeg plus Chrome. Photoreal faces still need an image model, and logos and screenshots must be your own files.\nStatus: 1,191 stars, last pushed 2026-12-27 (verified 2026-12-29).\nLicense: MIT.",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-29).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/charlie947/motion-graphics-skills#readme"
+  },
+  {
     "id": "skill-jakubkrehel-skills",
     "kind": "skill",
     "title": "Interfaces.dev 界面工程 Skills（UI 细节与交互打磨）",
