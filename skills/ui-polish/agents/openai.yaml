@@ -1,0 +1,4 @@
+interface:
+  display_name: "UI 精修 · 降低 AI 感"
+  short_description: "从真实界面定位模板感，精修间距、对齐、圆角、导航和信息层级"
+  default_prompt: "用 $ui-polish 精修当前页面，保留品牌和功能，降低 AI 感，并用同一状态的前后截图验证。"
