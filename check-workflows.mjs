@@ -27,6 +27,41 @@ for (const q of ['学习英语','learn English','英语听力','练习口语','�
   }
 }
 for(const q of ['', '学习', '火星移民签证办理', 'zxqv987nomatch', '学习 Python']) assert.equal(api.synthesizeWorkflows(q).recipes.length,0,q);
+// Check eligibility of both recommendations and replacements, including after
+// a genuine course is added alongside an implementation using that language.
+function candidates(engine, query) {
+  const result = engine.synthesizeWorkflows(query);
+  return new Set(result.recipes.flatMap(r => r.steps.flatMap(s =>
+    [s.item.id, ...s.alternatives.map(a => a.item.id)])));
+}
+for (const q of ['我想系统学习 Python','如何自学Python','Python 入门','Python 教程','Python 学习',
+  'learn Python','how to learn Python?','learning Python','Python tutorial','study Python']) {
+  assert.equal(candidates(api,q).size,0,q);
+}
+for (const [q, bad] of [['学习 GitHub','website-typewords'],['学习 GitHub','website-chinatextbook'],
+  ['学习 JavaScript','website-stringtune'],['学习视频剪辑','website-deeptutor'],
+  ['学习 CSS','skill-modern-web-guidance'],['学习编程','skill-notebooklm-py']]) {
+  assert.ok(!candidates(api,q).has(bad),q);
+}
+for (const [q, expected] of [['学习 Three.js','website-threejs-journey'],['learn WebGL','website-threejs-journey'],
+  ['学习英语听力','website-ethanenglish'],['我想学英语口语','skill-kouyu'],['ComfyUI 教程','comfyui-minimax-h3-guide'],
+  ['Python API','skill-notebooklm-py'],['机器学习','skill-aris-research']]) {
+  assert.ok(candidates(api,q).has(expected),q);
+}
+const samples = [
+  {id:'course',title:'Python 入门课程'},
+  {id:'library',title:'Python SDK',tags:'资料学习',description:'A Python API for study materials'},
+  {id:'lesson',title:'Byte School',description:'Learn Python from scratch'},
+  {id:'other',title:'Git tutorial',description:'Built using Python'},
+  {id:'js',title:'JavaScript course'},
+  {id:'bot',title:'机器人助手'}
+];
+const school = setup(samples,{domains:[],presets:[],stages:data.stages,
+  items:samples.map(i=>({id:i.id,k:'w',st:1,d:{}}))}).api;
+for (const q of ['学习 Python','learn python','Python tutorial']) {
+  assert.deepEqual(candidates(school,q),new Set(['course','lesson']),q);
+}
+for (const q of ['learn Java','机器学习']) assert.equal(candidates(school,q).size,0,q);
 api.runCompose('火星移民签证办理',false);
 assert.match(boxes['#wfRecipes'].innerHTML,/暂未找到相关工具/);
 api.runCompose('学习英语',false);
@@ -72,4 +107,4 @@ const {api:boundaries}=setup(fake,{domains:[{id:'coding',zh:'编程',en:'Coding'
 assert.equal(boundaries.hasTerm('c++ compiler','c++'),true);
 assert.equal(boundaries.hasTerm('threeXjs','three.js'),false);
 assert.deepEqual(Array.from(boundaries.synthesizeWorkflows('pr').recipes.flatMap(r=>r.steps.map(s=>s.item.id))),['pr'],'PR must not match spring');
-console.log('Workflow checks passed: English relevance, unknown/learning gaps, task intent, ASCII boundaries, all bilingual presets, stage integrity, safe alternatives and repeated swaps.');
+console.log('Workflow checks passed: subject-specific learning, English relevance, unknown/learning gaps, task intent, ASCII boundaries, all bilingual presets, stage integrity, safe alternatives and repeated swaps.');

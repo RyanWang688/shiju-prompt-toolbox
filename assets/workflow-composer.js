@@ -53,7 +53,8 @@
       for (const dom of cfg.workflowData.domains || []) for (const kw of dom.kws) {
         if (!STOP.has(kw) && hasTerm(q, kw)) tokens.add(kw);
       }
-      const clean = q.replace(/我想要?|想要|需要|帮我|请问|如何|怎么|学习|使用|一个|一些|工具|项目|工作流|推荐|搭配|进行|可以/g, ' ');
+      for (const term of q.match(/(?:机器|深度|强化)学习/g) || []) tokens.add(term);
+      const clean = q.replace(/(?:机器|深度|强化)学习/g, ' ').replace(/我想要?|想要|需要|帮我|请问|如何|怎么|学习|使用|一个|一些|工具|项目|工作流|推荐|搭配|进行|可以/g, ' ');
       for (const seg of clean.match(/[\u4e00-\u9fff]{2,}/g) || []) {
         if (seg.length <= 8) tokens.add(seg);
         for (let n = 2; n <= 3; n++) for (let i = 0; i <= seg.length - n; i++) {
@@ -68,8 +69,45 @@
         normalize(`${item.tags || ''} ${item.en?.tags || ''}`),
         normalize(`${item.description || ''} ${item.en?.description || ''}`)];
     }
+    // Separate the subject from request wording before scoring. "Python tutorial"
+    // should not match unrelated tutorials, and "machine learning" is a field.
+    function studySubject(q) {
+      const request = q.replace(/^(?:(?:请问|请|我想要?|想要|帮我|如何|怎么|推荐|从零开始|零基础|系统地?|快速|开始)\s*)+/, '')
+        .replace(/^(?:(?:please|i (?:want|need) to|how (?:to|can i|do i)|help me|start)\s+)+/,'')
+        .replace(/[。？?!.]+$/, '').trim();
+      if (/^(?:机器|深度|强化|自主|资料)学习|^(?:machine|deep|reinforcement) learning\b/.test(request)) return null;
+      const prefix = request.match(/^(?:学习(?!资料|工具|平台)|学会|自学|学(?!习|术|校|生|院|科|历|位|年|期|者|堂)|learn(?:ing)?\b|stud(?:y|ying)\b)\s*(.*)$/);
+      const subject = prefix ? prefix[1] : request.match(/^(.+?)\s*(?:入门|教程|课程|学习|\b(?:tutorials?|courses?|learning))$/)?.[1];
+      if (subject == null) return null;
+      return subject.split(/[,，。;；]/)[0].replace(/^(?:一下|从零开始)\s*|\s*(?:入门|教程|课程|的?方法|的?工具|for beginners)$/g,'').trim();
+    }
+    function teachesSubject(item, subject, direct) {
+      if (!subject) return false;
+      const [title, tags, description] = itemText(item);
+      // Require the topic in the educational resource's identity. A language
+      // used to implement a tool or a GitHub star count is not its curriculum.
+      const education = /练习|陪练|背单词|课程|教材|教程|教学|入门|\b(?:tutors?|courses?|tutorials?|lessons?|textbooks?|trainer|practice)\b/;
+      if (education.test(title + ' ' + tags) && (hasTerm(title, subject) || hasTerm(tags, subject))) return true;
+      const fields = [title, tags, description];
+      // A language and skill are often separate tags, e.g. 英语学习 / 听力拼写.
+      const focus = subject.match(/^英语(听力|口语|单词|阅读|写作|拼写)$/);
+      if (focus && education.test(title + ' ' + tags) && (title + tags).includes('英语') &&
+          fields.some(f => f.includes(focus[1]))) return true;
+      return fields.some(field => direct.test(field));
+    }
+    function lessonPattern(subject) {
+      const escaped = subject.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const topic = /^[a-z0-9_.+-]+$/.test(subject) ? '(?<![a-z0-9])' + escaped + '(?![a-z0-9])' : escaped;
+      return new RegExp('(?:学习|练习|教授|学会|系统学习|\\b(?:learn|study|course on|introduction to) )\\s*' + topic +
+        '|' + topic + '\\s*(?:教程|课程|入门|教学|陪练|学习(?!资料)|(?:tutorials?|courses?|lessons?)\\b)');
+    }
     function detectIntent(query) {
-      const q = normalize(query).trim(), tokens = tokenizeQuery(q), domains = cfg.workflowData.domains || [];
+      const q = normalize(query).trim(), domains = cfg.workflowData.domains || [];
+      const buildingSite = /(开发|搭建|构建|制作|build|develop|create).*(网站|网页|应用|website|frontend|\bapp\b)/i.test(q);
+      const subject = buildingSite ? null : studySubject(q);
+      // Keep technical compounds intact: splitting 机器学习 into 机器 admits bots.
+      const compound = /^(?:machine|deep|reinforcement) learning$/.test(q);
+      const tokens = compound ? [q] : tokenizeQuery(subject ?? q);
       const texts = cfg.getItems().map(itemText);
       // Corpus frequency makes specific capabilities outrank ubiquitous implementation words.
       const weights = new Map(tokens.map(t => [t, Math.log(1 + texts.length / (1 + texts.filter(fields => fields.some(f => hasTerm(f, t))).length))]));
@@ -77,7 +115,6 @@
         const hits = dom.kws.filter(kw => !STOP.has(kw) && hasTerm(q, kw));
         return { ...dom, score: hits.reduce((sum, kw) => sum + (weights.get(kw) || 1), 0) };
       }).filter(d => d.score > 0).sort((a, b) => b.score - a.score);
-      const buildingSite = /(开发|搭建|构建|制作|build|develop|create).*(网站|网页|应用|website|frontend|\bapp\b)/i.test(q);
       if (buildingSite) {
         const frontend = domains.find(d => d.id === 'frontend');
         domainScores = [{ ...frontend, score: 100 }, ...domainScores.filter(d => d.id !== 'frontend')];
@@ -85,15 +122,18 @@
       // No arbitrary default domain, and no inference from prompt bodies or repository boilerplate.
       return { query: q, tokens, weights, primary: domainScores[0] || null,
         secondary: domainScores[1]?.score >= domainScores[0]?.score * .65 ? domainScores[1] : null,
-        allDomains: domainScores.slice(0, 2), buildingSite, learning: /^(学习|学会|学|learn\b|study\b)/.test(q) };
+        allDomains: domainScores.slice(0, 2), buildingSite, learning: subject !== null, subject, lesson: subject ? lessonPattern(subject) : null };
     }
     function relevance(item, intent) {
       const fields = itemText(item);
       const hits = intent.tokens.filter(t => fields.some(f => hasTerm(f, t)));
       // Count a phrase once, rather than inflating scores with every overlapping Chinese bigram.
       const distinct = hits.filter(t => !hits.some(longer => longer.length > t.length && longer.includes(t)));
+      // Explicit instruction in the description is stronger evidence than
+      // an incidental mention, even in a small pool of similar resources.
+      const lessonInDescription = intent.lesson?.test(fields[2]);
       const scored = distinct.map(t => ({ term: t, score: (intent.weights.get(t) || 1) *
-        (hasTerm(fields[0], t) ? 12 : hasTerm(fields[1], t) ? 9 : 5) }));
+        (hasTerm(fields[0], t) || (lessonInDescription && t === intent.subject) ? 12 : hasTerm(fields[1], t) ? 9 : 5) }));
       scored.sort((a, b) => b.score - a.score);
       return { score: scored.reduce((sum, hit) => sum + hit.score, 0), reasons: scored.slice(0, 3).map(h => h.term) };
     }
@@ -102,7 +142,7 @@
       // Domain, preview completeness and content type can rank relevant tools; none can admit an unrelated tool.
       if (match.score < 8) return 0;
       if (intent.primary && (meta.d?.[intent.primary.id] || 0) < 4) return 0;
-      if (intent.learning && !/(学习|练习|背单词|课程|教材|教程|教学|入门|tutor|learning|practice|course|tutorial)/i.test(itemText(item).join(' '))) return 0;
+      if (intent.learning && !teachesSubject(item, intent.subject, intent.lesson)) return 0;
       if (intent.buildingSite && (meta.d?.frontend || 0) < 6) return 0;
       const domainFit = intent.primary ? Math.min(8, meta.d?.[intent.primary.id] || 0) : 0;
       return (match.score + domainFit) * (kindBoost[meta.k] || 1);
