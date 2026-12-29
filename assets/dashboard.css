@@ -660,3 +660,39 @@ body.is-multi-select .dashboard .card{cursor:pointer}
  .dashboard .top{padding-inline:12px}
  body.dashboard.is-workflow-mode .toolbar{right:12px}
 }
+
+/* Agent Lab shares the detail footer and the original resource links. */
+#agentLab[hidden],#detail #promptText[hidden]{display:none}
+#agentLab{margin:12px 0 22px;font-size:14px;line-height:1.65}
+#agentLab nav{border-block:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:10px 0}
+#agentLab nav strong{font-size:13px;white-space:nowrap}
+.lab-links,.lab-modes{display:flex;flex-wrap:wrap;gap:4px}
+#agentLab button{background:transparent;color:var(--muted);min-height:36px;font-size:13px;padding:6px 10px;border:1px solid transparent;border-radius:8px}
+#agentLab .lab-links button[aria-pressed=true]{color:var(--panel);background:var(--ink)}
+#agentLab button:is(:hover,:focus-visible),#agentLab .lab-modes button[aria-pressed=true]{background:#ffd43b;color:#191919}
+#agentLab button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+#agentLab h3{font-size:20px;margin:16px 0 4px;line-height:1.4}
+#agentLab p{margin:0;color:var(--muted)}
+.lab-modes{margin:16px 0 12px}
+#agentLab article{border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+#agentLab h4{font-size:17px;margin:0 0 4px}
+#agentLab dl{margin:16px 0;display:grid;grid-template-columns:auto 1fr;gap:12px 18px}
+#agentLab dt{font-weight:600}
+#agentLab dd{margin:0;min-width:0}
+#agentLab ol{padding-left:1.4em;margin:0}
+#agentLab li+li{margin-top:5px}
+#agentLab details{border-top:1px solid var(--line);padding-top:12px}
+#agentLab summary{cursor:pointer;font-size:13px;font-weight:600}
+#agentText{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+@media(max-width:680px){
+ #agentLab nav{display:block}
+ #agentLab .lab-links{margin-top:6px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ #agentLab button{padding:5px;font-size:12px;min-height:38px}
+ #agentLab article{padding:14px}
+ #agentLab dl{display:block}
+ #agentLab dt{margin:12px 0 2px}
+}
+
+.dashboard #openLab{margin-left:auto;align-self:center;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:13px}
+.dashboard #openLab:is(:hover,:focus-visible){background:#ffd43b;color:#191919;border-color:#191919}
+@media(max-width:420px){.dashboard #openLab{padding:5px 7px;font-size:12px}}

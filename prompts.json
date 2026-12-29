@@ -4513,20 +4513,20 @@
   {
     "id": "website-autoclip",
     "kind": "website",
-    "title": "AutoClip（2.3 万+ Star 开源本地优先 AI 长视频切片工具，OpusClip 替代）",
+    "title": "AutoClip · 长视频智能切片",
     "category": "其他",
     "topics": [
       "创作工具"
     ],
-    "description": "开源本地优先 AI 剪辑工具（zhouxiaoka/autoclip，2.3 万+ ★，MIT）：把视频、链接或直播转成可直接发布的短片段，面向播客、访谈与游戏直播，支持智能重构图、字幕、封面与标题生成，内置给 AI Agent 用的 MCP；零订阅、无付费墙。",
-    "tags": "视频切片 / OpusClip 替代 / 本地优先 / 自动字幕 / MCP / MIT",
+    "description": "适合访谈、教程和产品讲解。先从逐字稿找有完整开头和结论的片段，再处理竖屏构图和字幕。",
+    "tags": "视频切片 / OpusClip 替代 / 本地优先 / 自动字幕 / MCP / MIT / Agent 实战",
     "pricing": "free",
-    "prompt": "AutoClip（2.3 万+ Star 开源本地优先 AI 长视频切片工具，OpusClip 替代）\n\n开源本地优先 AI 剪辑工具（zhouxiaoka/autoclip，2.3 万+ ★，MIT）：把视频、链接或直播转成可直接发布的短片段，面向播客、访谈与游戏直播，支持智能重构图、字幕、封面与标题生成，内置给 AI Agent 用的 MCP；零订阅、无付费墙。\n\n许可：MIT\n官方仓库：https://github.com/zhouxiaoka/autoclip",
+    "prompt": "AutoClip · 长视频智能切片\n\n适合访谈、教程和产品讲解。先从逐字稿找有完整开头和结论的片段，再处理竖屏构图和字幕。\n\n使用有权处理的本地视频。检查 AutoClip、CLI 或 MCP 接口、转写与模型配置。优先本地运行，云端分析可能上传内容并产生费用。\n\n许可：MIT\n官方仓库：https://github.com/zhouxiaoka/autoclip",
     "source": "https://github.com/zhouxiaoka/autoclip",
     "repository": "https://github.com/zhouxiaoka/autoclip",
     "officialUrl": "https://autoclip.tv/",
     "addedAt": "2026-12-09",
-    "verifiedAt": "2026-12-09",
+    "verifiedAt": "2026-12-30",
     "preview": {
       "type": "image",
       "src": "assets/website-autoclip/page-20261229.jpg",
@@ -4538,12 +4538,28 @@
     "previewEvidence": "live-website-screenshot",
     "previewNote": "2026-12-29 官网页面截图。",
     "en": {
-      "title": "AutoClip (23k+ Star Open-Source Local-First AI Video Clipper)",
-      "description": "MIT local-first AI clipping tool (zhouxiaoka/autoclip) that turns videos, links and streams into ready-to-post clips with smart reframing, captions, covers, titles and an MCP server for agents.",
-      "tags": "Video Clipping / OpusClip Alternative / Local-first / Captions / MCP / MIT",
+      "title": "AutoClip · Long video to shorts",
+      "description": "For interviews, tutorials and product demos, select segments with complete ideas before adjusting portrait framing and captions.",
+      "tags": "Video Clipping / OpusClip Alternative / Local-first / Captions / MCP / MIT / Agent Lab",
       "previewNote": "Screenshot of the official site captured on 2026-12-29.",
       "license": "MIT",
-      "notes": "Project: zhouxiaoka/autoclip\nReference: autoclip.tv · 2026-12-29"
+      "notes": "Project: zhouxiaoka/autoclip\nReference: autoclip.tv · 2026-12-29",
+      "lab": {
+        "name": "AutoClip",
+        "goal": "Find short clips that stand on their own",
+        "when": "For interviews, tutorials and product demos, select segments with complete ideas before adjusting portrait framing and captions.",
+        "example": "Cut a workshop into three shorts",
+        "story": "Split a candle workshop into choosing wax, blending scents and trimming the wick.",
+        "needs": "Use authorized footage. Check AutoClip, CLI or MCP access, transcription and model settings. Prefer local execution as cloud analysis may upload content and incur charges.",
+        "steps": [
+          "Inspect duration and transcript, then propose in and out points with reasons.",
+          "Cut on complete thoughts and keep hands and tools visible in portrait framing.",
+          "Proofread captions and export into a fresh folder without modifying the original."
+        ],
+        "task": "From my candle workshop, select up to three 20–45 second portrait clips about wax, fragrance and wick trimming. Skip missing topics. If no video is supplied, check for an official sample and select by its actual content. Never invent timestamps.",
+        "project": "Inspect the local footage and captions I designate. Identify the audience and highlights. Use available AutoClip CLI or MCP tools to select distinct, self-contained clips without losing context. Produce captions, titles and portrait drafts.",
+        "verify": "Return timestamps, editorial reasoning, files and subtitles. Check cuts, synchronization and framing. Do not upload or publish. Report missing models and offer a cut list if a transcript exists."
+      }
     },
     "documentation": "https://github.com/zhouxiaoka/autoclip#readme",
     "license": "MIT",
@@ -4557,25 +4573,42 @@
       },
       "source": "https://github.com/zhouxiaoka/autoclip",
       "note": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。"
+    },
+    "labOrder": 6,
+    "lab": {
+      "name": "AutoClip",
+      "goal": "从长视频挑出能独立看懂的短片",
+      "when": "适合访谈、教程和产品讲解。先从逐字稿找有完整开头和结论的片段，再处理竖屏构图和字幕。",
+      "example": "从制作教程剪出三条短视频",
+      "story": "把一次长篇蜡烛制作演示，拆成选蜡、调香和修剪烛芯三个短片。",
+      "needs": "使用有权处理的本地视频。检查 AutoClip、CLI 或 MCP 接口、转写与模型配置。优先本地运行，云端分析可能上传内容并产生费用。",
+      "steps": [
+        "先读取时长和逐字稿，标注候选片段的起止时间和入选理由。",
+        "按完整语义切分，检查竖屏裁切是否保留双手与操作物。",
+        "校对字幕，分别导出到新目录，保留母片不变。"
+      ],
+      "task": "用我提供的蜡烛制作教程挑出最多三段 20 至 45 秒的竖屏短片，优先选蜡、调香和修剪烛芯。缺少某个主题就少剪一条。没有视频时先检查能否使用官方样例演示，样例按真实主题选段，不虚构时间码。",
+      "project": "先盘点我指定的本地视频和字幕，说明素材适合的受众和看点。通过 AutoClip 可用的 CLI 或 MCP 选出互不重复、能独立理解的片段，保留原话语境，生成字幕、标题与竖屏草稿。",
+      "verify": "交付候选时间码、选择理由、短片路径和字幕。检查开头结尾、口型同步与裁切，不上传、不自动发布。缺少模型时给出具体缺项，已有字幕可先交剪辑清单。"
     }
   },
   {
     "id": "website-openui-thesys",
     "kind": "website",
-    "title": "OpenUI（2.2 万+ Star 生成式 UI 的开放标准与全栈框架）",
+    "title": "OpenUI · 对话式交互界面",
     "category": "其他",
     "topics": [
       "创作工具"
     ],
-    "description": "框架无关的生成式 UI 全栈框架（thesysdev/openui，2.2 万+ ★，MIT）：围绕紧凑、流式优先的 OpenUI Lang，核心运行时支持 React、Vue、Svelte、Angular、SwiftUI 与 Jetpack Compose，还能把同一输出渲染到 Slack、Teams、Discord、Telegram、WhatsApp；README 称相比 JSON 最多省 67% token。注意：GitHub 上另有同名的 wandb/openui，本条目指 thesysdev 这个仓库。",
-    "tags": "生成式 UI / OpenUI Lang / 流式渲染 / React / 开放标准 / MIT",
+    "description": "当用户看完答案还要筛选、比较或选择时，用 Thesys 的 OpenUI 把模型输出映射到预先允许的组件。",
+    "tags": "生成式 UI / OpenUI Lang / 流式渲染 / React / 开放标准 / MIT / Agent 实战",
     "pricing": "free",
-    "prompt": "OpenUI（2.2 万+ Star 生成式 UI 的开放标准与全栈框架）\n\n框架无关的生成式 UI 全栈框架（thesysdev/openui，2.2 万+ ★，MIT）：围绕紧凑、流式优先的 OpenUI Lang，核心运行时支持 React、Vue、Svelte、Angular、SwiftUI 与 Jetpack Compose，还能把同一输出渲染到 Slack、Teams、Discord、Telegram、WhatsApp；README 称相比 JSON 最多省 67% token。注意：GitHub 上另有同名的 wandb/openui，本条目指 thesysdev 这个仓库。\n\n许可：MIT\n官方仓库：https://github.com/thesysdev/openui",
+    "prompt": "OpenUI · 对话式交互界面\n\n当用户看完答案还要筛选、比较或选择时，用 Thesys 的 OpenUI 把模型输出映射到预先允许的组件。\n\n检查可用前端环境和对应 OpenUI 渲染器。先用固定数据验证，接模型前再核对服务端配置。\n\n许可：MIT\n官方仓库：https://github.com/thesysdev/openui",
     "source": "https://github.com/thesysdev/openui",
     "repository": "https://github.com/thesysdev/openui",
     "officialUrl": "https://www.openui.com",
     "addedAt": "2026-12-09",
-    "verifiedAt": "2026-12-09",
+    "verifiedAt": "2026-12-30",
     "preview": {
       "type": "image",
       "src": "assets/website-openui-thesys/page-20261229.jpg",
@@ -4587,12 +4620,28 @@
     "previewEvidence": "live-website-screenshot",
     "previewNote": "2026-12-29 官网页面截图。",
     "en": {
-      "title": "OpenUI (22k+ Star Open Standard & Framework for Generative UI)",
-      "description": "Framework-agnostic MIT generative UI framework (thesysdev/openui) built on a compact streaming-first language with React, Vue, Svelte, Angular, SwiftUI and Compose runtimes and chat-channel renderers. Not the same project as wandb/openui.",
-      "tags": "Generative UI / OpenUI Lang / Streaming / React / Open Standard / MIT",
+      "title": "OpenUI · Generative UI",
+      "description": "When a reply leads to filtering or comparing options, use Thesys OpenUI to map model output to approved components.",
+      "tags": "Generative UI / OpenUI Lang / Streaming / React / Open Standard / MIT / Agent Lab",
       "previewNote": "Screenshot of the official site captured on 2026-12-29.",
       "license": "MIT",
-      "notes": "Project: thesysdev/openui\nReference: www.openui.com · 2026-12-29"
+      "notes": "Project: thesysdev/openui\nReference: www.openui.com · 2026-12-29",
+      "lab": {
+        "name": "OpenUI",
+        "goal": "Turn a chat answer into usable controls",
+        "when": "When a reply leads to filtering or comparing options, use Thesys OpenUI to map model output to approved components.",
+        "example": "Choose candles in chat",
+        "story": "A shopper asks for a woody scent under A$40. Show controls and matching products in the conversation.",
+        "needs": "Check the frontend and matching OpenUI renderer. Start with fixtures and confirm server configuration before using a model.",
+        "steps": [
+          "Define the product, filter and comparison fields and actions.",
+          "Render a valid OpenUI Lang example and wire the controls.",
+          "Test populated, empty and malformed answers with a readable fallback."
+        ],
+        "task": "Build an isolated Thesys OpenUI demo with three fictional candles. Cedar is woody at A$32, Rose floral at A$35 and Sandalwood woody at A$48. Use fixed local responses and no paid model. With woody and A$40 selected, show only Cedar. At A$50 allow comparing Cedar and Sandalwood.",
+        "project": "Find one place where a user must choose from a long response. Check framework compatibility, implement allowlisted display, filter and confirmation components with local data and document the boundary for a live model on the server.",
+        "verify": "Deliver a working demo, schema and three state screenshots. Only registered components may render. No arbitrary scripts or real orders. Label an HTML-only fallback as a prototype without OpenUI integration."
+      }
     },
     "documentation": "https://github.com/thesysdev/openui#readme",
     "license": "MIT",
@@ -4606,6 +4655,23 @@
       },
       "source": "https://github.com/thesysdev/openui",
       "note": "2026-12-09 取自 GitHub 官方仓库预览图；仅收藏。"
+    },
+    "labOrder": 4,
+    "lab": {
+      "name": "OpenUI",
+      "goal": "把聊天回答变成能操作的界面",
+      "when": "当用户看完答案还要筛选、比较或选择时，用 Thesys 的 OpenUI 把模型输出映射到预先允许的组件。",
+      "example": "聊天里挑一款蜡烛",
+      "story": "顾客说“预算 40 澳元，想要木质香”，聊天区直接出现选项和对比结果。",
+      "needs": "检查可用前端环境和对应 OpenUI 渲染器。先用固定数据验证，接模型前再核对服务端配置。",
+      "steps": [
+        "先定义商品卡、筛选器与比较区能接收的字段和动作。",
+        "用合法的 OpenUI Lang 样例接入渲染器，再接筛选与比较事件。",
+        "分别测试正常回答、无结果和格式错误，失败时回到可读文字。"
+      ],
+      "task": "用 Thesys OpenUI 在独立示例中展示三款虚构商品，雪松木质 A$32、玫瑰花香 A$35、檀香木质 A$48。使用本地固定响应，不调用付费模型。默认预算 A$40、木质香，只应看到雪松。调到 A$50 后能比较雪松和檀香。",
+      "project": "在当前产品里找到一处用户需要从长回答中做选择的场景。确认前端框架和 OpenUI 适配方式，先以本地数据实现允许列表中的展示、筛选和确认组件，再写出接入真实模型的服务端边界。",
+      "verify": "交付可运行示例、数据结构和三种状态截图。模型只能选择已注册组件，不运行任意脚本，不执行真实下单。若只做了普通 HTML 原型，明确标记尚未接入 OpenUI。"
     }
   },
   {
@@ -19652,7 +19718,7 @@
     "skillTopics": [
       "开发工具"
     ],
-    "tags": "多 Agent / 并行开发 / Git Worktree / 终端分屏 / 移动端",
+    "tags": "多 Agent / 并行开发 / Git Worktree / 终端分屏 / 移动端 / Agent 实战",
     "description": "在一个桌面工作区并行管理多个编码助手，将不同任务放进各自的工作环境，便于切换上下文和查看改动。",
     "source": "https://github.com/stablyai/orca",
     "officialUrl": "https://orca.dev",
@@ -19661,10 +19727,26 @@
     "en": {
       "title": "Orca",
       "description": "Manage parallel coding assistants in separate workspaces and review their changes from one desktop.",
-      "tags": "Multi-agent / Parallel development / Git worktrees / Terminal splits / Mobile",
+      "tags": "Multi-agent / Parallel development / Git worktrees / Terminal splits / Mobile / Agent Lab",
       "license": "MIT",
       "previewNote": "Real app screenshot from the author's repository: several agent sessions and the mobile app; not produced here.",
-      "notes": "Use cases: Multi-agent · Parallel development · Git worktrees · Terminal splits.\nProject: stablyai/orca"
+      "notes": "Use cases: Multi-agent · Parallel development · Git worktrees · Terminal splits.\nProject: stablyai/orca",
+      "lab": {
+        "name": "Orca",
+        "goal": "Run independent coding tasks in parallel",
+        "when": "Use isolated Git worktrees when implementation and tests can proceed independently. A single small edit rarely needs multiple agents.",
+        "example": "Flag low stock in a candle shop",
+        "story": "The shop has three candles with 0, 2 and 12 units left. Staff need to see what to reorder.",
+        "needs": "A local Git repository, Orca and configured coding agents. Check access to Orca from the current environment first.",
+        "steps": [
+          "Agree on inventory fields and labels and create two worktrees from one baseline.",
+          "Assign product cards to one agent and tests to another, with separate file ownership.",
+          "Combine changes on a temporary branch, test, inspect conflicts and propose a merge."
+        ],
+        "task": "Create a temporary Git demo with stock counts of 0, 2 and 12. Show Sold out at zero, Only N left at 1–3 and In stock above 3. Use Orca to split implementation and tests. Also test 3 and 4.",
+        "project": "Identify two tasks that can run independently in the current project. Define their interface, file ownership and acceptance criteria. Use isolated Orca worktrees, resolving shared dependencies in sequence. If splitting is unsafe, explain and proceed serially.",
+        "verify": "Return assignments, workspace paths, changes and test results. Preserve local edits and leave the main branch untouched. If Orca is unavailable, return ready-to-use task briefs and mark execution pending."
+      }
     },
     "prompt": "Orca\n类型：Coding Agent 编排工具\n\n用途：在一个桌面工作区并行管理多个编码助手，将不同任务放进各自的工作环境，便于切换上下文和查看改动。\n\n许可：MIT\n\n官网：https://orca.dev\nGitHub：https://github.com/stablyai/orca\n\n收录来源：「GitHub AI · 开源周榜」第 41 周（2026.10.05–10.11）第 8 名；GitHub 仓库已核实。\n\n收录状态：仅收藏，未安装、登录或执行。",
     "collection": "GitHub AI 开源周榜",
@@ -19681,7 +19763,24 @@
     "previewSource": "https://raw.githubusercontent.com/stablyai/orca/HEAD/docs/assets/readme-hero.jpg",
     "previewNote": "作者仓库中的真实应用截图：多个 Agent 会话与手机端界面；非本次运行成果。",
     "previewEvidence": "author-repository-example",
-    "reviewedDocSha": "65c369abee746b8813fb29b65d8e8c37496caeba"
+    "reviewedDocSha": "65c369abee746b8813fb29b65d8e8c37496caeba",
+    "labOrder": 1,
+    "lab": {
+      "name": "Orca",
+      "goal": "并行推进互不冲突的开发任务",
+      "when": "当界面改动和测试可以分开做时，用 Orca 给每个助手独立的 Git 工作区。只有一处小改动时，单个助手通常更快。",
+      "example": "给蜡烛店加库存提示",
+      "story": "同一款蜡烛库存分别为 0、2、12 时，店员想一眼看出哪些要补货。",
+      "needs": "本地 Git 仓库、Orca 和可用的编码助手。先检查能否从当前环境调用 Orca。",
+      "steps": [
+        "用同一基线创建两个独立工作区，先约定库存字段和显示文案。",
+        "一个助手只改商品卡，另一个只写测试，避免同时改共享文件。",
+        "在临时整合分支跑测试，查看两个改动的差异和冲突，再给出合并建议。"
+      ],
+      "task": "在临时 Git 示例项目中放入三个库存值 0、2、12。约定 0 显示“售罄”，1 至 3 显示“仅剩 N 件”，其余显示“有货”。请通过 Orca 并行完成界面与测试，另测边界 3 和 4。",
+      "project": "先找出当前项目最适合拆开的两项工作，列出共同接口、各自可以改动的文件和验收标准。用 Orca 在独立工作区执行，遇到共享依赖先串行解决。若没有安全的拆分方式，说明原因并改用单线执行。",
+      "verify": "交付分工表、工作区路径、变更摘要和测试结果。不要覆盖未提交文件或合并主分支。没有 Orca 时只交付可导入的任务说明，标明未执行。"
+    }
   },
   {
     "id": "skill-deepseek-harness",
@@ -19975,7 +20074,7 @@
     "skillTopics": [
       "开发工具"
     ],
-    "tags": "开发流程 / 需求澄清 / 实施计划 / 测试驱动 / 代码审查",
+    "tags": "开发流程 / 需求澄清 / 实施计划 / 测试驱动 / 代码审查 / Agent 实战",
     "description": "先澄清需求和确认设计，再拆分实施计划，以测试和审查跟踪每一步。适合需要多轮开发与验收的功能。",
     "source": "https://github.com/obra/superpowers",
     "repository": "https://github.com/obra/superpowers",
@@ -19991,10 +20090,26 @@
     "en": {
       "title": "superpowers",
       "description": "Clarify a feature, agree on its design and execute a staged plan with testing and review.",
-      "tags": "Dev workflow / Requirement clarification / Implementation plan / TDD / Code review",
+      "tags": "Dev workflow / Requirement clarification / Implementation plan / TDD / Code review / Agent Lab",
       "notes": "Works with Claude Code, Codex, Cursor, Gemini CLI and many other coding agents.",
       "license": "MIT",
-      "previewNote": "Screenshot of the official repository page captured on 2026-12-29. Shows project information, not a run of the skill."
+      "previewNote": "Screenshot of the official repository page captured on 2026-12-29. Shows project information, not a run of the skill.",
+      "lab": {
+        "name": "Superpowers",
+        "goal": "Agree on the feature and test it as you build",
+        "when": "Use these engineering skills when a one-line request needs boundaries, a reviewed design and a sequence of testable changes.",
+        "example": "Save favorite candles",
+        "story": "Customers want to tap a heart to save a candle, tap again to remove it and keep favorites after refreshing.",
+        "needs": "A coding agent that can run the project and a compatible Superpowers setup. Check existing installation and test commands.",
+        "steps": [
+          "Read the code and clarify scope, user stories and failure cases. Propose a design.",
+          "After approval, split tasks and write a failing test before making the smallest useful change.",
+          "Run regression checks and compare the implementation with the agreed design."
+        ],
+        "task": "Demonstrate Superpowers in a local candle store. Design browser-local favorites keyed by product ID. Support removal, reload and unavailable storage. Present a brief design for approval before implementation. Use a separate demo directory with no accounts or backend.",
+        "project": "Review the current project and use Superpowers to define scope, exclusions and acceptance checks. Resolve questions from the code where possible and flag only decisions that need me. After design and plan approval, work in small test-driven steps and review the changes.",
+        "verify": "Return a requirement-to-test map, changed files, failing and passing test evidence and run instructions. Explicitly identify untested paths."
+      }
     },
     "preview": {
       "type": "image",
@@ -20004,7 +20119,24 @@
       "height": 850
     },
     "previewSource": "https://github.com/obra/superpowers",
-    "reviewedDocSha": "881663f720be7160e1502c790eab011796d3f278"
+    "reviewedDocSha": "881663f720be7160e1502c790eab011796d3f278",
+    "labOrder": 3,
+    "lab": {
+      "name": "Superpowers",
+      "goal": "先把功能说清楚，再按测试实现",
+      "when": "当需求只有一句话、容易边做边改时，用这套开发 Skills 明确边界，确认设计，再拆成能逐步验收的任务。",
+      "example": "给蜡烛店加收藏功能",
+      "story": "买家点一下爱心收藏，再点一次取消，刷新页面后还想看到之前的收藏。",
+      "needs": "能运行项目的编码助手，以及与宿主兼容的 Superpowers。先检查已有安装和项目测试方式。",
+      "steps": [
+        "对照代码澄清用户故事、范围和失败情况，先列出推荐方案。",
+        "确认设计后拆分任务，先写会失败的测试，再完成最少改动。",
+        "跑回归检查，复核设计要求，列出未覆盖的风险。"
+      ],
+      "task": "以一个本地蜡烛商店示例演示 Superpowers。设计浏览器本地收藏，按商品 ID 去重，支持取消、刷新恢复和存储不可用提示。先展示简短设计并按工作流确认，再在示例目录开发。无需账号或后端。",
+      "project": "读取当前项目需求与现有约定，使用 Superpowers 梳理范围、非目标和验收条件。把未知项分为可以从代码查到和必须由我决定的两类。确认设计和计划后，按测试驱动的小步实施，最后做代码审查。",
+      "verify": "给出需求与测试的对应表、修改文件、失败到通过的测试证据和运行方法。没有运行的测试明确标注，避免把计划写成完成记录。"
+    }
   },
   {
     "id": "skill-mattpocock-skills",
@@ -23731,7 +23863,7 @@
     "repository": "https://github.com/cathrynlavery/diagram-design",
     "officialUrl": "https://diagramdesign.dev/",
     "documentation": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md",
-    "tags": "图表 / 架构图 / HTML / SVG / 品牌设计 / cathrynlavery",
+    "tags": "图表 / 架构图 / HTML / SVG / 品牌设计 / cathrynlavery / Agent 实战",
     "description": "需要解释系统现状与改造差异时，将架构、时序或数据流画成独立 HTML 与 SVG 图，并套用项目品牌规范。",
     "source": "https://github.com/cathrynlavery/diagram-design",
     "addedAt": "2026-10-23",
@@ -23753,11 +23885,44 @@
     "en": {
       "title": "Diagram Design",
       "description": "Illustrate current and proposed architecture, sequences or data flow in branded HTML and SVG diagrams.",
-      "tags": "Diagrams / Architecture / HTML / SVG / Brand design / cathrynlavery",
+      "tags": "Diagrams / Architecture / HTML / SVG / Brand design / cathrynlavery / Agent Lab",
       "notes": "Offers many diagram types, style variants and a gallery of examples. The preview uses an architecture-diagram screenshot from the official repository, unchanged.",
-      "previewNote": "Official architecture-diagram example from the official repository, original kept; not produced here."
+      "previewNote": "Official architecture-diagram example from the official repository, original kept; not produced here.",
+      "lab": {
+        "name": "Diagram Design",
+        "goal": "Map decisions, responsibilities and exceptions",
+        "when": "Use flows or swimlanes for sequences and handoffs. Pick architecture diagrams when connections between systems matter most.",
+        "example": "Draw a candle order from checkout to delivery",
+        "story": "A new hire needs to know who checks stock, handles shortages and approves shipping.",
+        "needs": "Provide steps, owners and exceptions. Use Diagram Design with a compatible coding agent and view the result in a browser.",
+        "steps": [
+          "List nodes, owners, branch conditions and missing facts.",
+          "Pick the diagram type, give the main path one reading direction and label exceptions.",
+          "Export standalone HTML with inline SVG and check every route against the source."
+        ],
+        "task": "Use Diagram Design to draw an order swimlane. A customer orders, the system checks payment and unpaid orders wait. Paid orders go to stock check. Pack, ship and notify if available. Otherwise support discusses a refund or waiting. Recheck after restocking and never assume automatic refunds.",
+        "project": "Read the current project documentation or supplied meeting notes. Extract owners, triggers, deliverables and exceptions. Pick an appropriate diagram and draw a scalable, on-brand view. Mark inferred links with dashed lines and a pending label.",
+        "verify": "Deliver offline HTML, a node list and open questions. Every decision should lead somewhere. Keep connectors clear of text and verify legibility at multiple zoom levels."
+      }
     },
-    "reviewedDocSha": "46103cd79ae055352f5518b033101823c17ba07e"
+    "reviewedDocSha": "46103cd79ae055352f5518b033101823c17ba07e",
+    "labOrder": 5,
+    "lab": {
+      "name": "Diagram Design",
+      "goal": "把业务步骤和异常分支画清楚",
+      "when": "流程里有先后顺序、判断条件或责任人时，用流程图或泳道图。只想展示系统之间的连接时，再选架构图。",
+      "example": "画出蜡烛订单如何发货",
+      "story": "新店员要知道收款后谁检查库存、缺货时找谁、什么时候能发货。",
+      "needs": "提供步骤、责任人和例外情况。可由兼容的编码助手使用 Diagram Design，交付物可在浏览器打开。",
+      "steps": [
+        "先列节点、负责人和每条连线的条件，标明未知步骤。",
+        "选择图型，主路径保持单一阅读方向，异常路线单独标注。",
+        "导出独立 HTML 与内嵌 SVG，逐条对照原流程检查。"
+      ],
+      "task": "使用 Diagram Design 生成中文订单泳道图。顾客提交订单，系统确认付款，未付款进入等待，已付款交仓库查库存。有货则打包发货并通知顾客，缺货则交客服协商退款或等待补货。等待补货后重新查库存，不自动退款。",
+      "project": "阅读当前项目里的说明、流程文档或已提供的会议记录。先提取各角色、触发条件、交付物与异常路径，再选择合适图型，用现有品牌配色绘制可缩放图解。推断内容用虚线和“待确认”区分。",
+      "verify": "交付可离线打开的 HTML、节点清单和待确认问题。检查每个判断都有去向，连线不穿过文字，缩放后仍能读清中文。"
+    }
   },
   {
     "id": "skill-artcraft",
@@ -24929,7 +25094,7 @@
     "title": "Awesome DESIGN.md",
     "resourceType": "design-reference-library",
     "category": "界面设计",
-    "tags": "DESIGN.md / 设计参考库 / 设计令牌 / 品牌风格 / 界面规范",
+    "tags": "DESIGN.md / 设计参考库 / 设计令牌 / 品牌风格 / 界面规范 / Agent 实战",
     "description": "从真实网站的 DESIGN.md 中挑选配色、字体、间距与组件规范。适合在写页面前给编码助手一份可执行的视觉参考。",
     "source": "https://github.com/VoltAgent/awesome-design-md",
     "documentation": "https://github.com/VoltAgent/awesome-design-md/blob/main/README.md",
@@ -24954,11 +25119,44 @@
     "en": {
       "title": "Awesome DESIGN.md",
       "description": "Choose an existing website’s DESIGN.md as a reference for type, spacing, color and component decisions.",
-      "tags": "DESIGN.md / Design reference library / Design tokens / Brand style / UI guidelines",
+      "tags": "DESIGN.md / Design reference library / Design tokens / Brand style / UI guidelines / Agent Lab",
       "previewNote": "The author's real example: the public Apple-style / Lumora interactive preview on getdesign.md, screenshotted on 2026-10-22. Not Apple's site, not generated here.",
-      "notes": "Use cases: DESIGN.md · Design reference library · Design tokens · Brand style.\nProject: VoltAgent/awesome-design-md"
+      "notes": "Use cases: DESIGN.md · Design reference library · Design tokens · Brand style.\nProject: VoltAgent/awesome-design-md",
+      "lab": {
+        "name": "DESIGN.md",
+        "goal": "Give every page the same design rules",
+        "when": "When colors, spacing and type drift between pages, choose a reference from the collection and adapt its rules to your project.",
+        "example": "Unify candle product cards",
+        "story": "Buttons are black on the homepage and purple on product pages. Different agents should produce designs that feel like one shop.",
+        "needs": "Existing screens or screenshots, brand colors and fonts. Read the reference files directly without installing a plugin.",
+        "steps": [
+          "Compare two relevant references and explain which rules fit the content.",
+          "Map colors, typography, spacing, radii and states to the existing tokens.",
+          "Test one product component before proposing site-wide changes."
+        ],
+        "task": "Use the sample product Rainy Cedar, 180 g, A$32. Create a card and a detail block on ivory with ink text and amber accents. Adapt useful rules from two references. Deliver a standalone HTML example and DESIGN.md without copying brand marks or site copy.",
+        "project": "Inspect the current components, design files and brand constraints. Identify inconsistencies between similar controls. Adapt awesome-design-md into a proposed patch for DESIGN.md and verify it on one common component. Preserve existing custom rules and show the diff.",
+        "verify": "Return the rules, sample page and desktop and phone screenshots. Check long titles, keyboard focus, disabled states and text contrast. Note unresolved trade-offs."
+      }
     },
-    "reviewedDocSha": "e9d7c3db6faf3ef22e0e9ac173fef175bdfb0436"
+    "reviewedDocSha": "e9d7c3db6faf3ef22e0e9ac173fef175bdfb0436",
+    "labOrder": 2,
+    "lab": {
+      "name": "DESIGN.md",
+      "goal": "给页面定一套能复用的设计规则",
+      "when": "当同一网站的按钮、卡片和字号越改越不一致时，先从参考库选一套接近的设计规范，再整理成自己项目的规则。",
+      "example": "统一蜡烛店的商品卡",
+      "story": "首页按钮是黑色，商品页却是紫色。希望以后让不同助手改页面，也像同一家店。",
+      "needs": "项目截图或现有页面、品牌色与字体。这个仓库提供设计参考文件，通常只需读取，不需要安装插件。",
+      "steps": [
+        "比较两份相关规范，说明哪些层级和间距适合当前内容。",
+        "提取颜色、字体、留白、圆角和状态，映射到现有样式变量。",
+        "先在一个商品组件上验证，再决定哪些规则值得推广到全站。"
+      ],
+      "task": "用示例商品“雨后雪松 / 180 g / A$32”做一张商品卡和一个详情区。沿用米白底、墨黑字和琥珀色重点，选取两份参考的有用规则。生成独立可打开的 HTML 示例和一份中文 DESIGN.md，不复制品牌标志或原站文案。",
+      "project": "检查当前项目的设计文件、组件和品牌约束，找出同类控件不一致的地方。参考 awesome-design-md，给出适配本项目的 DESIGN.md 增量，并用最常用的一个组件验证。已有规范时保留自定义内容，先提供差异。",
+      "verify": "交付规则文件、样例页面和桌面与手机截图。检查长标题、键盘焦点、禁用状态及正文对比度，标出仍需决定的设计取舍。"
+    }
   },
   {
     "id": "skill-pixel2motion",

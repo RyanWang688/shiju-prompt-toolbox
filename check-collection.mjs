@@ -16,6 +16,16 @@ for(const [n,x] of items.entries()){
   assert(!seen.has(label),label);seen.add(label);
   assert.equal(original[n].id,label);
   assert.equal(original[n].prompt,x.prompt);
+  if(x.lab){
+    assert(x.repository?.startsWith('https://github.com/'),label);
+    assert(Number.isInteger(x.labOrder)&&items.filter(i=>i.labOrder===x.labOrder).length===1,label);
+    for(const entry of [x.lab,x.en.lab]){
+      for(const field of ['name','goal','when','example','story','needs','task','project','verify'])
+        assert(entry[field]?.trim(),label+' lab '+field);
+      assert(entry.steps.length===3&&entry.steps.every(step=>step.trim()),label);
+      assert.notEqual(entry.task,entry.project,label);
+    }
+  }
   if(kind==='prompt'){
     if(x.refinement){
       assert(x.en.refinement?.trim() && x.refinement.trim(),label+' bilingual refinement');
