@@ -1,5 +1,81 @@
 [
   {
+    "id": "skill-ui-skills",
+    "kind": "skill",
+    "title": "UI Skills（面向设计工程师的界面 Skills 目录）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "汇集多位作者的界面设计 Skills，可按类别浏览，也能通过命令行或 MCP 让编程助手直接查找和读取。适合给 Claude Code、Codex 挑选改善界面、动效和无障碍的技能。",
+    "tags": "界面设计 / Skills 目录 / 动效 / 无障碍 / MCP / MIT",
+    "pricing": "free",
+    "prompt": "UI Skills（面向设计工程师的界面 Skills 目录）\n\n用途：汇集多位作者的界面设计 Skills，可按类别浏览，也能通过命令行或 MCP 让编程助手直接查找和读取。适合给 Claude Code、Codex 挑选改善界面、动效和无障碍的技能。\n\n用法：在终端运行 npx ui-skills start 开始浏览，用 npx ui-skills list --category motion 按类别查看，用 npx ui-skills get baseline-ui 读取指定 Skill；也可连接 MCP 地址 https://www.ui-skills.com/mcp 。官网另有 Playbook，整理界面设计经验。\n\n状态：12,791 Stars，最近更新 2026-12-30（2026-12-30 核实；资料取自官方仓库，本次未打开官网页面）。\n许可：MIT（目录仓库；收录的各个 Skill 以原作者许可为准）\n官方仓库：https://github.com/ibelick/ui-skills\n官网：https://www.ui-skills.com/",
+    "source": "https://github.com/ibelick/ui-skills",
+    "repository": "https://github.com/ibelick/ui-skills",
+    "officialUrl": "https://www.ui-skills.com/",
+    "documentation": "https://github.com/ibelick/ui-skills#readme",
+    "license": "MIT（目录仓库；收录的各个 Skill 以原作者许可为准）",
+    "addedAt": "2026-12-30",
+    "verifiedAt": "2026-12-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ui-skills/preview.jpg",
+      "alt": "UI Skills 官方仓库横幅图，列出 improve-ui、anti-slop 等 Skill",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://github.com/ibelick/ui-skills/blob/main/public/UI-OG.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 首图，由项目作者发布。",
+    "en": {
+      "title": "UI Skills (skill directory for design engineers)",
+      "description": "A directory of interface design skills from multiple authors, browsable by category and available to coding agents through a CLI or MCP. Useful for finding skills that improve UI, motion and accessibility in Claude Code or Codex.",
+      "tags": "UI design / Skill directory / Motion / Accessibility / MCP / MIT",
+      "notes": "Run npx ui-skills start to browse, npx ui-skills list --category motion to filter, or npx ui-skills get baseline-ui to read one skill. MCP endpoint: https://www.ui-skills.com/mcp. The site also has a Playbook of UI lessons.\nStatus: 12,791 stars, last pushed 2026-12-30 (verified 2026-12-30 from the official repository; the website was not opened).",
+      "previewNote": "README banner published by the project author.",
+      "license": "MIT (directory repository; each listed skill follows its own author's license)"
+    }
+  },
+  {
+    "id": "website-basecoat",
+    "kind": "website",
+    "title": "Basecoat（无需 React 的 shadcn/ui 风格组件库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "用 Tailwind CSS 和原生 HTML、JavaScript 实现 shadcn/ui 风格组件，不依赖 React。适合静态网页、传统后端模板和其他不想引入前端框架的项目。",
+    "tags": "Tailwind CSS / shadcn/ui / 原生 HTML / 组件库 / 不限框架 / MIT",
+    "pricing": "free",
+    "prompt": "Basecoat（无需 React 的 shadcn/ui 风格组件库）\n\n用途：用 Tailwind CSS 和原生 HTML、JavaScript 实现 shadcn/ui 风格组件，不依赖 React。适合静态网页、传统后端模板和其他不想引入前端框架的项目。\n\n用法：运行 npm install basecoat-css，在 Tailwind 样式中引入 basecoat-css，也可使用 CDN。提供 Vega、Nova、Maia 等 8 套样式、深色模式及 Nunjucks、Jinja 模板，兼容 shadcn/ui 主题。仓库附有官方 Skill，指导编程助手正确使用组件。\n\n状态：4,587 Stars，最近更新 2026-12-23（2026-12-30 核实；资料取自官方仓库，本次未打开官网页面）。\n许可：MIT\n官方仓库：https://github.com/hunvreus/basecoat\n官网：https://basecoatui.com",
+    "source": "https://basecoatui.com",
+    "repository": "https://github.com/hunvreus/basecoat",
+    "officialUrl": "https://basecoatui.com",
+    "documentation": "https://basecoatui.com/installation",
+    "license": "MIT",
+    "addedAt": "2026-12-30",
+    "verifiedAt": "2026-12-30",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-basecoat/preview.jpg",
+      "alt": "Basecoat 官网首页截图，展示按钮、表单和图表等深色组件",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://github.com/hunvreus/basecoat/blob/main/site/public/assets/images/screenshot.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 中的官网截图，由项目作者发布；2026-12-30 从仓库取得，画面可能与当前官网不同。",
+    "en": {
+      "title": "Basecoat (shadcn/ui-style components without React)",
+      "description": "shadcn/ui-style components built with Tailwind CSS and plain HTML and JavaScript, with no React dependency. Useful for static pages, server-rendered templates and projects that avoid frontend frameworks.",
+      "tags": "Tailwind CSS / shadcn/ui / Plain HTML / Component library / Framework-agnostic / MIT",
+      "notes": "Run npm install basecoat-css and import it in your Tailwind stylesheet, or use the CDN. It has 8 style packs including Vega, Nova and Maia, dark mode, and Nunjucks and Jinja templates, and works with shadcn/ui themes. The repository includes an official skill for coding agents.\nStatus: 4,587 stars, last pushed 2026-12-23 (verified 2026-12-30 from the official repository; the website was not opened).",
+      "previewNote": "Site screenshot from the official README, published by the project author. Retrieved from the repository on 2026-12-30, so the live site may look different.",
+      "license": "MIT"
+    }
+  },
+  {
     "id": "skill-awesome-design-skills",
     "kind": "skill",
     "title": "Awesome Design Skills（67 套 DESIGN.md 与界面风格技能库）",
