@@ -1,5 +1,1556 @@
 [
   {
+    "id": "skill-ai-website-cloner",
+    "kind": "skill",
+    "title": "AI Website Cloner Template（单指令网页结构提取与复刻 Skill）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "提供内置 clone-website Skill 与前端工程模板，引导 AI 编程助手拆解参考网页的版式、配色与组件结构并生成可运行代码。适合快速搭建高还原度的产品落地页与设计原型。",
+    "tags": "界面复刻 / 前端工程 / SKILL.md / Next.js / MIT",
+    "pricing": "free",
+    "prompt": "AI Website Cloner Template（单指令网页结构提取与复刻 Skill）\n\n用途：提供内置 clone-website Skill 与前端工程模板，引导 AI 编程助手拆解参考网页的版式、配色与组件结构并生成可运行代码。适合快速搭建高还原度的产品落地页与设计原型。\n\n用法：在仓库中通过 .agents/skills/clone-website/SKILL.md 加载技能，提供目标网址或参考截图后按阶段拆解布局并生成 React/Tailwind 页面。\n\n状态：41,687 Stars，最近更新 2026-12-30（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/JCodesMore/ai-website-cloner-template\n使用说明：https://github.com/JCodesMore/ai-website-cloner-template#readme",
+    "source": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "repository": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "officialUrl": "https://github.com/JCodesMore/ai-website-cloner-template",
+    "documentation": "https://github.com/JCodesMore/ai-website-cloner-template#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ai-website-cloner/preview.jpg",
+      "alt": "AI Website Cloner Template 官方仓库对比图，展示原网页与复刻结果",
+      "width": 1280,
+      "height": 720
+    },
+    "previewSource": "https://github.com/JCodesMore/ai-website-cloner-template/blob/master/docs/design-references/comparison.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 提供的原网页与复刻效果对比图。",
+    "en": {
+      "title": "AI Website Cloner Template (Website Structure & UI Cloning Skill)",
+      "description": "Bundles a clone-website SKILL.md and frontend template that guides coding agents to extract layout, palette, and component structure into runnable code. Useful for building faithful landing pages and UI prototypes.",
+      "tags": "UI cloning / Frontend engineering / SKILL.md / Next.js / MIT",
+      "notes": "Load .agents/skills/clone-website/SKILL.md in your coding agent, provide a target URL or screenshot, and generate React/Tailwind components step by step.\nStatus: 41,687 stars, last pushed 2026-12-30 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/JCodesMore/ai-website-cloner-template",
+      "previewNote": "Original vs. cloned comparison screenshot published in the official repository.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-design-dna",
+    "kind": "skill",
+    "title": "Design DNA（界面风格令牌量化提取与迁移 Skill）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "把参考界面的截图或网址像素级测量并量化为 Design DNA JSON（包含色板、字阶、圆角与视觉特效），再据此生成风格一致的前端界面。适合精准复现参考网站视觉系统而不靠主观猜色。",
+    "tags": "设计令牌 / 视觉量化 / 前端生成 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Design DNA（界面风格令牌量化提取与迁移 Skill）\n\n用途：把参考界面的截图或网址像素级测量并量化为 Design DNA JSON（包含色板、字阶、圆角与视觉特效），再据此生成风格一致的前端界面。适合精准复现参考网站视觉系统而不靠主观猜色。\n\n用法：安装根目录 SKILL.md 后输入参考图或网址，先执行量化测量生成 Design DNA 令牌并校验 ΔE 色差，再驱动 AI 生成匹配 UI。\n\n状态：2,386 Stars，最近更新 2026-08-28（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/zanwei/design-dna\n使用说明：https://github.com/zanwei/design-dna#readme",
+    "source": "https://github.com/zanwei/design-dna",
+    "repository": "https://github.com/zanwei/design-dna",
+    "officialUrl": "https://github.com/zanwei/design-dna",
+    "documentation": "https://github.com/zanwei/design-dna#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-design-dna/preview.jpg",
+      "alt": "Design DNA 量化测量对比图，展示 bun.sh 原图与令牌校准后的还原对比",
+      "width": 1280,
+      "height": 566
+    },
+    "previewSource": "https://github.com/zanwei/design-dna/blob/main/docs/example-deterministic-measurement.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 中的量化测量对比示例图。",
+    "en": {
+      "title": "Design DNA (Quantified Visual Token Extraction & UI Transfer Skill)",
+      "description": "Measures reference UI screenshots or URLs into quantified Design DNA JSON tokens and visual rules, then generates matching frontend interfaces. Useful for faithful style transfer without guessing colors.",
+      "tags": "Design tokens / Visual measurement / UI generation / SKILL.md / MIT",
+      "notes": "Install the root SKILL.md, supply a reference image or URL to extract measured Design DNA tokens with delta-E checks, and generate consistent UI.\nStatus: 2,386 stars, last pushed 2026-08-28 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/zanwei/design-dna",
+      "previewNote": "Deterministic measurement comparison published in the official README.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-awesome-claude-design",
+    "kind": "skill",
+    "title": "Awesome Claude Design（多流派 DESIGN.md 提示词与设计技能库）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "按审美流派整理 DESIGN.md 设计规范提示词、混搭配方与界面生成 Skills，并附带真实参考案例拆解。适合为 Claude Code 或设计助手快速注入成熟的品牌视觉语言。",
+    "tags": "DESIGN.md / 审美流派 / 界面规范 / 设计提示词 / MIT",
+    "pricing": "free",
+    "prompt": "Awesome Claude Design（多流派 DESIGN.md 提示词与设计技能库）\n\n用途：按审美流派整理 DESIGN.md 设计规范提示词、混搭配方与界面生成 Skills，并附带真实参考案例拆解。适合为 Claude Code 或设计助手快速注入成熟的品牌视觉语言。\n\n用法：浏览仓库按审美家族分类的 DESIGN.md 模板与混搭指南，将其复制到项目根目录或配合设计 Skill 使用。\n\n状态：1,307 Stars，最近更新 2026-04-23（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/rohitg00/awesome-claude-design\n使用说明：https://github.com/rohitg00/awesome-claude-design#readme",
+    "source": "https://github.com/rohitg00/awesome-claude-design",
+    "repository": "https://github.com/rohitg00/awesome-claude-design",
+    "officialUrl": "https://github.com/rohitg00/awesome-claude-design",
+    "documentation": "https://github.com/rohitg00/awesome-claude-design#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-awesome-claude-design/preview.jpg",
+      "alt": "Awesome Claude Design 仓库收录的编辑部风格界面预览图",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://github.com/rohitg00/awesome-claude-design/blob/main/assets/previews/anthropic.jpg",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 assets/previews 目录收录的参考风格界面预览图。",
+    "en": {
+      "title": "Awesome Claude Design (DESIGN.md Aesthetic Prompts & Skills Collection)",
+      "description": "Curates DESIGN.md specification prompts, remix recipes, and design skills grouped by aesthetic family alongside teardown examples. Useful for injecting cohesive visual direction into AI coding agents.",
+      "tags": "DESIGN.md / Aesthetics / UI guidelines / Design prompts / MIT",
+      "notes": "Browse aesthetic-family DESIGN.md files and remix recipes in the repository and place them in your project or design skill workflow.\nStatus: 1,307 stars, last pushed 2026-04-23 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/rohitg00/awesome-claude-design",
+      "previewNote": "Reference style preview stored in the official repository's assets/previews directory.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-tinte",
+    "kind": "skill",
+    "title": "Tinte（设计系统编译为 Agent Plugin 与令牌校验器）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "开发工具"
+    ],
+    "description": "从任意参考站提取设计身份并编译为包含 SKILL.md 与 tokens.css 的标准 Agent 插件，同时检查代码中绕过设计令牌的硬编码样式。适合团队落地统一主题与 OKLCH 色彩规范。",
+    "tags": "设计系统 / Agent Plugin / tokens.css / OKLCH / MIT",
+    "pricing": "free",
+    "prompt": "Tinte（设计系统编译为 Agent Plugin 与令牌校验器）\n\n用途：从任意参考站提取设计身份并编译为包含 SKILL.md 与 tokens.css 的标准 Agent 插件，同时检查代码中绕过设计令牌的硬编码样式。适合团队落地统一主题与 OKLCH 色彩规范。\n\n用法：运行 npx skills add Railly/tinte 安装技能，或使用 bun add -g tinte 后执行 tinte build --plugin 生成插件包与令牌校验规则。\n\n状态：642 Stars，最近更新 2026-11-17（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/Railly/tinte\n官网：https://tinte.dev\n使用说明：https://github.com/Railly/tinte#readme",
+    "source": "https://github.com/Railly/tinte",
+    "repository": "https://github.com/Railly/tinte",
+    "officialUrl": "https://tinte.dev",
+    "documentation": "https://github.com/Railly/tinte#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-tinte/preview.jpg",
+      "alt": "Tinte 官网首页截图，展示将设计系统编译为 Agent Plugin 的命令行示例",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://tinte.dev/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实时截取的 Tinte 官网首页，展示真实项目介绍与安装命令。",
+    "en": {
+      "title": "Tinte (Compile Design Systems into Agent Plugins & Token Linters)",
+      "description": "Extracts a visual identity from references, emits a standard Agent Plugin (SKILL.md + tokens.css), and lints hardcoded styles that bypass tokens. Useful for enforcing consistent themes and OKLCH palettes.",
+      "tags": "Design system / Agent plugin / tokens.css / OKLCH / MIT",
+      "notes": "Install via npx skills add Railly/tinte or install the CLI with bun add -g tinte and run tinte build --plugin to emit SKILL.md and tokens.css.\nStatus: 642 stars, last pushed 2026-11-17 (verified 2026-12-31 from the official repository).\nWebsite: https://tinte.dev\nRepository: https://github.com/Railly/tinte",
+      "previewNote": "Live screenshot of tinte.dev captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-design-md-figma",
+    "kind": "skill",
+    "title": "DESIGN.md Figma（从 Figma 导出 DESIGN.md 与 SKILL.md 插件）",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "description": "开源 Figma 插件与配套 Agent Skill，自动读取 Figma 文档中的本地颜色、字体、间距变量与组件规范，直接生成可供 Claude Code、Codex、Cursor 读取的 DESIGN.md 和 SKILL.md。",
+    "tags": "Figma 插件 / DESIGN.md / 设计规范导出 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "DESIGN.md Figma（从 Figma 导出 DESIGN.md 与 SKILL.md 插件）\n\n用途：开源 Figma 插件与配套 Agent Skill，自动读取 Figma 文档中的本地颜色、字体、间距变量与组件规范，直接生成可供 Claude Code、Codex、Cursor 读取的 DESIGN.md 和 SKILL.md。\n\n用法：在 Figma 安装社区插件或本地加载仓库构建产物，一键导出 DESIGN.md / SKILL.md 并配合 .agents/skills/figma-plugin/SKILL.md 使用。\n\n状态：163 Stars，最近更新 2026-05-25（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/bergside/design-md-figma\n官网：https://www.figma.com/community/plugin/1612814320994608244/design-md-skills\n使用说明：https://github.com/bergside/design-md-figma#readme",
+    "source": "https://github.com/bergside/design-md-figma",
+    "repository": "https://github.com/bergside/design-md-figma",
+    "officialUrl": "https://www.figma.com/community/plugin/1612814320994608244/design-md-skills",
+    "documentation": "https://github.com/bergside/design-md-figma#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-design-md-figma/preview.jpg",
+      "alt": "DESIGN.md Figma 插件界面截图，展示自动提取颜色与间距令牌生成 Markdown 规范",
+      "width": 1200,
+      "height": 630
+    },
+    "previewSource": "https://github.com/user-attachments/assets/48d1aca5-2dca-4a73-b634-1e0bf844d849",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 中的 Figma 插件运行界面截图。",
+    "en": {
+      "title": "DESIGN.md Figma (Export Figma Guidelines to DESIGN.md & SKILL.md)",
+      "description": "An open-source Figma plugin and companion skill that extracts local colors, typography, spacing tokens, and component guidelines into DESIGN.md and SKILL.md files. Useful for syncing Figma systems to coding agents.",
+      "tags": "Figma plugin / DESIGN.md / Token export / SKILL.md / MIT",
+      "notes": "Run the Figma plugin from the community link or local build to export DESIGN.md and SKILL.md drafts for Claude Code, Codex, or Cursor.\nStatus: 163 stars, last pushed 2026-05-25 (verified 2026-12-31 from the official repository).\nWebsite: https://www.figma.com/community/plugin/1612814320994608244/design-md-skills\nRepository: https://github.com/bergside/design-md-figma",
+      "previewNote": "Plugin screenshot published in the official repository README.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-comfyui-mcp",
+    "kind": "skill",
+    "title": "ComfyUI MCP（自然语言驱动 ComfyUI 生图与图谱编辑 Skills）",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "开发工具"
+    ],
+    "description": "面向 ComfyUI 的本地原生控制面，集成 38 个 MCP 工具与 42 个 AI Skills，让大模型通过自然语言创建节点、调试工作流并运行图像、视频与音频生成任务。",
+    "tags": "ComfyUI / MCP / 节点编排 / AI 生图 / MIT",
+    "pricing": "free",
+    "prompt": "ComfyUI MCP（自然语言驱动 ComfyUI 生图与图谱编辑 Skills）\n\n用途：面向 ComfyUI 的本地原生控制面，集成 38 个 MCP 工具与 42 个 AI Skills，让大模型通过自然语言创建节点、调试工作流并运行图像、视频与音频生成任务。\n\n用法：通过官方插件市场或 npx comfyui-mcp 安装 MCP 服务，并在 Claude Code 等支持 SKILL.md 的客户端加载 plugin/skills/ 目录下的技能。\n\n状态：1,063 Stars，最近更新 2026-12-29（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/artokun/comfyui-mcp\n官网：https://comfyui-mcp.artokun.io/docs\n使用说明：https://comfyui-mcp.artokun.io/docs",
+    "source": "https://github.com/artokun/comfyui-mcp",
+    "repository": "https://github.com/artokun/comfyui-mcp",
+    "officialUrl": "https://comfyui-mcp.artokun.io/docs",
+    "documentation": "https://comfyui-mcp.artokun.io/docs",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-comfyui-mcp/preview.jpg",
+      "alt": "ComfyUI MCP 官方宣传预览图，展示本地原生 MCP 服务与多模型支持",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/artokun/comfyui-mcp/blob/main/assets/social-preview.png",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 assets/social-preview.png 封面图。",
+    "en": {
+      "title": "ComfyUI MCP (Agent-Native Control Plane & Skills for ComfyUI)",
+      "description": "A local-first control plane for ComfyUI offering 38 MCP tools and 42 AI skills so agents can author, edit, and run image, video, and audio workflows in natural language. Useful for automating ComfyUI pipelines.",
+      "tags": "ComfyUI / MCP / Node graph / Image generation / MIT",
+      "notes": "Connect the MCP server via comfyui-mcp and load the bundled skills under plugin/skills/ in Claude Code, Codex, Gemini, or local Ollama.\nStatus: 1,063 stars, last pushed 2026-12-29 (verified 2026-12-31 from the official repository).\nWebsite: https://comfyui-mcp.artokun.io/docs\nRepository: https://github.com/artokun/comfyui-mcp",
+      "previewNote": "Official social preview image from the repository assets folder.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-comfyui-workflow",
+    "kind": "skill",
+    "title": "ComfyUI Workflow Skill（自然语言生成可导入工作流 JSON）",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作"
+    ],
+    "description": "根据自然语言描述直接生成可导入 ComfyUI 的完整工作流 JSON，内置 34 套模板与 360+ 节点定义，覆盖 FLUX 文生图、图生视频、动作迁移及模型下载指引。",
+    "tags": "ComfyUI / 工作流 JSON / FLUX / 图生视频 / SKILL.md",
+    "pricing": "free",
+    "prompt": "ComfyUI Workflow Skill（自然语言生成可导入工作流 JSON）\n\n用途：根据自然语言描述直接生成可导入 ComfyUI 的完整工作流 JSON，内置 34 套模板与 360+ 节点定义，覆盖 FLUX 文生图、图生视频、动作迁移及模型下载指引。\n\n用法：将仓库中的 SKILL.md 与节点参考放入 Agent 技能目录，用自然语言描述目标出图或视频流程即可生成完整 JSON。\n\n状态：471 Stars，最近更新 2026-04-09（2026-12-31 核实；资料取自官方仓库）。\n许可：未声明开源许可（以仓库后续补充为准）\n官方仓库：https://github.com/LingyiChen-AI/comfyui-workflow-skill\n使用说明：https://github.com/LingyiChen-AI/comfyui-workflow-skill#readme",
+    "source": "https://github.com/LingyiChen-AI/comfyui-workflow-skill",
+    "repository": "https://github.com/LingyiChen-AI/comfyui-workflow-skill",
+    "officialUrl": "https://github.com/LingyiChen-AI/comfyui-workflow-skill",
+    "documentation": "https://github.com/LingyiChen-AI/comfyui-workflow-skill#readme",
+    "license": "未声明开源许可（以仓库后续补充为准）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-comfyui-workflow/preview.jpg",
+      "alt": "ComfyUI Workflow Skill 在 Claude Code 中生成 FLUX 到 Wan2.2 图生视频工作流的终端截图",
+      "width": 1280,
+      "height": 1754
+    },
+    "previewSource": "https://github.com/LingyiChen-AI/comfyui-workflow-skill/blob/main/images/%E7%94%9F%E5%9B%BE%E8%BD%AC%E8%A7%86%E9%A2%91workflow.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 展示的真实工作流生成终端截图。",
+    "en": {
+      "title": "ComfyUI Workflow Skill (Natural Language to ComfyUI Workflow JSON)",
+      "description": "Generates runnable ComfyUI workflow JSON files from natural language using 34 built-in templates and 360+ node definitions across FLUX, Wan2.2, and video pipelines. Useful for building complex graphs without manual wiring.",
+      "tags": "ComfyUI / Workflow JSON / FLUX / Image-to-video / SKILL.md",
+      "notes": "Install the repository SKILL.md and node references into your coding agent and describe the desired image or video pipeline.\nStatus: 471 stars, last pushed 2026-04-09 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/LingyiChen-AI/comfyui-workflow-skill",
+      "previewNote": "Terminal output screenshot from the official README.",
+      "license": "No explicit license declared in repository"
+    }
+  },
+  {
+    "id": "skill-bambu-studio-ai",
+    "kind": "skill",
+    "title": "Bambu Studio AI（3D 模型检索设计、检查与拓竹切片 Skill）",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作"
+    ],
+    "description": "面向 3D 打印创作的 Agent Skill，支持从想法出发检索 MakerWorld / Printables 模型或编写参数化 3D 模型、检查可打印性、配置多色并调用 Bambu Studio 引擎切片。",
+    "tags": "3D 打印 / 参数化建模 / Bambu Studio / 多色切片 / MIT",
+    "pricing": "free",
+    "prompt": "Bambu Studio AI（3D 模型检索设计、检查与拓竹切片 Skill）\n\n用途：面向 3D 打印创作的 Agent Skill，支持从想法出发检索 MakerWorld / Printables 模型或编写参数化 3D 模型、检查可打印性、配置多色并调用 Bambu Studio 引擎切片。\n\n用法：将仓库作为插件或 SKILL.md 安装到 Claude Code / Codex / Antigravity，输入实物想法与尺寸要求即可生成可切片的 3MF 文件。\n\n状态：372 Stars，最近更新 2026-12-29（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/heyixuan2/bambu-studio-ai\n官网：https://www.skills.sh/heyixuan2/bambu-studio-ai\n使用说明：https://github.com/heyixuan2/bambu-studio-ai#readme",
+    "source": "https://github.com/heyixuan2/bambu-studio-ai",
+    "repository": "https://github.com/heyixuan2/bambu-studio-ai",
+    "officialUrl": "https://www.skills.sh/heyixuan2/bambu-studio-ai",
+    "documentation": "https://github.com/heyixuan2/bambu-studio-ai#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-bambu-studio-ai/preview.jpg",
+      "alt": "Bambu Studio AI 中文案例展示图，呈现齿轮、灯罩、山湖等 6 个 3D 打印成品",
+      "width": 1280,
+      "height": 926
+    },
+    "previewSource": "https://github.com/heyixuan2/bambu-studio-ai/blob/main/docs/assets/showcase-zh.webp",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 docs/assets/showcase-zh.webp 提供的中文 3D 打印示例展示图。",
+    "en": {
+      "title": "Bambu Studio AI (3D Model Design, Printability & Slicing Skill)",
+      "description": "An agent skill that takes a 3D printing idea from MakerWorld search or parametric modeling through printability checks, multi-color setup, and Bambu Studio slicing. Useful for turning prompts into print-ready 3MF files.",
+      "tags": "3D printing / Parametric CAD / Bambu Studio / Slicing / MIT",
+      "notes": "Install via the Claude/Codex plugin or SKILL.md and describe the object, dimensions, and filament constraints.\nStatus: 372 stars, last pushed 2026-12-29 (verified 2026-12-31 from the official repository).\nWebsite: https://www.skills.sh/heyixuan2/bambu-studio-ai\nRepository: https://github.com/heyixuan2/bambu-studio-ai",
+      "previewNote": "Official Chinese showcase gallery from the repository docs/assets folder.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-comfy-skills",
+    "kind": "skill",
+    "title": "Comfy Skills（Comfy 官方云端生图、视频与 3D 技能套件）",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "动画视频"
+    ],
+    "description": "Comfy 官方维护的 Agent Skills 与 MCP 插件集合，通过斜杠命令调用 Comfy Cloud 生成图像、视频、音频和 3D 资产，并检索模型节点与 SDK 指南。",
+    "tags": "Comfy Cloud / 官方技能 / 多模态生成 / MCP / MIT",
+    "pricing": "free",
+    "prompt": "Comfy Skills（Comfy 官方云端生图、视频与 3D 技能套件）\n\n用途：Comfy 官方维护的 Agent Skills 与 MCP 插件集合，通过斜杠命令调用 Comfy Cloud 生成图像、视频、音频和 3D 资产，并检索模型节点与 SDK 指南。\n\n用法：在 Claude Code 执行 /plugin marketplace add Comfy-Org/comfy-skills 与 /plugin install comfy-cloud@comfy-skills，再用 /mcp 完成 OAuth 登录。\n\n状态：294 Stars，最近更新 2026-12-29（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/Comfy-Org/comfy-skills\n使用说明：https://github.com/Comfy-Org/comfy-skills#readme",
+    "source": "https://github.com/Comfy-Org/comfy-skills",
+    "repository": "https://github.com/Comfy-Org/comfy-skills",
+    "officialUrl": "https://github.com/Comfy-Org/comfy-skills",
+    "documentation": "https://github.com/Comfy-Org/comfy-skills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-comfy-skills/concept.png",
+      "alt": "Comfy Skills 概念示意图，展示安装插件、OAuth 登录、模型节点检索与多模态生成",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/Comfy-Org/comfy-skills#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "Comfy Skills (Official Comfy Cloud Image, Video & 3D Skills)",
+      "description": "Official Comfy-Org skills and MCP plugin bundling slash commands to generate images, video, audio, and 3D assets and search models on Comfy Cloud. Useful for integrating Comfy Cloud into coding agents.",
+      "tags": "Comfy Cloud / Official skills / Multimodal / MCP / MIT",
+      "notes": "Add the marketplace Comfy-Org/comfy-skills, install comfy-cloud@comfy-skills, and sign in via /mcp.\nStatus: 294 stars, last pushed 2026-12-29 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/Comfy-Org/comfy-skills",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/Comfy-Org/comfy-skills#readme"
+  },
+  {
+    "id": "skill-opencreator",
+    "kind": "skill",
+    "title": "OpenCreator（Codex 驱动的开源视频翻译配音与创作 Skills）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "图像创作"
+    ],
+    "description": "原 KrillinAI 演进而来的开源 AI 创作工作台，支持 120+ 语言视频翻译配音、音视频下载与多媒体生成，内置 28 个 Codex/Agent Skills 协同编排剪辑流程。",
+    "tags": "视频翻译 / AI 配音 / Codex Skills / 多媒体创作 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "OpenCreator（Codex 驱动的开源视频翻译配音与创作 Skills）\n\n用途：原 KrillinAI 演进而来的开源 AI 创作工作台，支持 120+ 语言视频翻译配音、音视频下载与多媒体生成，内置 28 个 Codex/Agent Skills 协同编排剪辑流程。\n\n用法：参考仓库 apps/daemon/runtime/opencreator-runtime/SKILL.md 与 .agents/skills/ 配置桌面端或守护进程创作工作流。\n\n状态：15,243 Stars，最近更新 2026-12-30（2026-12-31 核实；资料取自官方仓库）。\n许可：Apache-2.0\n官方仓库：https://github.com/krillinai/OpenCreator\n官网：https://www.open-creator.ai\n使用说明：https://github.com/krillinai/OpenCreator#readme",
+    "source": "https://github.com/krillinai/OpenCreator",
+    "repository": "https://github.com/krillinai/OpenCreator",
+    "officialUrl": "https://www.open-creator.ai",
+    "documentation": "https://github.com/krillinai/OpenCreator#readme",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-opencreator/preview.jpg",
+      "alt": "OpenCreator 官网首页截图，展示开源 AI 视频翻译、配音与多媒体创作工作台",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://www.open-creator.ai/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实时截取的 OpenCreator 官网首页。",
+    "en": {
+      "title": "OpenCreator (Codex-Powered Video Translation, Dubbing & Creator Skills)",
+      "description": "An open-source AI creator workspace (formerly KrillinAI) supporting 120+ language video translation, AI dubbing, and media creation, powered by 28 Codex and agent skills. Useful for multilingual video localization and production.",
+      "tags": "Video translation / AI dubbing / Codex skills / Creator workspace / Apache-2.0",
+      "notes": "Inspect apps/daemon/runtime/opencreator-runtime/SKILL.md and .agents/skills/ to run the desktop or daemon creator pipeline.\nStatus: 15,243 stars, last pushed 2026-12-30 (verified 2026-12-31 from the official repository).\nWebsite: https://www.open-creator.ai\nRepository: https://github.com/krillinai/OpenCreator",
+      "previewNote": "Live screenshot of open-creator.ai captured on 2026-12-31.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "skill-taishang-laojun",
+    "kind": "skill",
+    "title": "太上老君（短视频编导、开头钩子改写与流量操盘 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "写作创作"
+    ],
+    "description": "面向抖音、小红书与视频号创作者的中文短视频编导 Agent Skill，帮助分析赛道定位、抓热点、改写前三秒开头钩子并排查完播与互动卡点。",
+    "tags": "短视频编导 / 开头钩子 / 中文创作 / SKILL.md / CC-BY-NC-4.0",
+    "pricing": "free",
+    "prompt": "太上老君（短视频编导、开头钩子改写与流量操盘 Skill）\n\n用途：面向抖音、小红书与视频号创作者的中文短视频编导 Agent Skill，帮助分析赛道定位、抓热点、改写前三秒开头钩子并排查完播与互动卡点。\n\n用法：将 skills/taishang-laojun/SKILL.md 装入支持技能的 Agent，或下载仓库 TXT 提示包发给对话模型分析脚本与数据复盘。\n\n状态：911 Stars，最近更新 2026-12-29（2026-12-31 核实；资料取自官方仓库）。\n许可：CC BY-NC 4.0（署名-非商业性使用）\n官方仓库：https://github.com/liuhaisi2026212-maker/taishang-laojun\n官网：https://liuhaisi2026212-maker.github.io/taishang-laojun/\n使用说明：https://github.com/liuhaisi2026212-maker/taishang-laojun#readme",
+    "source": "https://github.com/liuhaisi2026212-maker/taishang-laojun",
+    "repository": "https://github.com/liuhaisi2026212-maker/taishang-laojun",
+    "officialUrl": "https://liuhaisi2026212-maker.github.io/taishang-laojun/",
+    "documentation": "https://github.com/liuhaisi2026212-maker/taishang-laojun#readme",
+    "license": "CC BY-NC 4.0（署名-非商业性使用）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-taishang-laojun/preview.jpg",
+      "alt": "太上老君 AI 短视频编导分享图，展示‘说到哪一句，观众就划走了’",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/liuhaisi2026212-maker/taishang-laojun/blob/main/docs/start/share.png",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 docs/start/share.png 项目主图。",
+    "en": {
+      "title": "Taishang Laojun (Chinese Short-Video Director & Hook Optimization Skill)",
+      "description": "A Chinese short-video directing and growth skill for Douyin, Xiaohongshu, and Channels creators that diagnoses niche fit, rewrites opening hooks, and pinpoints retention drop-offs. Useful for iterating short-video scripts.",
+      "tags": "Short video / Hook writing / Chinese creator / SKILL.md / CC-BY-NC-4.0",
+      "notes": "Load skills/taishang-laojun/SKILL.md into your agent or share the release TXT guide with your AI assistant for script diagnostics.\nStatus: 911 stars, last pushed 2026-12-29 (verified 2026-12-31 from the official repository).\nWebsite: https://liuhaisi2026212-maker.github.io/taishang-laojun/\nRepository: https://github.com/liuhaisi2026212-maker/taishang-laojun",
+      "previewNote": "Official share banner from the repository docs/start/share.png.",
+      "license": "CC BY-NC 4.0"
+    }
+  },
+  {
+    "id": "skill-yusuke-manim",
+    "kind": "skill",
+    "title": "Manim Skill（带交互式视频审核工具的 Manim 动画插件）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "面向 Manim 数学与原理演示动画的 Claude Code 插件与 SKILL.md，包含分场景节奏规范、视觉避让指南以及配套的时间戳批注审片工具 video_viewer。",
+    "tags": "Manim / 数学动画 / 原理演示 / 审片工具 / MIT",
+    "pricing": "free",
+    "prompt": "Manim Skill（带交互式视频审核工具的 Manim 动画插件）\n\n用途：面向 Manim 数学与原理演示动画的 Claude Code 插件与 SKILL.md，包含分场景节奏规范、视觉避让指南以及配套的时间戳批注审片工具 video_viewer。\n\n用法：安装 plugins/manim-skill 或加载 skills/manim-skill/SKILL.md，配合仓库内的 video_viewer 工具打点批注并迭代动画代码。\n\n状态：256 Stars，最近更新 2026-10-07（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/Yusuke710/manim-skill\n官网：https://manimate.ai\n使用说明：https://github.com/Yusuke710/manim-skill#readme",
+    "source": "https://github.com/Yusuke710/manim-skill",
+    "repository": "https://github.com/Yusuke710/manim-skill",
+    "officialUrl": "https://manimate.ai",
+    "documentation": "https://github.com/Yusuke710/manim-skill#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-yusuke-manim/preview.jpg",
+      "alt": "Manim Skill 配套 video_viewer 审片工具界面，展示注意力矩阵动画与时间戳笔记",
+      "width": 1280,
+      "height": 696
+    },
+    "previewSource": "https://github.com/Yusuke710/manim-skill/blob/main/skills/manim-skill/tools/video_viewer.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 展示的配套视频时间戳审片工具截图。",
+    "en": {
+      "title": "Manim Skill (Manim Explainer Animation Plugin with Video Reviewer)",
+      "description": "A SKILL.md plugin for authoring Manim mathematical and technical explainer animations, bundled with scene pacing rules and a timestamped video_viewer review tool. Useful for producing clean 3Blue1Brown-style animations.",
+      "tags": "Manim / Math animation / Explainer / Video viewer / MIT",
+      "notes": "Install the Claude plugin or load skills/manim-skill/SKILL.md and use the bundled video_viewer tool to capture timestamped feedback.\nStatus: 256 stars, last pushed 2026-10-07 (verified 2026-12-31 from the official repository).\nWebsite: https://manimate.ai\nRepository: https://github.com/Yusuke710/manim-skill",
+      "previewNote": "Screenshot of the bundled video_viewer tool from the official README.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-avenoxskills",
+    "kind": "skill",
+    "title": "Avenox Skills（生产级视频制作管线与 Codex 并行编排 Skills）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "开发工具"
+    ],
+    "description": "实战验证的 Agent Skills 集合，覆盖 YouTube 视频粗剪与图形动效管线（avenox-roughcut、avenox-graphics）以及无控制面多路 Codex 并行编排。",
+    "tags": "视频管线 / 粗剪与动效 / Codex 编排 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Avenox Skills（生产级视频制作管线与 Codex 并行编排 Skills）\n\n用途：实战验证的 Agent Skills 集合，覆盖 YouTube 视频粗剪与图形动效管线（avenox-roughcut、avenox-graphics）以及无控制面多路 Codex 并行编排。\n\n用法：克隆仓库后将 skills/avenox-roughcut、skills/avenox-graphics、skills/codex-fleet 等目录连同 avenox-studio 复制到 ~/.claude/skills/。\n\n状态：223 Stars，最近更新 2026-12-18（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/avenoxai/avenoxskills\n使用说明：https://github.com/avenoxai/avenoxskills#readme",
+    "source": "https://github.com/avenoxai/avenoxskills",
+    "repository": "https://github.com/avenoxai/avenoxskills",
+    "officialUrl": "https://github.com/avenoxai/avenoxskills",
+    "documentation": "https://github.com/avenoxai/avenoxskills#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-avenoxskills/concept.png",
+      "alt": "avenoxskills 概念示意图，展示视频粗剪图形动效管线与工程并行编排能力",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/avenoxai/avenoxskills#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "Avenox Skills (Production Video Pipeline & Codex Fleet Skills)",
+      "description": "Battle-tested agent skills covering video rough-cut and motion graphics pipelines (avenox-roughcut, avenox-graphics) alongside dependency-free Codex fleet orchestration. Useful for shipping technical videos and parallel coding workflows.",
+      "tags": "Video pipeline / Rough-cut & graphics / Codex fleet / SKILL.md / MIT",
+      "notes": "Clone the repo and copy desired directories under skills/ (plus avenox-studio/ for video) into ~/.claude/skills/.\nStatus: 223 stars, last pushed 2026-12-18 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/avenoxai/avenoxskills",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/avenoxai/avenoxskills#readme"
+  },
+  {
+    "id": "skill-storyboard-to-video",
+    "kind": "skill",
+    "title": "Storyboard-to-Video（故事分镜静帧链与首尾帧转视频流水线 Skill）",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "description": "将文字故事规范转为角色与道具高度一致的分镜静帧序列，再借助 MiniMax H3 首尾帧视频模型生成片段并自动拼接成完整无声解说视频。",
+    "tags": "AI 分镜 / 首尾帧视频 / 角色一致性 / SKILL.md",
+    "pricing": "free",
+    "prompt": "Storyboard-to-Video（故事分镜静帧链与首尾帧转视频流水线 Skill）\n\n用途：将文字故事规范转为角色与道具高度一致的分镜静帧序列，再借助 MiniMax H3 首尾帧视频模型生成片段并自动拼接成完整无声解说视频。\n\n用法：读取根目录 SKILL.md 与 examples/starter/ 模板，按 JSON story spec 逐帧生成静帧、抽检接触表并批量驱动视频渲染拼接。\n\n状态：64 Stars，最近更新 2026-11-24（2026-12-31 核实；资料取自官方仓库）。\n许可：未声明开源许可（以仓库后续补充为准）\n官方仓库：https://github.com/0xSero/storyboard-to-video-system\n使用说明：https://github.com/0xSero/storyboard-to-video-system#readme",
+    "source": "https://github.com/0xSero/storyboard-to-video-system",
+    "repository": "https://github.com/0xSero/storyboard-to-video-system",
+    "officialUrl": "https://github.com/0xSero/storyboard-to-video-system",
+    "documentation": "https://github.com/0xSero/storyboard-to-video-system#readme",
+    "license": "未声明开源许可（以仓库后续补充为准）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-storyboard-to-video/concept.png",
+      "alt": "storyboard-to-video 概念示意图，展示 JSON 故事规范到逐帧静帧、抽检与首尾帧成片流程",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/0xSero/storyboard-to-video-system#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "Storyboard-to-Video (Consistent Frame-Chain & First/Last-Frame Video Skill)",
+      "description": "A three-stage SKILL.md pipeline that turns a JSON story spec into consistent frame-by-frame stills, style transfers, and stitched first/last-frame MiniMax H3 video clips. Useful for illustrated explainer videos with consistent characters.",
+      "tags": "Storyboard / First-last-frame video / Character consistency / SKILL.md",
+      "notes": "Load the root SKILL.md and start from examples/starter/ to author a JSON story spec, review contact sheets, and stitch rendered clips.\nStatus: 64 stars, last pushed 2026-11-24 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/0xSero/storyboard-to-video-system",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "No explicit license declared in repository"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/0xSero/storyboard-to-video-system#readme"
+  },
+  {
+    "id": "skill-humanizer-zh",
+    "kind": "skill",
+    "title": "Humanizer-zh（中文文本去 AI 味与自然化润色 Skill）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "description": "面向中文文章、评论与技术文档的编辑指导 Skill，识别并删改空洞套话、过度修饰与模板化句式，同时严格保留原始事实与作者立场。",
+    "tags": "中文去AI味 / 文本润色 / 文风改写 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Humanizer-zh（中文文本去 AI 味与自然化润色 Skill）\n\n用途：面向中文文章、评论与技术文档的编辑指导 Skill，识别并删改空洞套话、过度修饰与模板化句式，同时严格保留原始事实与作者立场。\n\n用法：运行 npx skills add https://github.com/op7418/Humanizer-zh.git 或克隆到 ~/.claude/skills/humanizer-zh，输入待润色文稿即可输出自然化改写稿。\n\n状态：25,976 Stars，最近更新 2026-09-23（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/op7418/Humanizer-zh\n使用说明：https://github.com/op7418/Humanizer-zh#readme",
+    "source": "https://github.com/op7418/Humanizer-zh",
+    "repository": "https://github.com/op7418/Humanizer-zh",
+    "officialUrl": "https://github.com/op7418/Humanizer-zh",
+    "documentation": "https://github.com/op7418/Humanizer-zh#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-humanizer-zh/concept.png",
+      "alt": "Humanizer-zh 概念示意图，展示模板化中文原句与保留事实的人味润色对比",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/op7418/Humanizer-zh#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "Humanizer-zh (Chinese De-AI Editorial & Natural Prose Skill)",
+      "description": "A Chinese editorial guidance skill that trims hollow phrasing, repetition, and templated AI tropes from articles and docs while preserving facts, certainty, and the author's voice. Useful for polishing Chinese drafts.",
+      "tags": "Chinese writing / De-AI editing / Prose polish / SKILL.md / MIT",
+      "notes": "Install via npx skills add https://github.com/op7418/Humanizer-zh.git and pass any Chinese draft or file for targeted naturalization.\nStatus: 25,976 stars, last pushed 2026-09-23 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/op7418/Humanizer-zh",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/op7418/Humanizer-zh#readme"
+  },
+  {
+    "id": "skill-prompt-master",
+    "kind": "skill",
+    "title": "Prompt Master（跨工具高精度提示词架构生成 Skill）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "description": "面向各类大模型与 AI 工具的提示词编写元技能，帮助补全模糊意图、结构化上下文与输出约束，减少反复试错导致的 Token 浪费。",
+    "tags": "提示词工程 / 元技能 / 上下文约束 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Prompt Master（跨工具高精度提示词架构生成 Skill）\n\n用途：面向各类大模型与 AI 工具的提示词编写元技能，帮助补全模糊意图、结构化上下文与输出约束，减少反复试错导致的 Token 浪费。\n\n用法：将仓库 SKILL.md 安装到 Claude Code 或其他兼容 Agent，描述目标 AI 工具与任务需求即可生成结构化可用提示词。\n\n状态：17,609 Stars，最近更新 2026-12-11（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/nidhinjs/prompt-master\n使用说明：https://github.com/nidhinjs/prompt-master#readme",
+    "source": "https://github.com/nidhinjs/prompt-master",
+    "repository": "https://github.com/nidhinjs/prompt-master",
+    "officialUrl": "https://github.com/nidhinjs/prompt-master",
+    "documentation": "https://github.com/nidhinjs/prompt-master#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-prompt-master/preview.jpg",
+      "alt": "Prompt Master 官方仓库横幅图",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://i.postimg.cc/kG03s7tk/prompt-banner.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 首部展示横幅图。",
+    "en": {
+      "title": "Prompt Master (Structured Prompt Authoring Meta-Skill)",
+      "description": "A Claude skill that crafts accurate, context-complete prompts for any AI tool by structuring intent, constraints, and edge cases. Useful for avoiding trial-and-error token waste when authoring complex prompts.",
+      "tags": "Prompt engineering / Meta-skill / Context retention / SKILL.md / MIT",
+      "notes": "Install SKILL.md into your agent and specify the target AI tool and goal to generate a well-structured prompt.\nStatus: 17,609 stars, last pushed 2026-12-11 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/nidhinjs/prompt-master",
+      "previewNote": "Header banner published in the official repository README.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-no-ai-slop-writing",
+    "kind": "skill",
+    "title": "No AI Slop Writing Rules（克制直白的英文硬核写作规则 Skill）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "description": "一套可移植的 CLAUDE.md 与 SKILL.md 写作规范，禁用 AI 常见空洞词汇和套话结构，强迫大模型直接用具体事实、技术细节和坦率口吻撰写英文文档与评论。",
+    "tags": "英文去AI味 / 技术写作 / 规则约束 / SKILL.md",
+    "pricing": "free",
+    "prompt": "No AI Slop Writing Rules（克制直白的英文硬核写作规则 Skill）\n\n用途：一套可移植的 CLAUDE.md 与 SKILL.md 写作规范，禁用 AI 常见空洞词汇和套话结构，强迫大模型直接用具体事实、技术细节和坦率口吻撰写英文文档与评论。\n\n用法：克隆仓库或复制 .claude/skills/no-ai-slop/SKILL.md 与 CLAUDE.md 到写作项目，约束模型输出直白具体的英文内容。\n\n状态：738 Stars，最近更新 2026-05-30（2026-12-31 核实；资料取自官方仓库）。\n许可：未声明开源许可（以仓库后续补充为准）\n官方仓库：https://github.com/realrossmanngroup/no_ai_slop_writing_rules\n使用说明：https://github.com/realrossmanngroup/no_ai_slop_writing_rules#readme",
+    "source": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules",
+    "repository": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules",
+    "officialUrl": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules",
+    "documentation": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules#readme",
+    "license": "未声明开源许可（以仓库后续补充为准）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-no-ai-slop-writing/concept.png",
+      "alt": "no-ai-slop-writing-rules 概念示意图，展示禁用套话清单与直白写作原则",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "No AI Slop Writing Rules (Blunt, Concrete Technical Writing Skill)",
+      "description": "Portable CLAUDE.md and SKILL.md writing rules that ban filler transitions and PR clichés so agents write direct, fact-first English prose. Useful for engineering docs, essays, and blog posts.",
+      "tags": "De-AI writing / Technical prose / Style rules / SKILL.md",
+      "notes": "Install .claude/skills/no-ai-slop/SKILL.md or the portable CLAUDE.md into your writing workspace.\nStatus: 738 stars, last pushed 2026-05-30 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/realrossmanngroup/no_ai_slop_writing_rules",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "No explicit license declared in repository"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/realrossmanngroup/no_ai_slop_writing_rules#readme"
+  },
+  {
+    "id": "skill-jianing-skills",
+    "kind": "skill",
+    "title": "Jianing Skills（内容选题引擎、公众号排版与 IP 漫画形象 Skill 合集）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "图像创作"
+    ],
+    "description": "面向中文自媒体的模块化 Skill 合集，包含拆爆款与复盘的 content-engine、公众号排版器、封面设计、IP 卡通风格规范以及自我复盘工具。",
+    "tags": "内容引擎 / 公众号排版 / 封面与IP / 中文创作 / SKILL.md",
+    "pricing": "free",
+    "prompt": "Jianing Skills（内容选题引擎、公众号排版与 IP 漫画形象 Skill 合集）\n\n用途：面向中文自媒体的模块化 Skill 合集，包含拆爆款与复盘的 content-engine、公众号排版器、封面设计、IP 卡通风格规范以及自我复盘工具。\n\n用法：将仓库中需要的一级 Skill 目录（如 content-engine、wechat-formatter、ip-cartoon-guide）复制到 Codex 或 Claude Code 的 skills 目录即可独立触发。\n\n状态：330 Stars，最近更新 2026-10-30（2026-12-31 核实；资料取自官方仓库）。\n许可：未声明开源许可（以仓库后续补充为准）\n官方仓库：https://github.com/Jianing1117/jianing-skills\n使用说明：https://github.com/Jianing1117/jianing-skills#readme",
+    "source": "https://github.com/Jianing1117/jianing-skills",
+    "repository": "https://github.com/Jianing1117/jianing-skills",
+    "officialUrl": "https://github.com/Jianing1117/jianing-skills",
+    "documentation": "https://github.com/Jianing1117/jianing-skills#readme",
+    "license": "未声明开源许可（以仓库后续补充为准）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-jianing-skills/preview.jpg",
+      "alt": "Jianing Skills 仓库 ip-cartoon-guide 提供的 6 种人物画风参考板",
+      "width": 1280,
+      "height": 853
+    },
+    "previewSource": "https://github.com/Jianing1117/jianing-skills/blob/main/ip-cartoon-guide/assets/style-reference-board.png",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 ip-cartoon-guide/assets/style-reference-board.png 示例风格参考板。",
+    "en": {
+      "title": "Jianing Skills (Content Engine, WeChat Formatting & IP Style Skills)",
+      "description": "A modular collection of Chinese creator skills covering viral content breakdown (content-engine), WeChat article formatting, cover design, and IP cartoon style guides. Useful for newsletter and social content workflows.",
+      "tags": "Content engine / WeChat formatting / Cover & IP / SKILL.md",
+      "notes": "Copy individual top-level skill folders such as content-engine or wechat-formatter into your Codex or Claude Code skills directory.\nStatus: 330 stars, last pushed 2026-10-30 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/Jianing1117/jianing-skills",
+      "previewNote": "Character style reference board from ip-cartoon-guide/assets/ in the official repository.",
+      "license": "No explicit license declared in repository"
+    }
+  },
+  {
+    "id": "skill-novel-distiller",
+    "kind": "skill",
+    "title": "Novel Distiller（小说蒸馏器：角色思维 SKILL.md 与长篇连载引擎）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "description": "面向中文长篇网文创作的工程化引擎，为每个角色蒸馏独立的思维 SKILL.md 防止人设崩塌，通过场景推演、YAML 数值状态锚定与平台规则扫描保障长篇连载自洽。",
+    "tags": "中文网文 / 角色蒸馏 / 暗线追踪 / 场景推演 / MIT",
+    "pricing": "free",
+    "prompt": "Novel Distiller（小说蒸馏器：角色思维 SKILL.md 与长篇连载引擎）\n\n用途：面向中文长篇网文创作的工程化引擎，为每个角色蒸馏独立的思维 SKILL.md 防止人设崩塌，通过场景推演、YAML 数值状态锚定与平台规则扫描保障长篇连载自洽。\n\n用法：通过 pip install -e . 使用 ws CLI，或在 Claude Code 中使用 /ws init、/ws distill-soul、/ws plot、/ws write 与 /ws check 推进连载。\n\n状态：65 Stars，最近更新 2026-05-11（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/FutureFuzzy/novel-distiller\n使用说明：https://github.com/FutureFuzzy/novel-distiller#readme",
+    "source": "https://github.com/FutureFuzzy/novel-distiller",
+    "repository": "https://github.com/FutureFuzzy/novel-distiller",
+    "officialUrl": "https://github.com/FutureFuzzy/novel-distiller",
+    "documentation": "https://github.com/FutureFuzzy/novel-distiller#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-novel-distiller/concept.png",
+      "alt": "Novel Distiller 概念示意图，展示创世蓝图、灵魂蒸馏、场景推演与锚定自检流水线",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/FutureFuzzy/novel-distiller#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "Novel Distiller (Character-Soul SKILL.md & Long-Form Fiction Engine)",
+      "description": "A Chinese long-form fiction workflow that distills each character into an independent thinking SKILL.md to prevent out-of-character drift, tracks plot threads via YAML state, and runs pre-write scene simulations. Useful for serialized web novels.",
+      "tags": "Web novel / Character distillation / Plot tracking / SKILL.md / MIT",
+      "notes": "Install via pip install -e . or run /ws commands in Claude Code (init, distill-soul, plot, write, check).\nStatus: 65 stars, last pushed 2026-05-11 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/FutureFuzzy/novel-distiller",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/FutureFuzzy/novel-distiller#readme"
+  },
+  {
+    "id": "skill-officecli",
+    "kind": "skill",
+    "title": "OfficeCLI（AI Agent 专用的开源 Office 读写与动效 PPT 技能套件）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "description": "无需安装微软 Office 的单文件命令行工具与 180+ Skills 集合，让 AI 助手直接创建、编辑和自动化排版 Word、Excel 以及带 Morph 3D 过渡的 PPT 文稿。",
+    "tags": "Office 自动化 / Morph PPT / Word 与 Excel / SKILL.md / Apache-2.0",
+    "pricing": "free",
+    "prompt": "OfficeCLI（AI Agent 专用的开源 Office 读写与动效 PPT 技能套件）\n\n用途：无需安装微软 Office 的单文件命令行工具与 180+ Skills 集合，让 AI 助手直接创建、编辑和自动化排版 Word、Excel 以及带 Morph 3D 过渡的 PPT 文稿。\n\n用法：安装 OfficeCLI 二进制并加载根目录 SKILL.md 或 skills/morph-ppt-3d 等专项技能，即可通过命令行生成并精细排版三件套文档。\n\n状态：34,397 Stars，最近更新 2026-12-29（2026-12-31 核实；资料取自官方仓库）。\n许可：Apache-2.0\n官方仓库：https://github.com/iOfficeAI/OfficeCLI\n官网：https://officecli.ai\n使用说明：https://github.com/iOfficeAI/OfficeCLI#readme",
+    "source": "https://github.com/iOfficeAI/OfficeCLI",
+    "repository": "https://github.com/iOfficeAI/OfficeCLI",
+    "officialUrl": "https://officecli.ai",
+    "documentation": "https://github.com/iOfficeAI/OfficeCLI#readme",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-officecli/preview.jpg",
+      "alt": "OfficeCLI 中文宣传图，展示将网页与 PDF 自动化生成精美 Word、Excel 与 PPT 效果",
+      "width": 1280,
+      "height": 1198
+    },
+    "previewSource": "https://github.com/iOfficeAI/OfficeCLI/blob/main/assets/hero-zh.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 assets/hero-zh.png 发布的中文功能展示图。",
+    "en": {
+      "title": "OfficeCLI (Agent-Native Word, Excel & Morph PPT Suite + Skills)",
+      "description": "A free, single-binary Office suite and 180+ skill collection built for AI agents to read, edit, and style Word, Excel, and Morph 3D PowerPoint files without installing Office. Useful for automated reports and slide decks.",
+      "tags": "Office automation / Morph PPT / DOCX & XLSX / SKILL.md / Apache-2.0",
+      "notes": "Install the OfficeCLI binary and load the root SKILL.md or specialized skills under skills/ such as morph-ppt-3d.\nStatus: 34,397 stars, last pushed 2026-12-29 (verified 2026-12-31 from the official repository).\nWebsite: https://officecli.ai\nRepository: https://github.com/iOfficeAI/OfficeCLI",
+      "previewNote": "Chinese hero showcase image from assets/hero-zh.png in the official repository.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "skill-orchestra-research-skills",
+    "kind": "skill",
+    "title": "Orchestra AI Research SKILLs（百项 AI 科研与模型工程技能库）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "description": "由 Orchestra Research 维护的百项开源 AI 科研 Skills，覆盖模型架构（LitGPT/Mamba）、微调、推理优化与顶刊级科学架构图绘制全流程。",
+    "tags": "AI 科研 / 模型工程 / 科学绘图 / 100 Skills / MIT",
+    "pricing": "free",
+    "prompt": "Orchestra AI Research SKILLs（百项 AI 科研与模型工程技能库）\n\n用途：由 Orchestra Research 维护的百项开源 AI 科研 Skills，覆盖模型架构（LitGPT/Mamba）、微调、推理优化与顶刊级科学架构图绘制全流程。\n\n用法：通过 Claude Code 插件市场或 npx @orchestra-research/ai-research-skills 安装，按研究阶段调用对应 SKILL.md。\n\n状态：15,545 Stars，最近更新 2026-10-11（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/Orchestra-Research/AI-Research-SKILLs\n官网：http://orchestra-research.com\n使用说明：https://github.com/Orchestra-Research/AI-Research-SKILLs#readme",
+    "source": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "repository": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+    "officialUrl": "http://orchestra-research.com",
+    "documentation": "https://github.com/Orchestra-Research/AI-Research-SKILLs#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-orchestra-research-skills/preview.jpg",
+      "alt": "AI Research SKILLs 科学绘图演示产出的系统架构图示例",
+      "width": 1280,
+      "height": 698
+    },
+    "previewSource": "https://github.com/Orchestra-Research/AI-Research-SKILLs/blob/main/demos/scientific-plotting-demo/figures/fig_andes_architecture.png",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 demos/scientific-plotting-demo/ 展示的科学架构图生成示例。",
+    "en": {
+      "title": "Orchestra AI Research SKILLs (100 AI Research & Engineering Skills)",
+      "description": "An open-source library of 100 AI research and engineering skills spanning model architectures, fine-tuning, inference, and publication-grade scientific plotting. Useful for equipping coding agents with ML research workflows.",
+      "tags": "AI research / ML engineering / Scientific plotting / SKILL.md / MIT",
+      "notes": "Install via the Claude plugin marketplace or npm package and invoke stage-specific SKILL.md modules.\nStatus: 15,545 stars, last pushed 2026-10-11 (verified 2026-12-31 from the official repository).\nWebsite: http://orchestra-research.com\nRepository: https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "previewNote": "Scientific architecture figure demo stored in the official repository.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-matlab-agentic-toolkit",
+    "kind": "skill",
+    "title": "MATLAB Agentic Toolkit（MathWorks 官方科研与工程计算 Skills）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具",
+      "写作创作"
+    ],
+    "description": "MathWorks 官方开源的代理工具包，内置 160+ 领域 SKILL.md 并自动配置 MATLAB MCP Server，减少工具箱函数幻觉并直接在本地 MATLAB 中执行验证。",
+    "tags": "MATLAB / 科学计算 / 官方 MCP / 工程仿真 / SKILL.md",
+    "pricing": "free",
+    "prompt": "MATLAB Agentic Toolkit（MathWorks 官方科研与工程计算 Skills）\n\n用途：MathWorks 官方开源的代理工具包，内置 160+ 领域 SKILL.md 并自动配置 MATLAB MCP Server，减少工具箱函数幻觉并直接在本地 MATLAB 中执行验证。\n\n用法：按照仓库说明连接 MATLAB MCP Server，并在 Claude Code 或 Codex 中加载 skills-catalog/ 下对应领域的 SKILL.md。\n\n状态：1,506 Stars，最近更新 2026-12-21（2026-12-31 核实；资料取自官方仓库）。\n许可：MathWorks 专有开源协议（见仓库 LICENSE，允许再分发与修改）\n官方仓库：https://github.com/matlab/matlab-agentic-toolkit\n官网：https://www.mathworks.com/campaigns/offers/next/agentic-ai-with-matlab.html\n使用说明：https://github.com/matlab/matlab-agentic-toolkit#readme",
+    "source": "https://github.com/matlab/matlab-agentic-toolkit",
+    "repository": "https://github.com/matlab/matlab-agentic-toolkit",
+    "officialUrl": "https://www.mathworks.com/campaigns/offers/next/agentic-ai-with-matlab.html",
+    "documentation": "https://github.com/matlab/matlab-agentic-toolkit#readme",
+    "license": "MathWorks 专有开源协议（见仓库 LICENSE，允许再分发与修改）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-matlab-agentic-toolkit/concept.png",
+      "alt": "MATLAB Agentic Toolkit 概念示意图，展示 160+ 领域技能目录与 MCP 执行验证闭环",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/matlab/matlab-agentic-toolkit#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "MATLAB Agentic Toolkit (Official MathWorks Scientific & Engineering Skills)",
+      "description": "MathWorks' official toolkit bundling 160+ domain SKILL.md modules and automatic MATLAB MCP Server setup to prevent toolbox hallucinations and verify scripts locally. Useful for engineering and scientific computing workflows.",
+      "tags": "MATLAB / Scientific computing / Official MCP / Simulation / SKILL.md",
+      "notes": "Configure the MATLAB MCP Server and load domain-specific SKILL.md files from skills-catalog/ in Claude Code or Codex.\nStatus: 1,506 stars, last pushed 2026-12-21 (verified 2026-12-31 from the official repository).\nWebsite: https://www.mathworks.com/campaigns/offers/next/agentic-ai-with-matlab.html\nRepository: https://github.com/matlab/matlab-agentic-toolkit",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "MathWorks permissive license (see repository LICENSE)"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/matlab/matlab-agentic-toolkit#readme"
+  },
+  {
+    "id": "skill-paper-search-pro",
+    "kind": "skill",
+    "title": "Paper Search Pro（五源四级学术文献检索与单文件报告 Skill）",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "description": "面向科研文献调研的跨平台 SKILL.md，聚合 arXiv、PubMed、OpenAlex 等五大数据源进行四级相关性筛选，并导出可交互的单文件中文/英文研究报告。",
+    "tags": "学术检索 / 文献综述 / 单文件报告 / SKILL.md / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Paper Search Pro（五源四级学术文献检索与单文件报告 Skill）\n\n用途：面向科研文献调研的跨平台 SKILL.md，聚合 arXiv、PubMed、OpenAlex 等五大数据源进行四级相关性筛选，并导出可交互的单文件中文/英文研究报告。\n\n用法：加载根目录 SKILL.md 到 Claude Code 或 Codex（需 Python 3.10+ 环境），输入研究主题即可检索去重并生成 HTML 报告。\n\n状态：309 Stars，最近更新 2026-11-03（2026-12-31 核实；资料取自官方仓库）。\n许可：Apache-2.0\n官方仓库：https://github.com/O0000-code/paper-search-pro\n官网：https://o0000-code.github.io/paper-search-pro/\n使用说明：https://github.com/O0000-code/paper-search-pro#readme",
+    "source": "https://github.com/O0000-code/paper-search-pro",
+    "repository": "https://github.com/O0000-code/paper-search-pro",
+    "officialUrl": "https://o0000-code.github.io/paper-search-pro/",
+    "documentation": "https://github.com/O0000-code/paper-search-pro#readme",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-paper-search-pro/preview.jpg",
+      "alt": "Paper Search Pro 生成的中文文献检索报告界面截图",
+      "width": 1280,
+      "height": 827
+    },
+    "previewSource": "https://github.com/O0000-code/paper-search-pro/blob/main/docs/screenshots/discovery-report-zh.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 docs/screenshots/discovery-report-zh.png 提供的中文检索报告截图。",
+    "en": {
+      "title": "Paper Search Pro (5-Source Academic Literature Discovery Skill)",
+      "description": "A SKILL.md academic discovery workflow querying five scholarly sources across four relevance tiers and compiling results into a single-file interactive report. Useful for systematic literature reviews.",
+      "tags": "Literature search / Academic review / Single-file report / SKILL.md / Apache-2.0",
+      "notes": "Load the root SKILL.md into Claude Code or Codex (Python 3.10+) and provide your research query to generate the report.\nStatus: 309 stars, last pushed 2026-11-03 (verified 2026-12-31 from the official repository).\nWebsite: https://o0000-code.github.io/paper-search-pro/\nRepository: https://github.com/O0000-code/paper-search-pro",
+      "previewNote": "Chinese discovery report screenshot from docs/screenshots/ in the official repository.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "skill-claude-code-best-practice",
+    "kind": "skill",
+    "title": "Claude Code Best Practice（工程实践总览与内置工作流 Skills）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "高星 Claude Code 实战指南与技能库，系统整理上下文工程、子代理编排、Hooks 与演示文稿等内置 SKILL.md，帮助开发者从零散试错升级为工程化开发。",
+    "tags": "工程实践 / 上下文工程 / 子代理编排 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Claude Code Best Practice（工程实践总览与内置工作流 Skills）\n\n用途：高星 Claude Code 实战指南与技能库，系统整理上下文工程、子代理编排、Hooks 与演示文稿等内置 SKILL.md，帮助开发者从零散试错升级为工程化开发。\n\n用法：参考仓库 .claude/skills/ 中的示例技能（如 agent-browser、presentation、time-skill）以及 CLAUDE.md、Hooks 配置模板。\n\n状态：77,105 Stars，最近更新 2026-12-30（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/shanraisshan/claude-code-best-practice\n使用说明：https://github.com/shanraisshan/claude-code-best-practice#readme",
+    "source": "https://github.com/shanraisshan/claude-code-best-practice",
+    "repository": "https://github.com/shanraisshan/claude-code-best-practice",
+    "officialUrl": "https://github.com/shanraisshan/claude-code-best-practice",
+    "documentation": "https://github.com/shanraisshan/claude-code-best-practice#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-claude-code-best-practice/preview.jpg",
+      "alt": "Claude Code Best Practice 中的 /powerup 终端交互清单截图",
+      "width": 1280,
+      "height": 508
+    },
+    "previewSource": "https://github.com/shanraisshan/claude-code-best-practice/blob/main/best-practice/assets/claude-power-ups/powerup-menu.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 best-practice/assets/ 展示的 Claude Code 命令行能力清单截图。",
+    "en": {
+      "title": "Claude Code Best Practice (Agentic Engineering Guide & Built-in Skills)",
+      "description": "A high-star Claude Code engineering guide and skill collection covering context engineering, subagents, hooks, and workflow SKILL.md templates. Useful for standardizing agentic software development.",
+      "tags": "Best practices / Context engineering / Subagents / SKILL.md / MIT",
+      "notes": "Browse .claude/skills/ and reference patterns for CLAUDE.md, hooks, and agent orchestration.\nStatus: 77,105 stars, last pushed 2026-12-30 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/shanraisshan/claude-code-best-practice",
+      "previewNote": "CLI screenshot from best-practice/assets/ in the official repository.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-claude-plugins-official",
+    "kind": "skill",
+    "title": "Claude Plugins Official（Anthropic 官方 Claude Code 插件目录）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "由 Anthropic 官方维护的高质量 Claude Code 插件与 Skills 注册表，覆盖代码现代化、CLAUDE.md 审计、自动化配置推荐及主流外部服务集成。",
+    "tags": "Anthropic 官方 / 插件市场 / 代码审查 / 自动化配置 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Claude Plugins Official（Anthropic 官方 Claude Code 插件目录）\n\n用途：由 Anthropic 官方维护的高质量 Claude Code 插件与 Skills 注册表，覆盖代码现代化、CLAUDE.md 审计、自动化配置推荐及主流外部服务集成。\n\n用法：在 Claude Code 中通过官方插件市场浏览并按需安装 plugins/ 与 external_plugins/ 下的插件包。\n\n状态：50,978 Stars，最近更新 2026-12-25（2026-12-31 核实；资料取自官方仓库）。\n许可：Apache-2.0\n官方仓库：https://github.com/anthropics/claude-plugins-official\n官网：https://code.claude.com/docs/en/plugins\n使用说明：https://code.claude.com/docs/en/plugins",
+    "source": "https://github.com/anthropics/claude-plugins-official",
+    "repository": "https://github.com/anthropics/claude-plugins-official",
+    "officialUrl": "https://code.claude.com/docs/en/plugins",
+    "documentation": "https://code.claude.com/docs/en/plugins",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-claude-plugins-official/preview.jpg",
+      "alt": "Anthropic 官方 claude-automation-recommender 插件扫描项目并推荐 MCP 与 Skills 的示例图",
+      "width": 1280,
+      "height": 718
+    },
+    "previewSource": "https://github.com/anthropics/claude-plugins-official/blob/main/plugins/claude-code-setup/automation-recommender-example.png",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 plugins/claude-code-setup/ 目录下的自动化推荐插件示例图。",
+    "en": {
+      "title": "Claude Plugins Official (Anthropic-Managed Plugin & Skill Directory)",
+      "description": "Anthropic's official directory of curated Claude Code plugins and skills covering codebase modernization, CLAUDE.md management, automation setup, and third-party integrations. Useful for discovering vetted official extensions.",
+      "tags": "Anthropic official / Plugin directory / Code audit / Automation / Apache-2.0",
+      "notes": "Browse plugins/ and external_plugins/ and install vetted plugins via the Claude Code plugin marketplace.\nStatus: 50,978 stars, last pushed 2026-12-25 (verified 2026-12-31 from the official repository).\nWebsite: https://code.claude.com/docs/en/plugins\nRepository: https://github.com/anthropics/claude-plugins-official",
+      "previewNote": "Official example image from plugins/claude-code-setup/ in the repository.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "skill-awesome-copilot",
+    "kind": "skill",
+    "title": "Awesome GitHub Copilot（GitHub 官方社区指令、代理与 Skills 库）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "GitHub 官方维护的社区资源库，汇集数百个自定义代理、编码指令（Instructions）与完整 SKILL.md 文件夹，覆盖代码审查、测试与多语言工程规范。",
+    "tags": "GitHub Copilot / 编码规范 / 自定义代理 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Awesome GitHub Copilot（GitHub 官方社区指令、代理与 Skills 库）\n\n用途：GitHub 官方维护的社区资源库，汇集数百个自定义代理、编码指令（Instructions）与完整 SKILL.md 文件夹，覆盖代码审查、测试与多语言工程规范。\n\n用法：在配套官网或仓库 skills/ 目录按语言与场景挑选 SKILL.md、instructions 或 agent 定义导入项目仓库。\n\n状态：42,567 Stars，最近更新 2026-12-30（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/github/awesome-copilot\n官网：https://awesome-copilot.github.com/\n使用说明：https://github.com/github/awesome-copilot#readme",
+    "source": "https://github.com/github/awesome-copilot",
+    "repository": "https://github.com/github/awesome-copilot",
+    "officialUrl": "https://awesome-copilot.github.com/",
+    "documentation": "https://github.com/github/awesome-copilot#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-awesome-copilot/preview.jpg",
+      "alt": "Awesome GitHub Copilot 官网首页截图，展示 Agents、Instructions 与 Skills 分类数量",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://awesome-copilot.github.com/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实时截取的 Awesome GitHub Copilot 官方站点首页。",
+    "en": {
+      "title": "Awesome GitHub Copilot (Community Agents, Instructions & Skills)",
+      "description": "GitHub's community-contributed library of custom agents, coding instructions, and self-contained SKILL.md folders across languages and workflows. Useful for standardizing Copilot and coding-agent behavior.",
+      "tags": "GitHub Copilot / Coding instructions / Custom agents / SKILL.md / MIT",
+      "notes": "Browse agents, instructions, and skills/ via the website or repo and copy matching configurations into your repository.\nStatus: 42,567 stars, last pushed 2026-12-30 (verified 2026-12-31 from the official repository).\nWebsite: https://awesome-copilot.github.com/\nRepository: https://github.com/github/awesome-copilot",
+      "previewNote": "Live screenshot of awesome-copilot.github.com captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-ciembor-rules-books",
+    "kind": "skill",
+    "title": "Agent Rules Books（经典编程著作提炼的 AGENTS.md 与编码规范 Skills）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "将《Clean Code》《Refactoring》《DDD》《Clean Architecture》《DDIA》等 14 本经典软件工程著作的核心原则提炼为可安装的 SKILL.md 与 AGENTS.md 规则集。",
+    "tags": "架构原则 / 代码整洁 / 重构与DDD / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Agent Rules Books（经典编程著作提炼的 AGENTS.md 与编码规范 Skills）\n\n用途：将《Clean Code》《Refactoring》《DDD》《Clean Architecture》《DDIA》等 14 本经典软件工程著作的核心原则提炼为可安装的 SKILL.md 与 AGENTS.md 规则集。\n\n用法：前往官方配套站点或按书籍目录安装对应 SKILL.md（如 clean-code、clean-architecture、designing-data-intensive-applications）。\n\n状态：3,592 Stars，最近更新 2026-09-10（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/ciembor/agent-rules-books\n官网：https://ciembor.github.io/agent-rules-books/\n使用说明：https://github.com/ciembor/agent-rules-books#readme",
+    "source": "https://github.com/ciembor/agent-rules-books",
+    "repository": "https://github.com/ciembor/agent-rules-books",
+    "officialUrl": "https://ciembor.github.io/agent-rules-books/",
+    "documentation": "https://github.com/ciembor/agent-rules-books#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ciembor-rules-books/preview.jpg",
+      "alt": "Agent Rules Books 官方封面图，展示 14 本编程经典著作与 AI Agent 编码清单",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/ciembor/agent-rules-books/blob/main/books-ai-rules.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 首图 books-ai-rules.png。",
+    "en": {
+      "title": "Agent Rules Books (Software Engineering Classics Distilled into Skills)",
+      "description": "Distills 14 classic engineering books—including Clean Code, Refactoring, DDD, Clean Architecture, and DDIA—into installable SKILL.md and AGENTS.md rulesets. Useful for enforcing architectural discipline in coding agents.",
+      "tags": "Architecture rules / Clean Code / Refactoring & DDD / SKILL.md / MIT",
+      "notes": "Install per-book SKILL.md folders (such as clean-code or clean-architecture) for Codex, Cursor, or Claude Code.\nStatus: 3,592 stars, last pushed 2026-09-10 (verified 2026-12-31 from the official repository).\nWebsite: https://ciembor.github.io/agent-rules-books/\nRepository: https://github.com/ciembor/agent-rules-books",
+      "previewNote": "Official cover graphic from books-ai-rules.png in the repository.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-distilly",
+    "kind": "skill",
+    "title": "Distilly（同事与专家工作思维蒸馏为可复用 SKILL.md）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "求职效率",
+      "开发工具"
+    ],
+    "description": "将同事、前辈或领域专家的文档、聊天记录、PR 评审与工作习惯蒸馏为可复用的 Person Profile 与 SKILL.md。适合团队经验沉淀、向导师学习或迁移专业判断标准。",
+    "tags": "思维蒸馏 / 经验沉淀 / 角色档案 / SKILL.md / MIT",
+    "pricing": "free",
+    "prompt": "Distilly（同事与专家工作思维蒸馏为可复用 SKILL.md）\n\n用途：将同事、前辈或领域专家的文档、聊天记录、PR 评审与工作习惯蒸馏为可复用的 Person Profile 与 SKILL.md。适合团队经验沉淀、向导师学习或迁移专业判断标准。\n\n用法：安装根目录 SKILL.md，提供公开访谈、文档或评审记录作为语料，自动生成结构化的个人工作流与判断规则技能包。\n\n状态：27,542 Stars，最近更新 2026-10-13（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/titanwings/distilly\n使用说明：https://github.com/titanwings/distilly#readme",
+    "source": "https://github.com/titanwings/distilly",
+    "repository": "https://github.com/titanwings/distilly",
+    "officialUrl": "https://github.com/titanwings/distilly",
+    "documentation": "https://github.com/titanwings/distilly#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-distilly/preview.jpg",
+      "alt": "Distilly 官方概览图，展示从文档与评审提取思维模型生成 SKILL.md 的流程",
+      "width": 1280,
+      "height": 640
+    },
+    "previewSource": "https://github.com/titanwings/distilly/blob/dot-skill/docs/social-preview.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 README 展示的 Distilly 原理概览图。",
+    "en": {
+      "title": "Distilly (Distill How Experts Think into Reusable SKILL.md Profiles)",
+      "description": "Distills a colleague's or expert's documents, PR reviews, and decision patterns into reusable Person Profiles and SKILL.md packages. Useful for onboarding, mentoring, and preserving domain judgment.",
+      "tags": "Knowledge distillation / Persona skill / Onboarding / SKILL.md / MIT",
+      "notes": "Install the root SKILL.md and feed documents, interviews, or PR reviews to synthesize a grounded skill profile.\nStatus: 27,542 stars, last pushed 2026-10-13 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/titanwings/distilly",
+      "previewNote": "Overview banner published in the official repository README.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "skill-yupi-skill",
+    "kind": "skill",
+    "title": "yupi-skill（编程学习路线、求职面试与简历诊断思维 Skill）",
+    "category": "写作表达",
+    "skillTopics": [
+      "求职效率"
+    ],
+    "description": "程序员鱼皮开源的思维蒸馏 Agent Skill，模拟其编程学习、校招求职、简历优化、技术选型与 Offer 取舍思路，给出直接、不打太极的可执行建议。",
+    "tags": "编程学习 / 求职面试 / 简历诊断 / 中文指南 / MIT",
+    "pricing": "free",
+    "prompt": "yupi-skill（编程学习路线、求职面试与简历诊断思维 Skill）\n\n用途：程序员鱼皮开源的思维蒸馏 Agent Skill，模拟其编程学习、校招求职、简历优化、技术选型与 Offer 取舍思路，给出直接、不打太极的可执行建议。\n\n用法：克隆仓库或将 SKILL.md 放入 Claude Code / Cursor / OpenClaw 技能目录，直接提问学习路线、项目包装或简历修改建议。\n\n状态：470 Stars，最近更新 2026-04-09（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/liyupi/yupi-skill\n官网：https://www.codefather.cn\n使用说明：https://github.com/liyupi/yupi-skill#readme",
+    "source": "https://github.com/liyupi/yupi-skill",
+    "repository": "https://github.com/liyupi/yupi-skill",
+    "officialUrl": "https://www.codefather.cn",
+    "documentation": "https://github.com/liyupi/yupi-skill#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-yupi-skill/concept.png",
+      "alt": "yupi-skill 概念示意图，展示简历诊断、STAR 改写与技术选型问答流程",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/liyupi/yupi-skill#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "yupi-skill (Coding Study Roadmap, Resume & Interview Mentor Skill)",
+      "description": "An open-source distilled mentor skill by programmer Yupi that offers direct advice on coding roadmaps, resume reviews, tech-stack trade-offs, and job interviews. Useful for Chinese CS students and job seekers.",
+      "tags": "Career advice / Resume review / Study roadmap / SKILL.md / MIT",
+      "notes": "Add SKILL.md to Claude Code, Cursor, or OpenClaw and ask for tailored study plans, resume critiques, or offer comparisons.\nStatus: 470 stars, last pushed 2026-04-09 (verified 2026-12-31 from the official repository).\nWebsite: https://www.codefather.cn\nRepository: https://github.com/liyupi/yupi-skill",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31).",
+      "license": "MIT"
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/liyupi/yupi-skill#readme"
+  },
+  {
+    "id": "skill-tailored-resume",
+    "kind": "skill",
+    "title": "Tailored Resume（按岗位 JD 真实对齐的 ATS 简历定制 Skill）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "求职效率"
+    ],
+    "description": "在不虚构任何工作经历的前提下，对照目标岗位 JD 生成可编辑 Markdown 简历、ATS 友好 PDF 与匹配度/能力缺口报告。适合求职者高频针对性投递与复盘短板。",
+    "tags": "简历定制 / ATS 排版 / JD 匹配 / 求职工具 / MIT",
+    "pricing": "free",
+    "prompt": "Tailored Resume（按岗位 JD 真实对齐的 ATS 简历定制 Skill）\n\n用途：在不虚构任何工作经历的前提下，对照目标岗位 JD 生成可编辑 Markdown 简历、ATS 友好 PDF 与匹配度/能力缺口报告。适合求职者高频针对性投递与复盘短板。\n\n用法：通过 Claude 插件市场或将 skills/tailored-resume/SKILL.md 装入 Agent，传入个人经历底稿与目标职位 JD 即可输出定制简历与缺口报告。\n\n状态：17 Stars，最近更新 2026-12-09（2026-12-31 核实；资料取自官方仓库）。\n许可：MIT\n官方仓库：https://github.com/emrekgn/tailored-resume-skill\n使用说明：https://github.com/emrekgn/tailored-resume-skill#readme",
+    "source": "https://github.com/emrekgn/tailored-resume-skill",
+    "repository": "https://github.com/emrekgn/tailored-resume-skill",
+    "officialUrl": "https://github.com/emrekgn/tailored-resume-skill",
+    "documentation": "https://github.com/emrekgn/tailored-resume-skill#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-tailored-resume/preview.jpg",
+      "alt": "Tailored Resume 官方品牌展示页",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://github.com/emrekgn/tailored-resume-skill/blob/main/assets/logo/board/slides/slide-01.png",
+    "previewEvidence": "author-repository-example",
+    "previewNote": "官方仓库 assets/logo/board/slides/slide-01.png 项目视觉展示图。",
+    "en": {
+      "title": "Tailored Resume (Truthful JD-Matched ATS Resume & Gap Report Skill)",
+      "description": "Tailors an editable Markdown resume and ATS-friendly PDF to a specific job posting without inventing experience, alongside a coverage and gap analysis report. Useful for targeted job applications.",
+      "tags": "Resume tailoring / ATS PDF / Gap analysis / SKILL.md / MIT",
+      "notes": "Install via the Claude plugin or copy skills/tailored-resume/SKILL.md, then provide your master resume and target job description.\nStatus: 17 stars, last pushed 2026-12-09 (verified 2026-12-31 from the official repository).\nRepository: https://github.com/emrekgn/tailored-resume-skill",
+      "previewNote": "Official brand board slide from the repository assets directory.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-swup",
+    "kind": "website",
+    "title": "Swup（面向服务端渲染网站的丝滑页面转场动效库）",
+    "category": "其他",
+    "topics": [
+      "动效灵感",
+      "组件动画库"
+    ],
+    "description": "轻量且可扩展的页面转场引擎，为传统多页与服务端渲染网站赋予媲美单页应用的丝滑过渡动画，内置缓存、智能预加载与 View Transitions 集成。",
+    "tags": "页面转场 / 动效库 / View Transitions / 开源免费 / MIT",
+    "pricing": "free",
+    "prompt": "Swup（面向服务端渲染网站的丝滑页面转场动效库）\n\n用途：轻量且可扩展的页面转场引擎，为传统多页与服务端渲染网站赋予媲美单页应用的丝滑过渡动画，内置缓存、智能预加载与 View Transitions 集成。\n\n用法：执行 npm install swup 并引入 Swup 实例，使用 CSS 过渡或 JS 动画插件为链接跳转定制淡入淡出、滑动与共享元素转场效果。\n\n状态：5,276 Stars，最近更新 2026-12-01（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT\n官网：https://swup.js.org/\n官方仓库：https://github.com/swup/swup",
+    "source": "https://swup.js.org/",
+    "repository": "https://github.com/swup/swup",
+    "officialUrl": "https://swup.js.org/",
+    "documentation": "https://swup.js.org/getting-started/",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-swup/preview.jpg",
+      "alt": "Swup 官方文档 Getting Started 页面截图，展示页面淡入淡出转场预览",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://swup.js.org/getting-started/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 Swup 官方文档页面截取的实时截图。",
+    "en": {
+      "title": "Swup (Extensible Page Transition Library for SSR Websites)",
+      "description": "A lightweight, extensible page transition library that brings smooth SPA-like transitions, caching, smart preloading, and View Transitions support to server-rendered sites. Useful for crafting seamless multi-page motion.",
+      "tags": "Page transitions / Motion library / View Transitions / Open source / MIT",
+      "notes": "Install with npm install swup, initialize Swup, and style transition states or attach animation plugins.\nStatus: 5,276 stars, last pushed 2026-12-01 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://swup.js.org/\nRepository: https://github.com/swup/swup",
+      "previewNote": "Live screenshot of swup.js.org/getting-started/ captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-libpag",
+    "kind": "website",
+    "title": "PAG（腾讯开源 After Effects 跨平台原生动效渲染方案）",
+    "category": "其他",
+    "topics": [
+      "动效灵感",
+      "创作工具"
+    ],
+    "description": "腾讯开源的便携式动效工作流（Portable Animated Graphics），支持将 After Effects 复杂动效一键导出为 .pag 文件并在 Web、iOS、Android 与桌面端高性能渲染。",
+    "tags": "AE 动效导出 / 跨平台渲染 / 动效工作流 / 腾讯开源 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "PAG（腾讯开源 After Effects 跨平台原生动效渲染方案）\n\n用途：腾讯开源的便携式动效工作流（Portable Animated Graphics），支持将 After Effects 复杂动效一键导出为 .pag 文件并在 Web、iOS、Android 与桌面端高性能渲染。\n\n用法：在官网下载 AE 导出插件与 PAGViewer 桌面预览工具，并在移动端或 Web 端集成 libpag SDK 实现零还原误差播放。\n\n状态：5,850 Stars，最近更新 2026-12-30（2026-12-31 核实；已打开官网核对并截图）。\n许可：Apache-2.0\n官网：https://pag.io/\n官方仓库：https://github.com/Tencent/libpag",
+    "source": "https://pag.io/",
+    "repository": "https://github.com/Tencent/libpag",
+    "officialUrl": "https://pag.io/",
+    "documentation": "https://pag.io/docs/install.html",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-libpag/preview.jpg",
+      "alt": "PAG 官网首页截图，介绍 After Effects 一键导出与跨平台动效渲染方案",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://pag.io/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 PAG 官网截取的实时首页截图。",
+    "en": {
+      "title": "PAG (Tencent's Cross-Platform After Effects Animation Renderer)",
+      "description": "Tencent's open-source Portable Animated Graphics workflow that exports After Effects motion into compact .pag files for native rendering across Web, iOS, Android, and desktop. Useful for shipping faithful AE motion in production.",
+      "tags": "After Effects / Cross-platform motion / Renderer / Tencent / Apache-2.0",
+      "notes": "Download the AE exporter plugin and PAGViewer from pag.io and embed the libpag SDK in your target platform.\nStatus: 5,850 stars, last pushed 2026-12-30 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://pag.io/\nRepository: https://github.com/Tencent/libpag",
+      "previewNote": "Live screenshot of pag.io captured on 2026-12-31.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "website-animate-ui",
+    "kind": "website",
+    "title": "Animate UI（基于 Motion 与 Shadcn CLI 的动画组件库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "基于 React、TypeScript、Tailwind CSS 与 Motion 构建的开源动画组件分发库，可与 Radix UI、Base UI 及 shadcn/ui 无缝替换集成。",
+    "tags": "React 组件 / Motion 动效 / Tailwind / Shadcn CLI / 开源组件",
+    "pricing": "free",
+    "prompt": "Animate UI（基于 Motion 与 Shadcn CLI 的动画组件库）\n\n用途：基于 React、TypeScript、Tailwind CSS 与 Motion 构建的开源动画组件分发库，可与 Radix UI、Base UI 及 shadcn/ui 无缝替换集成。\n\n用法：在官网浏览带交互动效的弹窗、菜单与按钮原语，通过 npx shadcn@latest add 直接将组件源码安装到项目中自定义。\n\n状态：5,716 Stars，最近更新 2026-12-21（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT + Commons Clause（允许免费用于应用开发，限制单独转售组件库本身）\n官网：https://animate-ui.com/\n官方仓库：https://github.com/imskyleen/animate-ui",
+    "source": "https://animate-ui.com/",
+    "repository": "https://github.com/imskyleen/animate-ui",
+    "officialUrl": "https://animate-ui.com/",
+    "documentation": "https://animate-ui.com/docs",
+    "license": "MIT + Commons Clause（允许免费用于应用开发，限制单独转售组件库本身）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-animate-ui/preview.jpg",
+      "alt": "Animate UI 官方展示图，呈现各类带交互动画的对话框、下拉菜单与卡片组件",
+      "width": 1280,
+      "height": 672
+    },
+    "previewSource": "https://github.com/imskyleen/animate-ui/blob/main/apps/v2/public/og-image.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 apps/v2/public/og-image.png 发布的官网组件展示图。",
+    "en": {
+      "title": "Animate UI (Animated React & Motion Primitives for Shadcn CLI)",
+      "description": "An open-source distribution of animated React, TypeScript, Tailwind CSS, and Motion primitives designed as drop-in replacements for Radix, Base UI, and shadcn/ui. Useful for adding polished micro-interactions fast.",
+      "tags": "React components / Motion / Tailwind CSS / Shadcn CLI / Open source",
+      "notes": "Browse animated components on animate-ui.com and install individual primitives via the Shadcn CLI.\nStatus: 5,716 stars, last pushed 2026-12-21 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://animate-ui.com/\nRepository: https://github.com/imskyleen/animate-ui",
+      "previewNote": "Official Open Graph showcase image from apps/v2/public/og-image.png.",
+      "license": "MIT + Commons Clause"
+    }
+  },
+  {
+    "id": "website-radix-primitives",
+    "kind": "website",
+    "title": "Radix Primitives（高无障碍标准的 React 无样式基础组件库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "专注于键盘导航、焦点管理与 ARIA 无障碍规范的开源无样式 React 组件原语集合，是 shadcn/ui 等众多现代设计系统的底层交互基石。",
+    "tags": "React 原语 / 无障碍 A11y / 无样式组件 / 设计系统 / MIT",
+    "pricing": "free",
+    "prompt": "Radix Primitives（高无障碍标准的 React 无样式基础组件库）\n\n用途：专注于键盘导航、焦点管理与 ARIA 无障碍规范的开源无样式 React 组件原语集合，是 shadcn/ui 等众多现代设计系统的底层交互基石。\n\n用法：按需安装 @radix-ui/react-dialog 等独立 npm 包，配合 Tailwind CSS 或任意样式方案实现完全可控的品牌界面。\n\n状态：19,986 Stars，最近更新 2026-12-28（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT\n官网：https://www.radix-ui.com/primitives\n官方仓库：https://github.com/radix-ui/primitives",
+    "source": "https://www.radix-ui.com/primitives",
+    "repository": "https://github.com/radix-ui/primitives",
+    "officialUrl": "https://www.radix-ui.com/primitives",
+    "documentation": "https://www.radix-ui.com/primitives/docs/overview/introduction",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-radix-primitives/preview.jpg",
+      "alt": "Radix Primitives 官网截图，展示可访问弹窗、菜单与尺寸控制组件示例",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://www.radix-ui.com/primitives",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 Radix Primitives 官网截取的实时截图。",
+    "en": {
+      "title": "Radix Primitives (Unstyled, Accessible React UI Building Blocks)",
+      "description": "Unstyled, accessible React UI primitives handling keyboard navigation, focus trapping, and WAI-ARIA compliance out of the box. Useful as the foundation for custom design systems.",
+      "tags": "React primitives / Accessibility / Unstyled UI / Design system / MIT",
+      "notes": "Install individual @radix-ui/react-* packages and style them freely with Tailwind CSS or CSS modules.\nStatus: 19,986 stars, last pushed 2026-12-28 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://www.radix-ui.com/primitives\nRepository: https://github.com/radix-ui/primitives",
+      "previewNote": "Live screenshot of radix-ui.com/primitives captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-shadcn-vue",
+    "kind": "website",
+    "title": "shadcn-vue（Vue 生态的开源可复制 UI 组件库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "shadcn/ui 的社区官方 Vue 3 与 Nuxt 移植版，将基于 Reka UI 与 Tailwind CSS 的精美组件源码直接复制到你的仓库，兼具高度可定制性与设计一致性。",
+    "tags": "Vue 3 / Nuxt / Tailwind CSS / 可复制组件 / MIT",
+    "pricing": "free",
+    "prompt": "shadcn-vue（Vue 生态的开源可复制 UI 组件库）\n\n用途：shadcn/ui 的社区官方 Vue 3 与 Nuxt 移植版，将基于 Reka UI 与 Tailwind CSS 的精美组件源码直接复制到你的仓库，兼具高度可定制性与设计一致性。\n\n用法：在项目初始化 npx shadcn-vue@latest init 后，按需运行 add 命令引入表单、图表、命令面板与弹窗等组件源码。\n\n状态：10,957 Stars，最近更新 2026-12-30（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT\n官网：https://www.shadcn-vue.com/\n官方仓库：https://github.com/unovue/shadcn-vue",
+    "source": "https://www.shadcn-vue.com/",
+    "repository": "https://github.com/unovue/shadcn-vue",
+    "officialUrl": "https://www.shadcn-vue.com/",
+    "documentation": "https://www.shadcn-vue.com/docs/installation",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-shadcn-vue/preview.jpg",
+      "alt": "shadcn-vue 官网深色首页截图，展示按钮、柱状图与交互卡片示例",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://www.shadcn-vue.com/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 shadcn-vue 官网截取的实时截图。",
+    "en": {
+      "title": "shadcn-vue (Accessible, Copy-Paste UI Components for Vue 3)",
+      "description": "The Vue 3 and Nuxt port of shadcn/ui built on Reka UI and Tailwind CSS, letting you copy component source directly into your codebase. Useful for building customizable Vue dashboards and web apps.",
+      "tags": "Vue 3 / Nuxt / Tailwind CSS / Component library / MIT",
+      "notes": "Run npx shadcn-vue@latest init and add components directly into your project source.\nStatus: 10,957 stars, last pushed 2026-12-30 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://www.shadcn-vue.com/\nRepository: https://github.com/unovue/shadcn-vue",
+      "previewNote": "Live screenshot of shadcn-vue.com captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-dashboard-icons",
+    "kind": "website",
+    "title": "Dashboard Icons（近万枚自托管服务与仪表盘高清图标库）",
+    "category": "其他",
+    "topics": [
+      "设计素材"
+    ],
+    "description": "专为导航页、Homelab 仪表盘与 AI 代理整理的高清图标与品牌 Logo 库（官网已收录 9,990 枚），提供 SVG/PNG/WEBP 免费 CDN 与官方 MCP 服务。",
+    "tags": "图标库 / 仪表盘 / SVG 与 PNG / 免费 CDN / Apache-2.0",
+    "pricing": "free",
+    "prompt": "Dashboard Icons（近万枚自托管服务与仪表盘高清图标库）\n\n用途：专为导航页、Homelab 仪表盘与 AI 代理整理的高清图标与品牌 Logo 库（官网已收录 9,990 枚），提供 SVG/PNG/WEBP 免费 CDN 与官方 MCP 服务。\n\n用法：在官网直接搜索下载图标或拼接 CDN 链接引用，也可为 Claude Code、Codex 与 Cursor 接入官方 MCP 自动配图。\n\n状态：9,364 Stars，最近更新 2026-12-30（2026-12-31 核实；已打开官网核对并截图）。\n许可：Apache-2.0\n官网：https://dashboardicons.com/\n官方仓库：https://github.com/homarr-labs/dashboard-icons",
+    "source": "https://dashboardicons.com/",
+    "repository": "https://github.com/homarr-labs/dashboard-icons",
+    "officialUrl": "https://dashboardicons.com/",
+    "documentation": "https://github.com/homarr-labs/dashboard-icons#readme",
+    "license": "Apache-2.0",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-dashboard-icons/preview.jpg",
+      "alt": "Dashboard Icons 官网首页截图，展示搜索框与近万枚精选服务图标入口",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://dashboardicons.com/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 Dashboard Icons 官网截取的实时截图。",
+    "en": {
+      "title": "Dashboard Icons (Curated Icons & Logos for Dashboards and Agents)",
+      "description": "A curated library of 9,990 service icons and logos in SVG, PNG, and WEBP with a free CDN, Raycast extension, and MCP server for coding agents. Useful for homelab dashboards, docs, and UI prototypes.",
+      "tags": "Icon library / Dashboard / SVG & PNG / Free CDN / Apache-2.0",
+      "notes": "Search icons at dashboardicons.com, link them via the free CDN, or connect the MCP server to your coding agent.\nStatus: 9,364 stars, last pushed 2026-12-30 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://dashboardicons.com/\nRepository: https://github.com/homarr-labs/dashboard-icons",
+      "previewNote": "Live screenshot of dashboardicons.com captured on 2026-12-31.",
+      "license": "Apache-2.0"
+    }
+  },
+  {
+    "id": "website-phosphor-icons",
+    "kind": "website",
+    "title": "Phosphor Icons（支持六种字重的开源全能图标家族）",
+    "category": "其他",
+    "topics": [
+      "设计素材"
+    ],
+    "description": "灵活且风格统一的开源图标体系，提供 9,000+ 枚图标并原生支持 Thin、Light、Regular、Bold、Fill 与 Duotone 六种视觉粗细，配套 React/Vue/Figma 插件。",
+    "tags": "开源图标 / 六种字重 / 双色 Duotone / Figma 插件 / MIT",
+    "pricing": "free",
+    "prompt": "Phosphor Icons（支持六种字重的开源全能图标家族）\n\n用途：灵活且风格统一的开源图标体系，提供 9,000+ 枚图标并原生支持 Thin、Light、Regular、Bold、Fill 与 Duotone 六种视觉粗细，配套 React/Vue/Figma 插件。\n\n用法：在官网按关键字与字重搜索并一键复制 SVG，或安装 @phosphor-icons/react、@phosphor-icons/vue 等官方包。\n\n状态：8,008 Stars，最近更新 2026-08-26（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT\n官网：https://phosphoricons.com/\n官方仓库：https://github.com/phosphor-icons/homepage",
+    "source": "https://phosphoricons.com/",
+    "repository": "https://github.com/phosphor-icons/homepage",
+    "officialUrl": "https://phosphoricons.com/",
+    "documentation": "https://github.com/phosphor-icons/homepage#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-phosphor-icons/preview.jpg",
+      "alt": "Phosphor Icons 官网首页截图，展示图标浏览入口与下载按钮",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://phosphoricons.com/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 Phosphor Icons 官网截取的实时截图。",
+    "en": {
+      "title": "Phosphor Icons (Flexible 6-Weight Open-Source Icon Family)",
+      "description": "A cohesive open-source icon family with 9,000+ icons across six weights—Thin, Light, Regular, Bold, Fill, and Duotone—plus React, Vue, and Figma plugins. Useful for UI design, diagrams, and presentations.",
+      "tags": "Open-source icons / 6 weights / Duotone / Figma plugin / MIT",
+      "notes": "Search and copy SVGs directly on phosphoricons.com or install @phosphor-icons/react or @phosphor-icons/vue.\nStatus: 8,008 stars, last pushed 2026-08-26 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://phosphoricons.com/\nRepository: https://github.com/phosphor-icons/homepage",
+      "previewNote": "Live screenshot of phosphoricons.com captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-drawnix",
+    "kind": "website",
+    "title": "Drawnix（一体化开源思维导图、流程图与自由画白板工具）",
+    "category": "其他",
+    "topics": [
+      "创作工具",
+      "实用软件"
+    ],
+    "description": "基于 Plait 框架的开源一体式白板，集思维导图、流程图、自由画笔、本地自动保存与多格式导出于一体，开箱即用无需注册即可绘制架构与灵感图。",
+    "tags": "开源白板 / 思维导图 / 流程图 / 本地优先 / MIT",
+    "pricing": "free",
+    "prompt": "Drawnix（一体化开源思维导图、流程图与自由画白板工具）\n\n用途：基于 Plait 框架的开源一体式白板，集思维导图、流程图、自由画笔、本地自动保存与多格式导出于一体，开箱即用无需注册即可绘制架构与灵感图。\n\n用法：打开 drawnix.com 直接在浏览器绘制并导出 PNG/JSON，也可基于 Docker 或源码自托管部署。\n\n状态：15,215 Stars，最近更新 2026-12-09（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT\n官网：https://drawnix.com/\n官方仓库：https://github.com/plait-board/drawnix",
+    "source": "https://drawnix.com/",
+    "repository": "https://github.com/plait-board/drawnix",
+    "officialUrl": "https://drawnix.com/",
+    "documentation": "https://github.com/plait-board/drawnix#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-drawnix/preview.jpg",
+      "alt": "Drawnix 官方仓库展示的白板思维导图与架构流程图示例截图",
+      "width": 1280,
+      "height": 832
+    },
+    "previewSource": "https://github.com/plait-board/drawnix/blob/develop/apps/web/public/product_showcase/case-2.png",
+    "previewEvidence": "author-official-readme-screenshot",
+    "previewNote": "官方仓库 product_showcase/case-2.png 展示的实际白板绘制效果截图。",
+    "en": {
+      "title": "Drawnix (All-in-One Open-Source Whiteboard, Mindmap & Flowchart Tool)",
+      "description": "An all-in-one open-source whiteboard built on the Plait framework combining mind maps, flowcharts, freehand drawing, auto-save, and export. Useful for architecture sketching and visual brainstorming.",
+      "tags": "Open-source whiteboard / Mindmap / Flowchart / Local-first / MIT",
+      "notes": "Open drawnix.com to sketch in the browser with local auto-save, or self-host via Docker.\nStatus: 15,215 stars, last pushed 2026-12-09 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://drawnix.com/\nRepository: https://github.com/plait-board/drawnix",
+      "previewNote": "Official product showcase screenshot from product_showcase/case-2.png.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-open-codesign",
+    "kind": "website",
+    "title": "Open CoDesign（本地优先、自带 API Key 的开源 AI 设计工作台）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源本地优先的 Claude Design 替代桌面工具，支持一键导入 Claude Code / Codex Key 或本地 Ollama，通过提示词直接生成可编辑界面原型、幻灯片与 PDF。",
+    "tags": "AI 设计工具 / 本地优先 / 原型与幻灯片 / BYOK / MIT",
+    "pricing": "free",
+    "prompt": "Open CoDesign（本地优先、自带 API Key 的开源 AI 设计工作台）\n\n用途：开源本地优先的 Claude Design 替代桌面工具，支持一键导入 Claude Code / Codex Key 或本地 Ollama，通过提示词直接生成可编辑界面原型、幻灯片与 PDF。\n\n用法：在官网或 GitHub Releases 下载桌面端，接入自有模型 API Key 后通过代理化工作区生成 DESIGN.md、页面原型与演示稿。\n\n状态：8,464 Stars，最近更新 2026-12-25（2026-12-31 核实；已打开官网核对并截图）。\n许可：MIT\n官网：https://opencoworkai.github.io/open-codesign/\n官方仓库：https://github.com/OpenCoworkAI/open-codesign",
+    "source": "https://opencoworkai.github.io/open-codesign/",
+    "repository": "https://github.com/OpenCoworkAI/open-codesign",
+    "officialUrl": "https://opencoworkai.github.io/open-codesign/",
+    "documentation": "https://opencoworkai.github.io/open-codesign/",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-open-codesign/preview.jpg",
+      "alt": "Open CoDesign 官网首页截图，展示 Agentic Design 工作台与快捷入口",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://opencoworkai.github.io/open-codesign/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 Open CoDesign 官网截取的实时首页截图。",
+    "en": {
+      "title": "Open CoDesign (Local-First Open-Source AI Design Workspace)",
+      "description": "A local-first open-source AI design workspace (BYOK) that turns prompts into interactive prototypes, slides, and PDFs using Claude, GPT, Gemini, or local Ollama models. Useful for rapid product and deck prototyping.",
+      "tags": "AI design tool / Local-first / Prototypes & slides / BYOK / MIT",
+      "notes": "Download the desktop app, plug in your API key or Ollama endpoint, and generate prototypes or DESIGN.md systems.\nStatus: 8,464 stars, last pushed 2026-12-25 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://opencoworkai.github.io/open-codesign/\nRepository: https://github.com/OpenCoworkAI/open-codesign",
+      "previewNote": "Live screenshot of opencoworkai.github.io/open-codesign/ captured on 2026-12-31.",
+      "license": "MIT"
+    }
+  },
+  {
+    "id": "website-jsoncrack",
+    "kind": "website",
+    "title": "JSON Crack（将 JSON/YAML/CSV 一键转为交互式结构图谱）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "广受欢迎的数据可视化工具，把嵌套复杂的 JSON、YAML、XML、TOML 与 CSV 数据即时转换为可缩放、可搜索的交互式树状节点图谱，支持开源自托管。",
+    "tags": "JSON 可视化 / 数据图谱 / 开发工具 / 开源核心 / Apache-2.0",
+    "pricing": "partial",
+    "prompt": "JSON Crack（将 JSON/YAML/CSV 一键转为交互式结构图谱）\n\n用途：广受欢迎的数据可视化工具，把嵌套复杂的 JSON、YAML、XML、TOML 与 CSV 数据即时转换为可缩放、可搜索的交互式树状节点图谱，支持开源自托管。\n\n用法：在 jsoncrack.com 在线粘贴或导入数据文件即可实时生成节点关系图与类型定义，也可安装 VS Code 扩展或本地 Docker 部署。\n\n状态：44,743 Stars，最近更新 2026-12-13（2026-12-31 核实；已打开官网核对并截图）。\n许可：Apache-2.0（开源核心，官网提供额外付费云端版本）\n官网：https://jsoncrack.com/\n官方仓库：https://github.com/AykutSarac/jsoncrack.com",
+    "source": "https://jsoncrack.com/",
+    "repository": "https://github.com/AykutSarac/jsoncrack.com",
+    "officialUrl": "https://jsoncrack.com/",
+    "documentation": "https://github.com/AykutSarac/jsoncrack.com#readme",
+    "license": "Apache-2.0（开源核心，官网提供额外付费云端版本）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-jsoncrack/preview.jpg",
+      "alt": "JSON Crack 官网首页截图，展示数据编辑器与实时生成的交互式节点图谱",
+      "width": 1280,
+      "height": 800
+    },
+    "previewSource": "https://jsoncrack.com/",
+    "previewEvidence": "live-website-screenshot",
+    "previewNote": "2026-12-31 实际打开 JSON Crack 官网截取的实时首页截图。",
+    "en": {
+      "title": "JSON Crack (Interactive Graph Visualizer for JSON, YAML, XML & CSV)",
+      "description": "Transforms nested JSON, YAML, XML, TOML, and CSV files into searchable, interactive node graphs in the browser, with a VS Code extension and self-hostable core. Useful for inspecting complex API payloads and configs.",
+      "tags": "JSON visualizer / Data graph / Dev tool / Open-source core / Apache-2.0",
+      "notes": "Paste JSON/YAML/CSV at jsoncrack.com or use the VS Code extension to inspect structure as an interactive diagram.\nStatus: 44,743 stars, last pushed 2026-12-13 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://jsoncrack.com/\nRepository: https://github.com/AykutSarac/jsoncrack.com",
+      "previewNote": "Live screenshot of jsoncrack.com captured on 2026-12-31.",
+      "license": "Apache-2.0 (open-source core with paid hosted tier)"
+    }
+  },
+  {
     "id": "skill-ui-skills",
     "kind": "skill",
     "title": "UI Skills（面向设计工程师的界面 Skills 目录）",
