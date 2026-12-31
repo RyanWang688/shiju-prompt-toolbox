@@ -1,5 +1,86 @@
 [
   {
+    "id": "skill-prompts-chat",
+    "kind": "skill",
+    "title": "prompts.chat 插件（在 Claude Code 里搜索社区提示词与 Skills）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "description": "prompts.chat 开源提示词库的官方 Claude Code 插件，在对话里就能按关键词、分类或标签搜索提示词和 Skills，填好变量直接使用。适合写作、学习或做图时先找现成提示词，再改成自己的版本。",
+    "tags": "提示词库 / Claude Code 插件 / MCP / 搜索 / CC0 / MIT",
+    "pricing": "free",
+    "prompt": "prompts.chat 插件（在 Claude Code 里搜索社区提示词与 Skills）\n\n用途：prompts.chat 开源提示词库的官方 Claude Code 插件，在对话里就能按关键词、分类或标签搜索提示词和 Skills，填好变量直接使用。适合写作、学习或做图时先找现成提示词，再改成自己的版本。\n\n用法：在 Claude Code 执行 /plugin marketplace add f/prompts.chat 与 /plugin install prompts.chat@prompts.chat；再用 /prompts.chat:prompts <关键词> 找提示词（可加 --type IMAGE、--category、--tag），用 /prompts.chat:skills <关键词> 找 Skills。搜索和读取不需要密钥，只有保存自己的内容才需要 API Key。社区投稿质量不一，安装搜到的 Skill 前先读内容。\n\n状态：约 176,000 Stars（仓库页面 2026-11-07 快照所示；2026-12-31 核实，本次未打开官网，未安装）。\n许可：代码 MIT；提示词内容与数据 CC0 1.0（公有领域）\n官方仓库：https://github.com/f/prompts.chat\n使用说明：https://github.com/f/prompts.chat/blob/main/CLAUDE-PLUGIN.md\n官网：https://prompts.chat",
+    "source": "https://github.com/f/prompts.chat",
+    "repository": "https://github.com/f/prompts.chat",
+    "officialUrl": "https://prompts.chat",
+    "documentation": "https://github.com/f/prompts.chat/blob/main/CLAUDE-PLUGIN.md",
+    "license": "代码 MIT；提示词内容与数据 CC0 1.0（公有领域）",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-prompts-chat/concept.png",
+      "alt": "prompts.chat 插件概念示意图，展示搜索提示词、填写变量和查找 Skills 的流程",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/f/prompts.chat/blob/main/CLAUDE-PLUGIN.md",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "prompts.chat Plugin (search community prompts and skills in Claude Code)",
+      "description": "The official Claude Code plugin for the open-source prompts.chat library. Search prompts and skills by keyword, category or tag, then fill in variables without leaving the conversation. Useful for finding a starting prompt for writing, learning or image work.",
+      "tags": "Prompt library / Claude Code plugin / MCP / Search / CC0 / MIT",
+      "notes": "Run /plugin marketplace add f/prompts.chat, then /plugin install prompts.chat@prompts.chat. Search with /prompts.chat:prompts <query> (optional --type IMAGE, --category, --tag) or /prompts.chat:skills <query>. Searching and reading need no key; saving your own content needs an API key. Community submissions vary in quality, so read a skill before installing it.\nStatus: about 176,000 stars, as shown in a 2026-11-07 snapshot of the repository page (verified 2026-12-31; the website was not opened and the plugin was not installed).\nRepository: https://github.com/f/prompts.chat",
+      "license": "Code: MIT; prompt content and data: CC0 1.0 (public domain)",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31)."
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/f/prompts.chat/blob/main/CLAUDE-PLUGIN.md"
+  },
+  {
+    "id": "skill-prompt-improver",
+    "kind": "skill",
+    "title": "Prompt Improver（需求含糊时先查资料再提问的插件）",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "description": "Claude Code 插件，发送提示词时自动判断是否说清楚：清楚就直接执行，含糊就先查资料，再提 1 到 6 个有依据的问题。适合只有大致想法、又不想反复返工的时候。",
+    "tags": "提示词优化 / Claude Code 插件 / Hook / 需求澄清 / MIT",
+    "pricing": "free",
+    "prompt": "Prompt Improver（需求含糊时先查资料再提问的插件）\n\n用途：Claude Code 插件，发送提示词时自动判断是否说清楚：清楚就直接执行，含糊就先查资料，再提 1 到 6 个有依据的问题。适合只有大致想法、又不想反复返工的时候。\n\n用法：在终端执行 claude plugin marketplace add severity1/severity1-marketplace 与 claude plugin install prompt-improver@severity1-marketplace，然后重启 Claude Code（需要 2.0.22 及以上）。想跳过检查时，在提示词前加 *。它通过 Hook 在每次发送时运行，README 称判断用的提示约 189 tokens；安装前可先看脚本。\n\n状态：约 2,000 Stars（仓库页面 2026-11-12 快照所示；2026-12-31 核实，页面未显示最近提交日期，未安装）。\n许可：MIT\n官方仓库：https://github.com/severity1/claude-code-prompt-improver\n使用说明：https://github.com/severity1/claude-code-prompt-improver#readme",
+    "source": "https://github.com/severity1/claude-code-prompt-improver",
+    "repository": "https://github.com/severity1/claude-code-prompt-improver",
+    "officialUrl": "https://github.com/severity1/claude-code-prompt-improver",
+    "documentation": "https://github.com/severity1/claude-code-prompt-improver#readme",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-prompt-improver/concept.png",
+      "alt": "Prompt Improver 概念示意图，展示判断提示词、查资料、提问和执行的流程",
+      "width": 1380,
+      "height": 900
+    },
+    "previewSource": "https://github.com/severity1/claude-code-prompt-improver#readme",
+    "previewEvidence": "concept-from-readme",
+    "previewNote": "概念示意图：根据 README 绘制，不是真实界面或运行结果（2026-12-31 制作）。",
+    "en": {
+      "title": "Prompt Improver (researches vague requests, then asks before acting)",
+      "description": "A Claude Code plugin that checks each prompt for clarity. Clear prompts run straight away; vague ones trigger research followed by one to six grounded questions. Useful when you have a rough idea and want to avoid rework.",
+      "tags": "Prompt improvement / Claude Code plugin / Hook / Clarification / MIT",
+      "notes": "Run claude plugin marketplace add severity1/severity1-marketplace, then claude plugin install prompt-improver@severity1-marketplace, and restart Claude Code (2.0.22 or later). Start a prompt with * to skip the check. It runs through a hook on every prompt; the README puts the evaluation prompt at about 189 tokens. Review the scripts before installing.\nStatus: about 2,000 stars, as shown in a 2026-11-12 snapshot of the repository page (verified 2026-12-31; the page did not show a last-commit date and the plugin was not installed).\nRepository: https://github.com/severity1/claude-code-prompt-improver",
+      "license": "MIT",
+      "previewNote": "Concept illustration drawn from the official README — not a real interface or execution output (created 2026-12-31)."
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/severity1/claude-code-prompt-improver#readme"
+  },
+  {
     "id": "skill-ai-website-cloner",
     "kind": "skill",
     "title": "AI Website Cloner Template（单指令网页结构提取与复刻 Skill）",
