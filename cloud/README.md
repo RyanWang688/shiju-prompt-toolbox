@@ -13,7 +13,7 @@ GitHub Pages 保留原来的本地推荐。只有部署成功并配置公开地�
 ## 运维
 
 - 在 `wrangler.jsonc` 的 MODEL 更换兼容 messages 和文本 JSON 响应的 Cloudflare 托管模型，重新部署并运行连接测试。其他接口格式只需修改 worker.mjs 的 infer 函数。每次更换前先核对免费套餐是否适用。
-- 两次推理分别提取意图与检索词，再从至多 18 项候选中选出有依据的步骤。目录由 build.py 从公开资源生成，Worker 最多缓存五分钟。客户端仅在当前页面内存中缓存最多 32 个成功组合。无外部数据库。
+- 通用流程先规划 2 到 4 项有依赖的任务，再按任务交错召回至多 18 项候选，第二次推理负责分配工具。按互斥组过滤后最多展示两套组合。常见游戏和访谈任务先展示库内预设路线，再发送所选路线的公开条目 ID 和分工摘要，用一次推理补充项目示例和验收条件。其他路线按需点击细化。目录由 build.py 从公开资源生成，Worker 最多缓存五分钟。客户端仅在当前页面内存中缓存最多 32 个成功组合。无外部数据库。
 - 每 IP 每分钟 5 次请求，边缘限流按节点执行。模型异常、结果不可信、18 秒超时等情况保留本地方案。遇到 429 时当前页面暂停新推理五分钟。免费额度与账号内其他服务共享。
 - 紧急停用时在 Cloudflare 禁用该 Worker，再运行 `node cloud/connect.mjs off` 并重新构建发布。已有页面仍可本地推荐。
 - 参考 [Workers AI 定价](https://developers.cloudflare.com/workers-ai/platform/pricing/) 与 [托管模型](https://developers.cloudflare.com/workers-ai/models/mistral-small-3.1-24b-instruct/)。

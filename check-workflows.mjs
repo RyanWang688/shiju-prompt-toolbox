@@ -143,3 +143,27 @@ assert.equal(boundaries.hasTerm('c++ compiler','c++'),true);
 assert.equal(boundaries.hasTerm('threeXjs','three.js'),false);
 assert.deepEqual(Array.from(boundaries.synthesizeWorkflows('pr').recipes.flatMap(r=>r.steps.map(s=>s.item.id))),['pr'],'PR must not match spring');
 console.log('Workflow checks passed: subject-specific learning, English relevance, unknown/learning gaps, task intent, ASCII boundaries, all bilingual presets, stage integrity, safe alternatives and repeated swaps.');
+
+api.runCompose('我想做游戏');
+assert.equal(api.inspect().length,5);
+for(const route of api.inspect()){
+  assert.ok(route.steps.length>=2&&route.check&&route.note);
+  assert.ok(route.steps.every(s=>s.output&&s.task&&s.reasons[0]));
+  const groups=route.steps.map(s=>s.meta.cg).filter(Boolean);
+  assert.equal(new Set(groups).size,groups.length);
+}
+assert.match(boxes['#wfRecipes'].innerHTML,/gstack 与 pstack/);
+assert.match(boxes['#wfRecipes'].innerHTML,/工具清单与冲突检查/);
+await api.copyRecipeMarkdown(0,null);
+assert.match(getCopied(),/接收 · 一页玩法规格/);
+assert.match(getCopied(),/连续重开/);
+api.runCompose('做游戏只要动作捕捉');
+assert.equal(api.inspect().length,1);
+assert.match(boxes['#wfRecipes'].innerHTML,/缺少视频转骨骼/);
+api.runCompose('我想做游戏不要3D');
+assert.doesNotMatch(boxes['#wfRecipes'].innerHTML,/动作捕捉|3D 建模/);
+api.runCompose('我想做游戏宣传片');
+assert.ok(!api.inspect().some(r=>r.curated));
+api.runCompose('访谈剪辑');
+assert.equal(api.inspect().length,2);
+assert.match(boxes['#wfRecipes'].innerHTML,/二选一/);

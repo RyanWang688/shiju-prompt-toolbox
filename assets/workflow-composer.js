@@ -432,6 +432,8 @@
       }
       const submit = hostEl.querySelector('#wfSubmit');
       const label=hostEl.querySelector('#wfCloudLabel');
+      const intro=hostEl.querySelector('.wf-sub');
+      if(intro&&label) intro.textContent=lang==='en'?'Describe the outcome and constraints. Cloud AI plans the steps, tools and handoffs.':'写下想做的成品、已有素材和限制。云端 AI 会拆解步骤，为每一步搭配工具，说明怎么做、交付什么。';
       if (label) label.textContent=lang==='en'?'Cloud AI · Submit sends this description to Cloudflare. Omit sensitive information.':'云端 AI · 提交时将需求发送至 Cloudflare，请勿填写敏感信息';
       if (submit) submit.textContent = cfg.tr('生成搭配');
       const presetsBox = hostEl.querySelector('#wfPresets');
@@ -458,38 +460,40 @@
       cloudStatus();
     }
     function checkedRecipe(result,intent) {
-      if (!Array.isArray(result?.steps)||!result.steps.length||result.steps.length>4||
+      if (!Array.isArray(result?.steps)||result.steps.length<2||result.steps.length>4||
           typeof result.goal!=='string'||!result.goal.trim()||result.goal.length>100) return null;
       const items=new Map(cfg.getItems().map(item=>[item.id,item]));
       const ids=new Set(),groups=new Set(),stages=new Set(),steps=[];
-      for (const {id,stage,why} of result.steps) {
+      for (const {id,stage,why,task,output} of result.steps) {
         const item=items.get(id), meta=item && workflowMeta(item,intent);
-        if (!meta||ids.has(id)||!Number.isInteger(stage)||stage<0||stage>3||stages.has(stage)||
-            (meta.cg && groups.has(meta.cg))||typeof why!=='string'||!why.trim()||why.length>180||
+        if (![task,output].every(v=>typeof v==='string'&&v.trim()&&v.length<=120&&!/https?:|[<>\r\n]/i.test(v))) return null;
+        if (!meta||!Number.isInteger(stage)||stage<0||stage>3||stages.has(stage)||
+            (meta.cg && groups.has(meta.cg)&&!ids.has(id))||typeof why!=='string'||!why.trim()||why.length>180||
             /https?:|[<>\r\n]/i.test(why)) return null;
         // Do not override explicit subject, platform, drawing or website constraints.
         if ((intent.learning||intent.buildingSite) && !scoreItemForIntent(item,meta,intent,{})) return null;
         if (intent.drawingRoles && stage!==meta.st) return null;
         ids.add(id); stages.add(stage); groups.add(meta.cg);
-        steps.push({item,meta,stageIdx:stage,reasons:[why],alternatives:[]});
+        steps.push({item,meta,stageIdx:stage,task,output,reasons:[why],alternatives:[]});
       }
-      if (!stages.has(1)) return null;
+      if (ids.size<2||!stages.has(1)) return null;
       if (intent.drawingRoles && [...intent.drawingRoles.values()].some(role=>!stages.has(role.st))) return null;
-      return {cloud:true,profile:{badgeZh:'AI 推荐',badgeEn:'AI recommendation',subZh:result.goal,subEn:result.goal},
+      return {cloud:true,profile:{badgeZh:'AI 工作流',badgeEn:'AI workflow',subZh:result.goal,subEn:result.goal},
         steps:steps.sort((a,b)=>a.stageIdx-b.stageIdx),intent,conflictFree:true,isolatedConflictGroups:[],
         missingStages:[],skillCount:steps.filter(s=>s.meta.k==='s').length};
     }
-    async function refine(intent) {
+    async function refine(intent,route=currentRecipes.find(r=>r.curated)) {
       const query=currentQuery, lang=cfg.getLang();
       if (!window.SHIJU_WORKER || !hostEl.querySelector('#wfCloud')?.checked || !query) return;
-      const key=JSON.stringify({query,lang});
+      const track=route?.steps.map(s=>s.item.id);
+      const key=JSON.stringify({query,lang,track,brief:route?.steps.map(s=>s.task+' → '+s.output+' · '+s.reasons[0])});
       const cached=memory.get(key);
       if (!cached && (Date.now()<cooldown || query.length>500)) {
         cloudStatus('当前使用本地推荐','Using local suggestions');return;
       }
       const request=pending=new AbortController();
       const timer=setTimeout(()=>request.abort(),18000);
-      cloudStatus('正在筛选，先显示本地推荐…','Refining local suggestions…');
+      cloudStatus('正在拆解目标、搭配工具，先显示本地推荐…','Refining local suggestions…');
       try {
         let result=cached;
         if (!result) {
@@ -501,6 +505,20 @@
           result=await res.json();
         }
         if (pending!==request||request.signal.aborted) return;
+        if(track){
+          const clean=v=>typeof v==='string'&&v.trim()&&v.length<=180&&!/[<>\r\n]|https?:/i.test(v);
+          if(!currentRecipes.includes(route)||JSON.stringify(result.track)!==JSON.stringify(track)||
+              !clean(result.goal)||!clean(result.check)||!Array.isArray(result.actions)||
+              result.actions.length!==track.length||!result.actions.every(clean))throw Error('invalid');
+          if(!cached){if(memory.size>=32)memory.delete(memory.keys().next().value);memory.set(key,result)}
+          route.profile.subZh=route.profile.subEn=result.goal+' · '+route.profile.subZh;
+          route.personalized=true;
+          route.steps.forEach((step,i)=>{step.reasons.push(result.actions[i])});
+          route.check=result.check+' '+route.check;
+          renderRecipesDOM(false);
+          cloudStatus('已按项目细化路线 · 其他路线可单独细化','Personalized route · select another to refine');
+          return;
+        }
         const recipe=checkedRecipe(result,intent);
         if (!recipe) throw Error('invalid');
         if (!cached) {
@@ -508,14 +526,94 @@
           memory.set(key,result);
         }
         const label={zh:result.goal,en:result.goal};
-        renderResults(false,{intent:{...intent,allDomains:[label]},recipes:[recipe]});
-        cloudStatus('已按需求筛选 · 取消勾选可看本地方案','AI selection · uncheck to restore local results');
+        const recipes=[recipe];
+        for(const alt of Array.isArray(result.alternatives)?result.alternatives.slice(0,2):[]){
+          const other=checkedRecipe(alt,intent);
+          if(other)recipes.push(other);
+        }
+        if(recipes.length>1)for(const r of recipes){
+          const title=cfg.tx(r.steps.find(s=>s.stageIdx===1).item,'title').split(/[（(]/)[0].slice(0,26)+' · '+r.steps.at(-1).task;
+          r.profile.badgeEn=r.profile.badgeZh='AI · '+title;
+        }
+        renderResults(false,{intent:{...intent,allDomains:[label]},recipes});
+        cloudStatus('已按执行顺序搭配 · 取消勾选可看本地方案','AI workflow · uncheck to restore local results');
       } catch {
         if (pending===request) cloudStatus(cooldown>Date.now()?'云端已限流或额度用完，已切回本地推荐':'云端未返回可用组合，已保留本地推荐','Cloud unavailable or no valid matches. Showing local results.');
       } finally {
         clearTimeout(timer);
         if (pending===request) pending=null;
       }
+    }
+
+    // Editorial specializations reuse real catalog entries and survive cloud outages.
+    function projectRoutes(query,intent) {
+      if(intent.drawingRoles||intent.learning||intent.buildingSite)return [];
+      const game=/游戏|game\b/i.test(query)&&/做|制作|开发|设计|建模|原型|动捕|美术|动作捕捉|build|create|make|develop|design/i.test(query)&&
+        !/游戏(?:视频|直播|剪辑|攻略|网站|测评|广告|宣传片)|不要游戏|不做游戏|game (?:video|review|trailer)/i.test(query);
+      const interview=/访谈|口播|interview/i.test(query)&&/剪|短片|短视频|视频|clip|edit/i.test(query);
+      if(!game&&!interview)return [];
+      const en=cfg.getLang()==='en',items=new Map(cfg.getItems().map(i=>[i.id,i])),routes=[];
+      const excluded=[...query.matchAll(/(?:不要|不用|排除|不做|不需要|without |no )([^，,。；;]+)/gi)].map(m=>m[1].toLowerCase()).join(' ');
+      const add=(title,brief,check,note,rows)=>{
+        const steps=rows.map(([id,task,why,output],stage)=>({id,stage,task,why,output}));
+        if(steps.some(({id})=>!items.has(id)||excluded.split(/[^a-z0-9]+/).some(w=>w.length>=3&&id.replaceAll('-','').includes(w))))return;
+        const rec=checkedRecipe({goal:brief,steps},intent);
+        if(!rec)return;
+        rec.curated=true;rec.check=check;rec.note=note;
+        rec.profile.badgeZh=rec.profile.badgeEn=title;
+        routes.push(rec);
+      };
+      if(interview&&!game){
+        if(/不用字幕|不要字幕|without subtitles/i.test(query))return [];
+        add(en?'Interview · transcript edit':'访谈剪辑 · 从逐字稿到短片',en?'Start with a source recording. Edit by meaning before polishing captions.':'已有访谈素材，先按语义选段，再处理字幕和节奏。',
+          en?'Check speaker names, clip boundaries and caption sync.':'逐条回看开头和结尾，核对人名、字幕同步与原意。',en?'Use a single editor.':'剪辑主工具只用一套，避免重复切片和字幕漂移。',[
+          ['website-whisperx',en?'Transcribe':'转写定位',en?'Transcribe the source and verify speaker changes.':'对原片做带时间戳转写，抽查说话人切换和专有名词。',en?'Timed transcript':'带时间码和说话人的逐字稿'],
+          ['skill-video-editing',en?'Cut by topic':'按主题剪辑',en?'Mark self-contained answers in the transcript. Cut the source and align subtitles.':'从逐字稿标出独立问答的起止点，按需求数量用原片剪辑，去掉重复句，逐条校对字幕。',en?'Captioned rough cuts':'带字幕的分段粗剪与剪点清单']]);
+        add(en?'Interview · local export':'访谈剪辑 · 本地批量交付',en?'Best with approved cut points.':'适合已有选段方案，需要统一画幅和字幕的素材。',
+          en?'Check duration, crop, audio and readability on the target screen.':'在目标设备复查时长、人物裁切、响度和字幕安全区。',en?'Do not run a second cut engine.':'与上一条是两种剪辑方案，任选一条。',[
+          ['website-whisperx',en?'Align captions':'生成字幕',en?'Transcribe the approved clips separately so each timeline starts at zero.':'对已选片段逐条转写，校正同音字，时间码从片头起算。',en?'Clips and subtitles':'片段与同名字幕文件'],
+          ['skill-ffmpeg-skill',en?'Export':'统一导出',en?'Reframe each clip for the requested aspect ratio, add subtitles and normalize audio.':'按目标画幅重构画面，检查人脸位置，合入同名字幕并统一响度。',en?'Encoded clips and QA report':'成片与质检记录']]);
+        return routes;
+      }
+      if(!game)return [];
+      const art=/像素|2d|pixel|美术/i,model=/建模|模型|3d|模型制作|modeling/i,motion=/动捕|动作捕捉|mocap|motion capture/i;
+      if(!/只要|只做|仅做|only /i.test(query)||!([art,model,motion].some(r=>r.test(query))))
+        add(en?'Playable prototype':'玩法原型 · 先做出能玩的一局',en?'Start here without a design document. Keep one mechanic, one level and one win condition.':'只有一个想法时从这里开始。首版限定一种操作、一个关卡和一条胜负规则。',
+          en?'Complete a round, lose, restart twice and verify the score resets.':'分别跑通胜利、失败和连续重开两次，确认分数和计时器清零。',
+          en?'Game Studios plans. OpenGame implements. Do not let both modify the same files.':'Game Studios 和 OpenGame 都能主导开发。前者只出方案，后者负责实现，避免两个 Agent 同时改同一份代码。',[
+          ['skill-claude-code-game-studios',en?'Define the loop':'定玩法',en?'Write controls, feedback and win conditions. Pick one interaction to test.':'写出玩家操作、即时反馈、胜负条件。未定题材时先用躲避障碍验证手感。',en?'One-page rules and test cases':'一页玩法规格与胜负用例'],
+          ['website-opengame',en?'Build a level':'搭一关',en?'Implement the rules with placeholders. Wire start, play, game over and restart.':'把规格交给工作台，用占位图实现开始、操作、结算与重开，保留可修改的工程。',en?'Playable project and launch steps':'可玩工程与启动方法'],
+          ['skill-tdd',en?'Test rules':'验证规则',en?'Write failing cases for double scoring and restart state. Fix the logic and rerun.':'在工程里为重复计分、碰撞边界和重开残留写失败用例，修复后跑回归。',en?'Tested build and regression report':'可试玩版本与回归记录']]);
+      if(!art.test(excluded)&&!(/3d|三维/i.test(query)&&!model.test(excluded)&&!art.test(query)))
+        add(en?'Pixel art & FX':'游戏美术 · 像素角色与反馈',en?'For a 2D game with placeholder art.':'适合有占位角色的 2D 游戏。先统一比例，再做动作和反馈。',
+          en?'Check feet and hit timing at native scale.':'按原始像素倍率回放，脚底不能漂移，关键帧与特效同步，关闭特效后仍能看清碰撞。',en?'Use a single palette and anchor.':'特效示例需按引擎重写或适配，不能假设源码可直接导入。',[
+          ['skill-agent-sprite-forge',en?'Draw sprites':'绘制动作帧',en?'Choose a grid and palette. Align idle, walk and attack poses to one foot anchor.':'先锁定网格与色板，按同一脚底锚点生成待机、移动与核心动作序列，标出交互关键帧。',en?'Sprite sheet with timing':'角色图集、锚点和帧时长表'],
+          ['website-pixelfx',en?'Match effects':'匹配特效',en?'Preview feedback against the hit frame and record timing and colors.':'对照关键帧挑选拾取、落地或打击反馈示例，记录持续时间、色值与触发条件。',en?'Sprite sheet and FX cue sheet':'图集与特效触发表'],
+          ['website-opengame',en?'Integrate':'接入试玩关',en?'Replace placeholders and trigger effects on hit, not on key press.':'在试玩关替换占位素材，按触发表绑定事件，只在实际交互发生时触发。',en?'Playable art sample':'可操作的角色演示关']]);
+      if(!model.test(excluded)&&!(/2d|像素/i.test(query)&&!model.test(query)))
+        add(en?'3D assets · web preview':'3D 建模 · 从灰模到网页预览',en?'Prepare a prop in Blender. Use Three.js as an independent viewer.':'以单件道具为例，在 Blender 中制作，用 Three.js 独立检查导出结果。',
+          en?'Reimport and check scale, normals, texture links and frame rate.':'重新导入核对尺寸、法线、贴图路径，在目标设备记录面数和帧率。',en?'MCP connects Blender. Skills direct the operations.':'Blender MCP 负责连接，Blender Skills 负责编排操作。先备份场景，确认连接权限和版本。',[
+          ['website-blender-mcp',en?'Set up':'搭建灰模',en?'Connect to a test scene. Set units and block out a prop to scale.':'连接 Blender 测试场景，确定单位和轴向，用基础体块对照参考尺寸。',en?'Scaled blockout':'带尺寸的灰模场景'],
+          ['skill-blender-skills',en?'Model and export':'建模与导出',en?'Refine the silhouette, unwrap UVs, assign materials and export GLB.':'按灰模细化轮廓，清理拓扑、展开 UV、绑定材质，应用变换后导出 GLB。',en?'GLB and source file':'GLB 模型和源工程'],
+          ['skill-threejs-skills',en?'Preview':'独立预览',en?'Load the GLB in a simple viewer and inspect under neutral light.':'编写最小查看器加载 GLB，旋转观察接缝和背面，记录加载错误。',en?'Viewer and inspection notes':'模型预览页与问题清单']]);
+      if(!motion.test(excluded)&&!/3d|三维/i.test(excluded)&&!(/2d|像素/i.test(query)&&!motion.test(query)))
+        add(en?'Motion capture · retargeting':'动作捕捉 · 素材整理与重定向',en?'Requires a rigged character and solved motion. No video-to-skeleton solver is indexed.':'需要已绑定角色。库内缺少视频转骨骼的动捕解算器，需另备已解算的 BVH 或 FBX。',
+          en?'Check foot sliding, joint flips and loop seams.':'检查脚底滑动、关节翻转、根位移和循环接缝。只有视频时停在素材整理，不能交付骨骼动画。',
+          en?'The editor trims reference video only. Supply matching solved motion before step two.':'LosslessCut 只处理参考视频。第二步前需用外部解算器或已有动捕文件补齐同一段骨骼数据。',[
+          ['website-losslesscut',en?'Trim reference':'整理参考片段',en?'Trim one complete motion cycle and note timecodes and FPS.':'按完整动作周期截取参考视频，记录入出点和帧率。已有动作数据可直接核对帧区间。',en?'Reference and frame range':'动作参考与帧区间'],
+          ['skill-blender-skills',en?'Retarget':'映射骨骼',en?'Import the matching solved motion. Map joints to the target rig, align rest poses and bake.':'另行导入对应 BVH 或 FBX，手动核对骨骼映射、静止姿势和比例，按帧区间烘焙并导出动画 GLB。',en?'Baked animation GLB':'已烘焙的动画 GLB'],
+          ['skill-threejs-skills',en?'Verify loop':'循环验收',en?'Build a playback test and inspect the first and last frames at half speed.':'加载动画片段，半速循环对照首尾姿态，记录脚滑帧号供返修。',en?'Playback test and defect list':'动作预览与返修帧清单']]);
+      if(!/只要|只做|仅做|only |不用浏览器|不要网页|原生|Unity|Godot|Unreal/i.test(query))
+        add(en?'Web playtest & review':'网页游戏 · 试玩与回归',en?'For a running web build with editable source.':'适合已有网页版和源码，需要在交付前复查的项目。',
+          en?'Reproduce each issue, fix and rerun the same path.':'每个问题附复现步骤，修复后用同一操作路径复测。',
+          en?'Use gstack or pstack for review, not both (same review group).':'gstack 与 pstack 同属代码审查互斥组。此处选择 gstack 做浏览器验收，若改用 pstack 做变更审查，需另外安排试玩。',[
+          ['skill-tdd',en?'Regression tests':'锁定规则',en?'Test win conditions and restart behavior before fixes.':'围绕胜负、重复结算和重新开局建立回归用例，记录初始状态和预期结果。',en?'Test cases':'规则测试与预期结果'],
+          ['skill-gstack',en?'Browser QA':'浏览器试玩',en?'Run the same paths in a browser and log discrepancies.':'用 /qa 在浏览器按用例走完开局和重开，检查键盘焦点、触控和窗口缩放，记录差异。',en?'QA report':'试玩记录和缺陷清单']]);
+      const priority=motion.test(query)?'website-losslesscut':/建模|模型|modeling/i.test(query)?'website-blender-mcp':/美术|素材|精灵|角色图|game art|sprite/i.test(query)?'skill-agent-sprite-forge':'';
+      const specific=routes.find(r=>r.steps[0].item.id===priority);
+      if(specific&&/只要|只做|仅做|only /i.test(query))return [specific];
+      if(specific)routes.unshift(...routes.splice(routes.indexOf(specific),1));
+      return routes;
     }
 
     function renderResults(animate = true,selection) {
@@ -526,6 +624,13 @@
       if (!diagEl || !listEl) return;
 
       const { intent, recipes } = selection || synthesizeWorkflows(currentQuery);
+      const routes=projectRoutes(currentQuery,intent);
+      if(routes.length){
+        if(!selection)recipes.length=0;
+        recipes.push(...routes);
+
+        if(!selection)intent.allDomains=[{zh:'按任务选择路线',en:'Choose a production track'}];
+      }
       currentRecipes = recipes;
       openSwapKey = null;
       openShieldIdx = null;
@@ -559,7 +664,28 @@
         listEl.innerHTML = `<section class="wf-recipe"><h3>${esc(lang === 'en' ? 'No relevant tools found' : '暂未找到相关工具')}</h3><p>${esc(hint)}</p></section>`;
         return;
       }
-      listEl.innerHTML = currentRecipes.map((rec, rIdx) => {
+      const nav=currentRecipes.length>1&&currentRecipes.some(r=>r.cloud)?`<nav style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px">${currentRecipes.map((r,i)=>`<button type="button" class="wf-copy-btn" data-wf-route="${i}">${esc(lang==='en'?r.profile.badgeEn:r.profile.badgeZh)}</button>`).join('')}</nav>`:'';
+      const bundle=new Map(),owners=new Map(),warnings=new Set();
+      for(const rec of currentRecipes.filter(r=>r.cloud)){
+        for(const {item,task,meta} of rec.steps){
+          if(!bundle.has(item.id))bundle.set(item.id,{item,tasks:new Set()});
+          bundle.get(item.id).tasks.add(task);
+          if(!meta.cg)continue;
+          const first=owners.get(meta.cg);
+          if(first&&first.id!==item.id)warnings.add(cfg.tx(first,'title').split('（')[0]+' / '+cfg.tx(item,'title').split('（')[0]+' · '+conflictText(meta.cg));
+          else owners.set(meta.cg,item);
+        }
+      }
+      const kit=bundle.size?`<details class="wf-recipe" style="margin-bottom:16px">
+        <summary style="cursor:pointer;font-weight:650">${lang==='en'?'Toolkit & conflicts':'工具清单与冲突检查'} · ${bundle.size} ${lang==='en'?'resources':'项'}${warnings.size?' · '+(lang==='en'?'Choose one per group':'有互斥项，按组选择'):''}</summary>
+        <p style="font-size:14px;margin:12px 0">${lang==='en'?'Pick a route. These tools are alternatives, not a bulk install list.':'先选一条路线，按需使用其中的工具。不同路线可以共用资源，无需全部安装。'}</p>
+        ${[...warnings].map(w=>`<p style="font-size:14px;margin:8px 0"><b>${lang==='en'?'Choose one':'二选一'}</b> · ${esc(w)}</p>`).join('')}
+        ${[...bundle.values()].map(({item,tasks})=>`<div style="display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;padding:8px 0;border-top:1px solid #8883;font-size:14px">
+          <button type="button" class="wf-step-detail" data-wf-open="${esc(item.id)}" style="white-space:normal;height:auto;text-align:left">${esc(cfg.tx(item,'title').split('（')[0])}</button>
+          <span>${esc(kindLabel(item))} · ${esc([...tasks].join(' / '))}</span></div>`).join('')}
+        <small>${lang==='en'?'Only catalog rules were checked. Verify dependencies and formats.':'仅检查已收录的互斥规则。版本、权限和文件格式仍需在项目中验证。'}</small>
+      </details>`:'';
+      listEl.innerHTML = nav+kit+currentRecipes.map((rec, rIdx) => {
         const badge = lang === 'en' ? rec.profile.badgeEn : rec.profile.badgeZh;
         const sub = lang === 'en' ? rec.profile.subEn : rec.profile.subZh;
         const isolatedN = rec.isolatedConflictGroups.length;
@@ -614,14 +740,21 @@
             <div class="wf-step-wrap" style="--si:${sIdx}">
               <article class="wf-step ${kindCls}" draggable="true" data-drag-card="${esc(item.id)}" data-wf-step="${swapKey}">
                 <div class="wf-step-top">
-                  <span class="wf-stage-pill"><b>0${sIdx + 1}</b> ${esc(sm.name)}</span>
+                  <span class="wf-stage-pill"><b>0${sIdx + 1}</b> ${esc(st.task||sm.name)}</span>
                   <span class="wf-kind-pill ${kindCls}">${esc(kindLabel(item))}</span>
                 </div>
                 ${cover ? `<div class="wf-step-thumb"><img src="${esc(cover)}" draggable="false" alt="${esc(title)}" loading="lazy"></div>` : `<div class="wf-step-thumb wf-step-thumb-text"><span>${esc(kindLabel(item))}</span><strong>${esc(title.slice(0, 18))}</strong></div>`}
                 <div class="wf-step-body">
                   <h4 class="wf-step-title">${esc(title)}</h4>
+                  ${rec.cloud ? `
+                  <div style="font-size:14px;line-height:1.65;overflow-wrap:anywhere">
+                    ${sIdx ? `<div><b>${lang==='en'?'Input':'接收'}</b> · ${esc(rec.steps[sIdx-1].output)}</div>` : ''}
+                    <p style="margin:8px 0">${esc(st.reasons[0])}</p>
+                    ${st.reasons[1]?`<p style="margin:8px 0"><b>AI</b> · ${esc(st.reasons[1])}</p>`:''}
+                    <div><b>${lang==='en'?'Output':'产出'}</b> · ${esc(st.output)}</div>
+                  </div>` : `
                   <p class="wf-step-desc">${esc(desc)}</p>
-                  <p class="wf-recipe-sub">${esc(lang === 'en' ? 'Matches: ' : '匹配依据：')}${esc(st.reasons.join(' · '))}</p>
+                  <p class="wf-recipe-sub">${esc(lang === 'en' ? 'Matches: ' : '匹配依据：')}${esc(st.reasons.join(' · '))}</p>`}
                 </div>
                 <div class="wf-step-foot">
                   <button type="button" class="wf-step-detail" data-wf-open="${esc(item.id)}">${esc(cfg.tr('查看详情'))}</button>
@@ -638,11 +771,12 @@
           <section class="wf-recipe${animate ? ' is-entering' : ''}" style="--ri:${rIdx}" data-wf-recipe="${rIdx}">
             <header class="wf-recipe-head">
               <div class="wf-recipe-meta">
-                <span class="wf-recipe-badge">${esc(badge)}</span>
+                <span class="wf-recipe-badge">${rec.personalized?'AI · ':''}${esc(badge)}</span>
                 <p class="wf-recipe-sub">${esc(sub)}</p>
                 ${rec.missingStages.length ? `<p class="wf-recipe-sub">${esc(lang === 'en' ? 'No suitable match for: ' : '未找到合适条目的阶段：')}${esc(rec.missingStages.map(idx => stageMeta(idx,rec.intent).name).join(' · '))}</p>` : ''}
               </div>
               <div class="wf-recipe-acts">
+                ${rec.curated&&!rec.personalized&&hostEl.querySelector('#wfCloud')?.checked?`<button type="button" class="wf-copy-btn" data-wf-refine="${rIdx}">${lang==='en'?'Personalize with AI':'AI 细化本路线'}</button>`:''}
                 <button type="button" class="wf-shield-btn" data-wf-shield="${rIdx}" aria-expanded="${shieldOpen}">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
                   <span>${esc(shieldLabel)}</span>
@@ -653,8 +787,10 @@
                 </button>
               </div>
             </header>
+            ${rec.note?`<p class="wf-recipe-sub" style="margin:0 0 12px"><b>${lang==='en'?'Before starting':'协作与限制'}</b> · ${esc(rec.note)}</p>`:''}
             ${shieldDetailHtml}
             <div class="wf-pipeline">${stepsHtml}</div>
+            ${rec.check?`<p style="font-size:14px;margin:14px 0 0"><b>${lang==='en'?'Acceptance':'验收'}</b> · ${esc(rec.check)}</p>`:''}
           </section>
         `;
       }).join('');
@@ -692,6 +828,7 @@
           : `仅检查已知互斥分组，未验证实际运行兼容性。`,
         '',
       ];
+      if (rec.cloud) lines.push(lang==='en'?'Execute in order. Pass each output to the next step. Check the final result against the original request and report any blocked steps.':'请按顺序执行，逐步交接产物。最后对照原始需求验收，列出实际成果及未完成的步骤。','');
       if (rec.cloud || rec.intent.drawingRoles) lines.push(lang === 'en' ? rec.profile.subEn : rec.profile.subZh, '');
       rec.steps.forEach((st, idx) => {
         const sm = stageMeta(st.stageIdx,rec.intent);
@@ -699,10 +836,17 @@
         const desc = cfg.tx(st.item, 'description') || '';
         const links = cfg.resourceLinks(st.item);
         const url = links[0]?.url ? ` (${links[0].url})` : '';
-        lines.push(`${idx + 1}. **[${sm.name}] ${title}** [${kindLabel(st.item)}]${url}`);
+        lines.push(`${idx + 1}. **[${st.task||sm.name}] ${title}** [${kindLabel(st.item)}]${url}`);
+        if (rec.cloud) {
+          if(idx) lines.push('   '+(lang==='en'?'Input':'接收')+' · '+rec.steps[idx-1].output);
+          lines.push('   '+st.reasons.join('\n   AI · '),'   '+(lang==='en'?'Output':'产出')+' · '+st.output,'');
+          return;
+        }
         if (desc) lines.push(`   ${desc}`);
         lines.push(`   ${lang === 'en' ? 'Matches' : '匹配依据'}: ${st.reasons.join(' · ')}`);
       });
+      if(rec.note)lines.push((lang==='en'?'Constraints':'协作与限制')+' · '+rec.note);
+      if(rec.check)lines.push((lang==='en'?'Acceptance':'验收')+' · '+rec.check);
       if (rec.missingStages.length) lines.push('', `${lang === 'en' ? 'Unfilled stages' : '未匹配阶段'}: ${rec.missingStages.map(idx => stageMeta(idx,rec.intent).name).join(' · ')}`);
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
@@ -784,7 +928,15 @@
       });
 
       hostEl.addEventListener('click', e => {
-        if (pending && e.target.closest('#wfRecipes')) cancelCloud();
+        if (pending && e.target.closest('#wfRecipes')&&!e.target.closest('[data-wf-route]')) cancelCloud();
+        const customize=e.target.closest('[data-wf-refine]');
+        if(customize){
+          const target=currentRecipes[Number(customize.dataset.wfRefine)];
+          if(target?.curated&&!target.personalized)refine(target.intent,target);
+          return;
+        }
+        const route=e.target.closest('[data-wf-route]');
+        if(route){const section=hostEl.querySelector('[data-wf-recipe="'+route.dataset.wfRoute+'"]');section?.scrollIntoView({block:'start'});return}
         const presetBtn = e.target.closest('[data-wf-preset]');
         if (presetBtn) {
           const p = (cfg.workflowData.presets || []).find(x => x.id === presetBtn.dataset.wfPreset);
