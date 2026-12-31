@@ -1,5 +1,287 @@
 [
   {
+    "id": "prompt-motion-atlas-sidebars",
+    "kind": "prompt",
+    "title": "Motion Atlas · 6 种侧边栏交互",
+    "description": "从工作台、旅行页、相册、文件管理和音乐应用中挑选导航交互。点进预览试用，再复制当前款的实现提示词。",
+    "category": "动画动效",
+    "topics": [
+      "导航设计",
+      "网页特效"
+    ],
+    "tags": "侧栏 / 侧边栏 / 抽屉 / 导航 / 凹槽跟随 / 页面退让 / 悬浮子菜单 / 双层联动 / 按钮换位 / 选中态延续",
+    "guide": [
+      {
+        "label": "凹槽跟随",
+        "title": "凹槽跟随",
+        "hint": "工作台栏目多，需要一眼定位当前页。可在预览里直接操作。",
+        "text": "请为当前项目实现「凹槽跟随」侧边栏，沿用已有路由、数据与业务操作。\n\nGrove 墨绿渐变导航宽291px，靠右留22px白色内容边。默认选中收件箱，保留未读数8。所有行共享一块44px高的白色凹槽，左端全圆角，右端用上下两个15px反向圆角与白色内容区连通。点击时读取目标行offsetTop，350ms cubic-bezier(.22,.9,.2,1)移动同一凹槽，文字同步换成深绿。快速点击要从当前位置改道，窗口变化后重新测量。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=0"
+      },
+      {
+        "label": "页面退让",
+        "title": "页面退让",
+        "hint": "移动端抽屉需要保留原页面的位置感。可在预览里直接操作。",
+        "text": "请为当前项目实现「页面退让」侧边栏，沿用已有路由、数据与业务操作。\n\nROAM 旅行应用，274×432px深绿底层放城市漫游、路线、心愿单和设置。前层是带杭州山水封面的完整页面。打开菜单时前层以中心为锚同时translateX(161px) scale(.85)，圆角从0到22px，460ms cubic-bezier(.2,.85,.15,1)。后层保持静止，前层露出的窄边可以点按关闭。点击目的地更新页面标题并复位，关闭后底层不可被Tab访问。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=1"
+      },
+      {
+        "label": "悬浮子菜单",
+        "title": "悬浮子菜单",
+        "hint": "相册或分类太多，不想撑开主导航。可在预览里直接操作。",
+        "text": "请为当前项目实现「悬浮子菜单」侧边栏，沿用已有路由、数据与业务操作。\n\n拾光相册使用211px蜜桃色侧栏。我的相簿和智能分类各有独立子项。悬停父行时，在其右侧9px、与该行顶部对齐的位置显示152px宽奶白浮层，220ms从左9px淡入。用透明鼠标通道跨越间隙，离开延迟160ms关闭。支持点按、右箭头进入、左箭头或Esc退出并归还焦点，选中子项更新父行，紧凑屏幕确保浮层不出界。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=2"
+      },
+      {
+        "label": "双层联动",
+        "title": "双层联动",
+        "hint": "文件管理器需要在不同模块间来回切换。可在预览里直接操作。",
+        "text": "请为当前项目实现「双层联动」侧边栏，沿用已有路由、数据与业务操作。\n\n深紫色336×432px文件管理器，左侧62px图标轨，右侧内容列。选中项目文件时左侧点亮紫色图标底，右侧同步展示标题与五个不同颜色的文件夹。切换一级图标时只让右侧列表以260ms从左9px淡入，左栏保持固定。用每个一级模块的独立键记忆最后选择的子项，返回模块时恢复。搜索只筛选当前列表。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=3"
+      },
+      {
+        "label": "按钮换位",
+        "title": "按钮换位",
+        "hint": "折叠工具栏时让用户仍能找到展开按钮。可在预览里直接操作。",
+        "text": "请为当前项目实现「按钮换位」侧边栏，沿用已有路由、数据与业务操作。\n\nForma 浅色项目侧栏从262px缩至76px，用380ms cubic-bezier(.22,.8,.25,1)。展开时顶部左侧显示蓝色图形与品牌，切换按钮在右上。折叠时让同一个按钮滑到原品牌位置并对齐下面的图标列，隐藏品牌、文字、计数和箭头。保留键盘焦点、aria-expanded和图标提示。再点同一按钮完整还原。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=4"
+      },
+      {
+        "label": "选中态延续",
+        "title": "选中态延续",
+        "hint": "音乐或收藏导航折叠后仍需知道自己在哪。可在预览里直接操作。",
+        "text": "请为当前项目实现「选中态延续」侧边栏，沿用已有路由、数据与业务操作。\n\nSona 音乐侧栏，暖白底。默认选中我喜欢的，显示爱心和128。选中行使用44px高的玫红渐变胶囊及柔和投影。宽度在262和76px之间用380ms往返，收起时隐藏文字和计数，保持同一行同一图标上的高亮并收成圆形。折叠时切换栏目，再展开必须保留新选择。选中ID和折叠状态独立存储。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=5"
+      }
+    ],
+    "prompt": "请为当前项目实现「凹槽跟随」侧边栏，沿用已有路由、数据与业务操作。\n\nGrove 墨绿渐变导航宽291px，靠右留22px白色内容边。默认选中收件箱，保留未读数8。所有行共享一块44px高的白色凹槽，左端全圆角，右端用上下两个15px反向圆角与白色内容区连通。点击时读取目标行offsetTop，350ms cubic-bezier(.22,.9,.2,1)移动同一凹槽，文字同步换成深绿。快速点击要从当前位置改道，窗口变化后重新测量。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=0\n\n请为当前项目实现「页面退让」侧边栏，沿用已有路由、数据与业务操作。\n\nROAM 旅行应用，274×432px深绿底层放城市漫游、路线、心愿单和设置。前层是带杭州山水封面的完整页面。打开菜单时前层以中心为锚同时translateX(161px) scale(.85)，圆角从0到22px，460ms cubic-bezier(.2,.85,.15,1)。后层保持静止，前层露出的窄边可以点按关闭。点击目的地更新页面标题并复位，关闭后底层不可被Tab访问。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=1\n\n请为当前项目实现「悬浮子菜单」侧边栏，沿用已有路由、数据与业务操作。\n\n拾光相册使用211px蜜桃色侧栏。我的相簿和智能分类各有独立子项。悬停父行时，在其右侧9px、与该行顶部对齐的位置显示152px宽奶白浮层，220ms从左9px淡入。用透明鼠标通道跨越间隙，离开延迟160ms关闭。支持点按、右箭头进入、左箭头或Esc退出并归还焦点，选中子项更新父行，紧凑屏幕确保浮层不出界。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=2\n\n请为当前项目实现「双层联动」侧边栏，沿用已有路由、数据与业务操作。\n\n深紫色336×432px文件管理器，左侧62px图标轨，右侧内容列。选中项目文件时左侧点亮紫色图标底，右侧同步展示标题与五个不同颜色的文件夹。切换一级图标时只让右侧列表以260ms从左9px淡入，左栏保持固定。用每个一级模块的独立键记忆最后选择的子项，返回模块时恢复。搜索只筛选当前列表。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=3\n\n请为当前项目实现「按钮换位」侧边栏，沿用已有路由、数据与业务操作。\n\nForma 浅色项目侧栏从262px缩至76px，用380ms cubic-bezier(.22,.8,.25,1)。展开时顶部左侧显示蓝色图形与品牌，切换按钮在右上。折叠时让同一个按钮滑到原品牌位置并对齐下面的图标列，隐藏品牌、文字、计数和箭头。保留键盘焦点、aria-expanded和图标提示。再点同一按钮完整还原。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=4\n\n请为当前项目实现「选中态延续」侧边栏，沿用已有路由、数据与业务操作。\n\nSona 音乐侧栏，暖白底。默认选中我喜欢的，显示爱心和128。选中行使用44px高的玫红渐变胶囊及柔和投影。宽度在262和76px之间用380ms往返，收起时隐藏文字和计数，保持同一行同一图标上的高亮并收成圆形。折叠时切换栏目，再展开必须保留新选择。选中ID和折叠状态独立存储。\n\n使用语义化按钮、可见焦点和可访问名称，支持键盘和触屏。减少动态效果时直接切换到终态。交付可运行代码并验证连续快速切换。参考实现见下方链接。\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=5",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "sourceNote": "用户提供的 BeiYu 北煜 · DONGLANG Motion Atlas 侧边栏设计截图。依照画面和名称独立编写代码及提示词。",
+    "preview": {
+      "type": "image",
+      "src": "assets/prompt-motion-atlas-sidebars/cover.jpg",
+      "width": 1170,
+      "height": 950,
+      "alt": "六款侧边栏交互浏览器实拍"
+    },
+    "previewNote": "依据截图重建，动效参数为本次设计，非原帖提示词。",
+    "previewEvidence": "local-browser-screenshot",
+    "en": {
+      "title": "Motion Atlas · Six sidebar interactions",
+      "description": "Try six navigation patterns and copy a separate brief for each.",
+      "tags": "Sidebar / Navigation / Drawer / Moving notch / Page pushback / Floating submenu / Linked rails / Toggle relocation / Persistent selection",
+      "guide": [
+        {
+          "label": "Moving notch",
+          "title": "Moving notch",
+          "hint": "Keep the active workspace visible. Try the controls in the preview.",
+          "text": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nUse a 291px emerald Grove rail with a 22px white edge. Start at Inbox with count 8. Move a single 44px white notch to the selected row offsetTop over 350ms cubic-bezier(.22,.9,.2,1). Round its left end and cut two 15px inverse corners into the right edge. Retarget mid-flight and remeasure on resize.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=0&lang=en"
+        },
+        {
+          "label": "Page pushback",
+          "title": "Page pushback",
+          "hint": "Keep the current mobile screen in view. Try the controls in the preview.",
+          "text": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nInside a 274×432 ROAM travel screen, keep a green menu fixed behind a Hangzhou landscape page. Open by applying translateX(161px) scale(.85) and radius 22px to the front layer over 460ms cubic-bezier(.2,.85,.15,1). Close via the exposed page or Escape. Selection updates the heading and restores the page. Remove hidden items from the tab order.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=1&lang=en"
+        },
+        {
+          "label": "Floating submenu",
+          "title": "Floating submenu",
+          "hint": "Browse albums without stretching the rail. Try the controls in the preview.",
+          "text": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nUse a peach 211px photo rail. Align a 152px cream flyout with Albums or Smart albums, 9px to the right. Fade in from −9px over 220ms. Bridge the pointer gap and delay exit by 160ms. Support touch, right arrow to enter, left arrow or Escape to return focus. Reflect the selected child and keep the flyout in bounds.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=2&lang=en"
+        },
+        {
+          "label": "Linked rails",
+          "title": "Linked rails",
+          "hint": "Switch file modules without losing position. Try the controls in the preview.",
+          "text": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nBuild a 336×432 dark violet file navigator with a fixed 62px icon rail. Show five colored folders in Project files. On module change highlight its icon, update the heading and fade only the list from −9px over 260ms. Remember the selected child separately for each module. Limit search to the current module.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=3&lang=en"
+        },
+        {
+          "label": "Toggle relocation",
+          "title": "Toggle relocation",
+          "hint": "Keep the expand control easy to find. Try the controls in the preview.",
+          "text": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nCollapse a white Forma project rail from 262 to 76px over 380ms cubic-bezier(.22,.8,.25,1). Move the same upper-right toggle to the brand position aligned with the icons. Hide the brand, labels, counts and arrows. Preserve focus, accessible names and aria-expanded. Reverse on a second click.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=4&lang=en"
+        },
+        {
+          "label": "Persistent selection",
+          "title": "Persistent selection",
+          "hint": "Track the active music section while collapsed. Try the controls in the preview.",
+          "text": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nOn a warm Sona music rail, select Liked songs with a heart and count 128. Use a 44px rose capsule with a soft shadow. Animate rail width between 262 and 76px over 380ms. Hide labels and counts while shrinking the highlight to a circle around the same icon. Keep selection independent from collapse so a new selection persists on expansion.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=5&lang=en"
+        }
+      ],
+      "prompt": "Implement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nUse a 291px emerald Grove rail with a 22px white edge. Start at Inbox with count 8. Move a single 44px white notch to the selected row offsetTop over 350ms cubic-bezier(.22,.9,.2,1). Round its left end and cut two 15px inverse corners into the right edge. Retarget mid-flight and remeasure on resize.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=0&lang=en\n\nImplement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nInside a 274×432 ROAM travel screen, keep a green menu fixed behind a Hangzhou landscape page. Open by applying translateX(161px) scale(.85) and radius 22px to the front layer over 460ms cubic-bezier(.2,.85,.15,1). Close via the exposed page or Escape. Selection updates the heading and restores the page. Remove hidden items from the tab order.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=1&lang=en\n\nImplement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nUse a peach 211px photo rail. Align a 152px cream flyout with Albums or Smart albums, 9px to the right. Fade in from −9px over 220ms. Bridge the pointer gap and delay exit by 160ms. Support touch, right arrow to enter, left arrow or Escape to return focus. Reflect the selected child and keep the flyout in bounds.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=2&lang=en\n\nImplement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nBuild a 336×432 dark violet file navigator with a fixed 62px icon rail. Show five colored folders in Project files. On module change highlight its icon, update the heading and fade only the list from −9px over 260ms. Remember the selected child separately for each module. Limit search to the current module.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=3&lang=en\n\nImplement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nCollapse a white Forma project rail from 262 to 76px over 380ms cubic-bezier(.22,.8,.25,1). Move the same upper-right toggle to the brand position aligned with the icons. Hide the brand, labels, counts and arrows. Preserve focus, accessible names and aria-expanded. Reverse on a second click.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=4&lang=en\n\nImplement an interactive sidebar for my project. Preserve existing routes, data and actions.\n\nOn a warm Sona music rail, select Liked songs with a heart and count 128. Use a 44px rose capsule with a soft shadow. Animate rail width between 262 and 76px over 380ms. Hide labels and counts while shrinking the highlight to a circle around the same icon. Keep selection independent from collapse so a new selection persists on expansion.\n\nUse semantic controls, visible keyboard focus, responsive layout and reduced motion. Deliver working code and verify rapid switching. Reference implementation\n\nhttps://ryanwang688.github.io/shiju-prompt-toolbox/assets/guide-preview/sidebar6.html?part=5&lang=en",
+      "previewNote": "Independent browser demos and briefs reconstructed from the supplied screenshot."
+    }
+  },
+  {
+    "id": "skill-transitions-dev",
+    "kind": "skill",
+    "title": "Transitions.dev · 组件过渡",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "开发工具"
+    ],
+    "tags": "transitions-dev / CSS / 动效 / 卡片展开 / 数字跳动",
+    "description": "给已有组件添加细腻的状态过渡。适合卡片展开、数字更新、菜单和图标切换。",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-dev/SKILL.md",
+    "repository": "https://github.com/Jakubantalik/transitions.dev",
+    "officialUrl": "https://transitions.dev/",
+    "documentation": "https://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-dev/SKILL.md",
+    "previewSource": "https://transitions.dev/detail.html?t=card-resize",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-transitions-dev/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "2027-01-01 官网实拍 · 卡片尺寸变化"
+    },
+    "previewNote": "2027-01-01 官网实拍 · 卡片尺寸变化",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "transitions-dev\n\n给已有组件添加细腻的状态过渡。适合卡片展开、数字更新、菜单和图标切换。\n\nhttps://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-dev/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明，按需接入并验证减少动态效果模式。",
+    "en": {
+      "title": "transitions-dev",
+      "description": "Add CSS transitions to existing cards, counters, menus and icons.",
+      "tags": "transitions-dev / CSS / Motion / UI",
+      "notes": "Add CSS transitions to existing cards, counters, menus and icons.\nhttps://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-dev/SKILL.md",
+      "previewNote": "Official site screenshot, 2027-01-01.",
+      "lab": {
+        "name": "transitions-dev",
+        "goal": "Make state changes easier to follow",
+        "when": "Add CSS transitions to existing cards, counters, menus and icons.",
+        "needs": "Check the frontend project and access to this skill.",
+        "example": "Expand an order",
+        "story": "Keep the total steady while details appear.",
+        "task": "Build a sample order with reversible disclosure and test rapid clicks.",
+        "project": "Smooth one abrupt component state change on this page.",
+        "steps": [
+          "Check documentation and baseline behavior.",
+          "Choose a CSS pattern and handle fast reversals.",
+          "Check keyboard, mobile and reduced motion."
+        ],
+        "verify": "Report changes and tests for layout stability, focus and click targets."
+      }
+    },
+    "labOrder": 11,
+    "lab": {
+      "name": "transitions-dev",
+      "goal": "让组件切换更自然",
+      "when": "给已有组件添加细腻的状态过渡。适合卡片展开、数字更新、菜单和图标切换。",
+      "needs": "准备可运行的前端项目。先检查当前 Agent 能否读取对应 Skill。",
+      "example": "展开订单明细",
+      "story": "点开订单时，金额保持稳定，明细平滑出现。",
+      "task": "在独立示例里为订单卡添加可逆的明细展开动画，支持连点。",
+      "project": "检查当前页面的状态变化，选一处明显跳变的组件做平滑过渡。",
+      "steps": [
+        "核对文档与现有实现，记录原始交互。",
+        "选择对应的 CSS 示例，接入现有状态，处理快速反向操作。",
+        "测试键盘、手机和减少动态效果模式。"
+      ],
+      "verify": "交付改动与测试结果，确保无布局跳动、焦点丢失或点击遮挡。"
+    }
+  },
+  {
+    "id": "skill-transitions-ui-generation",
+    "kind": "skill",
+    "title": "Transitions UI Generation · 线框生成动效",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "开发工具"
+    ],
+    "tags": "transitions-ui-generation / CSS / 动效 / AI 生成 / 骨架屏",
+    "description": "按实际元素轮廓绘制点阵线框，再逐步显现文字、图片和真实界面。适合生成过程演示与内容揭示。",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-ui-generation/SKILL.md",
+    "repository": "https://github.com/Jakubantalik/transitions.dev",
+    "officialUrl": "https://transitions.dev/",
+    "documentation": "https://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-ui-generation/SKILL.md",
+    "previewSource": "https://transitions.dev/detail.html?t=skeleton-loader-and-reveal",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-transitions-ui-generation/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "2027-01-01 官网实拍 · 骨架屏与内容揭示示例"
+    },
+    "previewNote": "2027-01-01 官网实拍 · 骨架屏与内容揭示示例",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "transitions-ui-generation\n\n按实际元素轮廓绘制点阵线框，再逐步显现文字、图片和真实界面。适合生成过程演示与内容揭示。\n\nhttps://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-ui-generation/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明，按需接入并验证减少动态效果模式。",
+    "en": {
+      "title": "transitions-ui-generation",
+      "description": "Trace the actual layout as a dotted wireframe before revealing live UI, headlines or images.",
+      "tags": "transitions-ui-generation / CSS / Motion / UI",
+      "notes": "Trace the actual layout as a dotted wireframe before revealing live UI, headlines or images.\nhttps://github.com/Jakubantalik/transitions.dev/blob/main/skills/transitions-ui-generation/SKILL.md",
+      "previewNote": "Official site screenshot, 2027-01-01.",
+      "lab": {
+        "name": "transitions-ui-generation",
+        "goal": "Reveal a live UI from its outline",
+        "when": "Trace the actual layout as a dotted wireframe before revealing live UI, headlines or images.",
+        "needs": "Check the frontend project and access to this skill.",
+        "example": "Generate a pricing card",
+        "story": "Trace the heading and button, then hand control to the page.",
+        "task": "Trace a sample ¥19 monthly plan and reveal a working trial button.",
+        "project": "Reveal the project result area once using actual load state. Never fake progress.",
+        "steps": [
+          "Check documentation and baseline behavior.",
+          "Measure bounds, trace the layout and remove the overlay when ready.",
+          "Check keyboard, mobile and reduced motion."
+        ],
+        "verify": "Report changes and tests for layout stability, focus and click targets."
+      }
+    },
+    "labOrder": 12,
+    "lab": {
+      "name": "transitions-ui-generation",
+      "goal": "让界面从线框变成实物",
+      "when": "按实际元素轮廓绘制点阵线框，再逐步显现文字、图片和真实界面。适合生成过程演示与内容揭示。",
+      "needs": "准备可运行的前端项目。先检查当前 Agent 能否读取对应 Skill。",
+      "example": "生成一张定价卡",
+      "story": "点阵描出标题和按钮，随后交给真实页面。",
+      "task": "在独立示例中做月付19元的定价卡。按真实布局描出轮廓，再显示可点击的试用按钮。",
+      "project": "给当前项目的结果区加入一次线框揭示。尊重真实加载状态，不伪造生成进度。",
+      "steps": [
+        "核对文档与现有实现，记录原始交互。",
+        "量取真实元素边界，绘制轮廓并在内容可用时移除覆盖层。",
+        "测试键盘、手机和减少动态效果模式。"
+      ],
+      "verify": "交付改动与测试结果，确保无布局跳动、焦点丢失或点击遮挡。"
+    }
+  },
+  {
+    "id": "website-transitions-dev",
+    "kind": "website",
+    "title": "Transitions.dev · 交互动效库",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "pricing": "partial",
+    "tags": "Transitions.dev / CSS / 动效 / 组件库 / 缓动",
+    "description": "在线试玩界面动效，比较时长、缓动与组件状态，再为自己的页面挑选过渡方式。",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://transitions.dev/library.html",
+    "repository": "https://github.com/Jakubantalik/transitions.dev",
+    "officialUrl": "https://transitions.dev/",
+    "documentation": "https://transitions.dev/library.html",
+    "previewSource": "https://transitions.dev/library.html",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-transitions-dev/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "2027-01-01 官网实拍 · 动效库"
+    },
+    "previewNote": "2027-01-01 官网实拍 · 动效库",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Transitions.dev\n\n在线试玩界面动效，比较时长、缓动与组件状态，再为自己的页面挑选过渡方式。\n\nhttps://transitions.dev/library.html\n\n仅收录官网，部分功能需付费。",
+    "en": {
+      "title": "Transitions.dev · Motion library",
+      "description": "Explore interactive motion examples and compare timing and easing before applying them.",
+      "tags": "Transitions.dev / CSS / Motion / UI",
+      "notes": "Explore interactive motion examples and compare timing and easing before applying them.\nhttps://transitions.dev/library.html",
+      "previewNote": "Official site screenshot, 2027-01-01."
+    }
+  },
+  {
     "id": "prompt-ui-atlas-scroll-16",
     "kind": "prompt",
     "title": "UI Atlas · 16 组滚动动效",

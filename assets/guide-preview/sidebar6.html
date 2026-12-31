@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Motion Atlas · Sidebar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;overflow:hidden;background:radial-gradient(ellipse at 50% 28%,#fff,#edece8);font:15px/1.3 system-ui,sans-serif;color:#172132}
+main{position:absolute;left:50%;top:50%;width:420px;height:476px;transform-origin:0 0;display:grid;place-items:center}
+button{font:inherit;font-weight:550;cursor:pointer;background:none;border:none;color:inherit;display:flex;align-items:center;gap:13px;text-align:left;height:44px;padding:0 13px;border-radius:12px;white-space:nowrap;position:relative}
+button:hover{background:#85859c1a}button:focus-visible{outline:2px solid #599eff;outline-offset:-3px}svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+nav{display:flex;flex-direction:column;gap:6px;width:262px;height:432px;padding:15px;background:white;border-radius:23px;position:relative;box-shadow:0 20px 38px -14px #25334344,0 2px 7px #1720310d}
+header{display:flex;align-items:center;gap:9px;font:bold 21px Arial;padding:0 7px 12px;height:59px;border-bottom:1px solid #8882;margin-bottom:7px}
+header button{margin-left:auto;padding:8px;height:36px}small{margin-left:auto;font-size:12px}footer{margin-top:auto}
+.grove{color:#fff;background:linear-gradient(155deg,#12a68b,#006659 40%,#01382f);border-right:22px solid white;width:291px;padding-right:0}
+.grove header svg{margin-left:auto}.grove header{margin-right:12px}.grove button:not(header button){margin-right:12px}.grove [aria-pressed=true]{color:#035e53}
+.slot{position:absolute;left:10px;right:-1px;height:44px;border-radius:24px 0 0 24px;background:#fff;transition:transform .35s cubic-bezier(.22,.9,.2,1);pointer-events:none;top:0}
+.slot:before,.slot:after{position:absolute;content:"";right:0;top:-15px;width:15px;height:15px;border-radius:0 0 14px;box-shadow:6px 6px white}
+.slot:after{top:44px;transform:scaleY(-1);box-shadow:6px 6px white}
+.grove i{width:23px;height:18px;background:repeating-linear-gradient(90deg,#b8ffea 0 5px,transparent 5px 8px);transform:skew(-22deg)}
+.roam{width:274px;overflow:hidden;background:linear-gradient(140deg,#1b6552,#03392f);color:white;padding:10px;gap:4px}
+.roam>button{width:154px}.roam h2{font-size:20px;margin:8px 10px 12px}.roam h2 small{display:block;letter-spacing:3px;font-size:10px;margin-bottom:5px}.roam [aria-pressed=true]{background:#e0f4cc;color:#19382d}
+.page{position:absolute;inset:0;background:#fffcf4;color:#142b28;padding:10px;transition:transform .46s cubic-bezier(.2,.85,.15,1),border-radius .46s;box-shadow:0 10px 32px #001c2655}
+.open .page{transform:translateX(161px) scale(.85);border-radius:22px;cursor:pointer}.page h3{margin:15px 0}
+.land{height:212px;display:flex;align-items:end;padding:16px;color:white;border-radius:14px;background:radial-gradient(circle at 72% 39%,#ffe4aa 0 8%,transparent 8.5%),linear-gradient(#ffbf87,#ee8565 39%,#665e68 65%,#1d343a);font-size:24px;font-weight:bold;position:relative;overflow:hidden}
+.land:before,.photo:before{content:"";position:absolute;inset:0;background:linear-gradient(#658094,#102935);clip-path:polygon(0 61%,20% 53%,40% 68%,65% 51%,75% 58%,100% 39%,100% 100%,0 100%)}
+.land span{position:relative}.lake{height:96px;filter:hue-rotate(152deg)}
+.album{width:211px;transform:translateX(-82px);background:linear-gradient(125deg,#fff0d7,#ffd7b0 60%,#eeb790);color:#50331c}
+.album header{font-size:16px}.album [aria-expanded=true],.album [aria-pressed=true]{background:#fff9}
+.photo{width:26px;height:26px;position:relative;flex:none;border-radius:7px;overflow:hidden;background:#ffac69}
+aside{position:absolute;left:calc(100% + 9px);top:119px;width:152px;border-radius:16px;background:#fff9f1;padding:7px;box-shadow:0 12px 32px #673c1a30;animation:pop .22s ease-out;z-index:4}
+aside:before{content:"";position:absolute;right:100%;width:15px;height:100%;top:0}aside button{width:100%;font-size:13px;gap:8px;padding:0 6px}aside [aria-pressed=true]{color:#ae5023;background:#ffdfc1!important}
+@keyframes pop{from{opacity:0;transform:translateX(-9px)}}
+.dual{width:336px;flex-direction:row;padding:0;background:radial-gradient(circle at 40% 0,#3d3375,transparent 47%),linear-gradient(130deg,#242043,#121326);color:white;overflow:hidden}
+.rail{display:flex;flex-direction:column;padding:13px 9px;gap:9px;background:#0b092958}
+.rail b{font:bold 37px Arial;color:#cbb3fc;text-align:center;height:60px}.rail button{width:44px;justify-content:center}
+.rail [aria-pressed=true]{background:linear-gradient(135deg,#bc9bff,#6944d5);box-shadow:0 6px 17px #815fff57}
+.files{flex:1;min-width:0;padding:17px 12px;display:flex;flex-direction:column;gap:6px}.files header{font-size:19px}.files button{width:100%;font-size:14px}.files [aria-pressed=true]{background:#fff1}
+.files section svg{fill:currentColor}.files section{animation:pop .26s ease-out}.files section button{margin:6px 0}
+.forma,.sona{width:262px;transition:width .38s cubic-bezier(.22,.8,.25,1);overflow:hidden;background:linear-gradient(150deg,#fff,#f7f8ff)}
+.forma [aria-pressed=true]{background:#e4edff;color:#2259cd}
+.forma header svg:first-child{color:#386eec}.forma header button svg{color:#172132!important}
+.forma header button{position:absolute;right:20px;top:20px;transition:right .38s,width .38s}.forma.compact header button{right:15px}.compact{width:76px}.compact span,.compact small,.compact header>svg{display:none}
+.compact header{padding:0 0 12px}.compact header button{width:46px;justify-content:center}
+.forma footer,.sona footer{border-top:1px solid #8882;padding-top:9px}
+.sona{background:linear-gradient(140deg,#fff7f6,#fff);gap:13px}
+.sona header{color:#b46b74}.sona [aria-pressed=true]{background:linear-gradient(120deg,#ff6073,#ec1749);box-shadow:0 9px 20px #df144735;border-radius:22px;color:white}
+.sona button span,.sona button small{transition:opacity .18s}.sona.compact [aria-pressed=true]{border-radius:50%}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<main></main>
+<script>
+(()=>{
+const qs=new URLSearchParams(location.search),en=qs.get('lang')==='en',t=(z,e)=>en?e:z;
+const n=Number(qs.get('part'))||0,m=document.querySelector('main');
+const paths=[
+'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+'M2 7l10-5 10 5-10 5z M2 12l10 5 10-5 M2 17l10 5 10-5',
+'M3 21v-5m6 5V11m6 10v-7m6 7V5M3 12l6-6 6 3 6-7',
+'M3 14l3-10h12l3 10v6H3z M3 14h6l2 3h2l2-3h6',
+'M12 21L3 12C-2 5 7 0 12 7C17 0 26 5 21 12Z',
+'M3 6h18v15H3zM2 3h20v3H2zM9 10h6',
+'M3 6h4m4 0h10M3 17h10m4 0h4M7 4h4v4H7zM13 15h4v4h-4z',
+'M3 4h18v16H3z M9 4v16','M4 6h16M4 12h16M4 18h16','M5 5l14 14M5 19L19 5',
+'M12 3a5 5 0 1 1-.01 0 M3 22a9 7 0 0 1 18 0','M2 5h8l3 3h9v12H2z M2 10h20',
+'M11 3a8 8 0 1 0 .1 0M17 17l5 5','M12 2a10 10 0 1 0 .1 0 M9 15l2-5 5-2-2 5z',
+'M3 5h18v16H3zM7 3v5M17 3v5M3 11h18','M3 6l2 2 4-5M12 6h9M3 16l2 2 4-5M12 16h9',
+'M3 11l9-8 9 8v10h-6v-7H9v7H3z','M3 5h18v14H3z M3 17l6-6 4 4 4-5 4 4',
+'M12 3a9 9 0 1 1-8 5L2 6m2 2h5M12 7v6l4 2','M8 18V5l12-2v13M8 18a3 3 0 1 1-3-3h3M20 16a3 3 0 1 1-3-3h3'];
+const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
+const btn=(i,s,b='')=>'<button aria-label="'+s+'" title="'+s+'">'+icon(i)+'<span>'+s+'</span>'+(b?'<small>'+b+'</small>':'')+'</button>';
+const rows=(z,e,ids,b=[])=>t(z,e).split('|').map((s,i)=>btn(ids[i],s,b[i])).join('');
+const toggle=btn(7,t('切换侧栏','Toggle sidebar')).replace(/<span>.*?<\/span>/,'');
+const render=(cls,h)=>{m.innerHTML='<nav class="'+cls+'">'+h+'</nav>';return m.firstChild};
+function mark(a,j){a.forEach((x,i)=>x.setAttribute('aria-pressed',i===j))}
+function setup(a,init,fn=()=>{}){let choose=j=>{mark(a,j);fn(j)};a.forEach((x,i)=>x.onclick=()=>choose(i));choose(init);return choose}
+let step=()=>{};
+if(n===0){
+ const nav=render('grove','<div class="slot"></div><header><i></i>Grove'+icon(7)+'</header>'+rows('工作台|项目|数据分析|收件箱|收藏|归档|偏好设置','Workspace|Projects|Analytics|Inbox|Favorites|Archive|Preferences',[0,1,2,3,4,5,6],['','›','','8','','','···']));
+ const a=[...nav.querySelectorAll('button')],slot=nav.firstChild;
+ const choose=setup(a,3,i=>slot.style.transform='translateY('+a[i].offsetTop+'px)');
+ step=j=>choose([1,4,3,0,5][j%5])
+}else if(n===1){
+ const nav=render('roam',btn(9,t('关闭','Close'))+'<h2><small>ROAM</small>'+t('漫游指南','Travel guide')+'</h2>'+rows('城市漫游|我的路线|心愿清单|旅行足迹|个人中心|设置','City walks|My routes|Wishlist|Trips|Profile|Settings',[13,6,4,17,10,6])+'<div class="page">'+btn(8,t('菜单','Menu'))+'<div class="land"><span>'+t('杭州','Hangzhou')+'</span></div><h3></h3><div class="land lake"></div></div>');
+ const page=nav.lastChild,[close,...a]=nav.querySelectorAll(':scope>button');
+ function open(v){nav.classList.toggle('open',v);page.firstChild.setAttribute('aria-expanded',v);[close,...a].forEach(x=>x.tabIndex=v?0:-1)}
+ setup(a,0,j=>{page.querySelector('h3').textContent=j?a[j].textContent:t('沿湖漫步','Lakeside walk');open(false)});
+ page.onclick=()=>open(!nav.classList.contains('open'));close.onclick=()=>open(false);
+ nav.onkeydown=e=>{if(e.key==='Escape'){open(false);page.firstChild.focus()}};
+ open(true);step=j=>open(j%2===1)
+}else if(n===2){
+ const nav=render('album','<header><i class="photo"></i>'+t('拾光相册','Moments')+'</header>'+rows('全部照片|我的相簿|智能分类|最近导入|个人收藏|回收站|偏好设置','All photos|Albums|Smart albums|Imports|Favorites|Trash|Preferences',[17,11,1,18,4,5,6],['','›','›','','26'])+'<aside></aside>');
+ const sub=nav.lastChild,a=[...nav.querySelectorAll(':scope>button')];
+ let current=-1,delay;
+ function show(i){
+ clearTimeout(delay);current=i;sub.hidden=i<0;[1,2].forEach(k=>a[k].setAttribute('aria-expanded',k===i));if(i<0)return;
+ sub.style.top=a[i].offsetTop+'px';
+ sub.innerHTML=(i===1?t('江南 · 秋|四月来信|旅行随记','Autumn|April|On the road'):t('人物|地点|风景','People|Places|Nature')).split('|').map((s,j)=>'<button><i class="photo" style="filter:hue-rotate('+j*71+'deg)"></i>'+s+'</button>').join('');
+ sub.querySelectorAll('button').forEach(x=>x.onclick=()=>{a[i].querySelector('span').textContent=x.textContent;mark(a,i);show(-1);a[i].focus()})
+ }
+ a.forEach((x,i)=>{const child=i===1||i===2;
+ x.onpointerenter=e=>{if(e.pointerType==='mouse')show(child?i:-1)};
+ x.onclick=event=>{if(child)show(current===i&&event?.pointerType==="touch"?-1:i);else{mark(a,i);show(-1)}};
+ x.onkeydown=e=>{if(child&&e.key==='ArrowRight'){show(i);sub.firstChild.focus()}}});
+ nav.onpointerleave=()=>delay=setTimeout(()=>show(-1),160);sub.onpointerenter=()=>clearTimeout(delay);
+ nav.onkeydown=e=>{if(current>0&&['Escape','ArrowLeft'].includes(e.key)){a[current].focus();show(-1)}};
+ m.onclick=e=>{if(e.target===m)show(-1)};show(1);step=j=>show([2,-1,1][j%3])
+}else if(n===3){
+ const titles=t('工作台|项目文件|团队|设计系统|收藏|设置','Home|Project files|Team|Design system|Favorites|Settings').split('|');
+ const nav=render('dual','<div class="rail"><b>✱</b>'+titles.map((s,i)=>btn([16,11,10,1,4,6][i],s).replace(/<span>.*?<\/span>/,'')).join('')+'</div><div class="files"><header></header><div></div><footer>'+btn(12,t('搜索','Search'),'⌘ K')+'</footer></div>');
+ const content=nav.querySelector('.files>div'),head=nav.querySelector('header'),search=nav.querySelector('footer button');
+ const memory=[0,0,0,0,0,0];
+ const choose=setup([...nav.querySelectorAll('.rail button')],1,i=>{
+ head.textContent=titles[i];let list=t(['最近查看|今日任务|待确认','移动应用|产品官网|品牌设计|插画资源|设计提案','产品组|设计组|工程组','字体|颜色|图标|组件','灵感参考|优秀案例','账号|通知|隐私'],['Recent|Today|Pending','Mobile app|Website|Brand|Illustrations|Proposals','Product|Design|Engineering','Type|Color|Icons|Components','Inspiration|Examples','Account|Notifications|Privacy'])[i].split('|');
+ content.innerHTML='<section>'+list.map((s,j)=>btn(11,s,'›').replace('<svg','<svg style="color:'+['#b9a6ff','#8dbdff','#ffb984','#8bdaca','#ffa6bf'][j]+'"')).join('')+'</section>';
+ setup([...content.querySelectorAll('button')],memory[i],k=>memory[i]=k)
+ });
+ search.onclick=()=>{let input=document.createElement('input');input.placeholder=t('搜索','Search');input.style='width:100%;padding:9px;border-radius:8px';search.replaceWith(input);input.focus();input.oninput=()=>content.querySelectorAll('button').forEach(b=>b.style.display=b.textContent.toLowerCase().includes(input.value.toLowerCase())?'':'none');input.onblur=()=>{input.value='';input.oninput();input.replaceWith(search)}};
+ step=j=>choose([2,3,1][j%3])
+}else{
+ const music=n===5;
+ const nav=render(music?'sona':'forma','<header>'+icon(music?19:1)+'<span>'+(music?'Sona':'Forma')+'</span>'+toggle+'</header>'+(music?rows('发现|最近播放|我喜欢的|播客|我的歌单','Discover|Recently played|Liked songs|Podcasts|Playlists',[13,18,4,19,15],['','','128']):rows('概览|项目|任务清单|日历|文件','Overview|Projects|Tasks|Calendar|Files',[0,11,15,14,5],['','›','12']))+'<footer>'+btn(10,music?t('晚风集','Evening'):t('林一','Lin'))+'</footer>');
+ const toggleBtn=nav.querySelector('header button');
+ const choose=setup([...nav.querySelectorAll('button:not(header button)')],music?2:0);
+ function flip(){let before=toggleBtn.getBoundingClientRect().left;
+ let compact=nav.classList.toggle('compact');toggleBtn.setAttribute('aria-expanded',!compact);
+ if(!music&&!matchMedia('(prefers-reduced-motion:reduce)').matches){let x=toggleBtn.getBoundingClientRect().left;toggleBtn.animate([{translate:(before-x)+'px',opacity:.3},{translate:'0',opacity:1}],{duration:340})}}
+ toggleBtn.setAttribute('aria-expanded','true');toggleBtn.onclick=flip;
+ step=j=>{if(j%4===2)choose(music?1:3);else if(j%4===3)choose(music?2:0);else flip()}
+}
+function size(){let s=Math.min(innerWidth/(n===2?400:n===3?357:310),innerHeight/476,1.3);m.style.transform='scale('+s+') translate(-50%,-50%)'}
+size();window.onresize=()=>{size();if(n===0)m.querySelector('.slot').style.transform='translateY('+m.querySelector('[aria-pressed=true]').offsetTop+'px)'};
+let j=0;const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+if(!reduced.matches&&!qs.has('still')){
+ const timer=setInterval(()=>{if(!document.hidden)step(j++)},1750);
+ const stop=()=>clearInterval(timer);for(const key of ['pointerdown','keydown','focusin','pointermove'])document.addEventListener(key,stop,{once:true});
+ reduced.onchange=stop
+}
+})();
+</script><script src="../demo-i18n.js"></script></html>
