@@ -273,6 +273,7 @@ $('detail').addEventListener('click',e=>{if(backdropPress&&e.target===$('detail'
 $('detail').addEventListener('close',()=>{$('partPreview').replaceChildren();$('detailPreview').innerHTML='';const trigger=detailTrigger?.isConnected?detailTrigger:[...$('grid').querySelectorAll('[data-open]')].find(b=>b.dataset.open===selected?.id);trigger?.focus({preventScroll:true});window.scrollTo({top:detailScroll,behavior:'instant'})});
 let detailMode='prompt',sourceExpanded=false;
 const guideDemos={
+ 'prompt-ui-atlas-scroll-16':'atlas16',
  'prompt-codingai-motion-4-styles-7':'shots',
  'prompt-codingai-motion-4-styles-11':'type',
  'prompt-mobile-feedback-microinteractions':'touch',

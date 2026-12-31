@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI Atlas · 16 scroll studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#edf2fc;color:#121b36;font:14px Arial,sans-serif;overflow:hidden}
+main{position:relative;height:calc(100dvh - 46px);display:grid;place-items:center;overflow:hidden;touch-action:pan-y}
+#stage{width:1280px;height:720px;position:absolute;overflow:hidden;transform-origin:50% 50%;font:700 124px Arial,sans-serif;letter-spacing:-6px;color:white;background:#020922;isolation:isolate}
+#stage *{position:absolute} .full{inset:0;width:100%;height:100%}.center{display:grid;place-items:center}
+#caption{left:70px;bottom:46px;font:700 48px Arial;letter-spacing:0;z-index:50}
+#caption small{display:block;position:static;font:28px Arial;margin-top:9px}
+#rail{right:52px;top:294px;width:4px;height:132px;background:currentColor;opacity:.85;border-radius:5px;z-index:60}
+#rail:before{content:'';position:absolute;inset:0;background:var(--paper);opacity:.75}
+#rail b{left:-2px;top:0;width:8px;height:26px;border-radius:7px;background:currentColor}
+footer{height:46px;display:flex;align-items:center;padding:0 12px;gap:10px;background:#fff;color:#13284e;border-top:1px solid #13284e16}
+button,select{cursor:pointer;border:0;background:#edf2fc;border-radius:7px;color:inherit;min-height:32px;padding:0 10px;font-weight:bold}
+input{flex:1;min-width:44px;accent-color:#254eda;cursor:ew-resize}output{min-width:42px;font-variant-numeric:tabular-nums;text-align:right}
+select{width:min(36vw,245px)}[hidden]{display:none!important}
+#stage .word{white-space:nowrap;font-size:133px;left:126px;top:236px;letter-spacing:-7px}
+.paper{background:radial-gradient(ellipse at 40% 38%,#dce9fb,#f5f6fe)}
+.navy{background:radial-gradient(circle at 75% 36%,#21458e,#061336 75%)}
+.blue{background:radial-gradient(circle at 78% 44%,#4678ff,#1434cf 49%)}
+.art{width:320px;height:416px;top:76px;border-radius:23px;box-shadow:0 14px 26px #17274c24;overflow:hidden}
+.art strong{bottom:18px;left:21px;font-size:56px;letter-spacing:-3px}
+.art small,.stack small{left:23px;top:22px;font:17px monospace;letter-spacing:2px}
+.art em,.stack em{right:20px;top:13px;font:27px Arial;letter-spacing:0}
+.art img{width:305px;top:20px;left:8px;filter:drop-shadow(0 15px 11px #91330043)}
+.stack{width:750px;height:369px;left:265px;border-radius:30px;overflow:hidden;box-shadow:0 14px 24px #13204239;transform-origin:top center}
+.stack strong{left:55px;top:94px;font-size:98px;letter-spacing:-5px}
+.petal{background:radial-gradient(ellipse at 40% 6%,#fff5ff,#b6aaeb 35%,#514295 68%,#38236a);border-radius:55%;filter:drop-shadow(3px 9px 7px #2d155c70);transform-origin:50% 100%}
+</style>
+<main><div id="stage"></div></main>
+<footer><select hidden aria-label="Effect"></select><button id="play"></button><input type="range" min="0" max="1000" aria-label="进度"><output></output><button id="reset">↺</button></footer>
+<script>
+(()=>{
+const q=new URLSearchParams(location.search),en=q.get('lang')==='en', $=s=>document.querySelector(s);
+const data=[["多层滚动视差","Parallax Scrolling",3000],["纵向驱动横移","Horizontal Scroll Section",3300],["粘性堆叠卡片","Sticky Card Stack",2400],["路径描边动画","Scroll Path Drawing",2700],["滚动逐字点亮","Text Scrubbing",2200],["圆形遮罩揭示","Circular Clip Reveal",2300],["滚动旋转","Scroll Rotation",2400],["滚动翻页","Scroll Flip",1800],["滚动进度条","Scroll Progress",3000],["滚动计数器","Scroll Counter",2200],["收缩式页头","Shrinking Header",2300],["滚动图文交替","Scrollytelling",3600],["滚动缩放","Scroll Zoom",2200],["滚动背景变色","Scroll Color Transition",3200],["滚动模糊消散","Blur Reveal",2100],["帘幕揭示","Curtain Reveal",2000]];
+const textures=/* ATLAS_TEXTURES */{};
+const stage=$('#stage'), select=$('select'), slider=$('input'), play=$('#play'), reset=$('#reset');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let id=0, draw, duration, p=0, playing=false, last=0, raf, hold=0;
+const clamp=v=>Math.max(0,Math.min(1,v)), each=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const box=(cls,style='',body='')=>'<div class="'+cls+'" style="'+style+'">'+body+'</div>';
+const art=(i)=>{
+ let k=i%3, bg=['#dfd3ff','#ffe19a','#ffb6af'][k], ink=['#29194c','#451503','#481526'][k];
+ let obj=k===0? [16,12,9,7].map((n,j)=>each(n,m=>{
+ let h=143-j*29;return box('petal','height:'+h+'px;width:'+(64-j*6)+'px;left:'+(128+j*3)+'px;top:'+(181-h)+'px;transform:rotate('+(360*m/n+12*j)+'deg)') })).join('')+box('','left:139px;top:160px;border-radius:50%;width:42px;height:42px;background:radial-gradient(at 40% 20%,#fff898,#ffaf0d,#ac4d02)'):
+ k===1?'<img src="'+textures.knot+'" alt="">':each(46,j=>{let w=221+40*Math.sin(j/10)-j*1.2;return box('','width:'+w+'px;height:'+w*.7+'px;left:'+(160-w/2)+'px;top:'+(153-j*2.88)+'px;background:radial-gradient(ellipse,#5b1840 8%,#e46768 28%,#ffa282 48%,#882342 72%);border:2px solid #ffb28f88;border-radius:38%;transform:rotate('+(j*1.7-55)+'deg);box-shadow:0 4px 6px #4c18395a')});
+ return box('art','left:'+(i*360-260)+'px;background:linear-gradient(135deg,'+bg+',#fff8),'+bg+';color:'+ink,obj+'<small>0'+(k+1)+' / 03</small><em>↗</em><strong>'+['Spring','Summer','Autumn'][k]+'</strong>')
+};
+function summit(){
+ return box('full','background:linear-gradient(#0c1a50,#617ed0 27%,#ffccb1 53%,#172446)')+
+ box('sun','width:164px;height:164px;left:850px;top:175px;border-radius:50%;background:#ffdfb7;box-shadow:0 0 110px 100px #ffd3a1ab')+
+ box('summit','left:132px;top:150px;font-size:184px;letter-spacing:-12px','Summit')+
+ each(4,i=>'<img alt="" style="box-shadow:0 340px #020922" class="ridge full" src="'+textures['ridge'+i]+'">'+(i===1?box('full','background:radial-gradient(circle at 73% 43%,#ffdbafdb,transparent 40%)'):''))
+}
+const line='M-15 403 C290 420 486 -25 650 135 S367 535 508 265 S951 618 1116 316 Q1203 113 1300 155';
+function scene(){
+ let bottom=[1,2].includes(id);
+ let html='', update=()=>{};
+ const glass='<img alt="" src="'+textures.glass+'" style="width:548px;left:366px;top:-9px;filter:drop-shadow(0 26px 15px #17285f44)">';
+ const word=box('word','','Design in motion.');
+ switch(id){
+ case 0:
+ html=summit();
+ update=t=>{
+ $('.sun').style.translate='0 '+(-94*t)+'px';$('.summit').style.translate='0 '+(-250*t)+'px';
+ document.querySelectorAll('.ridge').forEach((el,j)=>el.style.translate='0 '+(-[32,65,119,192][j]*t)+'px');
+ };break;
+ case 1:
+ html=box('full paper')+box('track','',each(9,art));
+ update=t=>$('.track').style.translate=(-1080*t)+'px';break;
+ case 2:
+ html=box('full paper')+['Design','Build','Launch'].map((s,j)=>box('stack','background:radial-gradient(circle at 70% 55%,'+['#337aff,#08269c','#ba8aff,#351198','#2537a8,#030e2f'][j]+')',
+ '<svg class="full" viewBox="0 0 750 369"><defs><linearGradient id="r'+j+'"><stop stop-color="'+['#e1f6ff','#ffe6fc','#b7eefa'][j]+'"/><stop offset="1" stop-color="'+['#113cec','#9235dc','#1123b9'][j]+'"/></linearGradient></defs><path fill="url(#r'+j+')" d="M0 360 C330 275 397 44 536 19 C624 4 645 195 750 244 V369 H711 C585 342 598 -63 393 137 Q72 414 0 374Z"/></svg><small>0'+(j+1)+' ─────</small><em>•••</em><strong>'+s+'</strong>')).join('');
+ update=t=>document.querySelectorAll('.stack').forEach((el,j)=>{el.style.top=(54+52*j+633*(j?1-clamp(2*t-j+1):0))+'px';el.style.scale=1-.03*clamp(t*2-j)-.03*clamp(t*2-j-1)});break;
+ case 3:
+ html=box('full','background:radial-gradient(circle at 34% 42%,#0a1b4a,#02051a 58%,#130c33)')+each(100,i=>box('','left:'+((i*1867)%1280)+'px;top:'+((i*i*531)%720)+'px;width:2px;height:2px;background:#b1ccff66'))+
+ '<svg class="full" viewBox="0 0 1280 720"><defs><linearGradient id="beam"><stop stop-color="#265bff"/><stop offset=".5" stop-color="#75c6ff"/><stop offset="1" stop-color="#d776ff"/></linearGradient></defs><g fill="none" stroke-linecap="round"><path stroke="#adb2df55" d="'+line+'"/>'+
+ [24,9,4].map((w,j)=>'<path class="trail" d="'+line+'" stroke="'+(j===2?'white':'url(#beam)')+'" stroke-width="'+w+'" style="filter:blur('+[15,3,0][j]+'px)"/>').join('')+
+ '</g><circle r="24" fill="white" style="filter:drop-shadow(0 0 12px cyan) drop-shadow(0 0 30px #559aff)"/></svg>';
+ update=t=>{let a=$('.trail'),l=a.getTotalLength(),pt=a.getPointAtLength(l*t);document.querySelectorAll('.trail').forEach(x=>{x.style.strokeDasharray=l;x.style.strokeDashoffset=l*(1-t)});$('circle').setAttribute('cx',pt.x);$('circle').setAttribute('cy',pt.y)};break;
+ case 4:
+ html=box('full blue')+box('word','color:#102895','Design in motion.')+box('word white','','Design in motion.');
+ update=t=>$('.white').style.clipPath='inset(0 '+(100-100*t)+'% 0 0)';break;
+ case 5:
+ html=box('full blue')+word+box('full paper mask','',glass);
+ update=t=>{$('.mask').style.clipPath='circle('+(886*t)+'px at 60% 45%)';$('.mask img').style.transform='rotate('+(115*(t-1))+'deg) scale('+(1.5-.5*t)+')'};break;
+ case 6:
+ html=box('full navy')+box('full center','padding-bottom:100px',box('orbit','',each(10,i=>box('','width:50px;height:161px;left:-25px;top:-205px;transform-origin:25px 205px;border-radius:30px;background:'+(i?'white':'#659dfc')+';transform:rotate('+36*i+'deg)'))));
+ update=t=>$('.orbit').style.rotate=360*t+'deg';break;
+ case 7:
+ html=box('full blue')+box('flip','inset:105px 198px 180px;transform-style:preserve-3d',
+ ['Day','Night'].map((s,i)=>box('full center','backface-visibility:hidden;border-radius:24px;color:'+(i?'#fff':'#364cb8')+';background:'+(i?'#111d49':'#f4f7ff')+';transform:rotateX('+180*i+'deg)',s)).join(''));
+ update=t=>$('.flip').style.transform='perspective(1500px) rotateX('+180*t+'deg)';break;
+ case 8:
+ html=box('full navy')+box('reading','left:126px;top:130px;width:1010px;font:700 48px Arial;letter-spacing:0','Reading <span style="right:0"></span>'+box('lines','top:95px;width:100%;height:310px;overflow:hidden',each(26,j=>box('','height:12px;top:'+(4+39*j)+'px;width:'+(j%4===3?63:100)+'%;background:#9dbffd66;border-radius:8px'))))+box('bar','height:18px;background:#689cff');
+ update=t=>{$('.reading').style.top=(130-76*t)+'px';$('.reading span').textContent=Math.round(100*t)+'%';$('.bar').style.width=t*100+'%';document.querySelectorAll('.lines div').forEach((x,i)=>x.style.translate='0 '+(-500*t)+'px');};break;
+ case 9:
+ html=box('full navy')+box('full center number','font-variant-numeric:tabular-nums;font-size:186px;padding-bottom:86px');
+ update=t=>$('.number').textContent=Math.round(t*12032).toLocaleString('en-US');break;
+ case 10:
+ html=box('full navy')+box('feed','left:96px;width:1088px',each(6,j=>box('','top:'+185*j+'px;height:158px;border-radius:22px;background:#879ad458;width:100%')))+box('header','width:100%;background:#162e65;box-shadow:0 4px 24px #0003','<b style="left:96px;top:50%;transform:translateY(-50%);letter-spacing:-.05em">Studio</b><span style="right:96px;top:50%;transform:translateY(-50%);font-size:54px">☰</span>')+box('','inset:400px 0 0;background:linear-gradient(transparent,#061336)');
+ update=t=>{let d=clamp(t*2);$('.header').style.height=250-144*d+'px';$('.header b').style.fontSize=130-80*d+'px';$('.feed').style.top=290-t*690+'px'};break;
+ case 11:
+ html=['Explore','Beyond','Focus'].map((s,j)=>box('full story','',box('full','filter:hue-rotate('+j*44+'deg);transform:scale('+(1+j*.2)+')',summit().replace('Summit',''))+box('full center','text-shadow:0 4px 35px #06113366',s))).join('');
+ update=t=>document.querySelectorAll('.story').forEach((x,j)=>{let d=2*t-j;x.style.opacity=clamp(1-Math.abs(d));x.lastChild.style.translate='0 '+(-148*d)+'px'});break;
+ case 12:
+ html=box('full paper')+box('zoom','left:320px;top:53px;width:640px;height:410px;overflow:hidden;border-radius:34px',box('full','transform:scale(.55);transform-origin:0 0;width:1280px;height:760px',summit().replace('Summit',''))+box('full center','font-size:97px','Share'));
+ update=t=>$('.zoom').style.transform='scale('+(1+1.14*t)+') translateY('+(48*t)+'px)';break;
+ case 13:
+ html=box('full center spectrum','padding-bottom:80px','Spectrum');
+ update=t=>$('.spectrum').style.background='linear-gradient(155deg,hsl('+(215+184*t)+' 70% 22%),hsl('+(246+184*t)+' 75% 47%))';break;
+ case 14:
+ html=box('full center','background:#30396c;padding-bottom:86px','Clarity');
+ update=t=>{stage.firstChild.style.filter='blur('+(1-t)*25+'px)';stage.firstChild.style.letterSpacing=28-34*t+'px'};break;
+ case 15:
+ html=summit().replace('Summit','')+box('full center','background:#0b10383b','Reveal')+each(2,j=>box('curtain','background:linear-gradient(110deg,#102458,#224fb2);width:50%;height:100%;left:'+j*50+'%'));
+ update=t=>document.querySelectorAll('.curtain').forEach((x,j)=>x.style.translate=(j?100:-100)*t+'%');break;
+ }
+ const label=data[id];
+ stage.innerHTML=html+'<div id="caption"></div>'+ '<div id="rail"><b></b></div>';
+ $('#caption').innerHTML=(en?label[1]:label[0]+'<small>'+label[1]+'</small>');
+ if(bottom)$('#caption').style.cssText='left:0;width:100%;text-align:center;bottom:47px';
+ draw=t=>{
+ update(t);
+ let dark=id===5?t>.78:id===12?t<.61:bottom;
+ for(let sel of ['#caption','#rail'])$(sel).style.color=dark?'#131d32':'white';
+ $('#rail').style.setProperty('--paper',dark?'#edf2fc':'#162752');
+ $('#rail b').style.translate='0 '+(106*t)+'px';
+ slider.value=Math.round(t*1000);$('output').textContent=Math.round(t*100)+'%';
+ };
+}
+function resize(){let m=$('main');stage.style.transform='scale('+Math.min(m.clientWidth/1280,m.clientHeight/720)+')'}
+function tick(now){
+ let dt=last?Math.min(64,now-last):0;last=now;
+ if(hold>0){hold-=dt;if(hold<=0)p=0}
+ else {p=clamp(p+dt/duration);if(p===1)hold=750}
+ draw(p);raf=requestAnimationFrame(tick)
+}
+function run(on){playing=on;cancelAnimationFrame(raf);last=0;play.textContent=en?(on?'Pause':'Play'):(on?'暂停':'播放');if(on)raf=requestAnimationFrame(tick)}
+function seek(t){run(false);hold=0;p=clamp(t);draw(p)}
+function choose(n){id=n;select.value=n;duration=data[n][2];scene();seek(reduce.matches?1:0);if(!reduce.matches)run(true)}
+select.hidden=window!==window.parent;
+select.innerHTML=data.map((a,i)=>'<option value="'+i+'">'+(i+1)+' · '+a[+en]+'</option>').join('');
+select.onchange=()=>choose(+select.value);
+reset.title=reset.ariaLabel=en?'Replay':'重播';reset.onclick=()=>{seek(0);run(true)};
+play.onclick=()=>{if(!playing&&p===1)seek(0);run(!playing)};
+slider.ariaLabel=en?'Progress':'进度';slider.oninput=()=>seek(+slider.value/1000);
+$('main').addEventListener('wheel',e=>{
+ let d=e.deltaY*(e.deltaMode?16:1);
+ if(!d||(p===1&&d>0)||(p===0&&d<0))return;
+ e.preventDefault();seek(p+d/900)
+},{passive:false});
+let drag=null;
+$('main').onpointerdown=e=>{drag={x:e.clientX,p};e.currentTarget.setPointerCapture(e.pointerId)};
+$('main').onpointermove=e=>{
+ if(!drag||(!drag.moved&&Math.abs(e.clientX-drag.x)<5))return;
+ drag.moved=true;seek(drag.p+(e.clientX-drag.x)/e.currentTarget.clientWidth);
+};
+$('main').onpointerup=()=>{if(drag&&!drag.moved)play.click();drag=null};
+$('main').onpointercancel=()=>{drag=null};
+reduce.onchange=()=>{if(reduce.matches)seek(1)};
+window.onresize=resize;resize();choose(Math.min(15,Math.max(0,parseInt(q.get('part'))||0)));
+if(q.has('p'))seek(+q.get('p')||0);
+})();
+</script>
+<script src="../demo-i18n.js"></script></html>

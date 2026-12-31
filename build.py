@@ -48,6 +48,16 @@ for pack in sorted(players.glob('*.js')):
     html = shell.replace('/* PLAYER_CODE */', code)
     pack.with_suffix('.html').write_text(html, encoding='utf8', newline='\n')
 
+# Bundle procedural textures so the sandboxed player also works from file URLs.
+atlas = root / 'assets/prompt-ui-atlas-scroll-16'
+textures = {p.stem: 'data:image/webp;base64,' + base64.b64encode(p.read_bytes()).decode()
+            for p in sorted(atlas.glob('*.webp'))}
+assert {'glass', 'knot', 'ridge0', 'ridge1', 'ridge2', 'ridge3'} <= textures.keys()
+atlas_html = (atlas / 'player.template.html').read_text(encoding='utf8')
+(players / 'atlas16.html').write_text(
+    atlas_html.replace('/* ATLAS_TEXTURES */{}', json.dumps(textures)),
+    encoding='utf8', newline='\n')
+
 import prompt_guides
 prompt_guides.prepare(items)
 data = json.dumps(items, ensure_ascii=False).replace('<', r'\u003c').replace('>', r'\u003e').replace('&', r'\u0026')
