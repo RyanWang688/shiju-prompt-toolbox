@@ -1,5 +1,42 @@
 [
   {
+    "id": "website-gezi-downloader",
+    "kind": "website",
+    "title": "鸽子下载 GeZi-downloader（8k+ Star 开源 Windows 四网盘下载器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源免费的 Windows 四网盘下载器（huaotem-bot/GeZi-downloader，8k+ ★，AGPL-3.0）：支持夸克、UC、阿里云盘、迅雷云盘，提供分享链接解析、免转存直链下载、多连接并发、边下边播与断点续传，任务可单独暂停、恢复、取消或直接播放。使用前请遵守各网盘服务条款与版权规定。",
+    "tags": "网盘下载器 / 夸克 / 阿里云盘 / 迅雷云盘 / UC / 边下边播 / Windows / AGPL-3.0",
+    "pricing": "free",
+    "prompt": "鸽子下载 GeZi-downloader（8k+ Star 开源 Windows 四网盘下载器）\n\n开源免费的 Windows 四网盘下载器（huaotem-bot/GeZi-downloader，8k+ ★，AGPL-3.0）：支持夸克、UC、阿里云盘、迅雷云盘，提供分享链接解析、免转存直链下载、多连接并发、边下边播与断点续传，任务可单独暂停、恢复、取消或直接播放。使用前请遵守各网盘服务条款与版权规定。\n\n许可：AGPL-3.0\n官方仓库：https://github.com/huaotem-bot/GeZi-downloader",
+    "source": "https://github.com/huaotem-bot/GeZi-downloader",
+    "repository": "https://github.com/huaotem-bot/GeZi-downloader",
+    "officialUrl": "https://github.com/huaotem-bot/GeZi-downloader",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-gezi-downloader/cover.jpg",
+      "alt": "鸽子下载 GeZi-downloader（8k+ Star 开源 Windows 四网盘下载器） 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/huaotem-bot/GeZi-downloader",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "GeZi-downloader (8k+ Star Open-Source Windows Multi-Cloud Drive Downloader)",
+      "description": "Free AGPL-3.0 Windows downloader (huaotem-bot/GeZi-downloader) supporting Quark, UC, Aliyun Drive and Xunlei Cloud with share-link parsing, direct links without saving, multi-connection concurrency, stream-while-downloading and resume.",
+      "tags": "Cloud Drive Downloader / Multi-Connection / Resume / Windows / AGPL-3.0",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only.",
+      "license": "AGPL-3.0"
+    },
+    "documentation": "https://github.com/huaotem-bot/GeZi-downloader#readme",
+    "license": "AGPL-3.0"
+  },
+  {
     "id": "prompt-motion-atlas-sidebars",
     "kind": "prompt",
     "title": "Motion Atlas · 6 种侧边栏交互",
