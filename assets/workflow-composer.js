@@ -407,6 +407,7 @@
               <button type="submit" class="primary wf-submit" id="wfSubmit">${esc(cfg.tr('生成搭配'))}</button>
             </div>
           </form>
+          ${window.SHIJU_WORKER ? '<div style="display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center;font-size:13px;margin:10px 0"><label><input type="checkbox" id="wfCloud" checked> <span id="wfCloudLabel"></span></label><span id="wfCloudStatus" role="status"></span></div>' : ''}
           <div class="wf-presets" id="wfPresets" role="group" aria-label="${esc(cfg.tr('快捷场景'))}">
             ${presets.map(p => `<button type="button" class="wf-preset-chip" data-wf-preset="${esc(p.id)}">${esc(lang === 'en' ? p.en : p.zh)}</button>`).join('')}
           </div>
@@ -430,6 +431,8 @@
         input.setAttribute('aria-label', cfg.tr('输入你的项目工作需求'));
       }
       const submit = hostEl.querySelector('#wfSubmit');
+      const label=hostEl.querySelector('#wfCloudLabel');
+      if (label) label.textContent=lang==='en'?'Cloud AI · Submit sends this description to Cloudflare. Omit sensitive information.':'云端 AI · 提交时将需求发送至 Cloudflare，请勿填写敏感信息';
       if (submit) submit.textContent = cfg.tr('生成搭配');
       const presetsBox = hostEl.querySelector('#wfPresets');
       if (presetsBox) {
@@ -442,14 +445,87 @@
       }
     }
 
-    function renderResults(animate = true) {
+    // Only explicit requests from the workflow form may leave the browser.
+    const memory=new Map();
+    let pending=null, cooldown=0;
+    function cloudStatus(zh='',en='') {
+      const statusEl=hostEl?.querySelector('#wfCloudStatus');
+      if (statusEl) statusEl.textContent=cfg.getLang()==='en'?en:zh;
+    }
+    function cancelCloud() {
+      pending?.abort();
+      pending=null;
+      cloudStatus();
+    }
+    function checkedRecipe(result,intent) {
+      if (!Array.isArray(result?.steps)||!result.steps.length||result.steps.length>4||
+          typeof result.goal!=='string'||!result.goal.trim()||result.goal.length>100) return null;
+      const items=new Map(cfg.getItems().map(item=>[item.id,item]));
+      const ids=new Set(),groups=new Set(),stages=new Set(),steps=[];
+      for (const {id,stage,why} of result.steps) {
+        const item=items.get(id), meta=item && workflowMeta(item,intent);
+        if (!meta||ids.has(id)||!Number.isInteger(stage)||stage<0||stage>3||stages.has(stage)||
+            (meta.cg && groups.has(meta.cg))||typeof why!=='string'||!why.trim()||why.length>180||
+            /https?:|[<>\r\n]/i.test(why)) return null;
+        // Do not override explicit subject, platform, drawing or website constraints.
+        if ((intent.learning||intent.buildingSite) && !scoreItemForIntent(item,meta,intent,{})) return null;
+        if (intent.drawingRoles && stage!==meta.st) return null;
+        ids.add(id); stages.add(stage); groups.add(meta.cg);
+        steps.push({item,meta,stageIdx:stage,reasons:[why],alternatives:[]});
+      }
+      if (!stages.has(1)) return null;
+      if (intent.drawingRoles && [...intent.drawingRoles.values()].some(role=>!stages.has(role.st))) return null;
+      return {cloud:true,profile:{badgeZh:'AI 推荐',badgeEn:'AI recommendation',subZh:result.goal,subEn:result.goal},
+        steps:steps.sort((a,b)=>a.stageIdx-b.stageIdx),intent,conflictFree:true,isolatedConflictGroups:[],
+        missingStages:[],skillCount:steps.filter(s=>s.meta.k==='s').length};
+    }
+    async function refine(intent) {
+      const query=currentQuery, lang=cfg.getLang();
+      if (!window.SHIJU_WORKER || !hostEl.querySelector('#wfCloud')?.checked || !query) return;
+      const key=JSON.stringify({query,lang});
+      const cached=memory.get(key);
+      if (!cached && (Date.now()<cooldown || query.length>500)) {
+        cloudStatus('当前使用本地推荐','Using local suggestions');return;
+      }
+      const request=pending=new AbortController();
+      const timer=setTimeout(()=>request.abort(),18000);
+      cloudStatus('正在筛选，先显示本地推荐…','Refining local suggestions…');
+      try {
+        let result=cached;
+        if (!result) {
+          const res=await fetch(window.SHIJU_WORKER+'/recommend',{method:'POST',headers:{'Content-Type':'application/json'},
+            credentials:'omit',referrerPolicy:'no-referrer',signal:request.signal,body:key});
+          if (pending!==request) return;
+          if (res.status===429) cooldown=Date.now()+300000;
+          if (!res.ok) throw Error('offline');
+          result=await res.json();
+        }
+        if (pending!==request||request.signal.aborted) return;
+        const recipe=checkedRecipe(result,intent);
+        if (!recipe) throw Error('invalid');
+        if (!cached) {
+          if (memory.size>=32) memory.delete(memory.keys().next().value);
+          memory.set(key,result);
+        }
+        const label={zh:result.goal,en:result.goal};
+        renderResults(false,{intent:{...intent,allDomains:[label]},recipes:[recipe]});
+        cloudStatus('已按需求筛选 · 取消勾选可看本地方案','AI selection · uncheck to restore local results');
+      } catch {
+        if (pending===request) cloudStatus(cooldown>Date.now()?'云端已限流或额度用完，已切回本地推荐':'云端未返回可用组合，已保留本地推荐','Cloud unavailable or no valid matches. Showing local results.');
+      } finally {
+        clearTimeout(timer);
+        if (pending===request) pending=null;
+      }
+    }
+
+    function renderResults(animate = true,selection) {
       if (!hostEl) return;
       const lang = cfg.getLang();
       const diagEl = hostEl.querySelector('#wfDiagnosis');
       const listEl = hostEl.querySelector('#wfRecipes');
       if (!diagEl || !listEl) return;
 
-      const { intent, recipes } = synthesizeWorkflows(currentQuery);
+      const { intent, recipes } = selection || synthesizeWorkflows(currentQuery);
       currentRecipes = recipes;
       openSwapKey = null;
       openShieldIdx = null;
@@ -468,6 +544,7 @@
       `;
 
       renderRecipesDOM(animate,intent);
+      return intent;
     }
 
     function renderRecipesDOM(animate = false,intent) {
@@ -583,7 +660,8 @@
       }).join('');
     }
 
-    function runCompose(query) {
+    function runCompose(query,explicit=false) {
+      cancelCloud();
       currentQuery = (query || '').trim();
       const input = hostEl?.querySelector('#wfInput');
       if (input && input.value !== currentQuery) input.value = currentQuery;
@@ -597,7 +675,8 @@
       });
 
       // Results are computed immediately; do not hold fresh recommendations behind a cosmetic timer.
-      renderResults(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      const intent=renderResults(!window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      if (explicit && intent) refine(intent);
     }
 
     async function copyRecipeMarkdown(rIdx, btnEl) {
@@ -613,7 +692,7 @@
           : `仅检查已知互斥分组，未验证实际运行兼容性。`,
         '',
       ];
-      if (rec.intent.drawingRoles) lines.push(lang === 'en' ? rec.profile.subEn : rec.profile.subZh, '');
+      if (rec.cloud || rec.intent.drawingRoles) lines.push(lang === 'en' ? rec.profile.subEn : rec.profile.subZh, '');
       rec.steps.forEach((st, idx) => {
         const sm = stageMeta(st.stageIdx,rec.intent);
         const title = cfg.tx(st.item, 'title');
@@ -684,6 +763,11 @@
     function bindEvents() {
       const form = hostEl.querySelector('#wfForm');
       const input = hostEl.querySelector('#wfInput');
+      input?.addEventListener('input',cancelCloud);
+      hostEl.querySelector('#wfCloud')?.addEventListener('change',()=>{
+        cancelCloud();
+        renderResults(false);
+      });
       form?.addEventListener('submit', e => {
         e.preventDefault();
         runCompose(input.value, true);
@@ -700,6 +784,7 @@
       });
 
       hostEl.addEventListener('click', e => {
+        if (pending && e.target.closest('#wfRecipes')) cancelCloud();
         const presetBtn = e.target.closest('[data-wf-preset]');
         if (presetBtn) {
           const p = (cfg.workflowData.presets || []).find(x => x.id === presetBtn.dataset.wfPreset);
@@ -775,6 +860,7 @@
 
       setActive(on) {
         active = !!on;
+        if (!active) cancelCloud();
         if (active) {
           const presets = cfg.workflowData.presets || [];
           const firstPreset = presets[0];
@@ -792,6 +878,7 @@
       },
 
       refreshLanguage() {
+        cancelCloud();
         translateStatic();
         if (active) renderResults(false);
       },

@@ -1,0 +1,17 @@
+{
+  "name": "shiju-workflow",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "observability": { "enabled": false },
+  "ai": { "binding": "AI" },
+  "vars": {
+    "MODEL": "@cf/mistralai/mistral-small-3.1-24b-instruct",
+    "ORIGIN": "https://ryanwang688.github.io",
+    "CATALOG": "https://ryanwang688.github.io/shiju-prompt-toolbox/assets/workflow-catalog.json"
+  },
+  "ratelimits": [
+    { "name": "REQUESTS", "namespace_id": "8741", "simple": { "limit": 5, "period": 60 } }
+  ]
+}

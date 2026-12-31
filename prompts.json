@@ -31,7 +31,8 @@
       "description": "Free AGPL-3.0 Windows downloader (huaotem-bot/GeZi-downloader) supporting Quark, UC, Aliyun Drive and Xunlei Cloud with share-link parsing, direct links without saving, multi-connection concurrency, stream-while-downloading and resume.",
       "tags": "Cloud Drive Downloader / Multi-Connection / Resume / Windows / AGPL-3.0",
       "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only.",
-      "license": "AGPL-3.0"
+      "license": "AGPL-3.0",
+      "notes": "Windows only. Review supported providers and setup instructions in the official repository before use. Saved for reference only."
     },
     "documentation": "https://github.com/huaotem-bot/GeZi-downloader#readme",
     "license": "AGPL-3.0"

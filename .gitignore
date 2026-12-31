@@ -5,3 +5,5 @@ Thumbs.db
 .env
 .env.*
 work/
+.wrangler/
+.dev.vars*

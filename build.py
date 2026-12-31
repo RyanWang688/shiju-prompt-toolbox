@@ -71,6 +71,14 @@ assert template.count('__WORKFLOW__') == 1
 (root / 'index.html').write_text(template.replace('__PROMPTS__', data).replace('__WORKFLOW__', workflow_data), encoding='utf-8')
 print(f'Built index.html with {len(items)} prompts.')
 
+# The Worker retrieves only published metadata, never full prompts or private data.
+meta = {row['id']: row for row in json.loads(workflow_data)['items']}
+catalog = [[i['id'], meta[i['id']]['st'], meta[i['id']].get('cg'),
+            i['title'][:72], i.get('tags', '')[:100], i['description'][:110]]
+           for i in items if i['id'] in meta]
+(root / 'assets/workflow-catalog.json').write_text(
+    json.dumps(catalog, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
+
 # Night mode: regenerate the dark stylesheet from the light one so the two never drift apart.
 import dark_theme
 print(f'Wrote assets/dashboard-dark.css with {dark_theme.build(root)} dark selectors.')
