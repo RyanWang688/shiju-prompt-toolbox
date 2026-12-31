@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI 热搜榜 · 全球 AI 大佬茶水间</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <script>
+    try {
+      const t = localStorage.getItem('shiju-theme-v1');
+      document.documentElement.dataset.theme = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    } catch { document.documentElement.dataset.theme = 'light'; }
+  </script>
+  <style>
+    :root {
+      --bg: #f6f5f1;
+      --surface: #ffffff;
+      --surface-soft: #f2f1ec;
+      --ink: #17191a;
+      --muted: #5d6664;
+      --line: rgba(23, 25, 26, 0.11);
+      --accent: #ffd43b;
+      --accent-ink: #151515;
+      --live: #16a34a;
+      --hot: #e11d48;
+      --shadow: 0 18px 45px rgba(20, 22, 24, 0.08);
+      --spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    html[data-theme="dark"] {
+      --bg: #111315;
+      --surface: #191c20;
+      --surface-soft: #21252b;
+      --ink: #f1f3f5;
+      --muted: #98a2ad;
+      --line: rgba(255, 255, 255, 0.1);
+      --accent: #ffd43b;
+      --accent-ink: #151515;
+      --live: #22c55e;
+      --hot: #fb7185;
+      --shadow: 0 22px 50px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    button, input, a { font: inherit; color: inherit; }
+    button { cursor: pointer; touch-action: manipulation; }
+
+    /* Top bar */
+    .topbar {
+      height: 64px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 20px;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+      z-index: 20;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      transition: transform .2s var(--spring), border-color .2s;
+      white-space: nowrap;
+    }
+    .back-link:hover { transform: translateX(-2px); border-color: var(--ink); }
+    .title-wrap { min-width: 0; }
+    .title-wrap h1 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 750;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 650;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--live) 14%, transparent);
+      color: var(--live);
+    }
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--live);
+      animation: livePulse 2s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.45; }
+    }
+    .subtitle {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .topbar-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .search-box svg { position: absolute; left: 11px; width: 15px; height: 15px; color: var(--muted); pointer-events: none; }
+    .search-box input {
+      width: 190px;
+      padding: 7px 12px 7px 32px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 13px;
+      outline: none;
+      transition: border-color .2s, width .25s var(--spring), background .2s;
+    }
+    .search-box input:focus { border-color: var(--ink); background: var(--surface); width: 230px; }
+    .icon-btn {
+      height: 36px;
+      padding: 0 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 600;
+      transition: transform .2s var(--bounce), background .2s, border-color .2s;
+      white-space: nowrap;
+    }
+    .icon-btn:hover { transform: translateY(-1px); border-color: var(--ink); }
+    .icon-btn:active { transform: scale(0.95); }
+    .icon-btn.egg {
+      background: var(--accent);
+      color: var(--accent-ink);
+      border-color: color-mix(in srgb, var(--accent-ink) 20%, transparent);
+    }
+
+    /* Main 3-column app shell */
+    .workspace {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 238px minmax(0, 1fr) 410px;
+    }
+
+    /* Left roster rail */
+    .roster {
+      border-right: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 12px;
+      gap: 6px;
+    }
+    .roster-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      padding: 6px 10px 4px;
+      text-transform: uppercase;
+    }
+    .cat-pills {
+      display: flex;
+      gap: 6px;
+      padding: 0 6px 10px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .cat-pill {
+      flex: 1;
+      padding: 6px 4px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 11px;
+      font-weight: 650;
+      color: var(--muted);
+      transition: all .2s var(--spring);
+    }
+    .cat-pill.active {
+      background: var(--ink);
+      color: var(--surface);
+      border-color: var(--ink);
+    }
+    .member-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 10px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      text-align: left;
+      transition: background .18s, transform .2s var(--spring), border-color .18s;
+    }
+    .member-btn:hover { background: var(--surface-soft); transform: translateX(2px); }
+    .member-btn.active {
+      background: var(--surface-soft);
+      border-color: var(--ink);
+    }
+    .member-meta { min-width: 0; flex: 1; }
+    .member-name {
+      font-size: 13px;
+      font-weight: 650;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .member-role { font-size: 11px; color: var(--muted); }
+    .member-count {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--bg);
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Brand avatar */
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--co-color);
+      background: var(--co-bg);
+      border: 1px solid color-mix(in srgb, var(--co-color) 25%, transparent);
+    }
+    html[data-theme="dark"] .avatar { background: var(--co-dark-bg); }
+    .avatar svg { width: 20px; height: 20px; }
+    .avatar.lg { width: 42px; height: 42px; border-radius: 13px; }
+    .avatar.lg svg { width: 24px; height: 24px; }
+    .avatar.sm { width: 22px; height: 22px; border-radius: 7px; }
+    .avatar.sm svg { width: 13px; height: 13px; }
+
+    /* Center chat feed */
+    .feed-col {
+      min-width: 0;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 18px 22px 60px;
+      scroll-behavior: smooth;
+    }
+    .notice-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+      line-height: 1.5;
+    }
+    .notice-bar strong { color: var(--ink); }
+    .date-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 22px 0 14px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    .date-divider::before, .date-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--line);
+    }
+    .msg-row {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 18px;
+      opacity: 0;
+      transform: translateY(14px);
+      animation: msgIn .48s var(--spring) forwards;
+    }
+    @keyframes msgIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg-body { min-width: 0; flex: 1; }
+    .msg-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .msg-name { font-size: 13.5px; font-weight: 750; }
+    .role-tag {
+      font-size: 10.5px;
+      font-weight: 650;
+      padding: 1px 7px;
+      border-radius: 999px;
+      color: var(--co-color);
+      background: color-mix(in srgb, var(--co-color) 11%, transparent);
+    }
+    .msg-time { color: var(--muted); font-variant-numeric: tabular-nums; }
+    .heat-badge {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 750;
+      color: var(--hot);
+      background: color-mix(in srgb, var(--hot) 10%, transparent);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-variant-numeric: tabular-nums;
+    }
+    .bubble {
+      width: 100%;
+      text-align: left;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 4px 16px 16px 16px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      transition: transform .22s var(--spring), border-color .2s, box-shadow .22s var(--spring);
+      display: block;
+    }
+    .bubble:hover {
+      transform: translateY(-2px);
+      border-color: color-mix(in srgb, var(--co-color) 55%, var(--line));
+      box-shadow: var(--shadow);
+    }
+    .bubble.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 75%, transparent), var(--shadow);
+    }
+    .bubble-tag-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .tag-chip {
+      font-size: 10.5px;
+      font-weight: 750;
+      padding: 2px 8px;
+      border-radius: 6px;
+      background: var(--accent);
+      color: var(--accent-ink);
+    }
+    .bubble-title {
+      font-size: 15px;
+      font-weight: 750;
+      line-height: 1.4;
+      margin: 0 0 6px;
+    }
+    .bubble-summary {
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin: 0;
+    }
+    .bubble-cta {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 650;
+      color: var(--ink);
+    }
+    .bubble-cta span:last-child { color: var(--muted); font-weight: 500; }
+
+    /* Reactions & rival banter */
+    .reaction-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .react-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      transition: transform .18s var(--bounce), background .18s, border-color .18s;
+    }
+    .react-btn:hover { transform: scale(1.06); border-color: var(--ink); }
+    .react-btn.active {
+      background: color-mix(in srgb, var(--accent) 32%, var(--surface));
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .banter-list {
+      margin-top: 8px;
+      padding-left: 12px;
+      border-left: 2px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .banter-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+      background: var(--surface-soft);
+      padding: 7px 11px;
+      border-radius: 10px;
+    }
+    .banter-item strong { color: var(--ink); font-weight: 700; margin-right: 4px; }
+    .banter-time { margin-left: auto; font-size: 10.5px; opacity: 0.7; white-space: nowrap; }
+
+    /* Egg toast banner */
+    .egg-banner {
+      position: fixed;
+      left: 50%;
+      bottom: 24px;
+      transform: translate(-50%, 16px) scale(0.96);
+      opacity: 0;
+      pointer-events: none;
+      max-width: min(520px, 90vw);
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.5;
+      box-shadow: var(--shadow);
+      z-index: 60;
+      transition: transform .35s var(--bounce), opacity .25s;
+    }
+    .egg-banner.show {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+    }
+
+    /* Right detail drawer */
+    .detail-pane {
+      border-left: 1px solid var(--line);
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 20px 20px 40px;
+    }
+    .detail-empty {
+      margin: auto;
+      text-align: center;
+      color: var(--muted);
+      padding: 20px;
+      line-height: 1.7;
+      font-size: 13.5px;
+    }
+    .detail-close {
+      display: none;
+      margin-left: auto;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface-soft);
+      font-size: 16px;
+      place-items: center;
+    }
+    .detail-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .detail-head h2 {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.38;
+      font-weight: 800;
+    }
+    .detail-meta {
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .source-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      text-decoration: none;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: 12px;
+      font-weight: 650;
+      margin-bottom: 16px;
+      width: fit-content;
+      transition: transform .18s var(--spring), opacity .18s;
+    }
+    .source-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+    .d-section {
+      padding: 13px 14px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      border: 1px solid var(--line);
+      margin-bottom: 12px;
+      animation: msgIn .35s var(--spring) both;
+    }
+    .d-section h3 {
+      margin: 0 0 7px;
+      font-size: 12.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .d-section p {
+      margin: 0;
+      font-size: 13.5px;
+      line-height: 1.68;
+      color: var(--ink);
+    }
+    .d-section.diff {
+      background: color-mix(in srgb, var(--accent) 14%, var(--surface-soft));
+      border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+    }
+    .habit-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+    .empty-state {
+      text-align: center;
+      color: var(--muted);
+      padding: 60px 20px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 205px minmax(0, 1fr); }
+      .detail-pane {
+        position: fixed;
+        top: 64px;
+        right: 0;
+        bottom: 0;
+        width: min(440px, 94vw);
+        transform: translateX(105%);
+        transition: transform .32s var(--spring);
+        z-index: 40;
+        box-shadow: var(--shadow);
+      }
+      .detail-pane.open { transform: translateX(0); }
+      .detail-close { display: grid; }
+    }
+    @media (max-width: 720px) {
+      .topbar { padding: 0 12px; gap: 8px; }
+      .subtitle { display: none; }
+      .search-box input { width: 125px; }
+      .search-box input:focus { width: 155px; }
+      .icon-btn span.hide-sm { display: none; }
+      .workspace { display: flex; flex-direction: column; }
+      .roster {
+        flex-direction: row;
+        overflow-x: auto;
+        overflow-y: hidden;
+        border-right: 0;
+        border-bottom: 1px solid var(--line);
+        padding: 8px 10px;
+        gap: 6px;
+        flex-shrink: 0;
+      }
+      .roster-label, .cat-pills, .member-role, .member-count { display: none; }
+      .member-btn { width: auto; flex-shrink: 0; padding: 6px 10px; border-radius: 999px; border-color: var(--line); }
+      .feed-col { flex: 1; padding: 14px 12px 60px; }
+      .detail-pane { top: 0; width: 100vw; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .msg-row { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-left">
+      <a class="back-link" href="index.html">← 返回工具箱</a>
+      <div class="title-wrap">
+        <h1>AI 热搜榜 <span class="live-pill"><i class="live-dot"></i><span id="scheduleText">每 3 小时自动巡检</span></span></h1>
+        <div class="subtitle" id="channelSub">全球 AI 大佬茶水间 · 只聊真正改变世界的科技大事件</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="searchInput" type="search" placeholder="搜索公司 / 动态… (/)" aria-label="搜索 AI 热搜榜">
+      </div>
+      <button type="button" class="icon-btn egg" id="eggBtn" title="触发群聊彩蛋">🎲 <span class="hide-sm">彩蛋</span></button>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="切换明暗主题">◐</button>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="roster" id="roster" aria-label="公司成员列表"></aside>
+    <section class="feed-col" id="feedCol" aria-label="群聊动态"></section>
+    <aside class="detail-pane" id="detailPane" aria-label="详情分析">
+      <div class="detail-empty">👈 点击任意一条公司发言<br>展开「详细内容、版本变化、社会影响、<br>普通人该改哪些习惯、未来推测」</div>
+    </aside>
+  </main>
+
+  <div class="egg-banner" id="eggBanner" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const REACT_KEY = 'shiju-ai-hot-reactions-v1';
+      let payload = null;
+      let activeCompany = 'all';
+      let activeCat = 'all';
+      let searchTerm = '';
+      let selectedId = null;
+      let eggIndex = 0;
+      let eggTimer = null;
+      let myReacts = {};
+      try { myReacts = JSON.parse(localStorage.getItem(REACT_KEY) || '{}') || {}; } catch {}
+
+      const $ = id => document.getElementById(id);
+      const esc = s => String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+      function avatarHtml(co, size = '') {
+        if (!co) return '';
+        return `<span class="avatar ${size}" style="--co-color:${co.color};--co-bg:${co.bg};--co-dark-bg:${co.darkBg}" title="${esc(co.name)}">${co.logoSvg}</span>`;
+      }
+
+      function renderRoster() {
+        const box = $('roster');
+        const counts = {};
+        payload.messages.forEach(m => { counts[m.companyId] = (counts[m.companyId] || 0) + 1; });
+        const cats = [['all', '全部'], ['llm', '大模型'], ['robotics', '机器人']];
+        let html = `<div class="cat-pills">${cats.map(([k, label]) =>
+          `<button type="button" class="cat-pill ${activeCat === k ? 'active' : ''}" data-cat="${k}">${label}</button>`
+        ).join('')}</div>`;
+        html += `<div class="roster-label">在群巨头 (${Object.keys(payload.companies).length})</div>`;
+        html += `<button type="button" class="member-btn ${activeCompany === 'all' ? 'active' : ''}" data-co="all">
+          <span class="avatar" style="--co-color:#151515;--co-bg:#ffd43b;--co-dark-bg:#ffd43b">🔥</span>
+          <span class="member-meta"><div class="member-name">全部群聊</div><div class="member-role">按时间与热度汇总</div></span>
+          <span class="member-count">${payload.messages.length}</span>
+        </button>`;
+        Object.values(payload.companies).forEach(co => {
+          html += `<button type="button" class="member-btn ${activeCompany === co.id ? 'active' : ''}" data-co="${co.id}">
+            ${avatarHtml(co)}
+            <span class="member-meta"><div class="member-name">${esc(co.name)}</div><div class="member-role">${esc(co.role)}</div></span>
+            <span class="member-count">${counts[co.id] || 0}</span>
+          </button>`;
+        });
+        box.innerHTML = html;
+        box.querySelectorAll('[data-cat]').forEach(btn => {
+          btn.onclick = () => { activeCat = btn.dataset.cat; activeCompany = 'all'; renderRoster(); renderFeed(); };
+        });
+        box.querySelectorAll('[data-co]').forEach(btn => {
+          btn.onclick = () => { activeCompany = btn.dataset.co; activeCat = 'all'; renderRoster(); renderFeed(); };
+        });
+      }
+
+      function filteredMessages() {
+        const q = searchTerm.trim().toLowerCase();
+        return payload.messages.filter(m => {
+          const co = payload.companies[m.companyId];
+          if (!co) return false;
+          if (activeCompany !== 'all' && m.companyId !== activeCompany) return false;
+          if (activeCat !== 'all' && co.category !== activeCat) return false;
+          if (q) {
+            const hay = `${co.name} ${co.shortName} ${m.title} ${m.summary} ${m.details} ${m.tag}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+      }
+
+      function renderFeed() {
+        const box = $('feedCol');
+        const list = filteredMessages();
+        const updated = payload.updatedAt ? payload.updatedAt.slice(0, 16).replace('T', ' ') : '';
+        let html = `<div class="notice-bar">
+          <div><strong>群公告：</strong>${esc(payload.announcement)}</div>
+          <span style="white-space:nowrap;font-size:11.5px">更新于 ${esc(updated)}</span>
+        </div>`;
+
+        if (!list.length) {
+          html += `<div class="empty-state">没有匹配的巨头动态，试试清空搜索或切换左侧筛选。</div>`;
+          box.innerHTML = html;
+          return;
+        }
+
+        let lastDate = '';
+        list.forEach((m, idx) => {
+          const co = payload.companies[m.companyId];
+          if (m.date !== lastDate) {
+            lastDate = m.date;
+            html += `<div class="date-divider">${esc(m.date)} · 当天热议</div>`;
+          }
+          const reacts = m.reactions || {};
+          const reactHtml = Object.entries(reacts).map(([emoji, count]) => {
+            const rk = `${m.id}|${emoji}`;
+            const on = !!myReacts[rk];
+            return `<button type="button" class="react-btn ${on ? 'active' : ''}" data-react="${esc(rk)}">${emoji} <span>${count + (on ? 1 : 0)}</span></button>`;
+          }).join('');
+
+          const banterHtml = (m.banter || []).length
+            ? `<div class="banter-list">${m.banter.map(b => {
+                const bc = payload.companies[b.companyId];
+                if (!bc) return '';
+                return `<div class="banter-item">${avatarHtml(bc, 'sm')}<div><strong>${esc(bc.shortName)}：</strong>${esc(b.text)}</div><span class="banter-time">${esc(b.time || '')}</span></div>`;
+              }).join('')}</div>`
+            : '';
+
+          html += `<article class="msg-row" style="animation-delay:${Math.min(idx * 45, 360)}ms;--co-color:${co.color};--co-bg:${co.bg};--co-dark-bg:${co.darkBg}">
+            ${avatarHtml(co, 'lg')}
+            <div class="msg-body">
+              <div class="msg-head">
+                <span class="msg-name">${esc(co.name)}</span>
+                <span class="role-tag">${esc(co.role)}</span>
+                <span class="msg-time">${esc(m.time || '')}</span>
+                <span class="heat-badge">热度 ${m.heat || 88}</span>
+              </div>
+              <button type="button" class="bubble ${selectedId === m.id ? 'selected' : ''}" data-open="${esc(m.id)}">
+                <div class="bubble-tag-row">
+                  <span class="tag-chip">${esc(m.tag || '前沿动态')}</span>
+                  <span style="font-size:11.5px;color:var(--muted)">${esc(m.sourceName || '')}</span>
+                </div>
+                <h2 class="bubble-title">${esc(m.title)}</h2>
+                <p class="bubble-summary">${esc(m.summary)}</p>
+                <div class="bubble-cta"><span>点开查看：版本变化 / 社会影响 / 习惯清单 →</span><span>点击展开</span></div>
+              </button>
+              <div class="reaction-bar">${reactHtml}</div>
+              ${banterHtml}
+            </div>
+          </article>`;
+        });
+
+        box.innerHTML = html;
+        box.querySelectorAll('[data-open]').forEach(btn => {
+          btn.onclick = () => openDetail(btn.dataset.open);
+        });
+        box.querySelectorAll('[data-react]').forEach(btn => {
+          btn.onclick = () => {
+            const rk = btn.dataset.react;
+            myReacts[rk] = !myReacts[rk];
+            try { localStorage.setItem(REACT_KEY, JSON.stringify(myReacts)); } catch {}
+            renderFeed();
+          };
+        });
+      }
+
+      function openDetail(id) {
+        const m = payload.messages.find(x => x.id === id);
+        if (!m) return;
+        selectedId = id;
+        const co = payload.companies[m.companyId];
+        const pane = $('detailPane');
+        const safeUrl = /^https?:\/\//.test(m.sourceUrl || '') ? m.sourceUrl : '';
+        pane.innerHTML = `
+          <div class="detail-head">
+            ${avatarHtml(co, 'lg')}
+            <div style="min-width:0;flex:1"><h2>${esc(m.title)}</h2></div>
+            <button type="button" class="detail-close" id="closeDetailBtn" aria-label="关闭详情">×</button>
+          </div>
+          <div class="detail-meta">
+            <strong>${esc(co.name)}</strong>
+            <span>·</span>
+            <span>${esc(m.date)} ${esc(m.time || '')}</span>
+            <span>·</span>
+            <span>热度 ${m.heat || 88}</span>
+          </div>
+          ${safeUrl ? `<a class="source-btn" href="${esc(safeUrl)}" target="_blank" rel="noopener noreferrer">查看原始信源（${esc(m.sourceName || '原文')}） ↗</a>` : ''}
+          <div class="d-section" style="animation-delay:0ms">
+            <h3>🗣️ 他们详细说了什么</h3>
+            <p>${esc(m.details)}</p>
+          </div>
+          <div class="d-section diff" style="animation-delay:40ms">
+            <h3>⚡ 对比上一版本的变化</h3>
+            <p>${esc(m.diffFromPrev)}</p>
+          </div>
+          <div class="d-section" style="animation-delay:80ms">
+            <h3>🌍 对现在社会的影响</h3>
+            <p>${esc(m.socialImpact)}</p>
+          </div>
+          <div class="d-section" style="animation-delay:120ms">
+            <h3>🧭 普通人可能需要改变的工作模式与习惯</h3>
+            <ul class="habit-list">${(m.habitChanges || []).map(h => `<li>${esc(h)}</li>`).join('')}</ul>
+          </div>
+          <div class="d-section" style="animation-delay:160ms">
+            <h3>🔮 未来 6–24 个月推测</h3>
+            <p>${esc(m.futureOutlook)}</p>
+          </div>`;
+        pane.classList.add('open');
+        const closeBtn = $('closeDetailBtn');
+        if (closeBtn) closeBtn.onclick = () => { pane.classList.remove('open'); };
+        document.querySelectorAll('.bubble').forEach(b => b.classList.toggle('selected', b.dataset.open === id));
+      }
+
+      function showEgg() {
+        const eggs = payload.easterEggs || [];
+        if (!eggs.length) return;
+        const banner = $('eggBanner');
+        banner.textContent = eggs[eggIndex % eggs.length];
+        eggIndex++;
+        banner.classList.add('show');
+        clearTimeout(eggTimer);
+        eggTimer = setTimeout(() => banner.classList.remove('show'), 3600);
+      }
+
+      $('eggBtn').onclick = showEgg;
+      $('themeBtn').onclick = () => {
+        const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        try { localStorage.setItem('shiju-theme-v1', next); } catch {}
+      };
+      $('searchInput').oninput = e => { searchTerm = e.target.value; renderFeed(); };
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') $('detailPane').classList.remove('open');
+        if (e.key === '/' && document.activeElement !== $('searchInput')) { e.preventDefault(); $('searchInput').focus(); }
+      });
+
+      fetch('assets/ai-hot-news.json')
+        .then(r => r.json())
+        .then(data => {
+          payload = data;
+          if (data.scheduleLabel) $('scheduleText').textContent = data.scheduleLabel;
+          if (data.channelSubtitle) $('channelSub').textContent = `${data.channelTitle} · ${data.channelSubtitle}`;
+          renderRoster();
+          renderFeed();
+          if (window.innerWidth > 1120 && data.messages[0]) openDetail(data.messages[0].id);
+        })
+        .catch(() => {
+          $('feedCol').innerHTML = `<div class="empty-state">加载 <code>assets/ai-hot-news.json</code> 失败，请通过 HTTP 服务或 GitHub Pages 访问本页面。</div>`;
+        });
+    })();
+  </script>
+</body>
+</html>

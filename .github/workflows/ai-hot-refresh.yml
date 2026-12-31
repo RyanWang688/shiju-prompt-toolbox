@@ -1,0 +1,40 @@
+name: Refresh AI Hot News (every 3 hours)
+
+on:
+  schedule:
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: ai-hot-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'RyanWang688/shiju-prompt-toolbox'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Fetch major AI & robotics updates
+        run: node scripts/update_ai_hot.mjs
+
+      - name: Commit and push if updated
+        run: |
+          if git diff --quiet assets/ai-hot-news.json; then
+            echo "No new high-impact AI news found."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/ai-hot-news.json
+          git commit -m "chore(ai-hot): refresh frontier AI & robotics news"
+          git push origin main
