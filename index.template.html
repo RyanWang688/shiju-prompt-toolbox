@@ -29,6 +29,8 @@
 #detail:has(#partPreview:not([hidden])) :is(#detailPreview,#previewNote,#sourceLink){display:none}
 #detail:has(#partPreview:not([hidden])) .actions{margin-bottom:0}
 #detail #guideOptions button[hidden]{display:none}
+#detail #guideOptions.has-handbook button:is(:first-child,:last-child){grid-column:span 2;order:-1;font-size:14px;padding:10px 6px;border:1px solid var(--line)}
+@media(max-width:720px){#detail #guideOptions.has-handbook{grid-template-columns:repeat(2,minmax(0,1fr))}#detail #guideOptions.has-handbook button:is(:first-child,:last-child){grid-column:span 1;font-size:13px}}
 </style></head><body class="dashboard">
 <!-- Dashboard 与 Icon Rail 为当前布局；提示词由 prompts.json 管理；浏览器手动新增内容需导出后才能同步到仓库。 -->
 <a class="skip-link" href="#main" data-i18n="跳到内容">跳到内容</a>
@@ -285,6 +287,13 @@ function paintPartPreview(part,index,choice){
  host.replaceChildren();host.hidden=true;
  const match=selected.id.match(/^prompt-motion-prompt-(ui|lp|motion|camera|artstyle)-24$/);
  const mode=match?(match[1]==='lp'?'lp2':match[1]):guideDemos[selected.id];
+ if(selected.appendixHeading){
+   if(index===0||index===selected.guide.length+1){
+     $('detailPreview').replaceChildren();
+     return;
+   }
+   index--;
+ }
  if(!mode||index===selected.guide.length){
    $('detailPreview').innerHTML=selected.preview?visual(selected):'';
    return;
@@ -308,6 +317,14 @@ function paintPartPreview(part,index,choice){
 let guideIndex=0;
 function guideParts(){
  const en=lang==='en';
+ if(selected.appendixHeading){
+   const text=tx(selected,'prompt'),original=text.split('\n\n'+tx(selected,'appendixHeading')+'\n\n')[0];
+   return [
+     {label:en?'Original handbook':'最初收录 · 长版原文',title:en?'Original @poteto / pstack handbook':'土豆姐（@poteto / pstack）全套提示词与使用手册',hint:en?'Five original sections, without the separate optimization appendix.':'拾句最初收录的 3100 字符整理版，含日常协作、代码重构、pstack 指令、9 条行为原则和使用方法。',text:original},
+     ...tx(selected,'guide'),
+     {label:en?'Full text + 100×':'完整原文 · 含百倍优化',title:en?'Handbook and optimization prompt':'合并版 · 手册与百倍性能优化',hint:en?'Includes the original handbook and the separate 100× prompt.':'长版原文末尾附加「百倍性能突破 · 第一性原理系统重构」提示词。',text}
+   ];
+ }
  return [...tx(selected,'guide'),{label:en?'Full text':'完整原文',title:tx(selected,'title'),hint:en?'Copies every section of this card.':'选择此项会复制这张卡片的全部原文。',text:tx(selected,'prompt')}];
 }
 function selectPart(index){
@@ -331,6 +348,7 @@ function selectPart(index){
 function paintGuide(){
  const options=$('guideOptions'),groups=$('guideGroups'),parts=guideParts();
  const names=[...new Set(parts.map(p=>p.group).filter(Boolean))];
+ options.classList.toggle('has-handbook',!!selected.appendixHeading);
  options.dataset.count=parts.length-1;
  function filterGroup(name){
    for(const btn of groups.children)btn.setAttribute('aria-pressed',String(btn.textContent===name));
@@ -489,7 +507,7 @@ $('export').onclick=()=>{const data=items.map(({rating,...item})=>item);const ur
 $('import').onclick=()=>$('file').click();$('file').onchange=async()=>{const f=$('file').files[0];if(!f)return;try{if(f.size>5000000)throw Error();const data=JSON.parse(await f.text());if(!Array.isArray(data))throw Error();const want=new Set();for(const i of data){if(!i||!i.favorite)continue;const hit=items.find(x=>x.id===(mergedIds.get(i.id)||i.id))||items.find(x=>x.title===i.title&&x.prompt===i.prompt);if(hit)want.add(hit.id)}if(!want.size){toast(tr('备份里没有可恢复的收藏。'));return}if(save(items.map(x=>want.has(x.id)?{...x,favorite:true}:x)))toast(tr('导入完成，已恢复 {n} 条收藏。').replace('{n}',want.size))}catch{toast(tr('导入失败，请使用有效的 JSON 备份。'))}finally{$('file').value=''}};
 // English detail body: the translated prompt, or a structured summary of a Skill / site built from its English fields.
 function englishBody(item){const en=enOf(item)||{};if(en.prompt)return en.prompt;if(!['skill','website'].includes(item.kind))return item.prompt;const L=[en.title||item.title,''];if(item.resourceType)L.push('Type: '+tr(item.resourceType));L.push('What it is: '+(en.description||item.description));if(en.notes)L.push('','Notes: '+en.notes);if(en.license)L.push('','License: '+en.license);const links=resourceLinks(item).map(l=>tr(l.label)+': '+l.url);if(links.length)L.push('',...links);L.push('',item.kind==='website'?'Saved for reference only — no sign-in, install or purchase.':'Saved for reference only — not installed or run.');return L.join('\n')}
-function copyLabel(item){ if(item.lab&&detailMode!=='info')return lang==='en'?'Copy for agent':'复制给 Agent'; if(item.refinement&&!item.guide&&detailMode!=='source')return detailMode==='refined'?(lang==='en'?'Copy refined prompt':'复制精修版'):(lang==='en'?'Copy original':'复制原文'); if(item.guide&&detailMode!=='source'){   const all=$('guideOptions').lastElementChild?.getAttribute('aria-pressed')==='true';   return lang==='en'?(all?'Copy full text':'Copy selection'):(all?'复制完整原文':item.id==='pastel-gradients'?'复制当前色值':'复制当前提示词'); } if(typeof detailMode!=='undefined'&&detailMode==='source'&&item.sourceCode)return tr('复制源码');return tr(item.kind==='website'?'复制网站地址':item.kind==='skill'?'复制 Skill 内容':'复制提示词')}
+function copyLabel(item){ if(item.appendixHeading&&guideIndex===0)return lang==='en'?'Copy handbook':'复制长版原文'; if(item.appendixHeading&&guideIndex===item.guide.length+1)return lang==='en'?'Copy both':'复制合并版'; if(item.lab&&detailMode!=='info')return lang==='en'?'Copy for agent':'复制给 Agent'; if(item.refinement&&!item.guide&&detailMode!=='source')return detailMode==='refined'?(lang==='en'?'Copy refined prompt':'复制精修版'):(lang==='en'?'Copy original':'复制原文'); if(item.guide&&detailMode!=='source'){   const all=$('guideOptions').lastElementChild?.getAttribute('aria-pressed')==='true';   return lang==='en'?(all?'Copy full text':'Copy selection'):(all?'复制完整原文':item.id==='pastel-gradients'?'复制当前色值':'复制当前提示词'); } if(typeof detailMode!=='undefined'&&detailMode==='source'&&item.sourceCode)return tr('复制源码');return tr(item.kind==='website'?'复制网站地址':item.kind==='skill'?'复制 Skill 内容':'复制提示词')}
 function applyLanguage(){document.documentElement.lang=lang==='en'?'en':'zh-CN';document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=tr(el.dataset.i18n));document.querySelectorAll('[data-i18n-label]').forEach(el=>el.setAttribute('aria-label',tr(el.dataset.i18nLabel)));document.querySelectorAll('[data-i18n-placeholder]').forEach(el=>el.placeholder=tr(el.dataset.i18nPlaceholder));document.querySelectorAll('.lang-option').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));hideRailTooltip();render();applyMasonry();positionTopicIndicator();paintThemeToggle();if($('detail').open&&selected)paintDetailBody();window.ShijuWorkflow?.refreshLanguage()}
 // The language thumb reuses the elastic tab motion, clamped inside its pill.
 let langFrame=0;
