@@ -392,7 +392,7 @@ function labBrief(item,mode){
  const lab=tx(item,'lab'),en=lang==='en';
  const start=en?'Use '+lab.name+' for this task. Check the official documentation, local setup and available tools first.':'请用 '+lab.name+' 完成这个任务。先核对官方文档、当前环境和可用工具。';
  const end=en?'Handle setup checks, execution and verification yourself. If something is missing, give the official setup path and continue with what is possible. Ask before system-wide installation, fees, uploads, publication or irreversible changes. Never claim a tool ran without evidence.':'请主动完成环境检查、执行和验收。缺少依赖时给出官方配置路径，先做能完成的部分。全局安装、付费、上传、发布或不可逆改动前先确认。请区分实际执行结果与尚未执行的计划。';
- return [start,item.repository,lab.needs,mode==='example'?lab.task:lab.project,lab.steps.map((line,n)=>(n+1)+'. '+line).join('\n'),lab.verify,end].join('\n\n');
+ return [start,item.repository,item.documentation?.includes('/blob/')?item.documentation:null,lab.needs,mode==='example'?lab.task:lab.project,lab.steps.map((line,n)=>(n+1)+'. '+line).join('\n'),lab.verify,end].filter(Boolean).join('\n\n');
 }
 function paintAgentLab(){
  const panel=$('agentLab'),item=selected,lab=tx(item,'lab'),en=lang==='en';

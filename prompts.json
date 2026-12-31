@@ -1,5 +1,285 @@
 [
   {
+    "id": "skill-ui-design-workflow",
+    "kind": "skill",
+    "title": "UI 精修工作流",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "去 AI 感 / UI 设计 / unslop / impeccable / taste-skill (design-taste-frontend) / frontend-design / emil-design-eng / web-design-guidelines / dashboard-design / Agent 实战",
+    "description": "把七个设计 Skill 串成一套工作流。从主操作和视觉层级入手，逐屏精修，再用手机、桌面和键盘验收。",
+    "source": "https://github.com/RyanWang688/shiju-prompt-toolbox/blob/main/skills/ui-design-workflow/SKILL.md",
+    "officialUrl": "https://github.com/RyanWang688/shiju-prompt-toolbox/blob/main/skills/ui-design-workflow/SKILL.md",
+    "repository": "https://github.com/RyanWang688/shiju-prompt-toolbox",
+    "documentation": "https://github.com/RyanWang688/shiju-prompt-toolbox/blob/main/skills/ui-design-workflow/SKILL.md",
+    "license": "各组件遵循各自许可",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ui-design-workflow/cover.jpg",
+      "width": 882,
+      "height": 600,
+      "alt": "拾句 Agent 实战工作流界面实拍（2026-12-31）"
+    },
+    "previewNote": "拾句 Agent 实战工作流界面实拍（2026-12-31）",
+    "previewEvidence": "local-screenshot",
+    "previewSource": "https://ryanwang688.github.io/shiju-prompt-toolbox/#skill-ui-design-workflow",
+    "labOrder": 7,
+    "lab": {
+      "name": "UI 精修工作流",
+      "goal": "七个 Skill，完成一轮界面精修",
+      "when": "适合功能已能用、主次却不清楚的页面。普通页面可跳过看板步骤。",
+      "example": "一眼看出哪些商品要补货",
+      "story": "店主每天要逐行找库存不足的商品。把需要补货的数量做成可操作的筛选入口。",
+      "needs": "准备页面或项目目录。按拾句工作流里的七个官方链接核对可用技能，缺少时读对应说明，标明实际调用与仅参考的区别。",
+      "steps": [
+        "构建 · 用 taste-skill（design-taste-frontend）确定排版、密度和视觉重点，frontend-design 复用现有组件实现主路径。有指标或图表才用 dashboard-design 校对单位、时间范围、对比基准和缺失值。",
+        "精修 · 用 unslop 逐屏删除无意义的装饰和套卡，impeccable 复查层级、留白、对比度与文案，emil-design-eng 补齐悬停、按下、键盘焦点及减少动态效果时的反馈。",
+        "审查 · 按 web-design-guidelines 检查语义、键盘与表单。分别在 390 和 1440 像素宽度走通主路径，测试空白、加载与失败状态，修复后复测。"
+      ],
+      "task": "在独立示例页做库存看板。A、B、C 库存为 0、2、12，低于 3 需补货。区分缺货和低库存，支持筛选和清除。",
+      "project": "检查当前项目最常用的页面，记录用户主任务并截取修改前界面。保留品牌、路由和功能，直接实现改进。",
+      "verify": "交付前后对照和逐项测试结果。库存案例筛选后只剩 A、B，清除后恢复三行。说明跳过的技能及原因。"
+    },
+    "prompt": "---\nname: ui-design-workflow\ndescription: Build, refine and audit a web interface using seven design skills. Use for UI 精修、去 AI 感、看板设计、交互打磨或上线前界面审查.\n---\n\n# UI 精修工作流\n\n先定位用户最常做的一件事，记录入口、完成条件、品牌约束和不可改变的行为。已有页面先截取修改前的桌面和手机界面。新页面先确定内容与主操作。只审查时按以下顺序给出问题和修复建议，保持文件不变。\n\n优先使用已有的同名技能，按下方来源核对，尤其注意 unslop 的作者。缺少时阅读对应说明并在当前项目内应用。无法访问时按下列步骤继续并列明限制。不要自动全局安装、上传项目或发布。项目规范和用户明确要求优先。\n\n## 1 构建\n\n用 taste-skill（design-taste-frontend）确定排版、密度和视觉重点，frontend-design 复用现有组件实现主路径。有指标或图表才用 dashboard-design 校对单位、时间范围、对比基准和缺失值。\n\n## 2 精修\n\n用 unslop 逐屏删除无意义的装饰和套卡，impeccable 复查层级、留白、对比度与文案，emil-design-eng 补齐悬停、按下、键盘焦点及减少动态效果时的反馈。\n\n## 3 审查\n\n按 web-design-guidelines 检查语义、键盘与表单。分别在 390 和 1440 像素宽度走通主路径，测试空白、加载与失败状态，修复后复测。\n\n## 验收\n\n对照同一数据和视口的前后截图，逐项列出问题、改动、验证结果及未验证项。保留原有路由、埋点和业务行为。不要把模拟数据当作真实数据。逐项注明实际调用、仅参考或跳过的技能及理由。\n\n## 练习\n\n用示例订单做一个库存看板。商品 A、B、C 的库存依次为 0、2、12，低库存阈值为 3。把缺货与低库存分开，点“需补货”只显示 A 和 B，清除筛选后恢复三行。键盘也能完成相同操作。\n\n## 上游说明\n\n- [unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md)\n- [impeccable](https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/SKILL.md)\n- [taste-skill (design-taste-frontend)](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md)\n- [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)\n- [emil-design-eng](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md)\n- [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)\n- [dashboard-design](https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md)\n",
+    "en": {
+      "title": "UI Design Workflow",
+      "description": "Seven design skills in one workflow for building, polishing and checking a web UI across devices.",
+      "tags": "UI workflow / unslop / impeccable / taste-skill (design-taste-frontend) / frontend-design / emil-design-eng / web-design-guidelines / dashboard-design / Agent Lab",
+      "notes": "Seven design skills in one workflow for building, polishing and checking a web UI across devices.\n\nBuild with taste-skill (design-taste-frontend) for type and density and frontend-design for the main interaction. Apply dashboard-design only to metrics and charts. Check units, periods, baselines and missing values.\n\nPolish one screen at a time with unslop to remove decorative clutter, impeccable for hierarchy, contrast and copy, and emil-design-eng for hover, press, focus and reduced motion.\n\nReview semantics, keyboard navigation and forms with web-design-guidelines. Test at 390 and 1440 px including empty, loading and error states. Fix and retest.\n\nhttps://github.com/RyanWang688/shiju-prompt-toolbox/blob/main/skills/ui-design-workflow/SKILL.md\n- [unslop](https://github.com/heydamir/unslop/blob/main/skills/unslop/SKILL.md)\n- [impeccable](https://github.com/pbakaus/impeccable/blob/main/.agents/skills/impeccable/SKILL.md)\n- [taste-skill (design-taste-frontend)](https://github.com/Leonxlnx/taste-skill/blob/main/skills/taste-skill/SKILL.md)\n- [frontend-design](https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md)\n- [emil-design-eng](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md)\n- [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)\n- [dashboard-design](https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md)",
+      "license": "See individual upstream terms",
+      "previewNote": "Shiju Agent Lab workflow screenshot (2026-12-31)",
+      "lab": {
+        "name": "UI Design Workflow",
+        "goal": "One UI pass with seven skills",
+        "when": "For working interfaces with unclear priorities. Skip dashboard work on ordinary pages.",
+        "example": "Which products need restocking?",
+        "story": "Let a shopkeeper filter low stock in one click.",
+        "needs": "Start with a page or project. Check all seven linked sources. Distinguish actual tool calls from following documentation.",
+        "steps": [
+          "Build with taste-skill (design-taste-frontend) for type and density and frontend-design for the main interaction. Apply dashboard-design only to metrics and charts. Check units, periods, baselines and missing values.",
+          "Polish one screen at a time with unslop to remove decorative clutter, impeccable for hierarchy, contrast and copy, and emil-design-eng for hover, press, focus and reduced motion.",
+          "Review semantics, keyboard navigation and forms with web-design-guidelines. Test at 390 and 1440 px including empty, loading and error states. Fix and retest."
+        ],
+        "task": "Build an isolated stock dashboard with A, B and C at 0, 2 and 12 units. Flag stock below 3, distinguish zero from low stock and add a resettable filter.",
+        "project": "Identify the main task in this project. Capture a baseline and refine the page while preserving brand, routes and behavior.",
+        "verify": "Deliver comparisons, results and reasons for skipped skills. Filtering should show A and B and reset should restore all three."
+      }
+    }
+  },
+  {
+    "id": "skill-vimax",
+    "kind": "skill",
+    "title": "ViMax · create-video",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "tags": "视频生成 / 剧本 / 分镜 / 多镜头 / Agent 实战",
+    "description": "把创意、剧本或小说拆成分镜，沿用角色和场景参考生成多镜头视频。适合先审故事板再决定是否渲染。",
+    "source": "https://github.com/HKUDS/ViMax/blob/main/integrations/vimax/skills/create-video/SKILL.md",
+    "officialUrl": "https://github.com/HKUDS/ViMax/blob/main/integrations/vimax/skills/create-video/SKILL.md",
+    "repository": "https://github.com/HKUDS/ViMax",
+    "documentation": "https://github.com/HKUDS/ViMax/blob/main/integrations/vimax/skills/create-video/SKILL.md",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-vimax/cover.png",
+      "width": 2880,
+      "height": 1540,
+      "alt": "ViMax 官方仓库的自适应模式工作台截图"
+    },
+    "previewNote": "ViMax 官方仓库的自适应模式工作台截图",
+    "previewEvidence": "author-repository-example",
+    "previewSource": "https://github.com/HKUDS/ViMax/blob/main/assets/vimax-web-ui-adaptive.png",
+    "labOrder": 8,
+    "lab": {
+      "name": "ViMax",
+      "goal": "从一句故事开始做短片",
+      "when": "先看分镜，确认连贯性后再考虑生成费用。",
+      "example": "雨夜书店的三镜短片",
+      "story": "一只橘猫推开门，走过书架，最后睡在台灯下。",
+      "needs": "检查 ViMax 插件、MCP 或 CLI 和模型配置。渲染可能付费。",
+      "steps": [
+        "在对话里写脚本，明确片长、人物和场景。",
+        "确认素材和流程后才调用 vimax_plan，用 vimax_status 查进度，交付分镜和会话 ID。",
+        "另行确认渲染费用和授权后才调用 vimax_render，跟踪同一任务。"
+      ],
+      "task": "先写 12 秒雨夜书店脚本，三镜各 4 秒，保持橘猫花纹与暖光一致。仅先交脚本。",
+      "project": "根据我提供的素材选择创意、剧本或小说模式，先交脚本和镜头连续性清单。",
+      "verify": "按阶段交付脚本、分镜路径或成片位置，核对时长与跨镜一致性。"
+    },
+    "prompt": "ViMax · create-video\n\n把创意、剧本或小说拆成分镜，沿用角色和场景参考生成多镜头视频。适合先审故事板再决定是否渲染。\n\n在对话里写脚本，明确片长、人物和场景。\n\n确认素材和流程后才调用 vimax_plan，用 vimax_status 查进度，交付分镜和会话 ID。\n\n另行确认渲染费用和授权后才调用 vimax_render，跟踪同一任务。\n\nhttps://github.com/HKUDS/ViMax/blob/main/integrations/vimax/skills/create-video/SKILL.md\n\nMIT",
+    "en": {
+      "title": "ViMax · create-video",
+      "description": "Plan a multi-shot video from an idea, script or novel and review the storyboard before rendering.",
+      "tags": "Video / Script / Storyboard / Agent Lab",
+      "notes": "Plan a multi-shot video from an idea, script or novel and review the storyboard before rendering.\n\nDraft the script in chat.\n\nGet source and workflow approval before vimax_plan. Poll vimax_status and share storyboard and session ID.\n\nGet separate cost and render approval before vimax_render and monitor that job.\n\nhttps://github.com/HKUDS/ViMax/blob/main/integrations/vimax/skills/create-video/SKILL.md",
+      "license": "MIT",
+      "previewNote": "Official ViMax adaptive mode screenshot",
+      "lab": {
+        "name": "ViMax",
+        "goal": "Turn a story into shots",
+        "when": "Review continuity before spending on rendering.",
+        "example": "A rainy bookshop",
+        "story": "A ginger cat enters, passes shelves and sleeps under a lamp.",
+        "needs": "Check ViMax MCP or CLI and providers. Rendering may cost money.",
+        "steps": [
+          "Draft the script in chat.",
+          "Get source and workflow approval before vimax_plan. Poll vimax_status and share storyboard and session ID.",
+          "Get separate cost and render approval before vimax_render and monitor that job."
+        ],
+        "task": "Draft only a 12-second rainy bookshop script with three equal shots of the same ginger cat under warm lighting.",
+        "project": "Choose idea, script or novel mode for my source. Draft the script and continuity checklist first.",
+        "verify": "Report completed artifacts and check duration and continuity."
+      }
+    }
+  },
+  {
+    "id": "skill-pstack",
+    "kind": "skill",
+    "title": "pstack（土豆姐的 Cursor 工程插件）",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "土豆姐 / poteto / Cursor / 测试驱动 / 代码审查 / Agent 实战",
+    "description": "土豆姐 @poteto 在 Cursor 发布的工程插件包。用需求复述、影响范围分析和测试验证解决改一处坏一处的问题。",
+    "source": "https://github.com/cursor/plugins/tree/main/pstack",
+    "officialUrl": "https://github.com/cursor/plugins/tree/main/pstack",
+    "repository": "https://github.com/cursor/plugins",
+    "documentation": "https://github.com/cursor/plugins/blob/main/pstack/README.md",
+    "license": "见上游仓库说明",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-pstack/cover.jpg",
+      "width": 1250,
+      "height": 740,
+      "alt": "Cursor 官方仓库 pstack 说明页截图（2026-12-31）"
+    },
+    "previewNote": "Cursor 官方仓库 pstack 说明页截图（2026-12-31）",
+    "previewEvidence": "repository-screenshot",
+    "previewSource": "https://github.com/cursor/plugins/tree/main/pstack",
+    "labOrder": 9,
+    "lab": {
+      "name": "pstack",
+      "goal": "把一个故障变成可验证的修复",
+      "when": "适合修复反复出现的错误，或修改多处复用的逻辑。",
+      "example": "取消收藏，刷新又出现",
+      "story": "按钮状态变了，重新打开页面却没有保存。",
+      "needs": "准备可运行仓库和复现步骤。检查 Cursor 的 pstack 插件，未安装时按文档演练。",
+      "steps": [
+        "用 in-your-own-words 复述预期结果和复现条件。",
+        "用 blast-radius 追踪状态、存储和调用方，用 tdd 先写失败测试再修根因。",
+        "用 show-me-your-work 展示修复前后的证据并回归相邻功能。"
+      ],
+      "task": "在隔离示例里复现取消收藏后刷新又出现的问题，修复并测试重新收藏。",
+      "project": "针对当前项目报告的问题，先复现再做最小修复，保留无关改动。",
+      "verify": "列出根因、改动文件、前后测试结果和残余风险。"
+    },
+    "prompt": "pstack\n\n土豆姐 @poteto 在 Cursor 发布的工程插件包。用需求复述、影响范围分析和测试验证解决改一处坏一处的问题。\n\n用 in-your-own-words 复述预期结果和复现条件。\n\n用 blast-radius 追踪状态、存储和调用方，用 tdd 先写失败测试再修根因。\n\n用 show-me-your-work 展示修复前后的证据并回归相邻功能。\n\nhttps://github.com/cursor/plugins/blob/main/pstack/README.md\n\n见上游仓库说明",
+    "en": {
+      "title": "pstack",
+      "description": "Cursor engineering plugin by @poteto for clarifying goals, assessing change impact and testing fixes.",
+      "tags": "poteto / Cursor / TDD / Agent Lab",
+      "notes": "Cursor engineering plugin by @poteto for clarifying goals, assessing change impact and testing fixes.\n\nRestate the expected behavior with in-your-own-words.\n\nTrace storage with blast-radius. Use tdd to reproduce and fix.\n\nUse show-me-your-work for regression evidence.\n\nhttps://github.com/cursor/plugins/blob/main/pstack/README.md",
+      "license": "See individual upstream terms",
+      "previewNote": "Cursor pstack README screenshot (2026-12-31)",
+      "lab": {
+        "name": "pstack",
+        "goal": "Fix a bug with evidence",
+        "when": "For recurring defects or shared logic.",
+        "example": "A removed favorite returns",
+        "story": "Refreshing restores a removed favorite.",
+        "needs": "Check the repository and Cursor pstack installation. Use the documentation if unavailable.",
+        "steps": [
+          "Restate the expected behavior with in-your-own-words.",
+          "Trace storage with blast-radius. Use tdd to reproduce and fix.",
+          "Use show-me-your-work for regression evidence."
+        ],
+        "task": "Reproduce a removed favorite returning after refresh in an isolated example. Fix and test adding it back.",
+        "project": "Reproduce the reported issue and implement the smallest root cause fix.",
+        "verify": "Show cause, files, before and after tests and risks."
+      }
+    }
+  },
+  {
+    "id": "skill-dashboard-design",
+    "kind": "skill",
+    "title": "dashboard-design",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "看板 / 仪表盘 / 图表 / KPI / Agent 实战",
+    "description": "为数据看板选择合适的指标、图表和布局。适合核对时间范围、比较基准和缺失数据，避免误读趋势。",
+    "source": "https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md",
+    "officialUrl": "https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md",
+    "repository": "https://github.com/abdiraimov-otabek/dashboard-design-skill",
+    "documentation": "https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md",
+    "license": "MIT",
+    "addedAt": "2026-12-31",
+    "verifiedAt": "2026-12-31",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-dashboard-design/cover.jpg",
+      "width": 2000,
+      "height": 1073,
+      "alt": "dashboard-design 作者提供的改版后看板示例"
+    },
+    "previewNote": "dashboard-design 作者提供的改版后看板示例",
+    "previewEvidence": "author-repository-example",
+    "previewSource": "https://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/docs/images/after.jpg",
+    "labOrder": 10,
+    "lab": {
+      "name": "dashboard-design",
+      "goal": "让指标能回答业务问题",
+      "when": "适合经营分析和产品数据页。",
+      "example": "到底卖得好不好",
+      "story": "店主需要知道本周比上周多卖了多少。",
+      "needs": "准备指标定义与样例数据。",
+      "steps": [
+        "确认口径和对比周期。",
+        "选择图表，标明单位、基准及缺失值。",
+        "复算变化率并检查手机布局。"
+      ],
+      "task": "用示例数据上周 80 单、本周 100 单做周报，补充上周为零的边界测试。",
+      "project": "检查当前看板的关键决策，按真实字段优化指标和图表，不编造数据。",
+      "verify": "示例应显示增加 20 单、增长 25%，基数为零时不显示百分比。"
+    },
+    "prompt": "dashboard-design\n\n为数据看板选择合适的指标、图表和布局。适合核对时间范围、比较基准和缺失数据，避免误读趋势。\n\n确认口径和对比周期。\n\n选择图表，标明单位、基准及缺失值。\n\n复算变化率并检查手机布局。\n\nhttps://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md\n\nMIT",
+    "en": {
+      "title": "dashboard-design",
+      "description": "Choose chart types, KPI hierarchy and comparison periods for dashboards.",
+      "tags": "Dashboard / Charts / KPI / Agent Lab",
+      "notes": "Choose chart types, KPI hierarchy and comparison periods for dashboards.\n\nConfirm periods.\n\nLabel units, baselines and missing data.\n\nRecalculate changes and test mobile.\n\nhttps://github.com/abdiraimov-otabek/dashboard-design-skill/blob/main/skills/dashboard-design/SKILL.md",
+      "license": "MIT",
+      "previewNote": "Dashboard redesign from the author",
+      "lab": {
+        "name": "dashboard-design",
+        "goal": "Make KPIs actionable",
+        "when": "For product and sales dashboards.",
+        "example": "Are sales improving?",
+        "story": "Compare weekly orders.",
+        "needs": "Provide definitions and sample data.",
+        "steps": [
+          "Confirm periods.",
+          "Label units, baselines and missing data.",
+          "Recalculate changes and test mobile."
+        ],
+        "task": "Show 80 orders last week and 100 this week. Test a zero baseline.",
+        "project": "Improve the current dashboard with real fields only.",
+        "verify": "Expect +20 and +25%. Omit percentages for a zero baseline."
+      }
+    }
+  },
+  {
     "id": "skill-prompts-chat",
     "kind": "skill",
     "title": "prompts.chat 插件（在 Claude Code 里搜索社区提示词与 Skills）",
@@ -2640,9 +2920,9 @@
       "视觉设计"
     ],
     "description": "Vercel 官方维护的前端与全栈开发 Skills 合集（36,519★，MIT），涵盖 React 最佳实践、组件组合模式、View Transitions、React Native 与部署优化。适合构建现代 React / Next.js 应用时防止性能回退与反模式。",
-    "tags": "Vercel / React 最佳实践 / Next.js / View Transitions / MIT",
+    "tags": "Vercel / React 最佳实践 / Next.js / View Transitions / MIT / web-design-guidelines",
     "pricing": "free",
-    "prompt": "Vercel Agent Skills（React / Next.js 官方工程最佳实践）\n\n类型：官方前端工程 Skills\n\n用途：Vercel 官方维护的前端与全栈开发 Skills 合集（36,519★，MIT），涵盖 React 最佳实践、组件组合模式、View Transitions、React Native 与部署优化。适合构建现代 React / Next.js 应用时防止性能回退与反模式。\n\n用法：运行 npx skills add vercel-labs/agent-skills 一键安装，在编写或重构 React / Next.js 代码时自动应用官方规范检查。\n\n状态：36,519 Stars，最近更新 2026-12-28（2026-12-30 核实）。\n许可：MIT。\n官方仓库：https://github.com/vercel-labs/agent-skills\n官网：https://skills.sh/vercel-labs/agent-skills",
+    "prompt": "Vercel Agent Skills（React / Next.js 官方工程最佳实践）\n\n类型：官方前端工程 Skills\n\n用途：Vercel 官方维护的前端与全栈开发 Skills 合集（36,519★，MIT），涵盖 React 最佳实践、组件组合模式、View Transitions、React Native 与部署优化。适合构建现代 React / Next.js 应用时防止性能回退与反模式。\n\n用法：运行 npx skills add vercel-labs/agent-skills 一键安装，在编写或重构 React / Next.js 代码时自动应用官方规范检查。\n\n状态：36,519 Stars，最近更新 2026-12-28（2026-12-30 核实）。\n许可：MIT。\n官方仓库：https://github.com/vercel-labs/agent-skills\n官网：https://skills.sh/vercel-labs/agent-skills\n\n- [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)",
     "source": "https://github.com/vercel-labs/agent-skills",
     "repository": "https://github.com/vercel-labs/agent-skills",
     "officialUrl": "https://skills.sh/vercel-labs/agent-skills",
@@ -2663,8 +2943,8 @@
     "en": {
       "title": "Vercel Agent Skills (Official React & Next.js Best Practices)",
       "description": "Vercel's official MIT-licensed collection of agent skills (36,519 stars) covering React best practices, composition patterns, View Transitions, React Native, and deployment.",
-      "tags": "Vercel / React Best Practices / Next.js / View Transitions / MIT",
-      "notes": "Run npx skills add vercel-labs/agent-skills to install official React, React Native, and Vercel optimization rules.\nStatus: 36,519 stars, last pushed 2026-12-28 (verified 2026-12-30).\nLicense: MIT.\nOfficial site: https://skills.sh/vercel-labs/agent-skills",
+      "tags": "Vercel / React Best Practices / Next.js / View Transitions / MIT / web-design-guidelines",
+      "notes": "Run npx skills add vercel-labs/agent-skills to install official React, React Native, and Vercel optimization rules.\nStatus: 36,519 stars, last pushed 2026-12-28 (verified 2026-12-30).\nLicense: MIT.\nOfficial site: https://skills.sh/vercel-labs/agent-skills\n\n- [web-design-guidelines](https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md)",
       "previewNote": "Screenshot of skills.sh/vercel-labs/agent-skills captured on 2026-12-30.",
       "license": "MIT"
     }
@@ -6254,9 +6534,9 @@
       "开发工具"
     ],
     "description": "由知名设计工程师 Emil Kowalski 开源的 Agent Skills 集合（MIT，67,970 Stars，2026-12-17 更新），沉淀面向设计师与前端工程师的交互细节、动效手感与界面工程规范，适合在 Claude Code / Codex 中提升产品 UI 完成度。",
-    "tags": "设计工程 / 交互动效 / 前端 UI / Claude Code / Codex / Agent Skill / MIT",
+    "tags": "设计工程 / 交互动效 / 前端 UI / Claude Code / Codex / Agent Skill / MIT / emil-design-eng",
     "pricing": "free",
-    "prompt": "Emil Kowalski Design Engineering Skills（设计师与工程师技能包）\n\n面向设计师与工程师的开源 Agent Skills 集合，覆盖交互质感、动效曲线与 UI 细节规范，帮助 AI 编程助手写出更有设计感的前端界面。\n\n状态：67,970 Stars，最近更新 2026-12-17。\n许可：MIT。\n官网：https://aiforui.dev/skills\n官方仓库：https://github.com/emilkowalski/skills",
+    "prompt": "Emil Kowalski Design Engineering Skills（设计师与工程师技能包）\n\n面向设计师与工程师的开源 Agent Skills 集合，覆盖交互质感、动效曲线与 UI 细节规范，帮助 AI 编程助手写出更有设计感的前端界面。\n\n状态：67,970 Stars，最近更新 2026-12-17。\n许可：MIT。\n官网：https://aiforui.dev/skills\n官方仓库：https://github.com/emilkowalski/skills\n\n- [emil-design-eng](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md)",
     "source": "https://github.com/emilkowalski/skills",
     "repository": "https://github.com/emilkowalski/skills",
     "officialUrl": "https://aiforui.dev/skills",
@@ -6277,8 +6557,8 @@
     "en": {
       "title": "Emil Kowalski Skills (for Designers & Engineers)",
       "description": "Open-source agent skills bundle by Emil Kowalski focused on design engineering, UI craft and motion polish for designers and frontend engineers. MIT License, 67,970 Stars, updated 2026-12-17.",
-      "tags": "Design Engineering / Motion / Frontend UI / Claude Code / Agent Skill / MIT",
-      "notes": "Skills for designers and engineers covering interface craft, interaction quality and motion polish.\nStatus: 67,970 Stars, last pushed 2026-12-17.\nLicense: MIT.",
+      "tags": "Design Engineering / Motion / Frontend UI / Claude Code / Agent Skill / MIT / emil-design-eng",
+      "notes": "Skills for designers and engineers covering interface craft, interaction quality and motion polish.\nStatus: 67,970 Stars, last pushed 2026-12-17.\nLicense: MIT.\n\n- [emil-design-eng](https://github.com/emilkowalski/skills/blob/main/skills/emil-design-eng/SKILL.md)",
       "previewNote": "Official README header graphic from emilkowalski/skills, fetched on 2026-12-25.",
       "license": "MIT"
     }
