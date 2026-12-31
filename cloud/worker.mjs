@@ -47,16 +47,23 @@ export function retrieve(rows,terms) {
 }
 
 export async function plan(env,query,lang) {
-  const intent=await infer(env,
-    'Identify goal, audience, explicit exclusions and deliverable. Distinguish teaching vs learning vs developing software. Return {"goal":"brief goal in requested language","terms":["2-8 short Chinese capability keywords, synonyms or exact product names"]}. For drawing instruction include 自由画笔, 手绘风, 互动课堂. Do not add video unless requested.',
+  const drawing=/画画|绘画|素描|美术|水彩|简笔画|手绘|\bdrawing\b|\bpainting\b/i.test(query)
+    && /教学|教案|授课|备课|教孩子|教小朋友|美术课|\bteach|\blesson/i.test(query)
+    && !/开发|搭建|网站|平台|app\b|教我|自学|学习/i.test(query);
+  const intent=await infer(env,drawing ?
+    'Identify goal, audience, explicit exclusions and deliverable. Distinguish teaching vs learning vs developing software. Return {"goal":"brief goal in requested language","terms":["2-8 short Chinese capability keywords, synonyms or exact product names"]}. For drawing instruction include 自由画笔, 手绘风, 互动课堂. Do not add video unless requested.' :
+    'Identify goal, audience, explicit exclusions and deliverable. Distinguish teaching vs learning vs developing software. Return {"goal":"brief goal in requested language","terms":["关键词","同义词"]}. Extract 4 to 8 short Chinese search terms (2 to 5 characters each), keep the original subject and action separately, include synonyms, not full phrases. For example 访谈剪成短片 -> ["访谈","视频剪辑","切片","短视频"]. Include exact product names if specified. Do not add video unless requested.',
     {query,lang},200);
   if (!valid(intent.goal,100) || !Array.isArray(intent.terms) || !intent.terms.length ||
       intent.terms.length>8 || !intent.terms.every(t=>valid(t,32))) throw Error('intent');
-  const pool=retrieve(await catalog(env.CATALOG),intent.terms);
-  if (!pool.length) return null;
+  const terms=drawing ? ['自由画笔','互动课堂','手绘风',...intent.terms] : intent.terms;
+  const pool=retrieve(await catalog(env.CATALOG),terms);
+  if (!pool.length) throw Error('no-candidates');
   const result=await infer(env,
-    'Select only candidates directly supporting this request. Respect exclusions, subject, audience and platform. Never substitute general learning or research for the subject. No invented features. Check each tool against its description. Return {"steps":[{"n":0,"stage":1,"why":"one concrete action in requested language"}]}. n is candidate index. Stages 0 plan, 1 main (required), 2 refine, 3 deliver. Use each stage once. Skip gaps. If unsure return {"steps":[]}.',
-    {query,lang,goal:intent.goal,candidates:pool.map((row,n)=>[n,row[3],row[5].slice(0,70)])},380);
+    'Select complementary tools directly supporting this request. Respect exclusions, subject, audience and platform. Never substitute general learning or research for the subject. No invented features. Check each tool against its description. Return {"steps":[{"n":0,"stage":1,"why":"one concrete action in requested language"}]}. n is candidate index. Stages 0 plan, 1 main (required), 2 refine, 3 deliver. Use each stage once. Skip gaps. If unsure return {"steps":[]}. ' +
+    (drawing ? '绘画教学要覆盖两个不同环节。除非用户排除，stage 0 选择能生成课堂讲义和测验的互动课堂，stage 1 优先选择明确支持自由画笔的白板示范绘画。只选一个白板。仅在明确要求时增加课件或录屏。' : ''),
+    drawing ? {query,lang,goal:intent.goal,candidates:pool.map((row,n)=>[n,row[3],row[5].slice(0,70)])} :
+    {query,lang,goal:intent.goal,rule:'先选最合适的一个主工具，stage 必须为 1。仅按需补充其他阶段。相同非空互斥组只选一个。不要推荐功能重复的工具。',columns:['n','title','description','互斥组'],candidates:pool.map((row,n)=>[n,row[3],row[5].slice(0,70),row[2]])},380);
   if (!Array.isArray(result.steps) || !result.steps.length || result.steps.length>4) return null;
   const used=new Set(), groups=new Set(), stages=new Set(), steps=[];
   for (const {n,stage,why} of result.steps) {
@@ -67,7 +74,7 @@ export async function plan(env,query,lang) {
     used.add(n); stages.add(stage); groups.add(group);
     steps.push({id,stage,why});
   }
-  if (!stages.has(1)) return null;
+  if (!stages.has(1)) throw Error('missing-core');
   return {goal:intent.goal,steps:steps.sort((a,b)=>a.stage-b.stage)};
 }
 
@@ -90,6 +97,7 @@ export default {
       const recipe=await plan(env,input.query.trim(),input.lang);
       return recipe ? reply(200,recipe) : reply(422);
     } catch(error) {
+      if (['missing-core','no-candidates'].includes(error.message)) return reply(422,{reason:error.message});
       // Free accounts reject excess calls. Never retry the request with another provider.
       return reply(/quota|neurons|limit exceeded|429|exceeded.*allocation/i.test(String(error))?429:503);
     }
