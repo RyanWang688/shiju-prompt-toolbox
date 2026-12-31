@@ -10,6 +10,22 @@ const topics=vm.runInNewContext('('+html.match(/^const topicNames=(.*);$/m)[1]+'
 const modes=vm.runInNewContext('('+html.match(/const guideDemos=({[^}]*})/)[1]+')');
 const seen=new Set(),bodies=new Set();
 let sections=0,choices=0;
+const websiteIssues=[], suppliedReferences=[];
+function checkWebsitePreview(x){
+  const dates=[x.previewNote,x.en.previewNote].map(note=>note.match(/\d{4}-\d{2}-\d{2}/)?.[0]);
+  const [date,translated]=dates;
+  if(!date || !translated || date!==translated ||
+      !Number.isFinite(Date.parse(date)) || new Date(date).toISOString().slice(0,10)!==date)
+    websiteIssues.push(x.id+' invalid or mismatched dates: '+dates.join(' / '));
+  if(!x.previewSource?.trim()) websiteIssues.push(x.id+' missing screenshot source');
+  if(x.previewEvidence==='provided-project-screenshot'){
+    // This date records receipt of the reference, not the time the image was taken.
+    if(date!==x.addedAt || !x.previewNote.includes('截图日期未知') || !/capture date unknown/i.test(x.en.previewNote))
+      websiteIssues.push(x.id+' must distinguish receipt date from unknown capture date');
+    suppliedReferences.push(x.id);
+  }else if(!/^https?:\/\//i.test(x.previewSource) || /\.(png|jpe?g|webp|gif)([?#]|$)/i.test(x.previewSource))
+    websiteIssues.push(x.id+' expected a page URL for the screenshot');
+}
 assert.equal(original.length,items.length);
 for(const [n,x] of items.entries()){
   const kind=x.kind, label=x.id;
@@ -54,7 +70,7 @@ for(const [n,x] of items.entries()){
   }
   if(kind==='website'){
     assert(x.previewEvidence.includes('screenshot'),label);
-    assert.match(x.previewNote,/\d{4}-\d{2}-\d{2}/,label);
+    checkWebsitePreview(x);
   }
   if(!x.guide)continue;
   sections++;
@@ -76,4 +92,6 @@ for(const [n,x] of items.entries()){
     choices+=part.choices?.length||1;
   }
 }
+if(suppliedReferences.length) console.warn('Supplied references with unknown capture date: '+suppliedReferences.join(', '));
+assert.equal(websiteIssues.length,0,websiteIssues.join('\n'));
 console.log(items.length+' entries, '+sections+' collections, '+choices+' choices checked.');

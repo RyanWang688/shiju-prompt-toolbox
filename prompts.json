@@ -2170,21 +2170,32 @@
     "verifiedAt": "2026-12-31",
     "preview": {
       "type": "image",
-      "src": "assets/website-animate-ui/preview.jpg",
-      "alt": "Animate UI 官方展示图，呈现各类带交互动画的对话框、下拉菜单与卡片组件",
-      "width": 1280,
-      "height": 672
+      "src": "assets/website-animate-ui/page-20270101.jpg",
+      "alt": "Animate UI · 组件库首页截图",
+      "width": 1360,
+      "height": 850
     },
-    "previewSource": "https://github.com/imskyleen/animate-ui/blob/main/apps/v2/public/og-image.png",
-    "previewEvidence": "author-official-readme-screenshot",
-    "previewNote": "官方仓库 apps/v2/public/og-image.png 发布的官网组件展示图。",
+    "previewSource": "https://animate-ui.com/",
+    "previewEvidence": "official-website-screenshot",
+    "previewNote": "2027-01-01 实际打开 Animate UI 组件库首页后截取的页面。",
     "en": {
       "title": "Animate UI (Animated React & Motion Primitives for Shadcn CLI)",
       "description": "An open-source distribution of animated React, TypeScript, Tailwind CSS, and Motion primitives designed as drop-in replacements for Radix, Base UI, and shadcn/ui. Useful for adding polished micro-interactions fast.",
       "tags": "React components / Motion / Tailwind CSS / Shadcn CLI / Open source",
       "notes": "Browse animated components on animate-ui.com and install individual primitives via the Shadcn CLI.\nStatus: 5,716 stars, last pushed 2026-12-21 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://animate-ui.com/\nRepository: https://github.com/imskyleen/animate-ui",
-      "previewNote": "Official Open Graph showcase image from apps/v2/public/og-image.png.",
+      "previewNote": "Screenshot of the Animate UI homepage captured on 2027-01-01.",
       "license": "MIT + Commons Clause"
+    },
+    "previousPreview": {
+      "preview": {
+        "type": "image",
+        "src": "assets/website-animate-ui/preview.jpg",
+        "alt": "Animate UI 官方展示图，呈现各类带交互动画的对话框、下拉菜单与卡片组件",
+        "width": 1280,
+        "height": 672
+      },
+      "source": "https://github.com/imskyleen/animate-ui/blob/main/apps/v2/public/og-image.png",
+      "note": "官方仓库 apps/v2/public/og-image.png 发布的官网组件展示图。"
     }
   },
   {
@@ -2361,21 +2372,32 @@
     "verifiedAt": "2026-12-31",
     "preview": {
       "type": "image",
-      "src": "assets/website-drawnix/preview.jpg",
-      "alt": "Drawnix 官方仓库展示的白板思维导图与架构流程图示例截图",
-      "width": 1280,
-      "height": 832
+      "src": "assets/website-drawnix/page-20270101.jpg",
+      "alt": "Drawnix · 白板工作区截图",
+      "width": 1360,
+      "height": 850
     },
-    "previewSource": "https://github.com/plait-board/drawnix/blob/develop/apps/web/public/product_showcase/case-2.png",
-    "previewEvidence": "author-official-readme-screenshot",
-    "previewNote": "官方仓库 product_showcase/case-2.png 展示的实际白板绘制效果截图。",
+    "previewSource": "https://drawnix.com/",
+    "previewEvidence": "official-website-screenshot",
+    "previewNote": "2027-01-01 实际打开 Drawnix 白板工作区后截取的页面。",
     "en": {
       "title": "Drawnix (All-in-One Open-Source Whiteboard, Mindmap & Flowchart Tool)",
       "description": "An all-in-one open-source whiteboard built on the Plait framework combining mind maps, flowcharts, freehand drawing, auto-save, and export. Useful for architecture sketching and visual brainstorming.",
       "tags": "Open-source whiteboard / Mindmap / Flowchart / Local-first / MIT",
       "notes": "Open drawnix.com to sketch in the browser with local auto-save, or self-host via Docker.\nStatus: 15,215 stars, last pushed 2026-12-09 (verified 2026-12-31; official website inspected and captured).\nWebsite: https://drawnix.com/\nRepository: https://github.com/plait-board/drawnix",
-      "previewNote": "Official product showcase screenshot from product_showcase/case-2.png.",
+      "previewNote": "Screenshot of the Drawnix whiteboard captured on 2027-01-01.",
       "license": "MIT"
+    },
+    "previousPreview": {
+      "preview": {
+        "type": "image",
+        "src": "assets/website-drawnix/preview.jpg",
+        "alt": "Drawnix 官方仓库展示的白板思维导图与架构流程图示例截图",
+        "width": 1280,
+        "height": 832
+      },
+      "source": "https://github.com/plait-board/drawnix/blob/develop/apps/web/public/product_showcase/case-2.png",
+      "note": "官方仓库 product_showcase/case-2.png 展示的实际白板绘制效果截图。"
     }
   },
   {
@@ -2513,21 +2535,32 @@
     "verifiedAt": "2026-12-30",
     "preview": {
       "type": "image",
-      "src": "assets/website-basecoat/preview.jpg",
-      "alt": "Basecoat 官网首页截图，展示按钮、表单和图表等深色组件",
-      "width": 1280,
-      "height": 800
+      "src": "assets/website-basecoat/page-20270101.jpg",
+      "alt": "Basecoat · 组件示例截图",
+      "width": 1360,
+      "height": 850
     },
-    "previewSource": "https://github.com/hunvreus/basecoat/blob/main/site/public/assets/images/screenshot.png",
-    "previewEvidence": "author-official-readme-screenshot",
-    "previewNote": "官方仓库 README 中的官网截图，由项目作者发布；2026-12-30 从仓库取得，画面可能与当前官网不同。",
+    "previewSource": "https://basecoatui.com/",
+    "previewEvidence": "official-website-screenshot",
+    "previewNote": "2027-01-01 实际打开 Basecoat 组件示例后截取的页面。",
     "en": {
       "title": "Basecoat (shadcn/ui-style components without React)",
       "description": "shadcn/ui-style components built with Tailwind CSS and plain HTML and JavaScript, with no React dependency. Useful for static pages, server-rendered templates and projects that avoid frontend frameworks.",
       "tags": "Tailwind CSS / shadcn/ui / Plain HTML / Component library / Framework-agnostic / MIT",
       "notes": "Run npm install basecoat-css and import it in your Tailwind stylesheet, or use the CDN. It has 8 style packs including Vega, Nova and Maia, dark mode, and Nunjucks and Jinja templates, and works with shadcn/ui themes. The repository includes an official skill for coding agents.\nStatus: 4,587 stars, last pushed 2026-12-23 (verified 2026-12-30 from the official repository; the website was not opened).",
-      "previewNote": "Site screenshot from the official README, published by the project author. Retrieved from the repository on 2026-12-30, so the live site may look different.",
+      "previewNote": "Screenshot of the Basecoat homepage captured on 2027-01-01.",
       "license": "MIT"
+    },
+    "previousPreview": {
+      "preview": {
+        "type": "image",
+        "src": "assets/website-basecoat/preview.jpg",
+        "alt": "Basecoat 官网首页截图，展示按钮、表单和图表等深色组件",
+        "width": 1280,
+        "height": 800
+      },
+      "source": "https://github.com/hunvreus/basecoat/blob/main/site/public/assets/images/screenshot.png",
+      "note": "官方仓库 README 中的官网截图，由项目作者发布；2026-12-30 从仓库取得，画面可能与当前官网不同。"
     }
   },
   {
@@ -13018,21 +13051,32 @@
     "verifiedAt": "2026-11-24",
     "preview": {
       "type": "image",
-      "src": "assets/website-bongocat/cover.jpg",
-      "alt": "ayangweb/BongoCat 官方桌面设置与萌宠界面截图",
-      "width": 1280,
-      "height": 1031
+      "src": "assets/website-bongocat/page-20270101.jpg",
+      "alt": "BongoCat · 官方项目仓库截图",
+      "width": 1360,
+      "height": 850
     },
     "previewSource": "https://github.com/ayangweb/BongoCat",
-    "previewEvidence": "author-official-readme-screenshot",
-    "previewNote": "2026-11-24 取自 ayangweb/BongoCat 官方仓库 README 实机截图；仅收藏。",
+    "previewEvidence": "official-website-screenshot",
+    "previewNote": "2027-01-01 实际打开 BongoCat 官方项目仓库后截取的页面。",
     "en": {
       "title": "BongoCat (24k+ Star Cross-Platform Interactive Desktop Pet)",
       "description": "24k+ star Apache-2.0 cross-platform interactive desktop pet (ayangweb/BongoCat) for macOS, Windows, and Linux that reacts live to keyboard, mouse, and gamepad inputs with custom Live2D skin support.",
       "tags": "Desktop pet / BongoCat / Keyboard & mouse / Cross-platform / Live2D / Apache-2.0",
       "license": "Apache-2.0",
-      "previewNote": "Official screenshot from ayangweb/BongoCat README on 2026-11-24; saved for reference only.",
+      "previewNote": "Screenshot of the BongoCat official GitHub repository captured on 2027-01-01.",
       "notes": "Project: ayangweb/BongoCat\nReference: github.com · 2026-11-24"
+    },
+    "previousPreview": {
+      "preview": {
+        "type": "image",
+        "src": "assets/website-bongocat/cover.jpg",
+        "alt": "ayangweb/BongoCat 官方桌面设置与萌宠界面截图",
+        "width": 1280,
+        "height": 1031
+      },
+      "source": "https://github.com/ayangweb/BongoCat",
+      "note": "2026-11-24 取自 ayangweb/BongoCat 官方仓库 README 实机截图；仅收藏。"
     }
   },
   {
@@ -14577,21 +14621,32 @@
     "verifiedAt": "2026-11-21",
     "preview": {
       "type": "image",
-      "src": "assets/website-concat/cover.jpg",
-      "alt": "Concat 开源本地视频剪辑软件主界面与多轨时间线截图",
-      "width": 1280,
-      "height": 712
+      "src": "assets/website-concat/page-20270101.jpg",
+      "alt": "Concat · 视频编辑器首页截图",
+      "width": 1360,
+      "height": 850
     },
-    "previewSource": "https://github.com/jub0t/Concat",
-    "previewEvidence": "author-official-readme-screenshot",
-    "previewNote": "2026-11-21 取自 jub0t/Concat 官方仓库 README 编辑器实机截图；仅收藏。",
+    "previewSource": "https://concat.standalones.org/",
+    "previewEvidence": "official-website-screenshot",
+    "previewNote": "2027-01-01 实际打开 Concat 视频编辑器首页后截取的页面。",
     "en": {
       "title": "Concat (Local-First Cross-Platform Open-Source Video Editor with MCP)",
       "description": "19k+ star Rust-powered local-first video editor for Mac, Windows, and mobile with offline auto-captions, voice isolation, voice cloning, background removal, and a built-in MCP / JSON-RPC server for AI editing.",
       "tags": "Video editor / Local-first / MCP / Auto-captions / Voice cloning / Rust / AGPL-3.0",
       "license": "AGPL-3.0",
-      "previewNote": "Official editor screenshot from jub0t/Concat README on 2026-11-21; saved for reference only.",
+      "previewNote": "Screenshot of the Concat homepage captured on 2027-01-01.",
       "notes": "Project: jub0t/Concat\nReference: github.com · 2026-11-21"
+    },
+    "previousPreview": {
+      "preview": {
+        "type": "image",
+        "src": "assets/website-concat/cover.jpg",
+        "alt": "Concat 开源本地视频剪辑软件主界面与多轨时间线截图",
+        "width": 1280,
+        "height": 712
+      },
+      "source": "https://github.com/jub0t/Concat",
+      "note": "2026-11-21 取自 jub0t/Concat 官方仓库 README 编辑器实机截图；仅收藏。"
     }
   },
   {
@@ -14744,21 +14799,32 @@
     "verifiedAt": "2026-11-20",
     "preview": {
       "type": "image",
-      "src": "assets/website-sure/official-preview.webp",
-      "alt": "Sure 官方 README 个人财务与净资产面板截图",
-      "width": 2620,
-      "height": 1775
+      "src": "assets/website-sure/page-20270101.jpg",
+      "alt": "Sure · 个人财务工具首页截图",
+      "width": 1360,
+      "height": 850
     },
-    "previewSource": "https://github.com/we-promise/sure",
-    "previewEvidence": "author-official-readme-screenshot",
-    "previewNote": "2026-11-20 取自官方仓库 README 实机界面截图；仅收藏，未部署运行。",
+    "previewSource": "https://sure.am/",
+    "previewEvidence": "official-website-screenshot",
+    "previewNote": "2027-01-01 实际打开 Sure 个人财务工具首页后截取的页面。",
     "en": {
       "title": "Sure (Open-Source Self-Hosted Personal Finance App)",
       "description": "Community-maintained successor to Maybe Finance (16k+ stars) for self-hosted income, expense, and net worth tracking with multi-currency budgets and a built-in AI financial assistant.",
       "tags": "Personal finance / Net worth / Self-hosted / AI assistant / Maybe Finance / AGPL-3.0",
       "license": "AGPL-3.0",
-      "previewNote": "Screenshot from the official repository README; saved for reference only.",
+      "previewNote": "Screenshot of the Sure homepage captured on 2027-01-01.",
       "notes": "Project: we-promise/sure\nReference: github.com · 2026-11-20"
+    },
+    "previousPreview": {
+      "preview": {
+        "type": "image",
+        "src": "assets/website-sure/official-preview.webp",
+        "alt": "Sure 官方 README 个人财务与净资产面板截图",
+        "width": 2620,
+        "height": 1775
+      },
+      "source": "https://github.com/we-promise/sure",
+      "note": "2026-11-20 取自官方仓库 README 实机界面截图；仅收藏，未部署运行。"
     }
   },
   {
@@ -26199,8 +26265,8 @@
       "type": "image",
       "src": "assets/website-vorssaint/official-site.png",
       "alt": "Vorssaint 官方网站或仓库的实际浏览器截图",
-      "width": 1265,
-      "height": 712
+      "width": 1280,
+      "height": 720
     },
     "previewEvidence": "live-website-screenshot",
     "previewSource": "https://vorssaint.com/",
