@@ -72,7 +72,7 @@
     // Separate the subject from request wording before scoring. "Python tutorial"
     // should not match unrelated tutorials, and "machine learning" is a field.
     function studySubject(q) {
-      const request = q.replace(/^(?:(?:请问|请|我想要?|想要|帮我|如何|怎么|推荐|从零开始|零基础|系统地?|快速|开始)\s*)+/, '')
+      const request = q.replace(/^(?:(?:请问|请|我想要?|我要|我打算|想要|帮我|如何|怎么|推荐|从零开始|零基础|系统地?|快速|开始)\s*)+/, '')
         .replace(/^(?:(?:please|i (?:want|need) to|how (?:to|can i|do i)|help me|start)\s+)+/,'')
         .replace(/[。？?!.]+$/, '').trim();
       if (/^(?:机器|深度|强化|自主|资料)学习|^(?:machine|deep|reinforcement) learning\b/.test(request)) return null;
@@ -106,10 +106,72 @@
       return new RegExp('(?:学习|练习|教授|学会|\\b(?:learn|study|course on|introduction to) )\\s*' + topic +
         '|' + topic + '\\s*(?:教程|课程|入门|教学|陪练|学习(?!资料)|(?:tutorials?|courses?|lessons?)\\b)');
     }
+    // Teaching, learning and building a site have different deliverables.
+    // Retain the subject even when it has zero hits in the index.
+    function lessonRequest(q) {
+      const text = q.replace(/(?:不要|不用|不需要|不做|排除|without\b|no\b)[^,，。;；]*/g, ' ').trim();
+      const prefix = text.replace(/^(?:(?:我想要?|我要|想要?|请帮忙|请问|请|如何|怎么|帮我|给我|需要|我打算|我准备|i want to |please |help me )\s*)+/, '');
+      const create = /^(?:做|制作|设计|准备|录制|开发|策划|编写|生成|安排|创建|拍|出|create\b|make\b|plan\b|record\b)/.test(prefix);
+      const teach = /^(?:教(?:会|授)?(?!程|材|学)|teach\b)|教(?:小朋友|孩子|学生|儿童)|(?:^|\s)teach\b/.test(prefix);
+      const marker = /教学|授课|备课|教案|公开课|示范课|(?:画画|绘画|美术|素描|简笔画|手绘|速写|水彩|油画|国画)课|\b(?:teaching|lesson plans?|prepare .+ lessons?)\b/;
+      if (!teach && !marker.test(text) && !(create && /课程|教程|课件|网课|视频课|\b(?:lessons?|tutorials?|courses?)\b/.test(text))) return null;
+      const topic = prefix
+        .replace(/^(?:制作|设计|准备|录制|开发|策划|编写|生成|安排|创建|做|拍|出|create\b|make\b|plan\b|record\b|teaching\b|teach\b|教(?:会|授)?(?!学))\s*/, '')
+        .replace(/^(?:一个|一套|一节|一堂|一份|一门|一些|一期|一段|a |an )/, '')
+        .replace(/^(?:给|面向|适合|针对|为)?(?:零基础|初学者|新手|儿童|幼儿|小学生|学生|小朋友|孩子|少儿|kids |children |beginners )的?\s*/g, '')
+        .split(/教学|入门课|网课|教案|教材|授课|备课|公开课|示范课|教程|课程|课件|视频课|[,，。;；!?？]|\b(?:lessons?|teaching|courses?|tutorials?)\b/)[0]
+        .replace(/(?:的|入门|基础|零基础|在线|视频|课| for kids| for beginners)+$/,'').trim();
+      const drawing = /画画|绘画|美术|素描|简笔画|速写|水彩|油画|国画|手绘|学画|画一|画小|\b(?:drawing|painting|sketching|draw|paint)\b/.test(topic)
+        && !/^(?:我|自学|学习|学|教我|me |learn )|(?:ai|机器)\s*绘画|美术史|(?:网站|软件|平台|工具|app)$/.test(topic)
+        && !/教我|teach me|绘画教学(?:网站|平台|软件)|画画教学(?:网站|平台|软件)/.test(text);
+      const video = /视频|录屏|录制|微课|\b(?:video|record)\b/.test(text);
+      const slides = /ppt|幻灯片|课件|slides/.test(text);
+      const excluded = [...q.matchAll(/(?:不要|不用|不需要|不做|排除|without\b|no\b)([^,，。;；]*)/g)].map(m=>m[1]).join(' ');
+      return {topic, drawing, video, slides, text, excluded};
+    }
+
+    // Explicit task capabilities override the general catalog stage only for
+    // this request. Neither a generic course nor a drawing style is a lesson.
+    function drawingRole(item, request) {
+      const [title,tags,desc] = itemText(item).map(teachingText);
+      const identity = title+' '+tags;
+      if ((/白板|whiteboard/.test(request.excluded) && /白板|whiteboard/.test(identity)) ||
+          (/ai|人工智能/.test(request.excluded) && /\bai\b|智能体/.test(identity)) ||
+          request.excluded.split(/[^a-z0-9]+/).some(word=>word.length>2 && hasTerm(title,word))) return null;
+      const role = (st,score,zh,en)=>({st,score,reasons:[cfg.getLang()==='en'?en:zh]});
+      if (/白板|whiteboard/.test(identity) && /自由画笔|自由绘制|freehand/.test(desc))
+        return role(1,100,'自由画笔 · 分步示范起形、轮廓和上色，每一步留一张示范图','Freehand board · demonstrate basic shapes, outlines and color in separate frames');
+      if (/手绘风.*白板|白板.*手绘风/.test(identity) && /协作/.test(desc))
+        return role(1,76,'协作白板 · 师生分区画草图，逐步对照纠正比例','Shared whiteboard · compare student and teacher sketches side by side');
+      if (/课程生成|互动课堂/.test(identity) && /讲义/.test(desc) && /测验/.test(desc))
+        return role(0,80,'讲义与测验 · 按学生年龄准备观察、示范、跟画和点评环节','Lesson materials · plan age-appropriate observation, demonstration, practice and feedback');
+      if (request.slides && /可编辑 pptx/.test(identity) && /幻灯片/.test(desc))
+        return role(2,85,'可编辑课件 · 每张示范图单独一页，标注笔顺和练习要求','Editable slides · one drawing step per slide with practice notes');
+      if (request.video && /录屏/.test(title) && /录制/.test(desc) && /导出视频/.test(desc) &&
+          /macos/.test(identity) && !/windows|安卓|linux|ipad|手机|android|iphone/.test(request.text))
+        return role(3,70,'macOS 录屏 · 录制画笔操作，放大难点并导出视频','macOS recording · capture the drawing, zoom into details and export');
+      return null;
+    }
+    function workflowMeta(item,intent) {
+      const meta=indexById.get(item.id);
+      if (!meta || !intent.drawingRoles) return meta;
+      const role=intent.drawingRoles.get(item.id);
+      return role ? {...meta,st:role.st} : null;
+    }
     function detectIntent(query) {
       const q = normalize(query).trim(), domains = cfg.workflowData.domains || [];
-      const buildingSite = /(开发|搭建|构建|制作|build|develop|create).*(网站|网页|应用|website|frontend|\bapp\b)/i.test(q);
-      const subject = buildingSite ? null : studySubject(q);
+      const buildingSite = /(开发|搭建|构建|制作|做|build|develop|create).*(网站|网页|应用|教学平台|website|frontend|(?<![a-z0-9])app\b)/i.test(q);
+      const teaching = buildingSite ? null : lessonRequest(q);
+      const subject = buildingSite ? null : teaching?.topic ?? studySubject(q);
+      const drawingRoles = teaching?.drawing ? new Map() : null;
+      if (drawingRoles) {
+        for (const item of cfg.getItems()) {
+          const role = drawingRole(item,teaching);
+          if (role && indexById.has(item.id)) drawingRoles.set(item.id,role);
+        }
+        // A planner or recorder alone cannot demonstrate how to draw.
+        if (![...drawingRoles.values()].some(role=>role.st===1)) drawingRoles.clear();
+      }
       // Keep technical compounds intact: splitting 机器学习 into 机器 admits bots.
       const compound = /^(?:machine|deep|reinforcement) learning$/.test(q);
       const tokens = compound ? [q] : tokenizeQuery(subject ?? q);
@@ -125,11 +187,15 @@
         domainScores = [{ ...frontend, score: 100 }, ...domainScores.filter(d => d.id !== 'frontend')];
       }
       // No arbitrary default domain, and no inference from prompt bodies or repository boilerplate.
-      return { query: q, tokens, weights, primary: domainScores[0] || null,
+      if (teaching) domainScores = [{id:'teaching', score:100,
+        zh: (teaching.drawing?'绘画':subject || '未指定学科')+(teaching.video?'教学视频':'教学'),
+        en: (teaching.drawing?'Drawing':subject || 'Unspecified subject')+(teaching.video?' video lesson':' lesson')}];
+      return { query: q, tokens, weights, teaching, drawingRoles, primary: domainScores[0] || null,
         secondary: domainScores[1]?.score >= domainScores[0]?.score * .65 ? domainScores[1] : null,
         allDomains: domainScores.slice(0, 2), buildingSite, learning: subject !== null, subject, lesson: subject ? lessonPattern(subject) : null };
     }
     function relevance(item, intent) {
+      if (intent.drawingRoles) return intent.drawingRoles.get(item.id) || {score:0,reasons:[]};
       const fields = itemText(item);
       const hits = intent.tokens.filter(t => fields.some(f => hasTerm(f, t)));
       // Count a phrase once, rather than inflating scores with every overlapping Chinese bigram.
@@ -146,6 +212,12 @@
       const match = relevance(item, intent);
       // Domain, preview completeness and content type can rank relevant tools; none can admit an unrelated tool.
       if (match.score < 8) return 0;
+      if (intent.drawingRoles) return match.score;
+      if (intent.teaching) {
+        const evidence = itemText(item).map(teachingText).join(' ');
+        return /授课|教案|备课|教学|教程|课程|教材|讲义|\b(?:teach|teaching|courses?|tutorials?|lessons?)\b/.test(evidence)
+          && teachesSubject(item,intent.subject,intent.lesson) ? match.score : 0;
+      }
       if (intent.primary && (meta.d?.[intent.primary.id] || 0) < 4) return 0;
       if (intent.learning && !teachesSubject(item, intent.subject, intent.lesson)) return 0;
       if (intent.buildingSite && (meta.d?.frontend || 0) < 6) return 0;
@@ -158,7 +230,7 @@
       const scoredByStage = [[], [], [], []];
 
       for (const item of items) {
-        const meta = indexById.get(item.id);
+        const meta = workflowMeta(item,intent);
         if (!meta) continue;
         const sc = scoreItemForIntent(item, meta, intent, profile.kindBoost);
         if (sc < 6) continue;
@@ -251,7 +323,7 @@
         steps: finalSteps,
         intent,
         relevanceFloor,
-        missingStages: [0, 1, 2, 3].filter(st => !steps[st]),
+        missingStages: (intent.drawingRoles ? [1, ...(intent.teaching.slides?[2]:[]), ...(intent.teaching.video?[3]:[])] : [0, 1, 2, 3]).filter(st => !steps[st]),
         skillCount,
         isolatedConflictGroups: [...isolatedConflicts],
         conflictFree: !hasConflict,
@@ -266,8 +338,11 @@
       const usedAcrossFirst = new Set();
 
       for (let i = 0; i < RECIPE_PROFILES.length; i++) {
+        if (i && intent.drawingRoles) break; // Other boards are replacements, not new plans.
         const rec = buildSingleRecipe(
-          RECIPE_PROFILES[i],
+          intent.drawingRoles ? {...RECIPE_PROFILES[i],
+            subZh:'绘画教学辅助工具，非现成课程。先定学生年龄与绘画主题，再备课和示范。',
+            subEn:'Drawing lesson tools, not a ready-made course. Set the audience and subject before planning and demonstrating.'} : RECIPE_PROFILES[i],
           intent,
           i > 0 ? bannedCoreIds : new Set(),
           i === 1 ? bannedCoreGroups : new Set(),
@@ -297,7 +372,10 @@
       return cfg.getLang() === 'en' ? 'Prompt' : '提示词';
     }
 
-    function stageMeta(idx) {
+    function stageMeta(idx,intent) {
+      if (intent?.drawingRoles) return {name: (cfg.getLang()==='en'
+        ? ['Plan the lesson','Demonstrate drawing','Create slides','Record and export']
+        : ['备课与练习设计','绘画分步示范','整理课件','录屏与导出'])[idx]};
       const st = cfg.workflowData.stages[idx] || cfg.workflowData.stages[1];
       return cfg.getLang() === 'en'
         ? { name: st.en, hint: st.hintEn }
@@ -381,7 +459,7 @@
       diagEl.innerHTML = `
         <div class="wf-diag-left">
           <span class="wf-diag-dot" aria-hidden="true"></span>
-          <span>${esc(cfg.tr('已识别方向'))}</span>
+          ${domainChips ? '<span>'+esc(cfg.tr('已识别方向'))+'</span>' : ''}
           ${domainChips || esc(lang === 'en' ? 'No confident category — direct matches only' : '暂未识别明确方向，仅按具体词匹配')}
         </div>
         <div class="wf-diag-right">
@@ -389,16 +467,19 @@
         </div>
       `;
 
-      renderRecipesDOM(animate);
+      renderRecipesDOM(animate,intent);
     }
 
-    function renderRecipesDOM(animate = false) {
+    function renderRecipesDOM(animate = false,intent) {
       const listEl = hostEl?.querySelector('#wfRecipes');
       if (!listEl) return;
       const lang = cfg.getLang();
 
       if (!currentRecipes.length) {
-        listEl.innerHTML = `<section class="wf-recipe"><h3>${esc(lang === 'en' ? 'No relevant tools found' : '暂未找到相关工具')}</h3><p>${esc(lang === 'en' ? 'Add a concrete task, output or tool name. The library may not cover this need; unrelated tools will not be inserted.' : '请补充具体任务、目标产物或工具名称。当前内容库可能尚未覆盖这个需求，不会用无关工具补齐。')}</p></section>`;
+        const hint = intent?.teaching
+          ? (lang==='en'?'No verified teaching match. Specify the subject, audience and lesson format.':'没有匹配该学科的教学资源。请说明教什么、教谁，以及需要教案、课堂演示还是录课。')
+          : (lang==='en'?'Add a concrete task, output or tool name.':'请补充具体任务、目标产物或工具名称。当前内容库可能尚未覆盖这个需求，不会用无关工具补齐。');
+        listEl.innerHTML = `<section class="wf-recipe"><h3>${esc(lang === 'en' ? 'No relevant tools found' : '暂未找到相关工具')}</h3><p>${esc(hint)}</p></section>`;
         return;
       }
       listEl.innerHTML = currentRecipes.map((rec, rIdx) => {
@@ -422,7 +503,7 @@
           const title = cfg.tx(item, 'title');
           const desc = cfg.tx(item, 'description') || cfg.tr('一条新收录的灵感。');
           const cover = cfg.coverOf(item) || (item.preview?.type === 'image' && /^assets\/[a-zA-Z0-9_./-]+$/.test(item.preview.src) && !item.preview.src.includes('..') ? item.preview.src : '');
-          const sm = stageMeta(st.stageIdx);
+          const sm = stageMeta(st.stageIdx,rec.intent);
           const swapKey = `${rIdx}:${sIdx}`;
           const isSwapOpen = openSwapKey === swapKey;
           const hasAlts = st.alternatives && st.alternatives.length > 0;
@@ -482,7 +563,7 @@
               <div class="wf-recipe-meta">
                 <span class="wf-recipe-badge">${esc(badge)}</span>
                 <p class="wf-recipe-sub">${esc(sub)}</p>
-                ${rec.missingStages.length ? `<p class="wf-recipe-sub">${esc(lang === 'en' ? 'No suitable match for: ' : '未找到合适条目的阶段：')}${esc(rec.missingStages.map(idx => stageMeta(idx).name).join(' · '))}</p>` : ''}
+                ${rec.missingStages.length ? `<p class="wf-recipe-sub">${esc(lang === 'en' ? 'No suitable match for: ' : '未找到合适条目的阶段：')}${esc(rec.missingStages.map(idx => stageMeta(idx,rec.intent).name).join(' · '))}</p>` : ''}
               </div>
               <div class="wf-recipe-acts">
                 <button type="button" class="wf-shield-btn" data-wf-shield="${rIdx}" aria-expanded="${shieldOpen}">
@@ -532,8 +613,9 @@
           : `仅检查已知互斥分组，未验证实际运行兼容性。`,
         '',
       ];
+      if (rec.intent.drawingRoles) lines.push(lang === 'en' ? rec.profile.subEn : rec.profile.subZh, '');
       rec.steps.forEach((st, idx) => {
-        const sm = stageMeta(st.stageIdx);
+        const sm = stageMeta(st.stageIdx,rec.intent);
         const title = cfg.tx(st.item, 'title');
         const desc = cfg.tx(st.item, 'description') || '';
         const links = cfg.resourceLinks(st.item);
@@ -542,7 +624,7 @@
         if (desc) lines.push(`   ${desc}`);
         lines.push(`   ${lang === 'en' ? 'Matches' : '匹配依据'}: ${st.reasons.join(' · ')}`);
       });
-      if (rec.missingStages.length) lines.push('', `${lang === 'en' ? 'Unfilled stages' : '未匹配阶段'}: ${rec.missingStages.map(idx => stageMeta(idx).name).join(' · ')}`);
+      if (rec.missingStages.length) lines.push('', `${lang === 'en' ? 'Unfilled stages' : '未匹配阶段'}: ${rec.missingStages.map(idx => stageMeta(idx,rec.intent).name).join(' · ')}`);
       try {
         await navigator.clipboard.writeText(lines.join('\n'));
         cfg.toast(cfg.tr('✓ 已复制推荐组合与匹配依据'));
@@ -577,7 +659,7 @@
 
       // Rebuild safe alternatives against the final selection after every swap.
       for (const step of rec.steps) {
-        step.alternatives = cfg.getItems().map(item => ({item, meta: indexById.get(item.id)}))
+        step.alternatives = cfg.getItems().map(item => ({item, meta: workflowMeta(item,rec.intent)}))
           .filter(c => c.meta?.st === step.stageIdx && c.item.id !== step.item.id &&
             !rec.steps.some(o => o !== step && (o.item.id === c.item.id || (c.meta.cg && c.meta.cg === o.meta.cg))))
           .map(c => ({...c, sc: scoreItemForIntent(c.item, c.meta, rec.intent, rec.profile.kindBoost)}))

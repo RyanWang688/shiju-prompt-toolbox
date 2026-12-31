@@ -48,6 +48,40 @@ for (const [q, expected] of [['学习 Three.js','website-threejs-journey'],['lea
   ['Python API','skill-notebooklm-py'],['机器学习','skill-aris-research']]) {
   assert.ok(candidates(api,q).has(expected),q);
 }
+// A shared word like 教学 is not evidence of subject expertise.
+const artTools = new Set(['website-openmaic','website-drawnix','website-excalidraw']);
+for (const q of ['我想做画画教学','我想教小朋友画画','给孩子做绘画教学','儿童美术课',
+  '我想制作手绘教程','教孩子画画，不要录屏','I want to teach drawing','prepare a drawing lesson']) {
+  assert.deepEqual(candidates(api,q),artTools,q);
+}
+for (const q of ['教学','我想做钢琴教学','陶艺教学','制作木雕课程','学习画画','教我画画',
+  'AI 绘画教学','美术史教学','I want to teach pottery']) {
+  assert.equal(candidates(api,q).size,0,q);
+}
+assert.deepEqual(candidates(api,'我想做画画教学视频'),new Set([...artTools,'website-dogsc']));
+assert.deepEqual(candidates(api,'Windows 画画教学视频'),artTools);
+assert.deepEqual(candidates(api,'我想做画画教学PPT'),new Set([...artTools,'skill-ppt-master']));
+assert.deepEqual(candidates(api,'画画教学，不用Drawnix'),new Set(['website-openmaic','website-excalidraw']));
+assert.deepEqual(candidates(api,'画画教学，不要AI'),new Set(['website-drawnix','website-excalidraw']));
+assert.equal(candidates(api,'画画教学，不要白板').size,0);
+assert.equal(candidates(api,'我要学素描').size,0);
+assert.equal(api.synthesizeWorkflows('我要做儿童绘画教学App').intent.primary.id,'frontend');
+assert.equal(api.synthesizeWorkflows('做画画教学网站').intent.primary.id,'frontend');
+const noBoard=setup(items.filter(i=>!['website-drawnix','website-excalidraw'].includes(i.id))).api;
+assert.equal(candidates(noBoard,'我想做画画教学视频').size,0);
+api.runCompose('我想做画画教学');
+assert.equal(api.inspect().length,1);
+assert.match(boxes['#wfDiagnosis'].innerHTML,/绘画教学/);
+assert.deepEqual(Array.from(api.inspect()[0].steps,s=>s.item.id),['website-openmaic','website-drawnix']);
+api.swapStep(0,1,0);
+assert.equal(api.inspect()[0].steps[1].item.id,'website-excalidraw');
+assert.deepEqual(Array.from(api.inspect()[0].steps[1].alternatives,s=>s.item.id),['website-drawnix']);
+await api.copyRecipeMarkdown(0,null);
+assert.match(getCopied(),/绘画分步示范/);
+assert.match(getCopied(),/协作白板/);
+assert.doesNotMatch(getCopied(),/LearnHarness|Academic Workflow/);
+api.runCompose('钢琴教学');
+assert.match(boxes['#wfRecipes'].innerHTML,/没有匹配该学科/);
 const samples = [
   {id:'course',title:'Python 入门课程'},
   {id:'library',title:'Python SDK',tags:'资料学习',description:'A Python API for study materials'},
