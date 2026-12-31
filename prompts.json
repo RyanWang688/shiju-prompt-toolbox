@@ -1,5 +1,2697 @@
 [
   {
+    "id": "skill-apple-design-skill",
+    "kind": "skill",
+    "title": "Apple Design Skill · Apple HIG 跨平台设计审查",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "开发工具"
+    ],
+    "tags": "Apple HIG / UI审查 / 跨平台 / Flutter / React Native / MIT",
+    "description": "依据 Apple 人机界面指南（HIG）审查移动端与桌面端 UI，输出带规范引用的可执行修改建议。适合 Flutter、Tauri、Electron 与 React Native 界面的合规与质感打磨。（dickwu/apple-design-skill，10.6k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/dickwu/apple-design-skill/blob/main/SKILL.md",
+    "repository": "https://github.com/dickwu/apple-design-skill",
+    "officialUrl": "https://apple-design-skill.lifefarmer.ca",
+    "documentation": "https://github.com/dickwu/apple-design-skill/blob/main/SKILL.md",
+    "previewSource": "https://apple-design-skill.lifefarmer.ca",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-apple-design-skill/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Apple Design Skill · Apple HIG 跨平台设计审查 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Apple Design Skill · Apple HIG 跨平台设计审查\n\n依据 Apple 人机界面指南（HIG）审查移动端与桌面端 UI，输出带规范引用的可执行修改建议。适合 Flutter、Tauri、Electron 与 React Native 界面的合规与质感打磨。（dickwu/apple-design-skill，10.6k ★，MIT）\n\n官方仓库：https://github.com/dickwu/apple-design-skill\n说明文档：https://github.com/dickwu/apple-design-skill/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Apple Design Skill (Apple HIG UI Reviewer)",
+      "description": "Reviews mobile and desktop UIs against Apple Human Interface Guidelines and suggests framework-specific fixes. Suited for Flutter, Tauri, Electron, and React Native apps. (dickwu/apple-design-skill, 10.6k ★, MIT)",
+      "tags": "Apple HIG / UI Review / Cross-Platform / MIT",
+      "license": "MIT",
+      "notes": "Reviews mobile and desktop UIs against Apple Human Interface Guidelines and suggests framework-specific fixes. Suited for Flutter, Tauri, Electron, and React Native apps. (dickwu/apple-design-skill, 10.6k ★, MIT)\nRepository: https://github.com/dickwu/apple-design-skill\nDocumentation: https://github.com/dickwu/apple-design-skill/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-op-studio",
+    "kind": "skill",
+    "title": "OP Studio · AI 原生矢量与 3D 设计技能",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "图像创作"
+    ],
+    "tags": "OpenPencil / 矢量设计 / 原型 / 3D / MCP / MIT",
+    "description": "结合开源 Rust AI 原生编辑器 OP Studio，提供矢量界面设计、交互原型与可编辑 3D 场景编排能力。适合需要将 AI 对话直接落到设计稿与可导出 GLB 资产的任务。（ZSeven-W/op-studio，8.2k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/ZSeven-W/op-studio/blob/main/packages/op-codex/plugins/openpencil/skills/openpencil-design/SKILL.md",
+    "repository": "https://github.com/ZSeven-W/op-studio",
+    "officialUrl": "https://op.zseven.tech",
+    "documentation": "https://github.com/ZSeven-W/op-studio/blob/main/packages/op-codex/plugins/openpencil/skills/openpencil-design/SKILL.md",
+    "previewSource": "https://github.com/ZSeven-W/op-studio",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-op-studio/cover.jpg",
+      "width": 1320,
+      "height": 660,
+      "alt": "OP Studio · AI 原生矢量与 3D 设计技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "OP Studio · AI 原生矢量与 3D 设计技能\n\n结合开源 Rust AI 原生编辑器 OP Studio，提供矢量界面设计、交互原型与可编辑 3D 场景编排能力。适合需要将 AI 对话直接落到设计稿与可导出 GLB 资产的任务。（ZSeven-W/op-studio，8.2k ★，MIT）\n\n官方仓库：https://github.com/ZSeven-W/op-studio\n说明文档：https://github.com/ZSeven-W/op-studio/blob/main/packages/op-codex/plugins/openpencil/skills/openpencil-design/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "OP Studio (AI-Native Vector & 3D Design Skill)",
+      "description": "Pairs with the open-source OP Studio editor for vector UI design, interactive prototypes, and editable 3D scenes via MCP. Suited for AI-assisted product and 3D layout workflows. (ZSeven-W/op-studio, 8.2k ★, MIT)",
+      "tags": "Vector Design / Prototyping / 3D / MCP / MIT",
+      "license": "MIT",
+      "notes": "Pairs with the open-source OP Studio editor for vector UI design, interactive prototypes, and editable 3D scenes via MCP. Suited for AI-assisted product and 3D layout workflows. (ZSeven-W/op-studio, 8.2k ★, MIT)\nRepository: https://github.com/ZSeven-W/op-studio\nDocumentation: https://github.com/ZSeven-W/op-studio/blob/main/packages/op-codex/plugins/openpencil/skills/openpencil-design/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-ux-ui-agent-skills",
+    "kind": "skill",
+    "title": "UX-UI Agent Skills · DTCG 令牌与无障碍门禁",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "开发工具"
+    ],
+    "tags": "设计系统 / DTCG / WCAG 2.2 / 无障碍 / MIT",
+    "description": "提供 26 个覆盖 DTCG 设计令牌、WCAG 2.2 AA/AAA 对比度与 52 项自动质检门禁的 UX/UI 技能。适合构建跨框架设计系统并强制校验前端可访问性的工程任务。（plugin87/ux-ui-agent-skills，3.4k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/skills/a11y-audit/SKILL.md",
+    "repository": "https://github.com/plugin87/ux-ui-agent-skills",
+    "officialUrl": "https://plugin87.github.io/ux-ui-agent-skills/",
+    "documentation": "https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/skills/a11y-audit/SKILL.md",
+    "previewSource": "https://github.com/plugin87/ux-ui-agent-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ux-ui-agent-skills/cover.jpg",
+      "width": 1320,
+      "height": 688,
+      "alt": "UX-UI Agent Skills · DTCG 令牌与无障碍门禁 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "UX-UI Agent Skills · DTCG 令牌与无障碍门禁\n\n提供 26 个覆盖 DTCG 设计令牌、WCAG 2.2 AA/AAA 对比度与 52 项自动质检门禁的 UX/UI 技能。适合构建跨框架设计系统并强制校验前端可访问性的工程任务。（plugin87/ux-ui-agent-skills，3.4k ★，MIT）\n\n官方仓库：https://github.com/plugin87/ux-ui-agent-skills\n说明文档：https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/skills/a11y-audit/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "UX-UI Agent Skills (DTCG Tokens & WCAG Gates)",
+      "description": "Provides 26 design-system skills covering DTCG tokens, WCAG 2.2 compliance, and 52 automated verification gates. Suited for building accessible, framework-agnostic design systems. (plugin87/ux-ui-agent-skills, 3.4k ★, MIT)",
+      "tags": "Design System / DTCG / WCAG 2.2 / A11y / MIT",
+      "license": "MIT",
+      "notes": "Provides 26 design-system skills covering DTCG tokens, WCAG 2.2 compliance, and 52 automated verification gates. Suited for building accessible, framework-agnostic design systems. (plugin87/ux-ui-agent-skills, 3.4k ★, MIT)\nRepository: https://github.com/plugin87/ux-ui-agent-skills\nDocumentation: https://github.com/plugin87/ux-ui-agent-skills/blob/main/.claude/skills/a11y-audit/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-design-md-chrome",
+    "kind": "skill",
+    "title": "DESIGN.md Chrome · 网页样式提取生成技能",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "DESIGN.md / 样式提取 / Chrome扩展 / 设计规范 / MIT",
+    "description": "一键从任意线上网页提取字体、色板与排版规则，生成结构化 DESIGN.md 与可复用设计 Skill。适合快速沉淀参考站视觉规范并喂给 AI 编码助手复刻页面。（bergside/design-md-chrome，3.3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/bergside/design-md-chrome",
+    "repository": "https://github.com/bergside/design-md-chrome",
+    "officialUrl": "https://chromewebstore.google.com/detail/designmd-style-extractor/ogpdnchdjiibhobphelbbkemnnemkfma",
+    "documentation": "https://github.com/bergside/design-md-chrome#readme",
+    "previewSource": "https://github.com/bergside/design-md-chrome",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-design-md-chrome/cover.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "DESIGN.md Chrome · 网页样式提取生成技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "DESIGN.md Chrome · 网页样式提取生成技能\n\n一键从任意线上网页提取字体、色板与排版规则，生成结构化 DESIGN.md 与可复用设计 Skill。适合快速沉淀参考站视觉规范并喂给 AI 编码助手复刻页面。（bergside/design-md-chrome，3.3k ★，MIT）\n\n官方仓库：https://github.com/bergside/design-md-chrome\n说明文档：https://github.com/bergside/design-md-chrome#readme\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "DESIGN.md Chrome (Website Style Extractor)",
+      "description": "Extracts typography, color palettes, and layout rules from live websites into structured DESIGN.md skill files. Suited for capturing reference site aesthetics for AI coding agents. (bergside/design-md-chrome, 3.3k ★, MIT)",
+      "tags": "DESIGN.md / Style Extractor / Chrome Extension / MIT",
+      "license": "MIT",
+      "notes": "Extracts typography, color palettes, and layout rules from live websites into structured DESIGN.md skill files. Suited for capturing reference site aesthetics for AI coding agents. (bergside/design-md-chrome, 3.3k ★, MIT)\nRepository: https://github.com/bergside/design-md-chrome\nDocumentation: https://github.com/bergside/design-md-chrome#readme\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-nothing-design-skill",
+    "kind": "skill",
+    "title": "Nothing Design Skill · 极简点阵工业风 UI",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "Nothing风格 / 极简 / 工业风 / 排版 / MIT",
+    "description": "以黑白单色、点阵数字与高对比工业排版为核心规范的 Claude Code 界面生成技能。适合打造硬件仪表盘、时钟、音频控制台等极简科技感界面。（dominikmartn/nothing-design-skill，3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/dominikmartn/nothing-design-skill/blob/main/nothing-design/SKILL.md",
+    "repository": "https://github.com/dominikmartn/nothing-design-skill",
+    "officialUrl": "https://github.com/dominikmartn/nothing-design-skill",
+    "documentation": "https://github.com/dominikmartn/nothing-design-skill/blob/main/nothing-design/SKILL.md",
+    "previewSource": "https://github.com/dominikmartn/nothing-design-skill",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-nothing-design-skill/cover.jpg",
+      "width": 734,
+      "height": 540,
+      "alt": "Nothing Design Skill · 极简点阵工业风 UI 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Nothing Design Skill · 极简点阵工业风 UI\n\n以黑白单色、点阵数字与高对比工业排版为核心规范的 Claude Code 界面生成技能。适合打造硬件仪表盘、时钟、音频控制台等极简科技感界面。（dominikmartn/nothing-design-skill，3k ★，MIT）\n\n官方仓库：https://github.com/dominikmartn/nothing-design-skill\n说明文档：https://github.com/dominikmartn/nothing-design-skill/blob/main/nothing-design/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Nothing Design Skill (Monochrome Industrial UI)",
+      "description": "Generates monochrome, dot-matrix, and typographic UIs inspired by Nothing industrial design language. Suited for hardware dashboards, utilities, and crisp minimal interfaces. (dominikmartn/nothing-design-skill, 3k ★, MIT)",
+      "tags": "Nothing Design / Monochrome / Industrial UI / MIT",
+      "license": "MIT",
+      "notes": "Generates monochrome, dot-matrix, and typographic UIs inspired by Nothing industrial design language. Suited for hardware dashboards, utilities, and crisp minimal interfaces. (dominikmartn/nothing-design-skill, 3k ★, MIT)\nRepository: https://github.com/dominikmartn/nothing-design-skill\nDocumentation: https://github.com/dominikmartn/nothing-design-skill/blob/main/nothing-design/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-unslop-ui",
+    "kind": "skill",
+    "title": "Unslop UI · 清除前端 AI 模板腔文案与布局",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "去AI味 / 文案精简 / 仪表盘 / 审查 / MIT",
+    "description": "专门剔除 AI 生成界面中常见的多余眉标、机械编号、空洞说教、装饰性小图标与冗余状态点。适合重构 SaaS 官网落地页、图表卡片与后台控制台的视觉信噪比。（felipebasurto/unslop-ui，1.4k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/felipebasurto/unslop-ui/blob/main/skills/unslop-ui/SKILL.md",
+    "repository": "https://github.com/felipebasurto/unslop-ui",
+    "officialUrl": "https://github.com/felipebasurto/unslop-ui",
+    "documentation": "https://github.com/felipebasurto/unslop-ui/blob/main/skills/unslop-ui/SKILL.md",
+    "previewSource": "https://github.com/felipebasurto/unslop-ui",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-unslop-ui/cover.jpg",
+      "width": 1320,
+      "height": 718,
+      "alt": "Unslop UI · 清除前端 AI 模板腔文案与布局 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Unslop UI · 清除前端 AI 模板腔文案与布局\n\n专门剔除 AI 生成界面中常见的多余眉标、机械编号、空洞说教、装饰性小图标与冗余状态点。适合重构 SaaS 官网落地页、图表卡片与后台控制台的视觉信噪比。（felipebasurto/unslop-ui，1.4k ★，MIT）\n\n官方仓库：https://github.com/felipebasurto/unslop-ui\n说明文档：https://github.com/felipebasurto/unslop-ui/blob/main/skills/unslop-ui/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Unslop UI (Remove AI Tells from UI & Copy)",
+      "description": "Cuts common AI UI clichés such as filler eyebrows, numbering badges, decorative icons, and verbose copy from interfaces. Suited for polishing SaaS landing pages and dashboards. (felipebasurto/unslop-ui, 1.4k ★, MIT)",
+      "tags": "De-Slop / UI Copy / Dashboards / MIT",
+      "license": "MIT",
+      "notes": "Cuts common AI UI clichés such as filler eyebrows, numbering badges, decorative icons, and verbose copy from interfaces. Suited for polishing SaaS landing pages and dashboards. (felipebasurto/unslop-ui, 1.4k ★, MIT)\nRepository: https://github.com/felipebasurto/unslop-ui\nDocumentation: https://github.com/felipebasurto/unslop-ui/blob/main/skills/unslop-ui/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-superdesign-skill",
+    "kind": "skill",
+    "title": "Superdesign Skill · 编码代理审美提升技能",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "Superdesign / 前端审美 / 组件规范 / MIT",
+    "description": "由 Superdesign 团队开源的前端设计技能，用清晰的版式比例与交互规范替代平庸的 AI 默认样式。适合在 Claude Code、Cursor 中快速产出可直接上线的高审美前端界面。（superdesigndev/superdesign-skill，1.2k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/superdesigndev/superdesign-skill/blob/main/skills/superdesign/SKILL.md",
+    "repository": "https://github.com/superdesigndev/superdesign-skill",
+    "officialUrl": "https://superdesign.dev",
+    "documentation": "https://github.com/superdesigndev/superdesign-skill/blob/main/skills/superdesign/SKILL.md",
+    "previewSource": "https://superdesign.dev",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-superdesign-skill/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Superdesign Skill · 编码代理审美提升技能 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Superdesign Skill · 编码代理审美提升技能\n\n由 Superdesign 团队开源的前端设计技能，用清晰的版式比例与交互规范替代平庸的 AI 默认样式。适合在 Claude Code、Cursor 中快速产出可直接上线的高审美前端界面。（superdesigndev/superdesign-skill，1.2k ★，MIT）\n\n官方仓库：https://github.com/superdesigndev/superdesign-skill\n说明文档：https://github.com/superdesigndev/superdesign-skill/blob/main/skills/superdesign/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Superdesign Skill (Frontend Taste & UI Skill)",
+      "description": "Open-source design skill that guides coding agents away from generic AI layouts toward shippable frontends. Suited for landing pages, web apps, and component polish. (superdesigndev/superdesign-skill, 1.2k ★, MIT)",
+      "tags": "Superdesign / Frontend Design / UI Polish / MIT",
+      "license": "MIT",
+      "notes": "Open-source design skill that guides coding agents away from generic AI layouts toward shippable frontends. Suited for landing pages, web apps, and component polish. (superdesigndev/superdesign-skill, 1.2k ★, MIT)\nRepository: https://github.com/superdesigndev/superdesign-skill\nDocumentation: https://github.com/superdesigndev/superdesign-skill/blob/main/skills/superdesign/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-styleseed",
+    "kind": "skill",
+    "title": "StyleSeed · 22 套设计方法论引擎",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "设计引擎 / 语义色板 / 多语法 / 视觉校验 / MIT",
+    "description": "内置 22 个内部工作流的开源设计方法引擎，覆盖语义色板、多套视觉语法与证据化界面核验。适合为 Claude Code、Codex 与 Cursor 建立稳定统一的产品级 UI 决策体系。（bitjaru/styleseed，1.1k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/bitjaru/styleseed/blob/main/engine/.claude/skills/styleseed/SKILL.md",
+    "repository": "https://github.com/bitjaru/styleseed",
+    "officialUrl": "https://styleseed-demo.vercel.app",
+    "documentation": "https://github.com/bitjaru/styleseed/blob/main/engine/.claude/skills/styleseed/SKILL.md",
+    "previewSource": "https://github.com/bitjaru/styleseed",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-styleseed/cover.jpg",
+      "width": 1320,
+      "height": 878,
+      "alt": "StyleSeed · 22 套设计方法论引擎 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "StyleSeed · 22 套设计方法论引擎\n\n内置 22 个内部工作流的开源设计方法引擎，覆盖语义色板、多套视觉语法与证据化界面核验。适合为 Claude Code、Codex 与 Cursor 建立稳定统一的产品级 UI 决策体系。（bitjaru/styleseed，1.1k ★，MIT）\n\n官方仓库：https://github.com/bitjaru/styleseed\n说明文档：https://github.com/bitjaru/styleseed/blob/main/engine/.claude/skills/styleseed/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "StyleSeed (22-Workflow Design Method Engine)",
+      "description": "Open-source design-method engine bundling 22 workflows for semantic palettes, visual grammars, and verified UI output. Suited for maintaining consistent aesthetic judgment across agents. (bitjaru/styleseed, 1.1k ★, MIT)",
+      "tags": "Design Engine / Semantic Palette / Verified UI / MIT",
+      "license": "MIT",
+      "notes": "Open-source design-method engine bundling 22 workflows for semantic palettes, visual grammars, and verified UI output. Suited for maintaining consistent aesthetic judgment across agents. (bitjaru/styleseed, 1.1k ★, MIT)\nRepository: https://github.com/bitjaru/styleseed\nDocumentation: https://github.com/bitjaru/styleseed/blob/main/engine/.claude/skills/styleseed/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-hue",
+    "kind": "skill",
+    "title": "Hue · 品牌视觉学习与设计系统生成器",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "品牌系统 / 配色提取 / 设计规范 / MIT",
+    "description": "通过网址或截图学习任意品牌视觉特征，自动提炼成完整的设计系统规则供 Claude Code 与 Codex 调用。适合快速为新页面或组件库对齐既有品牌气质。（dominikmartn/hue，1k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/dominikmartn/hue/blob/main/SKILL.md",
+    "repository": "https://github.com/dominikmartn/hue",
+    "officialUrl": "https://hueapp.io",
+    "documentation": "https://github.com/dominikmartn/hue/blob/main/SKILL.md",
+    "previewSource": "https://hueapp.io",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-hue/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Hue · 品牌视觉学习与设计系统生成器 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Hue · 品牌视觉学习与设计系统生成器\n\n通过网址或截图学习任意品牌视觉特征，自动提炼成完整的设计系统规则供 Claude Code 与 Codex 调用。适合快速为新页面或组件库对齐既有品牌气质。（dominikmartn/hue，1k ★，MIT）\n\n官方仓库：https://github.com/dominikmartn/hue\n说明文档：https://github.com/dominikmartn/hue/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Hue (Brand-to-Design-System Agent Skill)",
+      "description": "Learns any brand from a URL or screenshot and turns it into a reusable design system for Claude Code and Codex. Suited for keeping generated UI components faithful to an existing brand. (dominikmartn/hue, 1k ★, MIT)",
+      "tags": "Brand System / Color Extraction / Design Tokens / MIT",
+      "license": "MIT",
+      "notes": "Learns any brand from a URL or screenshot and turns it into a reusable design system for Claude Code and Codex. Suited for keeping generated UI components faithful to an existing brand. (dominikmartn/hue, 1k ★, MIT)\nRepository: https://github.com/dominikmartn/hue\nDocumentation: https://github.com/dominikmartn/hue/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-qiaomu-design",
+    "kind": "skill",
+    "title": "Qiaomu Design · 乔木反 AI 味设计顾问",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计"
+    ],
+    "tags": "反AI味 / 风格试衣间 / 58站设计库 / MIT",
+    "description": "内置风格试衣间与 58 站真实设计系统库的中文向前端设计顾问 Skill，反对千篇一律的紫蓝渐变模板。适合官网落地页、后台系统与作品集页面的个性化定调。（joeseesun/qiaomu-design，712 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/joeseesun/qiaomu-design/blob/main/SKILL.md",
+    "repository": "https://github.com/joeseesun/qiaomu-design",
+    "officialUrl": "https://github.com/joeseesun/qiaomu-design",
+    "documentation": "https://github.com/joeseesun/qiaomu-design/blob/main/SKILL.md",
+    "previewSource": "https://github.com/joeseesun/qiaomu-design",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-qiaomu-design/cover.jpg",
+      "width": 1320,
+      "height": 880,
+      "alt": "Qiaomu Design · 乔木反 AI 味设计顾问 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Qiaomu Design · 乔木反 AI 味设计顾问\n\n内置风格试衣间与 58 站真实设计系统库的中文向前端设计顾问 Skill，反对千篇一律的紫蓝渐变模板。适合官网落地页、后台系统与作品集页面的个性化定调。（joeseesun/qiaomu-design，712 ★，MIT）\n\n官方仓库：https://github.com/joeseesun/qiaomu-design\n说明文档：https://github.com/joeseesun/qiaomu-design/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Qiaomu Design (Anti-Generic UI Advisor & 58 Site Systems)",
+      "description": "Opinionated design advisor skill featuring a style fitting room and 58 curated real-site design systems. Suited for escaping generic AI templates in landing pages and dashboards. (joeseesun/qiaomu-design, 712 ★, MIT)",
+      "tags": "Anti-AI-Slop / Style Fitting Room / Design Systems / MIT",
+      "license": "MIT",
+      "notes": "Opinionated design advisor skill featuring a style fitting room and 58 curated real-site design systems. Suited for escaping generic AI templates in landing pages and dashboards. (joeseesun/qiaomu-design, 712 ★, MIT)\nRepository: https://github.com/joeseesun/qiaomu-design\nDocumentation: https://github.com/joeseesun/qiaomu-design/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-chengfeng-videocut",
+    "kind": "skill",
+    "title": "乘风 VideoCut · 口播与工作台剪辑技能",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "tags": "视频剪辑 / 口播 / 工作台 / Codex插件 / Apache-2.0",
+    "description": "配合乘风 VideoCut Runtime 使用的公开 Codex Plugin，通过定位字幕词句实现删改、覆盖、拆分片段与画布适配。适合口播视频粗剪与文字驱动式时间线操作。（Agentchengfeng/chengfeng-videocut-skills，3.4k ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Agentchengfeng/chengfeng-videocut-skills/blob/main/plugins/chengfeng-videocut/skills/chengfeng-check-updates/SKILL.md",
+    "repository": "https://github.com/Agentchengfeng/chengfeng-videocut-skills",
+    "officialUrl": "https://github.com/Agentchengfeng/chengfeng-videocut-skills",
+    "documentation": "https://github.com/Agentchengfeng/chengfeng-videocut-skills/blob/main/plugins/chengfeng-videocut/skills/chengfeng-check-updates/SKILL.md",
+    "previewSource": "https://github.com/Agentchengfeng/chengfeng-videocut-skills#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-chengfeng-videocut/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "乘风 VideoCut · 口播与工作台剪辑技能 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/Agentchengfeng/chengfeng-videocut-skills#readme",
+    "prompt": "乘风 VideoCut · 口播与工作台剪辑技能\n\n配合乘风 VideoCut Runtime 使用的公开 Codex Plugin，通过定位字幕词句实现删改、覆盖、拆分片段与画布适配。适合口播视频粗剪与文字驱动式时间线操作。（Agentchengfeng/chengfeng-videocut-skills，3.4k ★，Apache-2.0）\n\n官方仓库：https://github.com/Agentchengfeng/chengfeng-videocut-skills\n说明文档：https://github.com/Agentchengfeng/chengfeng-videocut-skills/blob/main/plugins/chengfeng-videocut/skills/chengfeng-check-updates/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Chengfeng VideoCut Skills (Text-Driven Video Editing)",
+      "description": "Public Codex plugin for the Chengfeng VideoCut workbench supporting word-targeted cuts, overlays, splitting, and canvas adaptation. Suited for talking-head video editing workflows. (Agentchengfeng/chengfeng-videocut-skills, 3.4k ★, Apache-2.0)",
+      "tags": "Video Editing / Talking Head / Workbench / Apache-2.0",
+      "license": "Apache-2.0",
+      "notes": "Public Codex plugin for the Chengfeng VideoCut workbench supporting word-targeted cuts, overlays, splitting, and canvas adaptation. Suited for talking-head video editing workflows. (Agentchengfeng/chengfeng-videocut-skills, 3.4k ★, Apache-2.0)\nRepository: https://github.com/Agentchengfeng/chengfeng-videocut-skills\nDocumentation: https://github.com/Agentchengfeng/chengfeng-videocut-skills/blob/main/plugins/chengfeng-videocut/skills/chengfeng-check-updates/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-seedance2-storyboard",
+    "kind": "skill",
+    "title": "Seedance2 Storyboard · 短剧剧本与分镜生成",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "写作创作"
+    ],
+    "tags": "Seedance 2.0 / 分镜 / 短剧剧本 / 提示词",
+    "description": "面向 Seedance 2.0 的开源剧本与分镜提示词生成 Skill，可将小说或故事片段拆解为多集短剧剧本与可直接复制的视频提示词。适合 AI 短剧、产品广告片与多风格试片制作。（liangdabiao/Seedance2-Storyboard-Generator，3.2k ★，未声明）",
+    "pricing": "free",
+    "license": "未声明",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/liangdabiao/Seedance2-Storyboard-Generator/blob/main/.claude/skills/seedance-storyboard-generator/SKILL.md",
+    "repository": "https://github.com/liangdabiao/Seedance2-Storyboard-Generator",
+    "officialUrl": "https://seedances.liangdabiao.com/",
+    "documentation": "https://github.com/liangdabiao/Seedance2-Storyboard-Generator/blob/main/.claude/skills/seedance-storyboard-generator/SKILL.md",
+    "previewSource": "https://seedances.liangdabiao.com/",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-seedance2-storyboard/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Seedance2 Storyboard · 短剧剧本与分镜生成 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Seedance2 Storyboard · 短剧剧本与分镜生成\n\n面向 Seedance 2.0 的开源剧本与分镜提示词生成 Skill，可将小说或故事片段拆解为多集短剧剧本与可直接复制的视频提示词。适合 AI 短剧、产品广告片与多风格试片制作。（liangdabiao/Seedance2-Storyboard-Generator，3.2k ★，未声明）\n\n官方仓库：https://github.com/liangdabiao/Seedance2-Storyboard-Generator\n说明文档：https://github.com/liangdabiao/Seedance2-Storyboard-Generator/blob/main/.claude/skills/seedance-storyboard-generator/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Seedance 2.0 Storyboard Generator",
+      "description": "Converts novels or story briefs into multi-episode scripts and ready-to-paste Seedance 2.0 storyboard prompts. Suited for AI short dramas and commercial video pre-production. (liangdabiao/Seedance2-Storyboard-Generator, 3.2k ★, Unspecified)",
+      "tags": "Seedance 2.0 / Storyboard / Short Drama / Prompts",
+      "license": "Unspecified",
+      "notes": "Converts novels or story briefs into multi-episode scripts and ready-to-paste Seedance 2.0 storyboard prompts. Suited for AI short dramas and commercial video pre-production. (liangdabiao/Seedance2-Storyboard-Generator, 3.2k ★, Unspecified)\nRepository: https://github.com/liangdabiao/Seedance2-Storyboard-Generator\nDocumentation: https://github.com/liangdabiao/Seedance2-Storyboard-Generator/blob/main/.claude/skills/seedance-storyboard-generator/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-motion-video-kit",
+    "kind": "skill",
+    "title": "Motion Video Kit · 独立评审闭环商业动效片",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "开发工具"
+    ],
+    "tags": "商业短片 / GSAP / Three.js / 评审闭环 / MIT",
+    "description": "提炼自 28 部 SaaS 发布短片的动效制作套件，内置 16 种运动机制与独立 Critic 盲评循环。适合用 HTML/GSAP 与 Three.js 制作产品发布片与规格演示视频。（echris6/motion-video-kit，1.6k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/echris6/motion-video-kit/blob/main/business-motion-film/SKILL.md",
+    "repository": "https://github.com/echris6/motion-video-kit",
+    "officialUrl": "https://github.com/echris6/motion-video-kit",
+    "documentation": "https://github.com/echris6/motion-video-kit/blob/main/business-motion-film/SKILL.md",
+    "previewSource": "https://github.com/echris6/motion-video-kit#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-motion-video-kit/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Motion Video Kit · 独立评审闭环商业动效片 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/echris6/motion-video-kit#readme",
+    "prompt": "Motion Video Kit · 独立评审闭环商业动效片\n\n提炼自 28 部 SaaS 发布短片的动效制作套件，内置 16 种运动机制与独立 Critic 盲评循环。适合用 HTML/GSAP 与 Three.js 制作产品发布片与规格演示视频。（echris6/motion-video-kit，1.6k ★，MIT）\n\n官方仓库：https://github.com/echris6/motion-video-kit\n说明文档：https://github.com/echris6/motion-video-kit/blob/main/business-motion-film/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Motion Video Kit (Critic-Loop Commercial Motion)",
+      "description": "Packages motion grammar from 28 SaaS launch films with HTML/GSAP, Three.js patterns, and an independent critic loop. Suited for programmatic product launch videos. (echris6/motion-video-kit, 1.6k ★, MIT)",
+      "tags": "Launch Video / GSAP / Three.js / Critic Loop / MIT",
+      "license": "MIT",
+      "notes": "Packages motion grammar from 28 SaaS launch films with HTML/GSAP, Three.js patterns, and an independent critic loop. Suited for programmatic product launch videos. (echris6/motion-video-kit, 1.6k ★, MIT)\nRepository: https://github.com/echris6/motion-video-kit\nDocumentation: https://github.com/echris6/motion-video-kit/blob/main/business-motion-film/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-vibe-knowledge",
+    "kind": "skill",
+    "title": "Vibe Knowledge · 知识短片逐帧代码成片",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "写作创作"
+    ],
+    "tags": "知识短视频 / 44套风格 / 旁白出处 / MIT",
+    "description": "把一个知识点转化为带旁白与出处核验的精品知识短片，内置 44 套视觉风格并用代码逐帧渲染成片。适合历史人文、科普拆解与系列知识短视频自动化生产。（andyhuo520/vibe-knowledge，1.3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/ai-teardown/SKILL.md",
+    "repository": "https://github.com/andyhuo520/vibe-knowledge",
+    "officialUrl": "https://github.com/andyhuo520/vibe-knowledge",
+    "documentation": "https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/ai-teardown/SKILL.md",
+    "previewSource": "https://github.com/andyhuo520/vibe-knowledge",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-vibe-knowledge/cover.jpg",
+      "width": 960,
+      "height": 540,
+      "alt": "Vibe Knowledge · 知识短片逐帧代码成片 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Vibe Knowledge · 知识短片逐帧代码成片\n\n把一个知识点转化为带旁白与出处核验的精品知识短片，内置 44 套视觉风格并用代码逐帧渲染成片。适合历史人文、科普拆解与系列知识短视频自动化生产。（andyhuo520/vibe-knowledge，1.3k ★，MIT）\n\n官方仓库：https://github.com/andyhuo520/vibe-knowledge\n说明文档：https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/ai-teardown/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Vibe Knowledge (Code-Rendered Explainer Shorts)",
+      "description": "Turns a single topic into a narrated, citation-backed short video rendered frame-by-frame in code across 44 visual styles. Suited for educational and explainer shorts. (andyhuo520/vibe-knowledge, 1.3k ★, MIT)",
+      "tags": "Explainer Video / 44 Styles / Frame-by-Frame / MIT",
+      "license": "MIT",
+      "notes": "Turns a single topic into a narrated, citation-backed short video rendered frame-by-frame in code across 44 visual styles. Suited for educational and explainer shorts. (andyhuo520/vibe-knowledge, 1.3k ★, MIT)\nRepository: https://github.com/andyhuo520/vibe-knowledge\nDocumentation: https://github.com/andyhuo520/vibe-knowledge/blob/main/skills/ai-teardown/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-gitruck-cli",
+    "kind": "skill",
+    "title": "Gitruck CLI · 口播毛片一键转精修工程",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "开发工具"
+    ],
+    "tags": "口播剪辑 / CLI / 二次精修 / MIT",
+    "description": "通过一条命令将原始口播素材自动切分、配字幕并生成可二次精修的剪辑工程。适合自媒体博主与 Agent 协作完成高效口播视频成片。（Gitruck/cli，864 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Gitruck/cli/blob/main/.agents/skills/openspec-apply-change/SKILL.md",
+    "repository": "https://github.com/Gitruck/cli",
+    "officialUrl": "https://ai-mcn.tv/gtrk",
+    "documentation": "https://github.com/Gitruck/cli/blob/main/.agents/skills/openspec-apply-change/SKILL.md",
+    "previewSource": "https://github.com/Gitruck/cli",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-gitruck-cli/cover.jpg",
+      "width": 960,
+      "height": 540,
+      "alt": "Gitruck CLI · 口播毛片一键转精修工程 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Gitruck CLI · 口播毛片一键转精修工程\n\n通过一条命令将原始口播素材自动切分、配字幕并生成可二次精修的剪辑工程。适合自媒体博主与 Agent 协作完成高效口播视频成片。（Gitruck/cli，864 ★，MIT）\n\n官方仓库：https://github.com/Gitruck/cli\n说明文档：https://github.com/Gitruck/cli/blob/main/.agents/skills/openspec-apply-change/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Gitruck CLI (One-Command Talking-Head Cut Project)",
+      "description": "Converts raw talking-head footage into an editable timeline project with a single CLI command. Suited for creator video pipelines and automated rough cuts. (Gitruck/cli, 864 ★, MIT)",
+      "tags": "Talking Head / Video Pipeline / CLI / MIT",
+      "license": "MIT",
+      "notes": "Converts raw talking-head footage into an editable timeline project with a single CLI command. Suited for creator video pipelines and automated rough cuts. (Gitruck/cli, 864 ★, MIT)\nRepository: https://github.com/Gitruck/cli\nDocumentation: https://github.com/Gitruck/cli/blob/main/.agents/skills/openspec-apply-change/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-screen-creative",
+    "kind": "skill",
+    "title": "Screen Creative · 31 项影视短剧策划评估技能",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "写作创作"
+    ],
+    "tags": "影视策划 / 竖屏短剧 / 人物小传 / 拉片 / MIT",
+    "description": "包含 31 个影视与剧本创作评估 Skills，覆盖 IP 筛选、五元素拉片、人物小传、大纲生成与竖屏短剧改编。适合编剧策划团队或 AI 短剧工作流标准化调用。（VanGong1999/screen-creative-skills，571 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/VanGong1999/screen-creative-skills/blob/master/category/character-analysis/character-profile/SKILL.md",
+    "repository": "https://github.com/VanGong1999/screen-creative-skills",
+    "officialUrl": "https://github.com/VanGong1999/screen-creative-skills",
+    "documentation": "https://github.com/VanGong1999/screen-creative-skills/blob/master/category/character-analysis/character-profile/SKILL.md",
+    "previewSource": "https://github.com/VanGong1999/screen-creative-skills#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-screen-creative/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Screen Creative · 31 项影视短剧策划评估技能 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/VanGong1999/screen-creative-skills#readme",
+    "prompt": "Screen Creative · 31 项影视短剧策划评估技能\n\n包含 31 个影视与剧本创作评估 Skills，覆盖 IP 筛选、五元素拉片、人物小传、大纲生成与竖屏短剧改编。适合编剧策划团队或 AI 短剧工作流标准化调用。（VanGong1999/screen-creative-skills，571 ★，MIT）\n\n官方仓库：https://github.com/VanGong1999/screen-creative-skills\n说明文档：https://github.com/VanGong1999/screen-creative-skills/blob/master/category/character-analysis/character-profile/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Screen Creative Skills (31 Film & Short-Drama Skills)",
+      "description": "Collection of 31 agent skills covering IP evaluation, character profiles, story structure analysis, and vertical short-drama scripting. Suited for film and drama pre-production. (VanGong1999/screen-creative-skills, 571 ★, MIT)",
+      "tags": "Screenwriting / Short Drama / Character Profile / MIT",
+      "license": "MIT",
+      "notes": "Collection of 31 agent skills covering IP evaluation, character profiles, story structure analysis, and vertical short-drama scripting. Suited for film and drama pre-production. (VanGong1999/screen-creative-skills, 571 ★, MIT)\nRepository: https://github.com/VanGong1999/screen-creative-skills\nDocumentation: https://github.com/VanGong1999/screen-creative-skills/blob/master/category/character-analysis/character-profile/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-motion-design-agent",
+    "kind": "skill",
+    "title": "Awesome Motion Design · 多引擎动效技能集",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "视觉设计"
+    ],
+    "tags": "GSAP / Motion / Remotion / Lottie / Rive / CC0",
+    "description": "汇聚 GSAP、Motion、Remotion、Lottie 与 Rive 五大动效技术栈的 Agent 技能集合，兼顾网页微交互、代码视频渲染与动效质检。适合前端动效工程与视频自动化开发。（frankxai/awesome-motion-design-agent-skills，385 ★，CC0-1.0）",
+    "pricing": "free",
+    "license": "CC0-1.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/frankxai/awesome-motion-design-agent-skills/blob/main/skills/generative-media-director/SKILL.md",
+    "repository": "https://github.com/frankxai/awesome-motion-design-agent-skills",
+    "officialUrl": "https://github.com/frankxai/awesome-motion-design-agent-skills",
+    "documentation": "https://github.com/frankxai/awesome-motion-design-agent-skills/blob/main/skills/generative-media-director/SKILL.md",
+    "previewSource": "https://github.com/frankxai/awesome-motion-design-agent-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-motion-design-agent/cover.jpg",
+      "width": 1320,
+      "height": 594,
+      "alt": "Awesome Motion Design · 多引擎动效技能集 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Awesome Motion Design · 多引擎动效技能集\n\n汇聚 GSAP、Motion、Remotion、Lottie 与 Rive 五大动效技术栈的 Agent 技能集合，兼顾网页微交互、代码视频渲染与动效质检。适合前端动效工程与视频自动化开发。（frankxai/awesome-motion-design-agent-skills，385 ★，CC0-1.0）\n\n官方仓库：https://github.com/frankxai/awesome-motion-design-agent-skills\n说明文档：https://github.com/frankxai/awesome-motion-design-agent-skills/blob/main/skills/generative-media-director/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Awesome Motion Design Agent Skills",
+      "description": "Curated agent skills spanning GSAP, Motion, Remotion, Lottie, and Rive for web animation, programmatic video, and motion QA. Suited for frontend and video engineers. (frankxai/awesome-motion-design-agent-skills, 385 ★, CC0-1.0)",
+      "tags": "GSAP / Motion / Remotion / Lottie / Rive / CC0-1.0",
+      "license": "CC0-1.0",
+      "notes": "Curated agent skills spanning GSAP, Motion, Remotion, Lottie, and Rive for web animation, programmatic video, and motion QA. Suited for frontend and video engineers. (frankxai/awesome-motion-design-agent-skills, 385 ★, CC0-1.0)\nRepository: https://github.com/frankxai/awesome-motion-design-agent-skills\nDocumentation: https://github.com/frankxai/awesome-motion-design-agent-skills/blob/main/skills/generative-media-director/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-klik-anim",
+    "kind": "skill",
+    "title": "Klik Motion System · Remotion 动态图形法则",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频"
+    ],
+    "tags": "Remotion / 动态图形 / 运镜语法 / 分镜",
+    "description": "由 klik-anim、klik-cam 与 klik-remotion-method 组成的 Remotion 动画工艺技能，先输出静帧分镜确认再按运镜标尺渲染。适合制作高完成度产品科普与动态图形片。（t3knobox/klik-anim-skill-creation，117 ★，未声明）",
+    "pricing": "free",
+    "license": "未声明",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/t3knobox/klik-anim-skill-creation/blob/main/klik-anim/SKILL.md",
+    "repository": "https://github.com/t3knobox/klik-anim-skill-creation",
+    "officialUrl": "https://github.com/t3knobox/klik-anim-skill-creation",
+    "documentation": "https://github.com/t3knobox/klik-anim-skill-creation/blob/main/klik-anim/SKILL.md",
+    "previewSource": "https://github.com/t3knobox/klik-anim-skill-creation#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-klik-anim/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Klik Motion System · Remotion 动态图形法则 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/t3knobox/klik-anim-skill-creation#readme",
+    "prompt": "Klik Motion System · Remotion 动态图形法则\n\n由 klik-anim、klik-cam 与 klik-remotion-method 组成的 Remotion 动画工艺技能，先输出静帧分镜确认再按运镜标尺渲染。适合制作高完成度产品科普与动态图形片。（t3knobox/klik-anim-skill-creation，117 ★，未声明）\n\n官方仓库：https://github.com/t3knobox/klik-anim-skill-creation\n说明文档：https://github.com/t3knobox/klik-anim-skill-creation/blob/main/klik-anim/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Klik Motion-Graphics System (Remotion Craft Laws)",
+      "description": "Three-part Remotion skill system enforcing element easing laws, camera grammar, and still-approved storyboards before animation. Suited for studio-grade motion graphics. (t3knobox/klik-anim-skill-creation, 117 ★, Unspecified)",
+      "tags": "Remotion / Motion Graphics / Camera Grammar / Storyboard",
+      "license": "Unspecified",
+      "notes": "Three-part Remotion skill system enforcing element easing laws, camera grammar, and still-approved storyboards before animation. Suited for studio-grade motion graphics. (t3knobox/klik-anim-skill-creation, 117 ★, Unspecified)\nRepository: https://github.com/t3knobox/klik-anim-skill-creation\nDocumentation: https://github.com/t3knobox/klik-anim-skill-creation/blob/main/klik-anim/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-remotion-transitions",
+    "kind": "skill",
+    "title": "Remotion Transitions · 生产级场景转场模式",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "开发工具"
+    ],
+    "tags": "Remotion / 转场动画 / 弹簧曲线 / MIT",
+    "description": "提供可即插即用的 Remotion TransitionPresentation 自定义转场模式与动画数学曲线参考。适合在 Claude Code 中为短视频或产品演示片快速编写丝滑转场。（Ashad001/remotion-transitions，75 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Ashad001/remotion-transitions/blob/main/SKILL.md",
+    "repository": "https://github.com/Ashad001/remotion-transitions",
+    "officialUrl": "https://remotion-transitions.vercel.app",
+    "documentation": "https://github.com/Ashad001/remotion-transitions/blob/main/SKILL.md",
+    "previewSource": "https://remotion-transitions.vercel.app",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-remotion-transitions/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Remotion Transitions · 生产级场景转场模式 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Remotion Transitions · 生产级场景转场模式\n\n提供可即插即用的 Remotion TransitionPresentation 自定义转场模式与动画数学曲线参考。适合在 Claude Code 中为短视频或产品演示片快速编写丝滑转场。（Ashad001/remotion-transitions，75 ★，MIT）\n\n官方仓库：https://github.com/Ashad001/remotion-transitions\n说明文档：https://github.com/Ashad001/remotion-transitions/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Remotion Transitions (Production Scene Transitions)",
+      "description": "Production-ready Remotion TransitionPresentation patterns, spring configs, and animation math packaged as an agent skill. Suited for building smooth multi-scene code videos. (Ashad001/remotion-transitions, 75 ★, MIT)",
+      "tags": "Remotion / Transitions / Spring Animation / MIT",
+      "license": "MIT",
+      "notes": "Production-ready Remotion TransitionPresentation patterns, spring configs, and animation math packaged as an agent skill. Suited for building smooth multi-scene code videos. (Ashad001/remotion-transitions, 75 ★, MIT)\nRepository: https://github.com/Ashad001/remotion-transitions\nDocumentation: https://github.com/Ashad001/remotion-transitions/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-hand-drawn-styles",
+    "kind": "skill",
+    "title": "手绘画风配方 · 5 种即用生图提示词 Skill",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作"
+    ],
+    "tags": "手绘画风 / 提示词配方 / 吉卜力 / 简笔画 / MIT",
+    "description": "内置儿童涂色、极简线条、蜡笔童涂、吉卜力与小豆人涂鸦 5 种实测稳定的手绘画风配方。适合将文章、教程或分镜需求一键转化为风格统一的生图提示词。（threerocks/hand-drawn-styles，2.8k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/threerocks/hand-drawn-styles/blob/main/SKILL.md",
+    "repository": "https://github.com/threerocks/hand-drawn-styles",
+    "officialUrl": "https://github.com/threerocks/hand-drawn-styles",
+    "documentation": "https://github.com/threerocks/hand-drawn-styles/blob/main/SKILL.md",
+    "previewSource": "https://github.com/threerocks/hand-drawn-styles",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-hand-drawn-styles/cover.jpg",
+      "width": 1254,
+      "height": 1254,
+      "alt": "手绘画风配方 · 5 种即用生图提示词 Skill 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "手绘画风配方 · 5 种即用生图提示词 Skill\n\n内置儿童涂色、极简线条、蜡笔童涂、吉卜力与小豆人涂鸦 5 种实测稳定的手绘画风配方。适合将文章、教程或分镜需求一键转化为风格统一的生图提示词。（threerocks/hand-drawn-styles，2.8k ★，MIT）\n\n官方仓库：https://github.com/threerocks/hand-drawn-styles\n说明文档：https://github.com/threerocks/hand-drawn-styles/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Hand-Drawn Styles (5 Verified Illustration Recipes)",
+      "description": "Packages 5 tested hand-drawn prompt recipes (minimal line, crayon, Ghibli, coloring book, and bean doodle) into a ready-to-copy skill. Suited for consistent story and blog visuals. (threerocks/hand-drawn-styles, 2.8k ★, MIT)",
+      "tags": "Hand-Drawn / Prompt Recipes / Illustration / MIT",
+      "license": "MIT",
+      "notes": "Packages 5 tested hand-drawn prompt recipes (minimal line, crayon, Ghibli, coloring book, and bean doodle) into a ready-to-copy skill. Suited for consistent story and blog visuals. (threerocks/hand-drawn-styles, 2.8k ★, MIT)\nRepository: https://github.com/threerocks/hand-drawn-styles\nDocumentation: https://github.com/threerocks/hand-drawn-styles/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-mcp-excalidraw",
+    "kind": "skill",
+    "title": "MCP Excalidraw · 程序化手绘架构图技能",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "开发工具"
+    ],
+    "tags": "Excalidraw / 架构图 / MCP / 矢量白板 / MIT",
+    "description": "结合本地实时画布与 MCP 接口，让 Claude Code 分步绘制、对齐并自查修正 Excalidraw 系统架构图。适合技术方案评审图、流程图与知识图解自动绘制。（yctimlin/mcp_excalidraw，2.8k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/yctimlin/mcp_excalidraw/blob/main/skills/excalidraw-skill/SKILL.md",
+    "repository": "https://github.com/yctimlin/mcp_excalidraw",
+    "officialUrl": "https://mcp-excalidraw-landing.vercel.app/",
+    "documentation": "https://github.com/yctimlin/mcp_excalidraw/blob/main/skills/excalidraw-skill/SKILL.md",
+    "previewSource": "https://github.com/yctimlin/mcp_excalidraw",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-mcp-excalidraw/cover.jpg",
+      "width": 720,
+      "height": 345,
+      "alt": "MCP Excalidraw · 程序化手绘架构图技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "MCP Excalidraw · 程序化手绘架构图技能\n\n结合本地实时画布与 MCP 接口，让 Claude Code 分步绘制、对齐并自查修正 Excalidraw 系统架构图。适合技术方案评审图、流程图与知识图解自动绘制。（yctimlin/mcp_excalidraw，2.8k ★，MIT）\n\n官方仓库：https://github.com/yctimlin/mcp_excalidraw\n说明文档：https://github.com/yctimlin/mcp_excalidraw/blob/main/skills/excalidraw-skill/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "MCP Excalidraw (Programmatic Diagramming Skill)",
+      "description": "Combines a live Excalidraw canvas with MCP tools and an agent skill to draw, align, and verify architecture diagrams step by step. Suited for engineering system diagrams. (yctimlin/mcp_excalidraw, 2.8k ★, MIT)",
+      "tags": "Excalidraw / Diagrams / MCP / Architecture / MIT",
+      "license": "MIT",
+      "notes": "Combines a live Excalidraw canvas with MCP tools and an agent skill to draw, align, and verify architecture diagrams step by step. Suited for engineering system diagrams. (yctimlin/mcp_excalidraw, 2.8k ★, MIT)\nRepository: https://github.com/yctimlin/mcp_excalidraw\nDocumentation: https://github.com/yctimlin/mcp_excalidraw/blob/main/skills/excalidraw-skill/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-agent-vision-toolkit",
+    "kind": "skill",
+    "title": "Agent Vision Toolkit · 代理多图理解与 UI 还原",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "视觉设计"
+    ],
+    "tags": "视觉工具箱 / UI还原 / 多图问答 / GUI自动化 / MIT",
+    "description": "为纯文本或视觉能力受限的 Agent 补齐多图对比、局部裁剪、前端 UI 像素级还原与 GUI 操作辅助技能。适合设计稿转代码校验与复杂图表识别任务。（Anionex/agent-vision-toolkit，1.3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Anionex/agent-vision-toolkit/blob/main/skills/vision-skills/SKILL.md",
+    "repository": "https://github.com/Anionex/agent-vision-toolkit",
+    "officialUrl": "https://agent-vision.anionex.me",
+    "documentation": "https://github.com/Anionex/agent-vision-toolkit/blob/main/skills/vision-skills/SKILL.md",
+    "previewSource": "https://github.com/Anionex/agent-vision-toolkit",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-agent-vision-toolkit/cover.jpg",
+      "width": 1320,
+      "height": 597,
+      "alt": "Agent Vision Toolkit · 代理多图理解与 UI 还原 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Agent Vision Toolkit · 代理多图理解与 UI 还原\n\n为纯文本或视觉能力受限的 Agent 补齐多图对比、局部裁剪、前端 UI 像素级还原与 GUI 操作辅助技能。适合设计稿转代码校验与复杂图表识别任务。（Anionex/agent-vision-toolkit，1.3k ★，MIT）\n\n官方仓库：https://github.com/Anionex/agent-vision-toolkit\n说明文档：https://github.com/Anionex/agent-vision-toolkit/blob/main/skills/vision-skills/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Agent Vision Toolkit (Multi-Image & UI Restoration)",
+      "description": "Equips coding agents with multi-image analysis, visual QA, frontend UI restoration, and GUI automation skills. Suited for screenshot-to-code verification and chart reading. (Anionex/agent-vision-toolkit, 1.3k ★, MIT)",
+      "tags": "Vision Toolkit / UI Restoration / GUI / MIT",
+      "license": "MIT",
+      "notes": "Equips coding agents with multi-image analysis, visual QA, frontend UI restoration, and GUI automation skills. Suited for screenshot-to-code verification and chart reading. (Anionex/agent-vision-toolkit, 1.3k ★, MIT)\nRepository: https://github.com/Anionex/agent-vision-toolkit\nDocumentation: https://github.com/Anionex/agent-vision-toolkit/blob/main/skills/vision-skills/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-saturncad-skill",
+    "kind": "skill",
+    "title": "SaturnCAD · 2D CAD 工程制图与质检技能",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "开发工具"
+    ],
+    "tags": "CAD制图 / DXF / DWG / 工程质检 / MIT",
+    "description": "以几何证据链驱动可编辑 DXF、AutoCAD DWG 与 PDF 图纸生成及标注排布检查的 2D CAD Skill。适合机械零件草图生成、尺寸链重排与工程图纸合规核验。（Haruhi764/SaturnCAD-Skill，620 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Haruhi764/SaturnCAD-Skill/blob/main/SKILL.md",
+    "repository": "https://github.com/Haruhi764/SaturnCAD-Skill",
+    "officialUrl": "https://github.com/Haruhi764/SaturnCAD-Skill",
+    "documentation": "https://github.com/Haruhi764/SaturnCAD-Skill/blob/main/SKILL.md",
+    "previewSource": "https://github.com/Haruhi764/SaturnCAD-Skill",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-saturncad-skill/cover.jpg",
+      "width": 1320,
+      "height": 742,
+      "alt": "SaturnCAD · 2D CAD 工程制图与质检技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "SaturnCAD · 2D CAD 工程制图与质检技能\n\n以几何证据链驱动可编辑 DXF、AutoCAD DWG 与 PDF 图纸生成及标注排布检查的 2D CAD Skill。适合机械零件草图生成、尺寸链重排与工程图纸合规核验。（Haruhi764/SaturnCAD-Skill，620 ★，MIT）\n\n官方仓库：https://github.com/Haruhi764/SaturnCAD-Skill\n说明文档：https://github.com/Haruhi764/SaturnCAD-Skill/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "SaturnCAD Skill (Evidence-Driven 2D CAD Drafting)",
+      "description": "Evidence-driven 2D CAD drafting and QA skill producing editable DXF, DWG, and PDF drawings with non-overlapping dimension layouts. Suited for mechanical and schematic drafting. (Haruhi764/SaturnCAD-Skill, 620 ★, MIT)",
+      "tags": "CAD / DXF / DWG / Engineering QA / MIT",
+      "license": "MIT",
+      "notes": "Evidence-driven 2D CAD drafting and QA skill producing editable DXF, DWG, and PDF drawings with non-overlapping dimension layouts. Suited for mechanical and schematic drafting. (Haruhi764/SaturnCAD-Skill, 620 ★, MIT)\nRepository: https://github.com/Haruhi764/SaturnCAD-Skill\nDocumentation: https://github.com/Haruhi764/SaturnCAD-Skill/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-higgsfield-claude",
+    "kind": "skill",
+    "title": "Higgsfield Skills · 19 项 AI 图像与 UGC 视频流",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "动画视频"
+    ],
+    "tags": "Higgsfield / Seedance 2.0 / UGC视频 / Playwright",
+    "description": "提供 19 个即用斜杠命令，借助 Playwright MCP 自动调用 Higgsfield 与 Seedance 2.0 生成电影感图像与 UGC 广告短片。适合电商带货素材与批量视觉试片工作流。（AKCodez/higgsfield-claude-skills，557 ★，未声明）",
+    "pricing": "free",
+    "license": "未声明",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/AKCodez/higgsfield-claude-skills/blob/master/01-cinematic/SKILL.md",
+    "repository": "https://github.com/AKCodez/higgsfield-claude-skills",
+    "officialUrl": "https://github.com/AKCodez/higgsfield-claude-skills",
+    "documentation": "https://github.com/AKCodez/higgsfield-claude-skills/blob/master/01-cinematic/SKILL.md",
+    "previewSource": "https://github.com/AKCodez/higgsfield-claude-skills#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-higgsfield-claude/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Higgsfield Skills · 19 项 AI 图像与 UGC 视频流 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/AKCodez/higgsfield-claude-skills#readme",
+    "prompt": "Higgsfield Skills · 19 项 AI 图像与 UGC 视频流\n\n提供 19 个即用斜杠命令，借助 Playwright MCP 自动调用 Higgsfield 与 Seedance 2.0 生成电影感图像与 UGC 广告短片。适合电商带货素材与批量视觉试片工作流。（AKCodez/higgsfield-claude-skills，557 ★，未声明）\n\n官方仓库：https://github.com/AKCodez/higgsfield-claude-skills\n说明文档：https://github.com/AKCodez/higgsfield-claude-skills/blob/master/01-cinematic/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Higgsfield Claude Skills (19 Image & UGC Video Workflows)",
+      "description": "Bundles 19 slash-command skills using Playwright MCP to automate Higgsfield image generation and Seedance 2.0 UGC video pipelines. Suited for ad creatives and rapid visual demos. (AKCodez/higgsfield-claude-skills, 557 ★, Unspecified)",
+      "tags": "Higgsfield / Seedance 2.0 / UGC / Playwright",
+      "license": "Unspecified",
+      "notes": "Bundles 19 slash-command skills using Playwright MCP to automate Higgsfield image generation and Seedance 2.0 UGC video pipelines. Suited for ad creatives and rapid visual demos. (AKCodez/higgsfield-claude-skills, 557 ★, Unspecified)\nRepository: https://github.com/AKCodez/higgsfield-claude-skills\nDocumentation: https://github.com/AKCodez/higgsfield-claude-skills/blob/master/01-cinematic/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-comfyui-openclaw",
+    "kind": "skill",
+    "title": "ComfyUI Skills · 工作流可视化参数映射技能",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作",
+      "开发工具"
+    ],
+    "tags": "ComfyUI / 工作流 / OpenClaw / 参数映射 / MIT",
+    "description": "将本地 ComfyUI 工作流 JSON 解析为 Agent 可读的可视化参数映射，方便跨端代理直接调参出图。适合把复杂节点工作流封装为可复用生图工具链。（HuangYuChuh/ComfyUI_Skills_OpenClaw，430 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw/blob/main/SKILL.md",
+    "repository": "https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw",
+    "officialUrl": "https://huangyuchuh.github.io/ComfyUI_Skills_OpenClaw/",
+    "documentation": "https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw/blob/main/SKILL.md",
+    "previewSource": "https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-comfyui-openclaw/cover.jpg",
+      "width": 1320,
+      "height": 742,
+      "alt": "ComfyUI Skills · 工作流可视化参数映射技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "ComfyUI Skills · 工作流可视化参数映射技能\n\n将本地 ComfyUI 工作流 JSON 解析为 Agent 可读的可视化参数映射，方便跨端代理直接调参出图。适合把复杂节点工作流封装为可复用生图工具链。（HuangYuChuh/ComfyUI_Skills_OpenClaw，430 ★，MIT）\n\n官方仓库：https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw\n说明文档：https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "ComfyUI Skills (Workflow Parameter Mapping)",
+      "description": "Parses ComfyUI workflows into structured parameter mappings so coding and desktop agents can invoke local generation pipelines cleanly. Suited for batch image synthesis. (HuangYuChuh/ComfyUI_Skills_OpenClaw, 430 ★, MIT)",
+      "tags": "ComfyUI / Workflow / OpenClaw / MIT",
+      "license": "MIT",
+      "notes": "Parses ComfyUI workflows into structured parameter mappings so coding and desktop agents can invoke local generation pipelines cleanly. Suited for batch image synthesis. (HuangYuChuh/ComfyUI_Skills_OpenClaw, 430 ★, MIT)\nRepository: https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw\nDocumentation: https://github.com/HuangYuChuh/ComfyUI_Skills_OpenClaw/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-nano-banana-2",
+    "kind": "skill",
+    "title": "Nano Banana 2 · Gemini 生图与绿幕抠图技能",
+    "category": "图像创作",
+    "skillTopics": [
+      "图像创作"
+    ],
+    "tags": "Gemini Image / 绿幕透明 / 4K生图 / CLI / MIT",
+    "description": "基于 Gemini Flash/Pro 图像模型的 CLI 与 Claude Code Skill，支持 512–4K 分辨率、参考图风格迁移及 FFmpeg 绿幕透明抠图。适合图标、吉祥物与网页贴图素材生成。（kingbootoshi/nano-banana-2-skill，430 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/kingbootoshi/nano-banana-2-skill/blob/main/plugins/nano-banana/skills/nano-banana/SKILL.md",
+    "repository": "https://github.com/kingbootoshi/nano-banana-2-skill",
+    "officialUrl": "https://github.com/kingbootoshi/nano-banana-2-skill",
+    "documentation": "https://github.com/kingbootoshi/nano-banana-2-skill/blob/main/plugins/nano-banana/skills/nano-banana/SKILL.md",
+    "previewSource": "https://github.com/kingbootoshi/nano-banana-2-skill#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-nano-banana-2/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Nano Banana 2 · Gemini 生图与绿幕抠图技能 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/kingbootoshi/nano-banana-2-skill#readme",
+    "prompt": "Nano Banana 2 · Gemini 生图与绿幕抠图技能\n\n基于 Gemini Flash/Pro 图像模型的 CLI 与 Claude Code Skill，支持 512–4K 分辨率、参考图风格迁移及 FFmpeg 绿幕透明抠图。适合图标、吉祥物与网页贴图素材生成。（kingbootoshi/nano-banana-2-skill，430 ★，MIT）\n\n官方仓库：https://github.com/kingbootoshi/nano-banana-2-skill\n说明文档：https://github.com/kingbootoshi/nano-banana-2-skill/blob/main/plugins/nano-banana/skills/nano-banana/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Nano Banana 2 Skill (Gemini Image & Alpha Key CLI)",
+      "description": "Gemini-powered image generation CLI and Claude Code skill with 512–4K output, reference styling, and green-screen alpha transparency. Suited for web assets and sprites. (kingbootoshi/nano-banana-2-skill, 430 ★, MIT)",
+      "tags": "Gemini Image / Green Screen / 4K / CLI / MIT",
+      "license": "MIT",
+      "notes": "Gemini-powered image generation CLI and Claude Code skill with 512–4K output, reference styling, and green-screen alpha transparency. Suited for web assets and sprites. (kingbootoshi/nano-banana-2-skill, 430 ★, MIT)\nRepository: https://github.com/kingbootoshi/nano-banana-2-skill\nDocumentation: https://github.com/kingbootoshi/nano-banana-2-skill/blob/main/plugins/nano-banana/skills/nano-banana/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-chinese-longnovel",
+    "kind": "skill",
+    "title": "MyNovel · 中文长篇网文工程化写作 Skill",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "tags": "长篇网文 / 分层上下文 / 伏笔追踪 / 状态回证 / MIT",
+    "description": "面向中文长篇网络小说的工程化写作协议，采用每 50 章分阶段规划、可回证状态仓库、伏笔追踪与章节双审查防崩坏。适合数十万字以上长篇连载保持设定自洽。（xiaofeng-928/chinese-longnovel-skill，80 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/xiaofeng-928/chinese-longnovel-skill/blob/master/SKILL.md",
+    "repository": "https://github.com/xiaofeng-928/chinese-longnovel-skill",
+    "officialUrl": "https://github.com/xiaofeng-928/chinese-longnovel-skill",
+    "documentation": "https://github.com/xiaofeng-928/chinese-longnovel-skill/blob/master/SKILL.md",
+    "previewSource": "https://github.com/xiaofeng-928/chinese-longnovel-skill#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-chinese-longnovel/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "MyNovel · 中文长篇网文工程化写作 Skill 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/xiaofeng-928/chinese-longnovel-skill#readme",
+    "prompt": "MyNovel · 中文长篇网文工程化写作 Skill\n\n面向中文长篇网络小说的工程化写作协议，采用每 50 章分阶段规划、可回证状态仓库、伏笔追踪与章节双审查防崩坏。适合数十万字以上长篇连载保持设定自洽。（xiaofeng-928/chinese-longnovel-skill，80 ★，MIT）\n\n官方仓库：https://github.com/xiaofeng-928/chinese-longnovel-skill\n说明文档：https://github.com/xiaofeng-928/chinese-longnovel-skill/blob/master/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "MyNovel (Long-Form Chinese Web-Novel Skill)",
+      "description": "Engineering-grade Chinese web-novel workflow with 50-chapter phased planning, verifiable state stores, foreshadowing tracking, and dual chapter reviews. Suited for long-running serial fiction. (xiaofeng-928/chinese-longnovel-skill, 80 ★, MIT)",
+      "tags": "Web Novel / Chinese Fiction / State Tracking / MIT",
+      "license": "MIT",
+      "notes": "Engineering-grade Chinese web-novel workflow with 50-chapter phased planning, verifiable state stores, foreshadowing tracking, and dual chapter reviews. Suited for long-running serial fiction. (xiaofeng-928/chinese-longnovel-skill, 80 ★, MIT)\nRepository: https://github.com/xiaofeng-928/chinese-longnovel-skill\nDocumentation: https://github.com/xiaofeng-928/chinese-longnovel-skill/blob/master/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-asd-ste100",
+    "kind": "skill",
+    "title": "ASD-STE100 · 受控技术写作无歧义改写技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "tags": "ASD-STE100 / 技术写作 / 提示词规范 / MIT",
+    "description": "借鉴航空航天 ASD-STE100 受控语言规范，以“一词一义、主动语态、短句单指令”改写 Agent 提示词、工具描述与报错文档。适合降低多代理协作中的指令误读率。（danyuchn/asd-ste100-skill，7.8k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md",
+    "repository": "https://github.com/danyuchn/asd-ste100-skill",
+    "officialUrl": "https://github.com/danyuchn/asd-ste100-skill",
+    "documentation": "https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md",
+    "previewSource": "https://github.com/danyuchn/asd-ste100-skill#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-asd-ste100/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "ASD-STE100 · 受控技术写作无歧义改写技能 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/danyuchn/asd-ste100-skill#readme",
+    "prompt": "ASD-STE100 · 受控技术写作无歧义改写技能\n\n借鉴航空航天 ASD-STE100 受控语言规范，以“一词一义、主动语态、短句单指令”改写 Agent 提示词、工具描述与报错文档。适合降低多代理协作中的指令误读率。（danyuchn/asd-ste100-skill，7.8k ★，MIT）\n\n官方仓库：https://github.com/danyuchn/asd-ste100-skill\n说明文档：https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "ASD-STE100 Skill (Controlled Technical Prose)",
+      "description": "Applies aerospace ASD-STE100 controlled-language rules to rewrite tool descriptions, error messages, and agent prompts without ambiguity. Suited for technical docs and agent specs. (danyuchn/asd-ste100-skill, 7.8k ★, MIT)",
+      "tags": "Technical Writing / Controlled Language / Agent Specs / MIT",
+      "license": "MIT",
+      "notes": "Applies aerospace ASD-STE100 controlled-language rules to rewrite tool descriptions, error messages, and agent prompts without ambiguity. Suited for technical docs and agent specs. (danyuchn/asd-ste100-skill, 7.8k ★, MIT)\nRepository: https://github.com/danyuchn/asd-ste100-skill\nDocumentation: https://github.com/danyuchn/asd-ste100-skill/blob/master/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-paper-craft",
+    "kind": "skill",
+    "title": "Paper Craft · 学术论文精读、漫画与简报技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "图像创作"
+    ],
+    "tags": "学术论文 / 漫画图解 / 文献拆解 / 科研",
+    "description": "面向科研人员的论文工艺技能包，支持把复杂 PDF 论文转化为结构化深度解读、手绘风 Sketchnote 漫画图解与演讲幻灯片。适合组会汇报与文献精读沉淀。（zsyggg/paper-craft-skills，1.9k ★，未声明）",
+    "pricing": "free",
+    "license": "未声明",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/zsyggg/paper-craft-skills/blob/main/skills/paper-analyzer/SKILL.md",
+    "repository": "https://github.com/zsyggg/paper-craft-skills",
+    "officialUrl": "https://github.com/zsyggg/paper-craft-skills",
+    "documentation": "https://github.com/zsyggg/paper-craft-skills/blob/main/skills/paper-analyzer/SKILL.md",
+    "previewSource": "https://github.com/zsyggg/paper-craft-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-paper-craft/cover.jpg",
+      "width": 1320,
+      "height": 737,
+      "alt": "Paper Craft · 学术论文精读、漫画与简报技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Paper Craft · 学术论文精读、漫画与简报技能\n\n面向科研人员的论文工艺技能包，支持把复杂 PDF 论文转化为结构化深度解读、手绘风 Sketchnote 漫画图解与演讲幻灯片。适合组会汇报与文献精读沉淀。（zsyggg/paper-craft-skills，1.9k ★，未声明）\n\n官方仓库：https://github.com/zsyggg/paper-craft-skills\n说明文档：https://github.com/zsyggg/paper-craft-skills/blob/main/skills/paper-analyzer/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Paper Craft Skills (Paper Analysis & Sketchnotes)",
+      "description": "Claude Code skills for transforming academic papers into deep structured analyses, illustrated sketchnote comics, and presentation decks. Suited for research reading groups. (zsyggg/paper-craft-skills, 1.9k ★, Unspecified)",
+      "tags": "Academic Papers / Illustrated Notes / Research",
+      "license": "Unspecified",
+      "notes": "Claude Code skills for transforming academic papers into deep structured analyses, illustrated sketchnote comics, and presentation decks. Suited for research reading groups. (zsyggg/paper-craft-skills, 1.9k ★, Unspecified)\nRepository: https://github.com/zsyggg/paper-craft-skills\nDocumentation: https://github.com/zsyggg/paper-craft-skills/blob/main/skills/paper-analyzer/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-claude-prism",
+    "kind": "skill",
+    "title": "Claude Prism · 离线优先 LaTeX 科研写作工作区",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "tags": "LaTeX / 科研写作 / Python / 文献管理 / MIT",
+    "description": "将 LaTeX 实时编译、Python 科学计算与 Claude 协作整合在离线工作区中，支持公式排错、图表生成与 Zotero 文献引用。适合理工科论文撰写与实验复现文档整理。（delibae/claude-prism，1.9k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/delibae/claude-prism",
+    "repository": "https://github.com/delibae/claude-prism",
+    "officialUrl": "https://claudeprism.delibae.dev",
+    "documentation": "https://github.com/delibae/claude-prism#readme",
+    "previewSource": "https://github.com/delibae/claude-prism",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-claude-prism/cover.jpg",
+      "width": 1320,
+      "height": 880,
+      "alt": "Claude Prism · 离线优先 LaTeX 科研写作工作区 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Claude Prism · 离线优先 LaTeX 科研写作工作区\n\n将 LaTeX 实时编译、Python 科学计算与 Claude 协作整合在离线工作区中，支持公式排错、图表生成与 Zotero 文献引用。适合理工科论文撰写与实验复现文档整理。（delibae/claude-prism，1.9k ★，MIT）\n\n官方仓库：https://github.com/delibae/claude-prism\n说明文档：https://github.com/delibae/claude-prism#readme\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Claude Prism (Offline-First LaTeX Scientific Workspace)",
+      "description": "Integrates LaTeX live compilation, Python computation, and citation workflows with Claude in an offline-first scientific writing workspace. Suited for academic paper authoring. (delibae/claude-prism, 1.9k ★, MIT)",
+      "tags": "LaTeX / Scientific Writing / Python / MIT",
+      "license": "MIT",
+      "notes": "Integrates LaTeX live compilation, Python computation, and citation workflows with Claude in an offline-first scientific writing workspace. Suited for academic paper authoring. (delibae/claude-prism, 1.9k ★, MIT)\nRepository: https://github.com/delibae/claude-prism\nDocumentation: https://github.com/delibae/claude-prism#readme\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-paperjury",
+    "kind": "skill",
+    "title": "PaperJury · 顶会论文投稿前 AI 审稿压测",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "tags": "论文审稿 / LaTeX / 投稿自查 / 科研 / MIT",
+    "description": "模拟顶会审稿人对 LaTeX 论文进行“审稿 → 裁定 → 最小补丁 → 复查”闭环压力测试，严格区分可修问题与需作者确认项。适合 AI/ML 论文投稿前的逐条自查与润色。（Spark-To-Paper-Skills/paperjury，1.3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/Spark-To-Paper-Skills/paperjury/blob/main/SKILL.md",
+    "repository": "https://github.com/Spark-To-Paper-Skills/paperjury",
+    "officialUrl": "https://spark-to-paper-skills.github.io/paperjury/",
+    "documentation": "https://github.com/Spark-To-Paper-Skills/paperjury/blob/main/SKILL.md",
+    "previewSource": "https://github.com/Spark-To-Paper-Skills/paperjury",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-paperjury/cover.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "PaperJury · 顶会论文投稿前 AI 审稿压测 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "PaperJury · 顶会论文投稿前 AI 审稿压测\n\n模拟顶会审稿人对 LaTeX 论文进行“审稿 → 裁定 → 最小补丁 → 复查”闭环压力测试，严格区分可修问题与需作者确认项。适合 AI/ML 论文投稿前的逐条自查与润色。（Spark-To-Paper-Skills/paperjury，1.3k ★，MIT）\n\n官方仓库：https://github.com/Spark-To-Paper-Skills/paperjury\n说明文档：https://github.com/Spark-To-Paper-Skills/paperjury/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "PaperJury (Bounded Pre-Submission Paper Review)",
+      "description": "Runs a structured review-adjudicate-patch-verify loop on LaTeX manuscripts before conference submission without altering author intent. Suited for ML and systems paper QA. (Spark-To-Paper-Skills/paperjury, 1.3k ★, MIT)",
+      "tags": "Peer Review / LaTeX / Paper QA / MIT",
+      "license": "MIT",
+      "notes": "Runs a structured review-adjudicate-patch-verify loop on LaTeX manuscripts before conference submission without altering author intent. Suited for ML and systems paper QA. (Spark-To-Paper-Skills/paperjury, 1.3k ★, MIT)\nRepository: https://github.com/Spark-To-Paper-Skills/paperjury\nDocumentation: https://github.com/Spark-To-Paper-Skills/paperjury/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-academic-writing",
+    "kind": "skill",
+    "title": "Academic Writing · 证据锁定型多语学术写作",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "tags": "学术写作 / 简中繁中多语 / 证据引用 / MIT",
+    "description": "支持简中、繁中与国际期刊论文的证据锁定撰写与同行评审技能，要求每条论断绑定可追溯数据或文献依据。适合期刊论文润色、响应审稿意见与综述编写。（WenyuChiou/academic-writing-skills，891 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills-zh-cn/SKILL.md",
+    "repository": "https://github.com/WenyuChiou/academic-writing-skills",
+    "officialUrl": "https://github.com/WenyuChiou/academic-writing-skills",
+    "documentation": "https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills-zh-cn/SKILL.md",
+    "previewSource": "https://github.com/WenyuChiou/academic-writing-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-academic-writing/cover.jpg",
+      "width": 1320,
+      "height": 660,
+      "alt": "Academic Writing · 证据锁定型多语学术写作 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Academic Writing · 证据锁定型多语学术写作\n\n支持简中、繁中与国际期刊论文的证据锁定撰写与同行评审技能，要求每条论断绑定可追溯数据或文献依据。适合期刊论文润色、响应审稿意见与综述编写。（WenyuChiou/academic-writing-skills，891 ★，MIT）\n\n官方仓库：https://github.com/WenyuChiou/academic-writing-skills\n说明文档：https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills-zh-cn/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Academic Writing Skills (Evidence-Locked Multilingual)",
+      "description": "Evidence-locked academic writing and peer-review skills supporting Simplified Chinese, Traditional Chinese, and international journal manuscripts. Suited for drafting and rebuttal prep. (WenyuChiou/academic-writing-skills, 891 ★, MIT)",
+      "tags": "Academic Writing / Multilingual / Peer Review / MIT",
+      "license": "MIT",
+      "notes": "Evidence-locked academic writing and peer-review skills supporting Simplified Chinese, Traditional Chinese, and international journal manuscripts. Suited for drafting and rebuttal prep. (WenyuChiou/academic-writing-skills, 891 ★, MIT)\nRepository: https://github.com/WenyuChiou/academic-writing-skills\nDocumentation: https://github.com/WenyuChiou/academic-writing-skills/blob/main/skills/academic-writing-skills-zh-cn/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-ppt-design",
+    "kind": "skill",
+    "title": "PPT Design Skill · 高精度多风格幻灯片排版",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "视觉设计"
+    ],
+    "tags": "PPT设计 / 幻灯片 / 版式系统 / 汇报 / MIT",
+    "description": "沉淀丰富版式与视觉风格体系的 PPT 制作 Skill，强调信息密度控制、网格对齐与可编辑文档交付。适合技术架构分享、行业研报与商业路演幻灯片生成。（sunchaokun/PPT-Design-Skill，570 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/sunchaokun/PPT-Design-Skill/blob/main/skill/SKILL.md",
+    "repository": "https://github.com/sunchaokun/PPT-Design-Skill",
+    "officialUrl": "https://sunchaokun.github.io/PPT-Design-Skill/",
+    "documentation": "https://github.com/sunchaokun/PPT-Design-Skill/blob/main/skill/SKILL.md",
+    "previewSource": "https://github.com/sunchaokun/PPT-Design-Skill",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ppt-design/cover.jpg",
+      "width": 1280,
+      "height": 720,
+      "alt": "PPT Design Skill · 高精度多风格幻灯片排版 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "PPT Design Skill · 高精度多风格幻灯片排版\n\n沉淀丰富版式与视觉风格体系的 PPT 制作 Skill，强调信息密度控制、网格对齐与可编辑文档交付。适合技术架构分享、行业研报与商业路演幻灯片生成。（sunchaokun/PPT-Design-Skill，570 ★，MIT）\n\n官方仓库：https://github.com/sunchaokun/PPT-Design-Skill\n说明文档：https://github.com/sunchaokun/PPT-Design-Skill/blob/main/skill/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "PPT Design Skill (Precision Slide Layouts)",
+      "description": "Slide design skill featuring rich layout systems and crisp grid typography for OpenCode, Claude Code, and Codex. Suited for technical talks and executive decks. (sunchaokun/PPT-Design-Skill, 570 ★, MIT)",
+      "tags": "PPT Design / Slides / Typography / MIT",
+      "license": "MIT",
+      "notes": "Slide design skill featuring rich layout systems and crisp grid typography for OpenCode, Claude Code, and Codex. Suited for technical talks and executive decks. (sunchaokun/PPT-Design-Skill, 570 ★, MIT)\nRepository: https://github.com/sunchaokun/PPT-Design-Skill\nDocumentation: https://github.com/sunchaokun/PPT-Design-Skill/blob/main/skill/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-juben",
+    "kind": "skill",
+    "title": "Juben · 40+ 短剧策划写作与多智能体平台",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "动画视频"
+    ],
+    "tags": "短剧剧本 / 多智能体 / 记忆中心 / 评估 / MIT",
+    "description": "集成 40 余个短剧创作与评估角色的开源多智能体剧本平台，配套知识图谱与记忆中心保持长篇连载前后一致。适合竖屏短剧批量策划、分集扩写与质量打分。（VanGong1999/juben，207 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/VanGong1999/juben/blob/main/.cursor/rules.mdc",
+    "repository": "https://github.com/VanGong1999/juben",
+    "officialUrl": "https://github.com/VanGong1999/juben",
+    "documentation": "https://github.com/VanGong1999/juben/blob/main/.cursor/rules.mdc",
+    "previewSource": "https://github.com/VanGong1999/juben",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-juben/cover.jpg",
+      "width": 1320,
+      "height": 825,
+      "alt": "Juben · 40+ 短剧策划写作与多智能体平台 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Juben · 40+ 短剧策划写作与多智能体平台\n\n集成 40 余个短剧创作与评估角色的开源多智能体剧本平台，配套知识图谱与记忆中心保持长篇连载前后一致。适合竖屏短剧批量策划、分集扩写与质量打分。（VanGong1999/juben，207 ★，MIT）\n\n官方仓库：https://github.com/VanGong1999/juben\n说明文档：https://github.com/VanGong1999/juben/blob/main/.cursor/rules.mdc\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Juben (Multi-Agent Short-Drama Writing Platform)",
+      "description": "Open-source multi-agent short-drama studio with 40+ planning, writing, and evaluation specialists plus shared story memory. Suited for episodic drama scripting. (VanGong1999/juben, 207 ★, MIT)",
+      "tags": "Short Drama / Multi-Agent / Story Memory / MIT",
+      "license": "MIT",
+      "notes": "Open-source multi-agent short-drama studio with 40+ planning, writing, and evaluation specialists plus shared story memory. Suited for episodic drama scripting. (VanGong1999/juben, 207 ★, MIT)\nRepository: https://github.com/VanGong1999/juben\nDocumentation: https://github.com/VanGong1999/juben/blob/main/.cursor/rules.mdc\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-tianming",
+    "kind": "skill",
+    "title": "天命 · 模块化中文长篇小说协同创作 Skill",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "tags": "长篇小说 / 中文写作 / 伏笔记忆 / CC-BY-NC-SA",
+    "description": "采用模块化提示词工程的中文长篇小说创作技能，把卷纲、人物设定、伏笔台账与章节扩写分层解耦。适合追求长线逻辑自洽的中文网文或实体小说创作。（zy-zmc/tianming-skill，168 ★，CC-BY-NC-SA-4.0）",
+    "pricing": "free",
+    "license": "CC-BY-NC-SA-4.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/zy-zmc/tianming-skill/blob/main/SKILL.md",
+    "repository": "https://github.com/zy-zmc/tianming-skill",
+    "officialUrl": "https://github.com/zy-zmc/tianyan",
+    "documentation": "https://github.com/zy-zmc/tianming-skill/blob/main/SKILL.md",
+    "previewSource": "https://github.com/zy-zmc/tianming-skill#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-tianming/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "天命 · 模块化中文长篇小说协同创作 Skill 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/zy-zmc/tianming-skill#readme",
+    "prompt": "天命 · 模块化中文长篇小说协同创作 Skill\n\n采用模块化提示词工程的中文长篇小说创作技能，把卷纲、人物设定、伏笔台账与章节扩写分层解耦。适合追求长线逻辑自洽的中文网文或实体小说创作。（zy-zmc/tianming-skill，168 ★，CC-BY-NC-SA-4.0）\n\n官方仓库：https://github.com/zy-zmc/tianming-skill\n说明文档：https://github.com/zy-zmc/tianming-skill/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Tianming Skill (Modular Chinese Novel Writing)",
+      "description": "Modular prompt-engineering skill for long-form Chinese fiction separating arcs, character bibles, foreshadowing ledgers, and chapter drafting. Suited for serialized novels. (zy-zmc/tianming-skill, 168 ★, CC-BY-NC-SA-4.0)",
+      "tags": "Chinese Novel / Modular Writing / CC-BY-NC-SA-4.0",
+      "license": "CC-BY-NC-SA-4.0",
+      "notes": "Modular prompt-engineering skill for long-form Chinese fiction separating arcs, character bibles, foreshadowing ledgers, and chapter drafting. Suited for serialized novels. (zy-zmc/tianming-skill, 168 ★, CC-BY-NC-SA-4.0)\nRepository: https://github.com/zy-zmc/tianming-skill\nDocumentation: https://github.com/zy-zmc/tianming-skill/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-drama-adapt",
+    "kind": "skill",
+    "title": "DramaAdapt · 网文五阶段改编漫剧剧本 Skill",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "动画视频"
+    ],
+    "tags": "网文改漫剧 / 付费卡点 / 五阶段 / MIT",
+    "description": "一键将小说 TXT 经过五阶段工作流改编为标准漫剧分集剧本，内置 3 个人工确认点、付费卡点设计与质检报告。适合 IP 漫剧改编与短剧剧本工业化试写。（rorojiao/drama-adapt-skill，78 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/rorojiao/drama-adapt-skill/blob/main/skill/SKILL.md",
+    "repository": "https://github.com/rorojiao/drama-adapt-skill",
+    "officialUrl": "https://github.com/rorojiao/drama-adapt-skill",
+    "documentation": "https://github.com/rorojiao/drama-adapt-skill/blob/main/skill/SKILL.md",
+    "previewSource": "https://github.com/rorojiao/drama-adapt-skill#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-drama-adapt/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "DramaAdapt · 网文五阶段改编漫剧剧本 Skill 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/rorojiao/drama-adapt-skill#readme",
+    "prompt": "DramaAdapt · 网文五阶段改编漫剧剧本 Skill\n\n一键将小说 TXT 经过五阶段工作流改编为标准漫剧分集剧本，内置 3 个人工确认点、付费卡点设计与质检报告。适合 IP 漫剧改编与短剧剧本工业化试写。（rorojiao/drama-adapt-skill，78 ★，MIT）\n\n官方仓库：https://github.com/rorojiao/drama-adapt-skill\n说明文档：https://github.com/rorojiao/drama-adapt-skill/blob/main/skill/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "DramaAdapt (5-Stage Novel-to-Comic-Drama Skill)",
+      "description": "Converts novel text files into episodic comic-drama scripts across 5 automated stages with 3 human checkpoints, cliffhanger hooks, and QA reports. Suited for IP adaptation. (rorojiao/drama-adapt-skill, 78 ★, MIT)",
+      "tags": "Comic Drama / Novel Adaptation / Script QA / MIT",
+      "license": "MIT",
+      "notes": "Converts novel text files into episodic comic-drama scripts across 5 automated stages with 3 human checkpoints, cliffhanger hooks, and QA reports. Suited for IP adaptation. (rorojiao/drama-adapt-skill, 78 ★, MIT)\nRepository: https://github.com/rorojiao/drama-adapt-skill\nDocumentation: https://github.com/rorojiao/drama-adapt-skill/blob/main/skill/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-agent-rules-guard",
+    "kind": "skill",
+    "title": "MyAgentIsSchizophrenic · 防 Agent 遗忘与编造测试规则",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "规则约束 / 防幻觉 / 测试核验 / 工作流 / MIT",
+    "description": "针对 AI 编码代理忘记项目规范、编造不存在函数与虚报“测试全部通过”的强制约束工作流。适合中大型仓库严格守住编码规范与真实测试门禁。（AhmadHassan-BTed/MyAgentIsSchizophrenic，1.4k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic/blob/main/skills/my-agent-is-schizophrenic/SKILL.md",
+    "repository": "https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic",
+    "officialUrl": "https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic",
+    "documentation": "https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic/blob/main/skills/my-agent-is-schizophrenic/SKILL.md",
+    "previewSource": "https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-agent-rules-guard/cover.jpg",
+      "width": 1320,
+      "height": 620,
+      "alt": "MyAgentIsSchizophrenic · 防 Agent 遗忘与编造测试规则 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "MyAgentIsSchizophrenic · 防 Agent 遗忘与编造测试规则\n\n针对 AI 编码代理忘记项目规范、编造不存在函数与虚报“测试全部通过”的强制约束工作流。适合中大型仓库严格守住编码规范与真实测试门禁。（AhmadHassan-BTed/MyAgentIsSchizophrenic，1.4k ★，MIT）\n\n官方仓库：https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic\n说明文档：https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic/blob/main/skills/my-agent-is-schizophrenic/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "MyAgentIsSchizophrenic (Anti-Hallucination & Rule Guard)",
+      "description": "Workflow guardrails that stop AI coding agents from forgetting project rules, inventing functions, or faking test passes. Suited for strict engineering verification. (AhmadHassan-BTed/MyAgentIsSchizophrenic, 1.4k ★, MIT)",
+      "tags": "Rule Guardrails / Testing / Verification / MIT",
+      "license": "MIT",
+      "notes": "Workflow guardrails that stop AI coding agents from forgetting project rules, inventing functions, or faking test passes. Suited for strict engineering verification. (AhmadHassan-BTed/MyAgentIsSchizophrenic, 1.4k ★, MIT)\nRepository: https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic\nDocumentation: https://github.com/AhmadHassan-BTed/MyAgentIsSchizophrenic/blob/main/skills/my-agent-is-schizophrenic/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-voltagent-claude-skills",
+    "kind": "skill",
+    "title": "VoltAgent Skills · 1000+ 官方与社区精选技能",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "技能聚合 / 1000+Skills / 跨端兼容 / MIT",
+    "description": "汇集各开源研发团队与社区人工筛选的 1000+ Agent Skills，兼容 Claude Code、Codex、Gemini CLI 与 Cursor。适合按工程场景快速查找可信的标准 SKILL.md。（VoltAgent/claude-code-skills，38.7k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/VoltAgent/claude-code-skills",
+    "repository": "https://github.com/VoltAgent/claude-code-skills",
+    "officialUrl": "https://github.com/VoltAgent/claude-code-skills",
+    "documentation": "https://github.com/VoltAgent/claude-code-skills#readme",
+    "previewSource": "https://github.com/VoltAgent/claude-code-skills#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-voltagent-claude-skills/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "VoltAgent Skills · 1000+ 官方与社区精选技能 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/VoltAgent/claude-code-skills#readme",
+    "prompt": "VoltAgent Skills · 1000+ 官方与社区精选技能\n\n汇集各开源研发团队与社区人工筛选的 1000+ Agent Skills，兼容 Claude Code、Codex、Gemini CLI 与 Cursor。适合按工程场景快速查找可信的标准 SKILL.md。（VoltAgent/claude-code-skills，38.7k ★，MIT）\n\n官方仓库：https://github.com/VoltAgent/claude-code-skills\n说明文档：https://github.com/VoltAgent/claude-code-skills#readme\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "VoltAgent Claude Code Skills (1000+ Curated Skills)",
+      "description": "Curated collection of 1,000+ official-team and community agent skills compatible with Claude Code, Codex, Gemini CLI, and Cursor. Suited for discovering vetted engineering skills. (VoltAgent/claude-code-skills, 38.7k ★, MIT)",
+      "tags": "Skill Directory / 1000+ Skills / Multi-Agent / MIT",
+      "license": "MIT",
+      "notes": "Curated collection of 1,000+ official-team and community agent skills compatible with Claude Code, Codex, Gemini CLI, and Cursor. Suited for discovering vetted engineering skills. (VoltAgent/claude-code-skills, 38.7k ★, MIT)\nRepository: https://github.com/VoltAgent/claude-code-skills\nDocumentation: https://github.com/VoltAgent/claude-code-skills#readme\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-alirezarezvani-skills",
+    "kind": "skill",
+    "title": "Claude Skills & Plugins · 410+ 企业研发技能库",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "企业研发 / 410+Skills / 合规安全 / MIT",
+    "description": "涵盖研发、产品、市场、财务与合规的 410+ 实战 Skills 与 120+ 子代理配置，并附有触发加载实测报告。适合团队按职能快速装配跨端编程助手能力。（alirezarezvani/claude-skills，31.8k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/alirezarezvani/claude-skills/blob/main/.gemini/skills/changelog/SKILL.md",
+    "repository": "https://github.com/alirezarezvani/claude-skills",
+    "officialUrl": "https://github.com/alirezarezvani/claude-skills",
+    "documentation": "https://github.com/alirezarezvani/claude-skills/blob/main/.gemini/skills/changelog/SKILL.md",
+    "previewSource": "https://github.com/alirezarezvani/claude-skills#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-alirezarezvani-skills/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Claude Skills & Plugins · 410+ 企业研发技能库 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/alirezarezvani/claude-skills#readme",
+    "prompt": "Claude Skills & Plugins · 410+ 企业研发技能库\n\n涵盖研发、产品、市场、财务与合规的 410+ 实战 Skills 与 120+ 子代理配置，并附有触发加载实测报告。适合团队按职能快速装配跨端编程助手能力。（alirezarezvani/claude-skills，31.8k ★，MIT）\n\n官方仓库：https://github.com/alirezarezvani/claude-skills\n说明文档：https://github.com/alirezarezvani/claude-skills/blob/main/.gemini/skills/changelog/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Alirezarezvani Claude Skills (410+ Production Skills)",
+      "description": "Suite of 410+ verified skills and 120+ agents spanning engineering, product, marketing, and compliance across 12+ coding agents. Suited for cross-functional team workflows. (alirezarezvani/claude-skills, 31.8k ★, MIT)",
+      "tags": "Production Skills / 410+ Skills / Engineering / MIT",
+      "license": "MIT",
+      "notes": "Suite of 410+ verified skills and 120+ agents spanning engineering, product, marketing, and compliance across 12+ coding agents. Suited for cross-functional team workflows. (alirezarezvani/claude-skills, 31.8k ★, MIT)\nRepository: https://github.com/alirezarezvani/claude-skills\nDocumentation: https://github.com/alirezarezvani/claude-skills/blob/main/.gemini/skills/changelog/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-pm-skills",
+    "kind": "skill",
+    "title": "PM Skills · 产品探索、战略与发布 100+ 技能",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具",
+      "写作创作"
+    ],
+    "tags": "产品管理 / PRD / 竞品调研 / 发布清单 / MIT",
+    "description": "面向产品经理与独立开发者的 100+ Skill 市场，覆盖用户访谈、商业战略、PRD 撰写、代码审查与上线红队校验。适合从需求验证到产品发布的全链路推进。（phuryn/pm-skills，29.1k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/phuryn/pm-skills/blob/main/pm-ai-shipping/skills/code-review/SKILL.md",
+    "repository": "https://github.com/phuryn/pm-skills",
+    "officialUrl": "https://www.productcompass.pm/p/pm-skills-2-red-team-ship",
+    "documentation": "https://github.com/phuryn/pm-skills/blob/main/pm-ai-shipping/skills/code-review/SKILL.md",
+    "previewSource": "https://github.com/phuryn/pm-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-pm-skills/cover.jpg",
+      "width": 1320,
+      "height": 887,
+      "alt": "PM Skills · 产品探索、战略与发布 100+ 技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "PM Skills · 产品探索、战略与发布 100+ 技能\n\n面向产品经理与独立开发者的 100+ Skill 市场，覆盖用户访谈、商业战略、PRD 撰写、代码审查与上线红队校验。适合从需求验证到产品发布的全链路推进。（phuryn/pm-skills，29.1k ★，MIT）\n\n官方仓库：https://github.com/phuryn/pm-skills\n说明文档：https://github.com/phuryn/pm-skills/blob/main/pm-ai-shipping/skills/code-review/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "PM Skills Marketplace (100+ Product & Shipping Skills)",
+      "description": "100+ agentic skills and commands spanning product discovery, strategy, PRDs, code review, and launch readiness. Suited for product managers and indie builders. (phuryn/pm-skills, 29.1k ★, MIT)",
+      "tags": "Product Management / PRD / Strategy / MIT",
+      "license": "MIT",
+      "notes": "100+ agentic skills and commands spanning product discovery, strategy, PRDs, code review, and launch readiness. Suited for product managers and indie builders. (phuryn/pm-skills, 29.1k ★, MIT)\nRepository: https://github.com/phuryn/pm-skills\nDocumentation: https://github.com/phuryn/pm-skills/blob/main/pm-ai-shipping/skills/code-review/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-agentskills-spec",
+    "kind": "skill",
+    "title": "Agent Skills Spec · 开放技能格式官方标准",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "开放标准 / SKILL.md / 官方规范 / Apache-2.0",
+    "description": "Agent Skills 开放标准的官方规范与文档仓库，定义跨 Claude、Codex、Cursor 等客户端通用的 SKILL.md 目录与元数据协议。适合编写、校验或分发可移植技能。（agentskills/agentskills，28.6k ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/agentskills/agentskills",
+    "repository": "https://github.com/agentskills/agentskills",
+    "officialUrl": "https://agentskills.io",
+    "documentation": "https://github.com/agentskills/agentskills#readme",
+    "previewSource": "https://agentskills.io",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-agentskills-spec/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Agent Skills Spec · 开放技能格式官方标准 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Agent Skills Spec · 开放技能格式官方标准\n\nAgent Skills 开放标准的官方规范与文档仓库，定义跨 Claude、Codex、Cursor 等客户端通用的 SKILL.md 目录与元数据协议。适合编写、校验或分发可移植技能。（agentskills/agentskills，28.6k ★，Apache-2.0）\n\n官方仓库：https://github.com/agentskills/agentskills\n说明文档：https://github.com/agentskills/agentskills#readme\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Agent Skills Specification (Official Open Standard)",
+      "description": "Official specification and documentation for the open Agent Skills (SKILL.md) format adopted across major AI coding clients. Suited for authoring portable agent skills. (agentskills/agentskills, 28.6k ★, Apache-2.0)",
+      "tags": "Open Standard / SKILL.md / Specification / Apache-2.0",
+      "license": "Apache-2.0",
+      "notes": "Official specification and documentation for the open Agent Skills (SKILL.md) format adopted across major AI coding clients. Suited for authoring portable agent skills. (agentskills/agentskills, 28.6k ★, Apache-2.0)\nRepository: https://github.com/agentskills/agentskills\nDocumentation: https://github.com/agentskills/agentskills#readme\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-gamedev-agent-skills",
+    "kind": "skill",
+    "title": "GameDev Agent Skills · 82 项多引擎游戏开发技能",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具",
+      "动画视频"
+    ],
+    "tags": "游戏开发 / Godot / Unity / Three.js / Apache-2.0",
+    "description": "覆盖 Godot、Unity、Unreal、Three.js、Phaser 等引擎的 82 项游戏开发技能包，自带路由按项目栈匹配，并支持试玩迭代闭环。适合独立游戏原型与 3D 网页交互开发。（gamedev-skills/awesome-gamedev-agent-skills，19.8k ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/router/SKILL.md",
+    "repository": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "officialUrl": "https://gamedevskills.org/",
+    "documentation": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/router/SKILL.md",
+    "previewSource": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-gamedev-agent-skills/cover.jpg",
+      "width": 1320,
+      "height": 742,
+      "alt": "GameDev Agent Skills · 82 项多引擎游戏开发技能 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "GameDev Agent Skills · 82 项多引擎游戏开发技能\n\n覆盖 Godot、Unity、Unreal、Three.js、Phaser 等引擎的 82 项游戏开发技能包，自带路由按项目栈匹配，并支持试玩迭代闭环。适合独立游戏原型与 3D 网页交互开发。（gamedev-skills/awesome-gamedev-agent-skills，19.8k ★，Apache-2.0）\n\n官方仓库：https://github.com/gamedev-skills/awesome-gamedev-agent-skills\n说明文档：https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/router/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Awesome GameDev Agent Skills (82 Multi-Engine Skills)",
+      "description": "82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, and Three.js with automatic stack routing and playtest loops. Suited for indie game prototyping. (gamedev-skills/awesome-gamedev-agent-skills, 19.8k ★, Apache-2.0)",
+      "tags": "GameDev / Godot / Unity / Three.js / Apache-2.0",
+      "license": "Apache-2.0",
+      "notes": "82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, and Three.js with automatic stack routing and playtest loops. Suited for indie game prototyping. (gamedev-skills/awesome-gamedev-agent-skills, 19.8k ★, Apache-2.0)\nRepository: https://github.com/gamedev-skills/awesome-gamedev-agent-skills\nDocumentation: https://github.com/gamedev-skills/awesome-gamedev-agent-skills/blob/main/router/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-rust-anything",
+    "kind": "skill",
+    "title": "Rust Anything · 逐模块迁移与行为对照校验",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "Rust重写 / 行为回放 / 跨语言移植 / MIT",
+    "description": "记录原语言应用真实输入输出并对照 Rust 移植版本逐一 Diff 校验的工程 Skill，支持 TypeScript、Python、Go 等十余种语言。适合渐进式、零回归的 Rust 重构任务。（erkamyaman/rust-anything，19k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/erkamyaman/rust-anything/blob/main/directory/skills/rust-anything/SKILL.md",
+    "repository": "https://github.com/erkamyaman/rust-anything",
+    "officialUrl": "https://rustanything.ai",
+    "documentation": "https://github.com/erkamyaman/rust-anything/blob/main/directory/skills/rust-anything/SKILL.md",
+    "previewSource": "https://rustanything.ai",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-rust-anything/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Rust Anything · 逐模块迁移与行为对照校验 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Rust Anything · 逐模块迁移与行为对照校验\n\n记录原语言应用真实输入输出并对照 Rust 移植版本逐一 Diff 校验的工程 Skill，支持 TypeScript、Python、Go 等十余种语言。适合渐进式、零回归的 Rust 重构任务。（erkamyaman/rust-anything，19k ★，MIT）\n\n官方仓库：https://github.com/erkamyaman/rust-anything\n说明文档：https://github.com/erkamyaman/rust-anything/blob/main/directory/skills/rust-anything/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Rust Anything (Verified Incremental Rust Porting)",
+      "description": "Records real inputs and outputs to verify piece-by-piece Rust rewrites from TypeScript, Python, Go, and more with zero behavioral drift. Suited for safe language migrations. (erkamyaman/rust-anything, 19k ★, MIT)",
+      "tags": "Rust / Migration / Replay Diff / MIT",
+      "license": "MIT",
+      "notes": "Records real inputs and outputs to verify piece-by-piece Rust rewrites from TypeScript, Python, Go, and more with zero behavioral drift. Suited for safe language migrations. (erkamyaman/rust-anything, 19k ★, MIT)\nRepository: https://github.com/erkamyaman/rust-anything\nDocumentation: https://github.com/erkamyaman/rust-anything/blob/main/directory/skills/rust-anything/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-one-skill-to-rule",
+    "kind": "skill",
+    "title": "Task Observer · 会话纠错驱动的元进化技能",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "元技能 / 自我进化 / 规则沉淀 / CC-BY-4.0",
+    "description": "从工作会话中的纠错、判断偏好与重复步骤提炼 Skill 更新建议与新技能草案，并在人工确认后落盘。适合长期打磨团队专属的 Agent 工作流规范。（rebelytics/one-skill-to-rule-them-all，4.3k ★，CC-BY-4.0）",
+    "pricing": "free",
+    "license": "CC-BY-4.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/rebelytics/one-skill-to-rule-them-all/blob/main/skills/task-observer/SKILL.md",
+    "repository": "https://github.com/rebelytics/one-skill-to-rule-them-all",
+    "officialUrl": "https://www.rebelytics.com/task-observer/",
+    "documentation": "https://github.com/rebelytics/one-skill-to-rule-them-all/blob/main/skills/task-observer/SKILL.md",
+    "previewSource": "https://www.rebelytics.com/task-observer/",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-one-skill-to-rule/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Task Observer · 会话纠错驱动的元进化技能 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Task Observer · 会话纠错驱动的元进化技能\n\n从工作会话中的纠错、判断偏好与重复步骤提炼 Skill 更新建议与新技能草案，并在人工确认后落盘。适合长期打磨团队专属的 Agent 工作流规范。（rebelytics/one-skill-to-rule-them-all，4.3k ★，CC-BY-4.0）\n\n官方仓库：https://github.com/rebelytics/one-skill-to-rule-them-all\n说明文档：https://github.com/rebelytics/one-skill-to-rule-them-all/blob/main/skills/task-observer/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Task Observer (Self-Improving Meta-Skill)",
+      "description": "Turns session corrections, judgment calls, and repeated workflows into concrete skill updates and new skill candidates pending your approval. Suited for evolving team workflows. (rebelytics/one-skill-to-rule-them-all, 4.3k ★, CC-BY-4.0)",
+      "tags": "Meta-Skill / Self-Improving / Workflow / CC-BY-4.0",
+      "license": "CC-BY-4.0",
+      "notes": "Turns session corrections, judgment calls, and repeated workflows into concrete skill updates and new skill candidates pending your approval. Suited for evolving team workflows. (rebelytics/one-skill-to-rule-them-all, 4.3k ★, CC-BY-4.0)\nRepository: https://github.com/rebelytics/one-skill-to-rule-them-all\nDocumentation: https://github.com/rebelytics/one-skill-to-rule-them-all/blob/main/skills/task-observer/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-ruler",
+    "kind": "skill",
+    "title": "Ruler · 跨 AI 编程助手统一规则分发器",
+    "category": "效率与工程",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "规则同步 / Cursor / Claude / Codex / MIT",
+    "description": "将 .ruler 目录下的单一规则源文件一键同步到 Cursor、Claude Code、Codex、Windsurf、GitHub Copilot 等 10+ 编码代理。适合团队统一维护跨工具代码规范。（intellectronica/ruler，3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/intellectronica/ruler",
+    "repository": "https://github.com/intellectronica/ruler",
+    "officialUrl": "https://github.com/intellectronica/ruler",
+    "documentation": "https://github.com/intellectronica/ruler#readme",
+    "previewSource": "https://github.com/intellectronica/ruler",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-ruler/cover.jpg",
+      "width": 1080,
+      "height": 1920,
+      "alt": "Ruler · 跨 AI 编程助手统一规则分发器 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Ruler · 跨 AI 编程助手统一规则分发器\n\n将 .ruler 目录下的单一规则源文件一键同步到 Cursor、Claude Code、Codex、Windsurf、GitHub Copilot 等 10+ 编码代理。适合团队统一维护跨工具代码规范。（intellectronica/ruler，3k ★，MIT）\n\n官方仓库：https://github.com/intellectronica/ruler\n说明文档：https://github.com/intellectronica/ruler#readme\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Ruler (Unified Rules Sync for All Coding Agents)",
+      "description": "Distributes a single set of project rules to Cursor, Claude Code, Codex, Windsurf, Copilot, and more with one command. Suited for multi-agent engineering teams. (intellectronica/ruler, 3k ★, MIT)",
+      "tags": "Rules Sync / Cursor / Claude Code / MIT",
+      "license": "MIT",
+      "notes": "Distributes a single set of project rules to Cursor, Claude Code, Codex, Windsurf, Copilot, and more with one command. Suited for multi-agent engineering teams. (intellectronica/ruler, 3k ★, MIT)\nRepository: https://github.com/intellectronica/ruler\nDocumentation: https://github.com/intellectronica/ruler#readme\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-codebase-to-course",
+    "kind": "skill",
+    "title": "Codebase to Course · 代码库一键转交互式课程",
+    "category": "效率与工程",
+    "skillTopics": [
+      "求职效率",
+      "开发工具"
+    ],
+    "tags": "源码学习 / 交互课程 / 单页HTML / 教学",
+    "description": "把任意开源或本地代码库拆解为结构清晰、带代码高亮与人话解析的交互式单页 HTML 课程。适合 Vibe Coder 快速读懂陌生项目架构或制作技术新手教程。（zarazhangrui/codebase-to-course，5.9k ★，未声明）",
+    "pricing": "free",
+    "license": "未声明",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/zarazhangrui/codebase-to-course/blob/main/SKILL.md",
+    "repository": "https://github.com/zarazhangrui/codebase-to-course",
+    "officialUrl": "https://github.com/zarazhangrui/codebase-to-course",
+    "documentation": "https://github.com/zarazhangrui/codebase-to-course/blob/main/SKILL.md",
+    "previewSource": "https://github.com/zarazhangrui/codebase-to-course",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-codebase-to-course/cover.jpg",
+      "width": 1320,
+      "height": 777,
+      "alt": "Codebase to Course · 代码库一键转交互式课程 预览图"
+    },
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库示例图；仅收藏。",
+    "previewEvidence": "author-repository-example",
+    "prompt": "Codebase to Course · 代码库一键转交互式课程\n\n把任意开源或本地代码库拆解为结构清晰、带代码高亮与人话解析的交互式单页 HTML 课程。适合 Vibe Coder 快速读懂陌生项目架构或制作技术新手教程。（zarazhangrui/codebase-to-course，5.9k ★，未声明）\n\n官方仓库：https://github.com/zarazhangrui/codebase-to-course\n说明文档：https://github.com/zarazhangrui/codebase-to-course/blob/main/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Codebase to Course (Turn Repos into Interactive Courses)",
+      "description": "Transforms any codebase into a guided, interactive single-page HTML course explaining architecture and functions in plain language. Suited for onboarding and self-study. (zarazhangrui/codebase-to-course, 5.9k ★, Unspecified)",
+      "tags": "Codebase Learning / Interactive HTML / Education",
+      "license": "Unspecified",
+      "notes": "Transforms any codebase into a guided, interactive single-page HTML course explaining architecture and functions in plain language. Suited for onboarding and self-study. (zarazhangrui/codebase-to-course, 5.9k ★, Unspecified)\nRepository: https://github.com/zarazhangrui/codebase-to-course\nDocumentation: https://github.com/zarazhangrui/codebase-to-course/blob/main/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    }
+  },
+  {
+    "id": "skill-wondelai-skills",
+    "kind": "skill",
+    "title": "Wondelai Skills · 67 套经典方法论实战技能",
+    "category": "效率与工程",
+    "skillTopics": [
+      "求职效率",
+      "写作创作"
+    ],
+    "tags": "方法论 / 商业设计 / 引导项目 / MIT",
+    "description": "把商业、设计与工程经典著作提炼为 67 个 Agent Skills（含 14 套分步引导项目），让 AI 按专业框架拆解问题。适合产品设计复盘、职业成长与系统化学习实践。（wondelai/skills，4.9k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/wondelai/skills/blob/main/37signals-way/SKILL.md",
+    "repository": "https://github.com/wondelai/skills",
+    "officialUrl": "https://skills.wondel.ai",
+    "documentation": "https://github.com/wondelai/skills/blob/main/37signals-way/SKILL.md",
+    "previewSource": "https://skills.wondel.ai",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-wondelai-skills/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Wondelai Skills · 67 套经典方法论实战技能 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "Wondelai Skills · 67 套经典方法论实战技能\n\n把商业、设计与工程经典著作提炼为 67 个 Agent Skills（含 14 套分步引导项目），让 AI 按专业框架拆解问题。适合产品设计复盘、职业成长与系统化学习实践。（wondelai/skills，4.9k ★，MIT）\n\n官方仓库：https://github.com/wondelai/skills\n说明文档：https://github.com/wondelai/skills/blob/main/37signals-way/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Wondelai Skills (67 Book-Distilled Agent Frameworks)",
+      "description": "Distills acclaimed business, design, and engineering books into 67 actionable agent skills and 14 guided journeys. Suited for structured problem-solving and skill building. (wondelai/skills, 4.9k ★, MIT)",
+      "tags": "Frameworks / Design & Business / Guided Study / MIT",
+      "license": "MIT",
+      "notes": "Distills acclaimed business, design, and engineering books into 67 actionable agent skills and 14 guided journeys. Suited for structured problem-solving and skill building. (wondelai/skills, 4.9k ★, MIT)\nRepository: https://github.com/wondelai/skills\nDocumentation: https://github.com/wondelai/skills/blob/main/37signals-way/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-eli5",
+    "kind": "skill",
+    "title": "ELI5 · 按受众分层通俗讲解复杂概念技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "求职效率",
+      "写作创作"
+    ],
+    "tags": "费曼学习法 / 分层解释 / 通俗类比 / MIT",
+    "description": "根据听众身份（儿童、产品经理、工程师或家长）自动调整语气、词汇与生活类比，把复杂技术概念讲透。适合面试准备、跨团队沟通与快速啃下陌生知识。（DreambigOu/ELI5，2.4k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/DreambigOu/ELI5/blob/main/skills/eli5/SKILL.md",
+    "repository": "https://github.com/DreambigOu/ELI5",
+    "officialUrl": "https://andrewou.pages.dev/posts/building-an-eli5-skill-for-claude/",
+    "documentation": "https://github.com/DreambigOu/ELI5/blob/main/skills/eli5/SKILL.md",
+    "previewSource": "https://andrewou.pages.dev/posts/building-an-eli5-skill-for-claude/",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-eli5/cover.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "ELI5 · 按受众分层通俗讲解复杂概念技能 预览图"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "official-website-screenshot",
+    "prompt": "ELI5 · 按受众分层通俗讲解复杂概念技能\n\n根据听众身份（儿童、产品经理、工程师或家长）自动调整语气、词汇与生活类比，把复杂技术概念讲透。适合面试准备、跨团队沟通与快速啃下陌生知识。（DreambigOu/ELI5，2.4k ★，MIT）\n\n官方仓库：https://github.com/DreambigOu/ELI5\n说明文档：https://github.com/DreambigOu/ELI5/blob/main/skills/eli5/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "ELI5 Skill (Audience-Adaptive Concept Explainer)",
+      "description": "Adapts tone, wording, and analogies to explain complex concepts clearly to kids, managers, engineers, or parents. Suited for interview prep and rapid learning. (DreambigOu/ELI5, 2.4k ★, MIT)",
+      "tags": "ELI5 / Feynman Method / Learning / MIT",
+      "license": "MIT",
+      "notes": "Adapts tone, wording, and analogies to explain complex concepts clearly to kids, managers, engineers, or parents. Suited for interview prep and rapid learning. (DreambigOu/ELI5, 2.4k ★, MIT)\nRepository: https://github.com/DreambigOu/ELI5\nDocumentation: https://github.com/DreambigOu/ELI5/blob/main/skills/eli5/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Live official site screenshot captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "skill-tutor-skills",
+    "kind": "skill",
+    "title": "Tutor Skills · 文档源码转 Obsidian 学习测验闭环",
+    "category": "效率与工程",
+    "skillTopics": [
+      "求职效率"
+    ],
+    "tags": "Obsidian / 学习库 / 交互测验 / 知识内化 / MIT",
+    "description": "包含 /tutor-setup 与 /tutor 两套技能，把 PDF、EPUB、网页或源码整理为 Obsidian StudyVault 后每轮出 4 题交互测验批改。适合备考复习与技术栈深度学习。（bevibing/tutor-skills，1.5k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/bevibing/tutor-skills/blob/main/skills/tutor-setup/SKILL.md",
+    "repository": "https://github.com/bevibing/tutor-skills",
+    "officialUrl": "https://github.com/bevibing/tutor-skills",
+    "documentation": "https://github.com/bevibing/tutor-skills/blob/main/skills/tutor-setup/SKILL.md",
+    "previewSource": "https://github.com/bevibing/tutor-skills#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-tutor-skills/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Tutor Skills · 文档源码转 Obsidian 学习测验闭环 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/bevibing/tutor-skills#readme",
+    "prompt": "Tutor Skills · 文档源码转 Obsidian 学习测验闭环\n\n包含 /tutor-setup 与 /tutor 两套技能，把 PDF、EPUB、网页或源码整理为 Obsidian StudyVault 后每轮出 4 题交互测验批改。适合备考复习与技术栈深度学习。（bevibing/tutor-skills，1.5k ★，MIT）\n\n官方仓库：https://github.com/bevibing/tutor-skills\n说明文档：https://github.com/bevibing/tutor-skills/blob/main/skills/tutor-setup/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Tutor Skills (Obsidian StudyVault & Quiz Loop)",
+      "description": "Turns PDFs, docs, EPUBs, and source code into an Obsidian StudyVault and quizzes you 4 questions per round to verify mastery. Suited for deep study and exam prep. (bevibing/tutor-skills, 1.5k ★, MIT)",
+      "tags": "Obsidian / StudyVault / Active Recall / MIT",
+      "license": "MIT",
+      "notes": "Turns PDFs, docs, EPUBs, and source code into an Obsidian StudyVault and quizzes you 4 questions per round to verify mastery. Suited for deep study and exam prep. (bevibing/tutor-skills, 1.5k ★, MIT)\nRepository: https://github.com/bevibing/tutor-skills\nDocumentation: https://github.com/bevibing/tutor-skills/blob/main/skills/tutor-setup/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "skill-resume-tailoring",
+    "kind": "skill",
+    "title": "Resume Tailoring · 岗位对齐与真实履历定制技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "求职效率"
+    ],
+    "tags": "简历定制 / 求职 / 事实校验 / STAR法则 / MIT",
+    "description": "深度拆解目标岗位 JD 并从个人历史履历库中挖掘被低估的真实成果，按 STAR 法则重构岗位定制简历且严禁虚构经历。适合投递前高效打磨高匹配度技术简历。（varunr89/resume-tailoring-skill，972 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/varunr89/resume-tailoring-skill/blob/master/skills/resume-tailoring/SKILL.md",
+    "repository": "https://github.com/varunr89/resume-tailoring-skill",
+    "officialUrl": "https://github.com/varunr89/resume-tailoring-skill",
+    "documentation": "https://github.com/varunr89/resume-tailoring-skill/blob/master/skills/resume-tailoring/SKILL.md",
+    "previewSource": "https://github.com/varunr89/resume-tailoring-skill#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-resume-tailoring/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Resume Tailoring · 岗位对齐与真实履历定制技能 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/varunr89/resume-tailoring-skill#readme",
+    "prompt": "Resume Tailoring · 岗位对齐与真实履历定制技能\n\n深度拆解目标岗位 JD 并从个人历史履历库中挖掘被低估的真实成果，按 STAR 法则重构岗位定制简历且严禁虚构经历。适合投递前高效打磨高匹配度技术简历。（varunr89/resume-tailoring-skill，972 ★，MIT）\n\n官方仓库：https://github.com/varunr89/resume-tailoring-skill\n说明文档：https://github.com/varunr89/resume-tailoring-skill/blob/master/skills/resume-tailoring/SKILL.md\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Resume Tailoring Skill (Evidence-Backed Job Matching)",
+      "description": "Analyzes target job descriptions, surfaces undocumented real achievements from your resume archive, and builds tailored resumes without fabricating facts. Suited for job hunting. (varunr89/resume-tailoring-skill, 972 ★, MIT)",
+      "tags": "Resume / Job Search / Fact-Grounded / MIT",
+      "license": "MIT",
+      "notes": "Analyzes target job descriptions, surfaces undocumented real achievements from your resume archive, and builds tailored resumes without fabricating facts. Suited for job hunting. (varunr89/resume-tailoring-skill, 972 ★, MIT)\nRepository: https://github.com/varunr89/resume-tailoring-skill\nDocumentation: https://github.com/varunr89/resume-tailoring-skill/blob/master/skills/resume-tailoring/SKILL.md\nSaved for reference only (not installed).",
+      "previewNote": "Concept illustration drawn from README on 2027-01-01 — not a real UI or output."
+    }
+  },
+  {
+    "id": "website-ripplix",
+    "kind": "website",
+    "title": "Ripplix（UI 微交互动效库与 AI 提示词灵感站）",
+    "category": "动效灵感",
+    "topics": [
+      "动效灵感"
+    ],
+    "tags": "微交互 / UI动效 / 提示词 / Figma / 灵感库",
+    "description": "专注真实产品与 App 微交互的 UI 动效灵感库，支持按平台与场景浏览 7000+ 动效片段，并提供可直接复制到 Claude、Cursor 与 Figma 的实现提示词。部分高级合集与导出功能需付费订阅。",
+    "pricing": "partial",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://ripplix.com",
+    "officialUrl": "https://ripplix.com",
+    "previewSource": "https://ripplix.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-ripplix/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Ripplix（UI 微交互动效库与 AI 提示词灵感站） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Ripplix（UI 微交互动效库与 AI 提示词灵感站）\n\n专注真实产品与 App 微交互的 UI 动效灵感库，支持按平台与场景浏览 7000+ 动效片段，并提供可直接复制到 Claude、Cursor 与 Figma 的实现提示词。部分高级合集与导出功能需付费订阅。\n\n官网入口：https://ripplix.com",
+    "en": {
+      "title": "Ripplix (UI Micro-Interaction & Motion Prompt Library)",
+      "description": "Curated library of 7,000+ real product UI animations and micro-interactions with copyable prompts for Claude, Cursor, and Figma. Free browsing with paid Pro collections.",
+      "tags": "Micro-Interactions / UI Motion / Prompts / Inspiration",
+      "notes": "Interactive UI motion showcase with AI implementation prompts. Saved for reference only.\nOfficial URL: https://ripplix.com",
+      "previewNote": "Live screenshot of https://ripplix.com captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-refs-gallery",
+    "kind": "website",
+    "title": "Refs.Gallery（精选获奖级网页与动效设计画廊）",
+    "category": "动效灵感",
+    "topics": [
+      "动效灵感"
+    ],
+    "tags": "网页设计 / 动效筛选 / 品牌官网 / 灵感画廊",
+    "description": "收录超过 2500 个真实上线的高水准网站，支持按 Motion、Storytelling、Interactive 等标签快速检索页面转场与滚动画卷节奏。免费浏览，适合设计师与前端寻找落地页动效参考。",
+    "pricing": "free",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://refs.gallery",
+    "officialUrl": "https://refs.gallery",
+    "previewSource": "https://refs.gallery",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-refs-gallery/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Refs.Gallery（精选获奖级网页与动效设计画廊） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Refs.Gallery（精选获奖级网页与动效设计画廊）\n\n收录超过 2500 个真实上线的高水准网站，支持按 Motion、Storytelling、Interactive 等标签快速检索页面转场与滚动画卷节奏。免费浏览，适合设计师与前端寻找落地页动效参考。\n\n官网入口：https://refs.gallery",
+    "en": {
+      "title": "Refs.Gallery (Curated Web & Motion Design Gallery)",
+      "description": "Curated gallery of 2,500+ live award-level websites filterable by Motion, Storytelling, and Interactive styles. Free to browse for landing-page inspiration.",
+      "tags": "Web Design / Motion Gallery / Inspiration / Free",
+      "notes": "Free web design reference gallery with dedicated motion and interactive filters. Saved for reference only.\nOfficial URL: https://refs.gallery",
+      "previewNote": "Live screenshot of https://refs.gallery captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-a1-gallery",
+    "kind": "website",
+    "title": "A1 Gallery（优质落地页、分栏与模板设计灵感库）",
+    "category": "动效灵感",
+    "topics": [
+      "动效灵感",
+      "设计素材"
+    ],
+    "tags": "落地页 / 网页模板 / Sections / OG图 / 灵感站",
+    "description": "面向设计师与开发者的网页设计灵感库，提供整站、Pages、Sections 与 OG 封面图分类检索，方便拆解优秀产品的首屏结构与动效层次。基础浏览免费，Pro 会员提供额外模板与扩展。",
+    "pricing": "partial",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://a1.gallery",
+    "officialUrl": "https://a1.gallery",
+    "previewSource": "https://a1.gallery",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-a1-gallery/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "A1 Gallery（优质落地页、分栏与模板设计灵感库） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "A1 Gallery（优质落地页、分栏与模板设计灵感库）\n\n面向设计师与开发者的网页设计灵感库，提供整站、Pages、Sections 与 OG 封面图分类检索，方便拆解优秀产品的首屏结构与动效层次。基础浏览免费，Pro 会员提供额外模板与扩展。\n\n官网入口：https://a1.gallery",
+    "en": {
+      "title": "A1 Gallery (Web Design, Sections & Template Inspiration)",
+      "description": "Web design inspiration directory categorized by full sites, pages, sections, and OG images for designers and developers. Free browsing with optional Pro plan.",
+      "tags": "Landing Pages / Sections / Web Inspiration",
+      "notes": "Useful for studying hero composition, section rhythm, and modern SaaS visual patterns. Saved for reference only.\nOfficial URL: https://a1.gallery",
+      "previewNote": "Live screenshot of https://a1.gallery captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-awwwards",
+    "kind": "website",
+    "title": "Awwwards（全球前沿网页创意与交互动效权威榜单）",
+    "category": "动效灵感",
+    "topics": [
+      "动效灵感"
+    ],
+    "tags": "Awwwards / WebGL / 创意前端 / 动效榜单",
+    "description": "全球最具影响力的网页设计、WebGL 与交互动效评选平台，每日公布 Site of the Day 并提供设计、可用性与创意评分维度。免费浏览获奖作品，提交参赛与部分课程为付费项。",
+    "pricing": "partial",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://www.awwwards.com",
+    "officialUrl": "https://www.awwwards.com",
+    "previewSource": "https://www.awwwards.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-awwwards/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Awwwards（全球前沿网页创意与交互动效权威榜单） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Awwwards（全球前沿网页创意与交互动效权威榜单）\n\n全球最具影响力的网页设计、WebGL 与交互动效评选平台，每日公布 Site of the Day 并提供设计、可用性与创意评分维度。免费浏览获奖作品，提交参赛与部分课程为付费项。\n\n官网入口：https://www.awwwards.com",
+    "en": {
+      "title": "Awwwards (Web Design, WebGL & Motion Awards Showcase)",
+      "description": "Global showcase and awards platform recognizing cutting-edge web design, WebGL, and interactive motion with daily Site of the Day winners. Free to browse.",
+      "tags": "Awwwards / WebGL / Interactive Design / Inspiration",
+      "notes": "Benchmark gallery for creative frontend engineering and motion choreography. Saved for reference only.\nOfficial URL: https://www.awwwards.com",
+      "previewNote": "Live screenshot of https://www.awwwards.com captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-lenis",
+    "kind": "website",
+    "title": "Lenis（18k+ ★ 开源丝滑惯性滚动引擎）",
+    "category": "动画动效",
+    "topics": [
+      "组件动画库"
+    ],
+    "tags": "Lenis / 平滑滚动 / GSAP / React / MIT",
+    "description": "由 Darkroom Engineering 维护的开源平滑滚动库（MIT），兼顾原生滚动手势、React/Vue 生态与 GSAP ScrollTrigger 协同。完全免费开源，是现代视差与叙事滚动网页的基础组件。",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/darkroomengineering/lenis",
+    "officialUrl": "https://lenis.darkroom.engineering",
+    "repository": "https://github.com/darkroomengineering/lenis",
+    "documentation": "https://github.com/darkroomengineering/lenis#readme",
+    "previewSource": "https://github.com/darkroomengineering/lenis",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-lenis/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Lenis（18k+ ★ 开源丝滑惯性滚动引擎） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Lenis（18k+ ★ 开源丝滑惯性滚动引擎）\n\n由 Darkroom Engineering 维护的开源平滑滚动库（MIT），兼顾原生滚动手势、React/Vue 生态与 GSAP ScrollTrigger 协同。完全免费开源，是现代视差与叙事滚动网页的基础组件。\n\n官网入口：https://lenis.darkroom.engineering\n官方仓库：https://github.com/darkroomengineering/lenis\n许可：MIT",
+    "en": {
+      "title": "Lenis (Open-Source Smooth Scroll Library)",
+      "description": "Lightweight, open-source MIT smooth-scrolling library by Darkroom Engineering with React, Vue, and GSAP ScrollTrigger support. Free and open source.",
+      "tags": "Smooth Scroll / GSAP / React / MIT",
+      "license": "MIT",
+      "notes": "Official repository preview captured because the live WebGL preloader stays active in headless mode. Free under MIT.\nOfficial URL: https://lenis.darkroom.engineering\nRepository: https://github.com/darkroomengineering/lenis",
+      "previewNote": "Live screenshot of https://github.com/darkroomengineering/lenis captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-kokonutui",
+    "kind": "website",
+    "title": "Kokonut UI（开源 React / Tailwind 交互与 AI 组件库）",
+    "category": "界面设计",
+    "topics": [
+      "组件动画库"
+    ],
+    "tags": "React组件 / Tailwind / AI对话UI / 动效 / MIT",
+    "description": "基于 Tailwind CSS 与 Motion 的开源 React 组件集合（MIT），包含动态按钮、音频卡片与 AI 对话组件，支持 CLI 与 MCP 一键接入。核心组件免费开源，另提供付费 Pro 模板。",
+    "pricing": "partial",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://kokonutui.com",
+    "officialUrl": "https://kokonutui.com",
+    "repository": "https://github.com/kokonut-labs/kokonutui",
+    "documentation": "https://github.com/kokonut-labs/kokonutui#readme",
+    "previewSource": "https://kokonutui.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-kokonutui/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Kokonut UI（开源 React / Tailwind 交互与 AI 组件库） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Kokonut UI（开源 React / Tailwind 交互与 AI 组件库）\n\n基于 Tailwind CSS 与 Motion 的开源 React 组件集合（MIT），包含动态按钮、音频卡片与 AI 对话组件，支持 CLI 与 MCP 一键接入。核心组件免费开源，另提供付费 Pro 模板。\n\n官网入口：https://kokonutui.com\n官方仓库：https://github.com/kokonut-labs/kokonutui\n许可：MIT",
+    "en": {
+      "title": "Kokonut UI (Open-Source React & AI Motion Components)",
+      "description": "Open-source MIT collection of animated React and AI chat components built with Tailwind CSS and Motion, installable via CLI or MCP. Core components are free; Pro templates are paid.",
+      "tags": "React / Tailwind / Motion / AI Components / MIT",
+      "license": "MIT",
+      "notes": "Open-source component collection with MCP integration for AI coding workflows. Saved for reference only.\nOfficial URL: https://kokonutui.com\nRepository: https://github.com/kokonut-labs/kokonutui",
+      "previewNote": "Live screenshot of https://kokonutui.com captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-rive",
+    "kind": "website",
+    "title": "Rive（状态机驱动的跨平台交互矢量动画引擎）",
+    "category": "动画动效",
+    "topics": [
+      "组件动画库",
+      "创作工具"
+    ],
+    "tags": "Rive / 状态机动画 / 矢量动效 / 跨端运行时",
+    "description": "用可视化状态机制作可实时响应指针、点击与游戏状态的轻量级矢量动画平台，提供 Web、iOS、Android、Flutter 等原生运行时。提供免费个人版与付费团队方案。",
+    "pricing": "partial",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://rive.app",
+    "officialUrl": "https://rive.app",
+    "previewSource": "https://rive.app",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-rive/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Rive（状态机驱动的跨平台交互矢量动画引擎） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Rive（状态机驱动的跨平台交互矢量动画引擎）\n\n用可视化状态机制作可实时响应指针、点击与游戏状态的轻量级矢量动画平台，提供 Web、iOS、Android、Flutter 等原生运行时。提供免费个人版与付费团队方案。\n\n官网入口：https://rive.app",
+    "en": {
+      "title": "Rive (State-Machine Interactive Vector Animation Engine)",
+      "description": "Design and runtime platform for state-driven interactive vector animations across Web, iOS, Android, Flutter, and games. Offers a free tier and paid plans.",
+      "tags": "Rive / State Machine / Vector Animation / Runtime",
+      "notes": "Interactive runtime animations respond directly to user input with tiny file sizes. Saved for reference only.\nOfficial URL: https://rive.app",
+      "previewNote": "Live screenshot of https://rive.app captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-jitter",
+    "kind": "website",
+    "title": "Jitter（在线 UI 动效设计与 Lottie/视频导出工具）",
+    "category": "动画动效",
+    "topics": [
+      "组件动画库",
+      "创作工具"
+    ],
+    "tags": "UI动效 / 模板库 / Figma导入 / Lottie导出",
+    "description": "常被称为“动效版 Figma”的浏览器端动画工具，内置海量 UI 微交互、产品展示与文字动效模板，支持从 Figma 导入并导出 4K 视频、GIF 与 Lottie。基础功能免费，高清去水印为付费版。",
+    "pricing": "partial",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://jitter.video",
+    "officialUrl": "https://jitter.video",
+    "previewSource": "https://jitter.video",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-jitter/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Jitter（在线 UI 动效设计与 Lottie/视频导出工具） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Jitter（在线 UI 动效设计与 Lottie/视频导出工具）\n\n常被称为“动效版 Figma”的浏览器端动画工具，内置海量 UI 微交互、产品展示与文字动效模板，支持从 Figma 导入并导出 4K 视频、GIF 与 Lottie。基础功能免费，高清去水印为付费版。\n\n官网入口：https://jitter.video",
+    "en": {
+      "title": "Jitter (Collaborative Browser Motion Design & Templates)",
+      "description": "Browser-based motion design tool with Figma import and rich UI animation templates exportable to video, GIF, and Lottie. Free tier available with paid Pro exports.",
+      "tags": "Motion Design / UI Templates / Figma / Lottie",
+      "notes": "Fast template-driven motion tool for product demos and UI animations. Saved for reference only.\nOfficial URL: https://jitter.video",
+      "previewNote": "Live screenshot of https://jitter.video captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-heroicons",
+    "kind": "website",
+    "title": "Heroicons（23.9k+ ★ Tailwind 官方开源 SVG 图标库）",
+    "category": "界面设计",
+    "topics": [
+      "设计素材"
+    ],
+    "tags": "SVG图标 / Tailwind / React / Vue / MIT",
+    "description": "由 Tailwind CSS 团队精心绘制的开源 SVG 图标库（MIT），提供 Outline、Solid、Mini、Micro 四种尺寸风格，支持一键复制 SVG 或 JSX 并提供官方 React/Vue 包。完全免费开源。",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://heroicons.com",
+    "officialUrl": "https://heroicons.com",
+    "repository": "https://github.com/tailwindlabs/heroicons",
+    "documentation": "https://github.com/tailwindlabs/heroicons#readme",
+    "previewSource": "https://heroicons.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-heroicons/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Heroicons（23.9k+ ★ Tailwind 官方开源 SVG 图标库） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Heroicons（23.9k+ ★ Tailwind 官方开源 SVG 图标库）\n\n由 Tailwind CSS 团队精心绘制的开源 SVG 图标库（MIT），提供 Outline、Solid、Mini、Micro 四种尺寸风格，支持一键复制 SVG 或 JSX 并提供官方 React/Vue 包。完全免费开源。\n\n官网入口：https://heroicons.com\n官方仓库：https://github.com/tailwindlabs/heroicons\n许可：MIT",
+    "en": {
+      "title": "Heroicons (Official Tailwind CSS Open-Source SVG Icons)",
+      "description": "Hand-crafted MIT-licensed SVG icons by the Tailwind CSS team in Outline, Solid, Mini, and Micro styles with React/Vue packages. Completely free and open source.",
+      "tags": "SVG Icons / Tailwind CSS / React / MIT",
+      "license": "MIT",
+      "notes": "Clean, consistent UI icon set with instant copy for SVG and JSX. Free under MIT.\nOfficial URL: https://heroicons.com\nRepository: https://github.com/tailwindlabs/heroicons",
+      "previewNote": "Live screenshot of https://heroicons.com captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-iconify",
+    "kind": "website",
+    "title": "Iconify（聚合 30 万+ 开源矢量图标的统一检索平台）",
+    "category": "界面设计",
+    "topics": [
+      "设计素材"
+    ],
+    "tags": "Iconify / 开源图标 / SVG框架 / 280+图标集 / MIT",
+    "description": "将 Material、Tabler、Lucide、Solar 等 280 多套开源图标集（超 30 万个矢量图标）统一为一套按需加载 API 与在线浏览器，支持筛选协议与一键导出 SVG/组件代码。开源免费。",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://iconify.design",
+    "officialUrl": "https://iconify.design",
+    "repository": "https://github.com/iconify/iconify",
+    "documentation": "https://github.com/iconify/iconify#readme",
+    "previewSource": "https://icon-sets.iconify.design/",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-iconify/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Iconify（聚合 30 万+ 开源矢量图标的统一检索平台） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Iconify（聚合 30 万+ 开源矢量图标的统一检索平台）\n\n将 Material、Tabler、Lucide、Solar 等 280 多套开源图标集（超 30 万个矢量图标）统一为一套按需加载 API 与在线浏览器，支持筛选协议与一键导出 SVG/组件代码。开源免费。\n\n官网入口：https://iconify.design\n官方仓库：https://github.com/iconify/iconify\n许可：MIT",
+    "en": {
+      "title": "Iconify (300,000+ Open-Source Icons in One Framework)",
+      "description": "Unified open-source icon framework and browser indexing 280+ icon sets (300k+ SVG icons) with license filtering and on-demand rendering. Free and open source.",
+      "tags": "Iconify / Open-Source Icons / SVG / MIT",
+      "license": "MIT",
+      "notes": "Live screenshot of the Iconify icon-sets explorer showing license tags and search. Free under MIT.\nOfficial URL: https://iconify.design\nRepository: https://github.com/iconify/iconify",
+      "previewNote": "Live screenshot of https://icon-sets.iconify.design/ captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-svgl",
+    "kind": "website",
+    "title": "SVGL（精选 680+ 开源技术栈与品牌 SVG Logo 库）",
+    "category": "界面设计",
+    "topics": [
+      "设计素材"
+    ],
+    "tags": "SVG Logo / 品牌图标 / 开发工具链 / API / MIT",
+    "description": "由社区维护的开源品牌与开发技术栈 SVG Logo 目录（MIT），按 AI、数据库、框架、浏览器等分类，支持一键复制 SVG、React 组件与暗色变体并提供公开 API。免费开源。",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://svgl.app",
+    "officialUrl": "https://svgl.app",
+    "repository": "https://github.com/pheralb/svgl",
+    "documentation": "https://github.com/pheralb/svgl#readme",
+    "previewSource": "https://svgl.app",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-svgl/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "SVGL（精选 680+ 开源技术栈与品牌 SVG Logo 库） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "SVGL（精选 680+ 开源技术栈与品牌 SVG Logo 库）\n\n由社区维护的开源品牌与开发技术栈 SVG Logo 目录（MIT），按 AI、数据库、框架、浏览器等分类，支持一键复制 SVG、React 组件与暗色变体并提供公开 API。免费开源。\n\n官网入口：https://svgl.app\n官方仓库：https://github.com/pheralb/svgl\n许可：MIT",
+    "en": {
+      "title": "SVGL (Curated Tech & Brand SVG Logo Directory)",
+      "description": "Open-source MIT directory of 680+ brand and developer-tool SVG logos with category filters, light/dark variants, React copy, and a public API. Completely free.",
+      "tags": "SVG Logos / Brand Icons / Developer Tools / MIT",
+      "license": "MIT",
+      "notes": "Clean directory for sourcing verified SVG brand marks in architecture diagrams and tech stacks. Free under MIT.\nOfficial URL: https://svgl.app\nRepository: https://github.com/pheralb/svgl",
+      "previewNote": "Live screenshot of https://svgl.app captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-undraw",
+    "kind": "website",
+    "title": "unDraw（免费免署名开源扁平矢量插画库）",
+    "category": "图像创作",
+    "topics": [
+      "设计素材"
+    ],
+    "tags": "SVG插画 / 免署名 / 配色自定义 / 开源素材",
+    "description": "持续更新的开源扁平风 SVG 插画库，支持直接在网页实时调整主色调后免费下载 SVG 或 PNG，商业与个人项目均无需署名。适合空状态、引导页与产品官网配图。",
+    "pricing": "free",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://undraw.co",
+    "officialUrl": "https://undraw.co",
+    "previewSource": "https://undraw.co",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-undraw/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "unDraw（免费免署名开源扁平矢量插画库） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "unDraw（免费免署名开源扁平矢量插画库）\n\n持续更新的开源扁平风 SVG 插画库，支持直接在网页实时调整主色调后免费下载 SVG 或 PNG，商业与个人项目均无需署名。适合空状态、引导页与产品官网配图。\n\n官网入口：https://undraw.co",
+    "en": {
+      "title": "unDraw (Open-Source Customizable SVG Illustrations)",
+      "description": "Continuously updated collection of open-source flat SVG illustrations with live accent-color customization and no attribution required. Free for personal and commercial use.",
+      "tags": "SVG Illustrations / Open-Source / Color Picker / Free",
+      "notes": "Instant color customization before SVG download makes matching brand palettes effortless. Saved for reference only.\nOfficial URL: https://undraw.co",
+      "previewNote": "Live screenshot of https://undraw.co captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-tldraw",
+    "kind": "website",
+    "title": "tldraw（52k+ ★ 无限画布协作白板与 React SDK）",
+    "category": "界面设计",
+    "topics": [
+      "创作工具",
+      "组件动画库"
+    ],
+    "tags": "无限白板 / 画布SDK / React / 协作绘图",
+    "description": "业内口碑极佳的无限画布白板与可嵌入 React 画布 SDK（52k+ ★），支持手绘图形、组件嵌套、多人实时协作与 AI 画布实验。非商业与试用免费，商业嵌入 SDK 需对应授权。",
+    "pricing": "partial",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://tldraw.com",
+    "officialUrl": "https://tldraw.dev",
+    "repository": "https://github.com/tldraw/tldraw",
+    "documentation": "https://tldraw.dev/quick-start",
+    "previewSource": "https://tldraw.dev",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-tldraw/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "tldraw（52k+ ★ 无限画布协作白板与 React SDK） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "tldraw（52k+ ★ 无限画布协作白板与 React SDK）\n\n业内口碑极佳的无限画布白板与可嵌入 React 画布 SDK（52k+ ★），支持手绘图形、组件嵌套、多人实时协作与 AI 画布实验。非商业与试用免费，商业嵌入 SDK 需对应授权。\n\n官网入口：https://tldraw.dev\n官方仓库：https://github.com/tldraw/tldraw",
+    "en": {
+      "title": "tldraw (52k+ Star Infinite Canvas Whiteboard & React SDK)",
+      "description": "High-performance infinite canvas whiteboard and embeddable React SDK (52k+ stars) for diagrams, whiteboarding, and AI canvas apps. Free for non-commercial use; commercial licenses available.",
+      "tags": "Whiteboard / Infinite Canvas / React SDK",
+      "notes": "Screenshot captured from the official tldraw.dev SDK page. Review the tldraw license for commercial usage.\nOfficial URL: https://tldraw.dev\nRepository: https://github.com/tldraw/tldraw",
+      "previewNote": "Live screenshot of https://tldraw.dev captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-drawdb",
+    "kind": "website",
+    "title": "drawDB（40k+ ★ 免费开源在线数据库 ER 图编辑器）",
+    "category": "效率与工程",
+    "topics": [
+      "创作工具",
+      "实用软件"
+    ],
+    "tags": "数据库设计 / ER图 / SQL生成 / 开源 / AGPL-3.0",
+    "description": "无需注册登录的浏览器端开源数据库实体关系图（ER）编辑器（AGPL-3.0），支持可视化建表、关联连线、DBML 互转并导出 MySQL/PostgreSQL/SQLite 建表 SQL。免费开源且可自托管。",
+    "pricing": "free",
+    "license": "AGPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://drawdb.app",
+    "officialUrl": "https://drawdb.app",
+    "repository": "https://github.com/drawdb-io/drawdb",
+    "documentation": "https://github.com/drawdb-io/drawdb#readme",
+    "previewSource": "https://drawdb.app",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-drawdb/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "drawDB（40k+ ★ 免费开源在线数据库 ER 图编辑器） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "drawDB（40k+ ★ 免费开源在线数据库 ER 图编辑器）\n\n无需注册登录的浏览器端开源数据库实体关系图（ER）编辑器（AGPL-3.0），支持可视化建表、关联连线、DBML 互转并导出 MySQL/PostgreSQL/SQLite 建表 SQL。免费开源且可自托管。\n\n官网入口：https://drawdb.app\n官方仓库：https://github.com/drawdb-io/drawdb\n许可：AGPL-3.0",
+    "en": {
+      "title": "drawDB (40k+ Star Open-Source Database ER Diagram Editor)",
+      "description": "Browser-based open-source database schema and ER diagram editor (AGPL-3.0) with no sign-up required, supporting visual modeling and SQL/DBML export. Free and self-hostable.",
+      "tags": "Database / ER Diagram / SQL / AGPL-3.0",
+      "license": "AGPL-3.0",
+      "notes": "Supports PostgreSQL, MySQL, SQLite, and DBML import/export directly in the browser. Free under AGPL-3.0.\nOfficial URL: https://drawdb.app\nRepository: https://github.com/drawdb-io/drawdb",
+      "previewNote": "Live screenshot of https://drawdb.app captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-mermaid",
+    "kind": "website",
+    "title": "Mermaid（91k+ ★ 文本驱动的开源流程图与架构图引擎）",
+    "category": "效率与工程",
+    "topics": [
+      "创作工具",
+      "组件动画库"
+    ],
+    "tags": "Mermaid / Diagram-as-Code / 流程图 / 时序图 / MIT",
+    "description": "使用类 Markdown 纯文本语法即时渲染流程图、时序图、类图、状态图与甘特图的开源引擎（MIT，91k+ ★），原生集成 GitHub、Notion 与各类 AI 文档流。核心引擎完全免费开源。",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://mermaid.js.org",
+    "officialUrl": "https://mermaid.js.org",
+    "repository": "https://github.com/mermaid-js/mermaid",
+    "documentation": "https://mermaid.js.org/intro/",
+    "previewSource": "https://mermaid.js.org",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-mermaid/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Mermaid（91k+ ★ 文本驱动的开源流程图与架构图引擎） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Mermaid（91k+ ★ 文本驱动的开源流程图与架构图引擎）\n\n使用类 Markdown 纯文本语法即时渲染流程图、时序图、类图、状态图与甘特图的开源引擎（MIT，91k+ ★），原生集成 GitHub、Notion 与各类 AI 文档流。核心引擎完全免费开源。\n\n官网入口：https://mermaid.js.org\n官方仓库：https://github.com/mermaid-js/mermaid\n许可：MIT",
+    "en": {
+      "title": "Mermaid (91k+ Star Text-to-Diagram Open-Source Engine)",
+      "description": "MIT-licensed open-source diagramming engine (91k+ stars) rendering flowcharts, sequence, class, and Gantt diagrams from Markdown-like text. Free and widely supported.",
+      "tags": "Mermaid / Diagrams / Markdown / MIT",
+      "license": "MIT",
+      "notes": "Official documentation and live playground page captured. Core library is free under MIT.\nOfficial URL: https://mermaid.js.org\nRepository: https://github.com/mermaid-js/mermaid",
+      "previewNote": "Live screenshot of https://mermaid.js.org captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-screenity",
+    "kind": "website",
+    "title": "Screenity（19k+ ★ 开源无限制录屏与实时标注工具）",
+    "category": "动画动效",
+    "topics": [
+      "创作工具",
+      "实用软件"
+    ],
+    "tags": "开源录屏 / 屏幕标注 / 镜头缩放 / GPL-3.0",
+    "description": "注重隐私的开源浏览器录屏与视频剪辑工具（GPL-3.0，19k+ ★），支持桌面/标签页录制、画笔实时标注、点击自动放大与场景编排。开源扩展免费使用，云端托管版本按需付费。",
+    "pricing": "partial",
+    "license": "GPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/alyssaxuu/screenity",
+    "officialUrl": "https://screenity.io",
+    "repository": "https://github.com/alyssaxuu/screenity",
+    "documentation": "https://github.com/alyssaxuu/screenity#readme",
+    "previewSource": "https://screenity.io",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-screenity/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Screenity（19k+ ★ 开源无限制录屏与实时标注工具） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Screenity（19k+ ★ 开源无限制录屏与实时标注工具）\n\n注重隐私的开源浏览器录屏与视频剪辑工具（GPL-3.0，19k+ ★），支持桌面/标签页录制、画笔实时标注、点击自动放大与场景编排。开源扩展免费使用，云端托管版本按需付费。\n\n官网入口：https://screenity.io\n官方仓库：https://github.com/alyssaxuu/screenity\n许可：GPL-3.0",
+    "en": {
+      "title": "Screenity (19k+ Star Open-Source Screen Recorder & Annotator)",
+      "description": "Privacy-friendly open-source screen recorder and editor (GPL-3.0, 19k+ stars) featuring live drawing annotations, click zoom, and scene editing. Extension is free; hosted cloud has paid plans.",
+      "tags": "Screen Recorder / Annotation / Video Editor / GPL-3.0",
+      "license": "GPL-3.0",
+      "notes": "Screenshot captured from screenity.io; the browser extension source is available on GitHub under GPL-3.0.\nOfficial URL: https://screenity.io\nRepository: https://github.com/alyssaxuu/screenity",
+      "previewNote": "Live screenshot of https://screenity.io captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-notesnook",
+    "kind": "website",
+    "title": "Notesnook（15k+ ★ 端到端加密开源隐私笔记软件）",
+    "category": "写作表达",
+    "topics": [
+      "实用软件"
+    ],
+    "tags": "端到端加密 / 开源笔记 / 跨平台 / GPL-3.0",
+    "description": "开源跨平台的端到端加密笔记软件（GPL-3.0，15k+ ★），采用零知识加密架构且无追踪广告，支持 Markdown、富文本、代码高亮与离线同步。基础版免费，高级云容量为付费订阅。",
+    "pricing": "partial",
+    "license": "GPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://notesnook.com",
+    "officialUrl": "https://notesnook.com",
+    "repository": "https://github.com/streetwriters/notesnook",
+    "documentation": "https://github.com/streetwriters/notesnook#readme",
+    "previewSource": "https://notesnook.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-notesnook/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Notesnook（15k+ ★ 端到端加密开源隐私笔记软件） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Notesnook（15k+ ★ 端到端加密开源隐私笔记软件）\n\n开源跨平台的端到端加密笔记软件（GPL-3.0，15k+ ★），采用零知识加密架构且无追踪广告，支持 Markdown、富文本、代码高亮与离线同步。基础版免费，高级云容量为付费订阅。\n\n官网入口：https://notesnook.com\n官方仓库：https://github.com/streetwriters/notesnook\n许可：GPL-3.0",
+    "en": {
+      "title": "Notesnook (15k+ Star E2EE Open-Source Private Notes)",
+      "description": "Open-source, cross-platform end-to-end encrypted note-taking app (GPL-3.0, 15k+ stars) with zero-knowledge sync, Markdown, and offline support. Free core tier with paid Pro storage.",
+      "tags": "E2EE / Note-Taking / Open Source / GPL-3.0",
+      "license": "GPL-3.0",
+      "notes": "Full source code and self-hosting sync options available on GitHub under GPL-3.0. Saved for reference only.\nOfficial URL: https://notesnook.com\nRepository: https://github.com/streetwriters/notesnook",
+      "previewNote": "Live screenshot of https://notesnook.com captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-windmill",
+    "kind": "website",
+    "title": "Windmill（19k+ ★ 开源脚本编排、工作流与内部工具平台）",
+    "category": "效率与工程",
+    "topics": [
+      "实用软件"
+    ],
+    "tags": "工作流引擎 / 自托管 / 脚本编排 / 内部工具 / AGPL",
+    "description": "面向工程师的高性能开源脚本与工作流平台（19k+ ★，Apache-2.0/AGPL-3.0），可将 Python、TS、Go、SQL 脚本一键生成带表单的内部工具与定时流水线。自托管免费，企业版按席位收费。",
+    "pricing": "partial",
+    "license": "Apache-2.0 / AGPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://www.windmill.dev",
+    "officialUrl": "https://www.windmill.dev",
+    "repository": "https://github.com/windmill-labs/windmill",
+    "documentation": "https://www.windmill.dev/docs/intro",
+    "previewSource": "https://www.windmill.dev",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-windmill/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Windmill（19k+ ★ 开源脚本编排、工作流与内部工具平台） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Windmill（19k+ ★ 开源脚本编排、工作流与内部工具平台）\n\n面向工程师的高性能开源脚本与工作流平台（19k+ ★，Apache-2.0/AGPL-3.0），可将 Python、TS、Go、SQL 脚本一键生成带表单的内部工具与定时流水线。自托管免费，企业版按席位收费。\n\n官网入口：https://www.windmill.dev\n官方仓库：https://github.com/windmill-labs/windmill\n许可：Apache-2.0 / AGPL-3.0",
+    "en": {
+      "title": "Windmill (19k+ Star Open-Source Workflow & Internal App Platform)",
+      "description": "Code-first open-source platform (19k+ stars) turning Python, TypeScript, Go, and SQL scripts into scheduled workflows and internal UIs. Free self-hosting with paid enterprise features.",
+      "tags": "Workflow Engine / Self-Hosted / Automation / AGPL-3.0",
+      "license": "Apache-2.0 / AGPL-3.0",
+      "notes": "Self-hostable open-source automation alternative for developers. Saved for reference only.\nOfficial URL: https://www.windmill.dev\nRepository: https://github.com/windmill-labs/windmill",
+      "previewNote": "Live screenshot of https://www.windmill.dev captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-super-productivity",
+    "kind": "website",
+    "title": "Super Productivity（25k+ ★ 开源离线待办与时间追踪器）",
+    "category": "效率与工程",
+    "topics": [
+      "实用软件"
+    ],
+    "tags": "时间管理 / 番茄钟 / 离线待办 / GitHub集成 / MIT",
+    "description": "离线优先的开源跨平台待办清单与时间追踪工具（MIT，25k+ ★），内置番茄钟、日程时间盒并可直接拉取 GitHub/Jira/GitLab 任务。完全免费无账号门槛，支持本地或 WebDAV 同步。",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://super-productivity.com",
+    "officialUrl": "https://super-productivity.com",
+    "repository": "https://github.com/johannesjo/super-productivity",
+    "documentation": "https://github.com/johannesjo/super-productivity#readme",
+    "previewSource": "https://super-productivity.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-super-productivity/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Super Productivity（25k+ ★ 开源离线待办与时间追踪器） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Super Productivity（25k+ ★ 开源离线待办与时间追踪器）\n\n离线优先的开源跨平台待办清单与时间追踪工具（MIT，25k+ ★），内置番茄钟、日程时间盒并可直接拉取 GitHub/Jira/GitLab 任务。完全免费无账号门槛，支持本地或 WebDAV 同步。\n\n官网入口：https://super-productivity.com\n官方仓库：https://github.com/johannesjo/super-productivity\n许可：MIT",
+    "en": {
+      "title": "Super Productivity (25k+ Star Open-Source Planner & Time Tracker)",
+      "description": "Offline-first, MIT-licensed to-do list, timebox planner, and focus timer (25k+ stars) with native GitHub, Jira, and GitLab task sync. Completely free and open source.",
+      "tags": "Task Manager / Time Tracking / Pomodoro / MIT",
+      "license": "MIT",
+      "notes": "Works in browser or desktop across Windows, macOS, Linux, and mobile with zero mandatory cloud account. Free under MIT.\nOfficial URL: https://super-productivity.com\nRepository: https://github.com/johannesjo/super-productivity",
+      "previewNote": "Live screenshot of https://super-productivity.com captured on 2027-01-01."
+    }
+  },
+  {
+    "id": "website-vikunja",
+    "kind": "website",
+    "title": "Vikunja（6.5k+ ★ 开源可自托管全视图任务与看板系统）",
+    "category": "效率与工程",
+    "topics": [
+      "实用软件"
+    ],
+    "tags": "自托管 / 看板 / 甘特图 / 任务管理 / AGPL-3.0",
+    "description": "开源可自托管的个人与团队任务管理平台（AGPL-3.0，6.5k+ ★），同一套任务支持列表、看板、甘特图与表格四种视图切换，可作为 Todoist 与 Trello 的隐私替代方案。自托管完全免费。",
+    "pricing": "partial",
+    "license": "AGPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://vikunja.io",
+    "officialUrl": "https://vikunja.io",
+    "repository": "https://github.com/go-vikunja/vikunja",
+    "documentation": "https://vikunja.io/docs/",
+    "previewSource": "https://vikunja.io",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-vikunja/page-20270101.jpg",
+      "width": 1320,
+      "height": 820,
+      "alt": "Vikunja（6.5k+ ★ 开源可自托管全视图任务与看板系统） 官网实拍截图（2027-01-01）"
+    },
+    "previewNote": "2027-01-01 实际打开官网页面截取的实时截图。",
+    "previewEvidence": "live-website-screenshot",
+    "prompt": "Vikunja（6.5k+ ★ 开源可自托管全视图任务与看板系统）\n\n开源可自托管的个人与团队任务管理平台（AGPL-3.0，6.5k+ ★），同一套任务支持列表、看板、甘特图与表格四种视图切换，可作为 Todoist 与 Trello 的隐私替代方案。自托管完全免费。\n\n官网入口：https://vikunja.io\n官方仓库：https://github.com/go-vikunja/vikunja\n许可：AGPL-3.0",
+    "en": {
+      "title": "Vikunja (6.5k+ Star Self-Hosted Task & Kanban Manager)",
+      "description": "Open-source, self-hostable task management platform (AGPL-3.0, 6.5k+ stars) offering List, Kanban, Gantt, and Table views. Free to self-host with optional managed cloud.",
+      "tags": "Self-Hosted / Kanban / Gantt / Task Manager / AGPL-3.0",
+      "license": "AGPL-3.0",
+      "notes": "Docker-friendly self-hosted productivity app with CalDAV and API support. Free under AGPL-3.0.\nOfficial URL: https://vikunja.io\nRepository: https://github.com/go-vikunja/vikunja",
+      "previewNote": "Live screenshot of https://vikunja.io captured on 2027-01-01."
+    }
+  },
+  {
     "id": "website-gezi-downloader",
     "kind": "website",
     "title": "鸽子下载 GeZi-downloader（8k+ Star 开源 Windows 四网盘下载器）",

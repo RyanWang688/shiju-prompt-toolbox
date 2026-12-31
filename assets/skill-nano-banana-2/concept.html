@@ -1,0 +1,10 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><title>Nano Banana 2 Skill · 概念示意图</title><link rel="stylesheet" href="../concept-art-20261028.css"></head>
+<body style="--h:48"><main class="board"><section class="copy"><span class="kicker">CONCEPT · 概念示意</span><h1>Nano Banana 2 Skill</h1><p class="sub">Gemini 图像生成与广播级绿幕抠图 CLI</p><ul class="facts"><li>默认调用 Gemini Flash / Pro Image 模型</li><li>支持 512–4K 分辨率与多种画面比例</li><li>内置参考图、风格迁移与成本统计</li></ul></section>
+<section class="stage"><div class="win term"><div class="bar"><i></i><i></i><i></i><span>nano-banana-2 CLI</span></div><pre><span class="p">$</span> nano-banana "minimal ceramic lamp, studio light" --size 2K --ratio 16:9
+<span class="run">▸</span> Calling Gemini Image Preview (2K, 16:9)...
+<span class="ok">✓</span> Saved output/ceramic-lamp.png <span class="m">(cost: $0.04)</span>
+
+<span class="p">$</span> nano-banana "cute pixel mascot" --transparent
+<span class="run">▸</span> Generating green-screen key + FFmpeg alpha matte...
+<span class="ok">✓</span> Broadcast-grade transparent PNG ready</pre></div></section>
+<footer class="badge"><b>概念示意图</b><span>根据 README 绘制，不是真实界面或运行结果</span><span>Concept illustration — not a real screenshot</span></footer></main></body></html>
