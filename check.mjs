@@ -201,3 +201,18 @@ assert.deepEqual([r.liked,r.count,r.reports],[false,4,['500']],'A failed like ro
 r=await likeHarness(async({click,setFail})=>{setFail({code:'23505'});click()});
 assert.deepEqual([r.liked,r.count,r.reports],[true,5,[]],'A duplicate like counts as already liked');
 console.log('Like ranking, ties, filtered ranking, rapid clicks, rollback and duplicate likes passed.');
+
+// A style mutation between measurements forces a synchronous grid layout per card.
+{
+ const trace=[];
+ const cards=[100,110,120].map(height=>({
+  getBoundingClientRect(){trace.push('read');return {height}},
+  style:{set gridRowEnd(value){trace.push(value)}}
+ }));
+ const grid={classList:{contains:()=>false},querySelectorAll:()=>cards};
+ const code=source.slice(source.indexOf('function applyMasonry()'),source.indexOf('function layoutCards()'));
+ const layout=new Function('$','getComputedStyle','cancelAnimationFrame','masonryFrame',code+';return applyMasonry')(
+  ()=>grid,()=>({rowGap:'12px',gridAutoRows:'8px'}),()=>{},0);
+ layout();
+ assert.deepEqual(trace,['read','read','read','span 6','span 7','span 7']);
+}
