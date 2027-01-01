@@ -9,7 +9,6 @@ body.is-news-mode .top{flex:none}
 body.is-news-mode .main{flex:1;min-height:0;width:100%;max-width:none;margin:0;padding:0;display:grid;grid-template:auto auto minmax(0,1fr)/clamp(250px,23vw,310px) minmax(0,1fr);outline:0}
 body.is-news-mode .main::before{content:"";grid-area:1/1/-1/2;background:var(--n-side);border-right:1px solid var(--line)}
 body.is-news-mode .library{display:contents}
-body.is-news-mode .foot{display:none}
 body.is-news-mode .dashboard-heading{grid-area:1/1;margin:0;padding:22px 20px 14px}
 body.is-news-mode .dashboard-heading h1{font-size:24px}
 body.is-news-mode .toolbar{grid-area:2/1;margin:0;padding:0 16px 12px}
