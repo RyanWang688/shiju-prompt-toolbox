@@ -64,3 +64,15 @@ assert.deepEqual(players('<iframe src="https://youtube.com.example.org/embed/Qdq
   assert.equal((await ask(request(),env)).status,429);
  }finally{globalThis.fetch=originalFetch}
 }
+
+import {eligible,review} from './scripts/update_ai_hot.mjs';
+const release={...a,url:'https://github.com/anthropics/claude-code/releases/tag/v3.0.0',original:'claude-code · v3.0.0'};
+assert.ok(eligible(release,now));
+assert.equal(eligible({...release,original:'claude-code · v3.0.1'},now),false);
+assert.equal(eligible({...release,url:'https://github.com/fake/fake/releases/tag/v3.0.0'},now),false);
+assert.equal(eligible({...release,original:'Rumored launch'},now),false);
+assert.equal(eligible({...release,source:'IT之家'},now),false);
+assert.equal(eligible(release,now+7200000),false);
+assert.equal(review({...launch,report:null},{...result,publish:false}),false);
+assert.equal(review({...launch,report:null},{...result,publish:true,evidence:'not supported'}),false);
+assert.equal(review({...launch,report:null},{...result,publish:true}),true);

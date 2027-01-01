@@ -66,7 +66,7 @@ export function parse(xml,[agent,source,url,topic,keep],now=Date.now()){
    if(link.protocol!=='https:'||link.pathname==='/'||link.username||link.password)continue;
    for(const k of [...link.searchParams.keys()])if(k.startsWith('utm_'))link.searchParams.delete(k);
    link.hash='';
-   const stamp=Date.parse(get(b,'pubDate')||get(b,'published')||get(b,'updated')||get(b,'dc:date'));
+   const stamp=Date.parse(get(b,'pubDate')||get(b,'published')||get(b,'dc:date'));
    if(!Number.isFinite(stamp)||stamp>now||now-stamp>35*86400000)continue;
    const desc=clean(get(b,'description')||get(b,'summary')||get(b,'content')||get(b,'content:encoded')).slice(0,900);
    if(keep&&!keep.test(title+' '+desc.slice(0,100)))continue;
@@ -124,13 +124,29 @@ export function attachReport(item,body){
     body.chat.every(v=>text(v,75)&&!/\d|官宣|证实|据说|已发布|实测|宣布|我们公司|内部消息|[“”]/.test(v)))
    item.discussion=body.chat.map((v,i)=>[actors[i],v.trim()]);
 }
+// Independent of Gemini App schedules. Never auto-publish a search result or media tip.
+export function eligible(m,now=Date.now()){
+ const age=now-Date.parse(m.at);
+ const feed=feeds.find(([company,source])=>m.company===company&&m.source===source);
+ if(!feed||media.has(m.source)||!(age>=0&&age<10800000)||!m.desc?.trim())return false;
+ const url=new URL(m.url);
+ if(url.origin!==new URL(feed[2]).origin)return false;
+ if(url.hostname==='github.com'&&!url.pathname.startsWith('/'+m.source+'/releases/tag/'))return false;
+ if(/\b(?:rumou?r(?:s|ed)?|reportedly|leaked|webinar|roundup|recap|tutorial|how to)\b|据传|疑似|爆料|周报|教程/i.test(m.original))return false;
+ return !/ · v?\d+\.\d+\.[1-9]\d*$/i.test(m.original)||/security advisory|critical vulnerability|CVE-\d+/i.test(m.desc);
+}
+export function review(item,body){
+ if(body?.publish!==true)return false;
+ attachReport(item,body);
+ return Boolean(item.report&&item.evidence);
+}
 async function edit(item){
  if(!process.env.NEWS_KEY)return;
  const res=await fetch('https://shiju-news-editor.shiju-prompt-toolbox.workers.dev/',{
   method:'POST',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
   body:JSON.stringify({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,abstract:item.desc||item.excerpt})});
  if(!res.ok)throw Error('editor '+res.status);
- attachReport(item,await res.json());
+ return review(item,await res.json());
 }
 export function markTrending(messages,hits,now=Date.now()){
  for(const hit of hits){
@@ -155,8 +171,22 @@ async function main(){
   }catch{console.warn('Unavailable:',f[1]);return []}
  }));
  if(!all.flat().length)throw Error('No recent dated items; keeping previous feed');
- const recent=all.flat().filter(m=>Date.now()-Date.parse(m.at)<(prev.version===2?3:35)*86400000);
- const added=select(recent,existing,prev.version===2?10:22);
+ const now=Date.now();
+ const candidates=select(all.flat().filter(m=>eligible(m,now)),existing,8);
+ if(!process.env.NEWS_KEY&&candidates.length)throw Error('Missing editor credentials');
+ const accepted=[];
+ let failed=0;
+ for(let i=0;i<candidates.length;i+=2){
+  const batch=await Promise.all(candidates.slice(i,i+2).map(async m=>{
+   try{return await edit(prepare(m))?m:null}
+   catch(e){failed++;console.warn('Review unavailable',e.name);return null}
+  }));
+  accepted.push(...batch.filter(Boolean));
+ }
+ if(failed&&failed===candidates.length)throw Error('Editorial service unavailable');
+ const added=select(accepted,existing,3);
+ console.log('Candidates',candidates.length,'approved',added.length,'review errors',failed);
+ if(!added.length){console.log('No publication. Feed unchanged.');return}
  await Promise.all(added.map(discover));
  const messages=structuredClone([...existing,...added]).sort((a,b)=>a.at.localeCompare(b.at)).slice(-160);
  for(const m of messages)if(!m.sourceType)prepare(m);
@@ -165,10 +195,6 @@ async function main(){
   const r=await fetch('https://hn.algolia.com/api/v1/search?tags=story&numericFilters=points%3E%3D300,created_at_i%3E'+since+'&hitsPerPage=100',{signal:AbortSignal.timeout(8000)});
   if(r.ok)markTrending(messages,(await r.json()).hits);
  }catch{console.warn('Community signals unavailable')}
- const queue=messages.filter(m=>!m.report).reverse().slice(0,prev.version===2?8:26);
- for(let i=0;i<queue.length;i+=2){
-  await Promise.all(queue.slice(i,i+2).map(item=>edit(item).catch(e=>console.warn('Digest unavailable',e.name))));
- }
  for(const m of messages){
   delete m.desc;
   if(m.report)delete m.excerpt;

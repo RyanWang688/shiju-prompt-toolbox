@@ -127,7 +127,7 @@ function theme(){
 theme();
 $('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('shiju-theme-v1',root.dataset.theme)}catch{}theme()};
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
-$('status').onclick=()=>panel('<h2>消息从哪里来</h2><p>每小时检查企业博客、开源项目版本日志与科技媒体。消息按源站发布时间排列，时间按你的设备时区显示。点击头像可只看一家。</p><h3>上次内容更新</h3><p>'+esc(updated?new Date(updated).toLocaleString():'暂无记录')+'</p><p class="note">社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。模拟讨论仅供交流。收藏与表情保存在当前浏览器。</p><button class="primary" id="refresh">重新读取</button>');
+$('status').onclick=()=>panel('<h2>消息从哪里来</h2><p>每 3 小时检查一次。自动发布只选有原文依据的重要官方动态，媒体线索需另行核实。没有合适的消息就留空。消息按源站发布时间排列，时间按你的设备时区显示。点击头像可只看一家。</p><h3>上次内容更新</h3><p>'+esc(updated?new Date(updated).toLocaleString():'暂无记录')+'</p><p class="note">社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。模拟讨论仅供交流。收藏与表情保存在当前浏览器。</p><button class="primary" id="refresh">重新读取</button>');
 $('panel').addEventListener('click',e=>{if(e.target.id==='refresh'){sheet.close();load(true)}});
 document.addEventListener('keydown',e=>{
  if(sheet.open||e.target.id==='question')return;
