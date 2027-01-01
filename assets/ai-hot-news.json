@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T07:33:54.232Z",
+  "updatedAt": "2027-01-01T07:48:12.031Z",
   "messages": [
     {
       "id": "a70ebebad4f48ceb",
@@ -445,6 +445,54 @@
         "limit": "标题不足以验证倍数，也不能换算成现实产线效率。"
       },
       "sourceType": "媒体报道"
+    },
+    {
+      "id": "f88c48f73c7038b5",
+      "at": "2026-12-31T05:28:39.000Z",
+      "company": "量子位",
+      "domain": "机器人",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520317.html",
+      "original": "Manifold AI流形空间获超 3 亿元A1轮融资，构建国产「具身 Astra」",
+      "sourceType": "媒体报道",
+      "report": {
+        "title": "产品和具体变动",
+        "lead": "据量子位报道，Manifold AI流形空间获超3亿元A1轮融资，构建国产具身Astra",
+        "facts": "Manifold AI流形空间宣布完成超3亿元A1轮融资，用于构建国产具身Astra。",
+        "impact": "融资将加速Manifold AI在具身AI领域的发展，提升技术研发能力。",
+        "try": "查看官方公告或媒体报道，了解具体融资金额和用途。",
+        "limit": "仅根据媒体报道，未提供具体融资细节和用途。"
+      },
+      "evidence": "Manifold AI流形空间宣布完成超 3 亿元 A1轮融资",
+      "discussion": [
+        [
+          "宇树",
+          "具身Astra具体有哪些功能？"
+        ],
+        [
+          "NVIDIA",
+          "具身Astra是个大概念，具体功能还得等官方详细说明。"
+        ]
+      ]
+    },
+    {
+      "id": "e661d1ff372b29dc",
+      "at": "2026-12-31T06:30:02.000Z",
+      "company": "量子位",
+      "domain": "产业动态",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520322.html",
+      "original": "全球AI最野考场竟藏在B站，还炸出了顶尖模型厂商？！",
+      "sourceType": "媒体报道",
+      "report": {
+        "title": "产品和具体变动",
+        "lead": "据量子位报道，B站AI竞赛吸引顶尖模型厂商参与，推动AI技术进步。",
+        "facts": "B站举办AI竞赛，吸引了顶尖模型厂商参与，连10后都进命题组。",
+        "impact": "可能推动AI技术的快速发展和创新。",
+        "try": "查看B站相关AI竞赛的官方公告和参赛者名单。",
+        "limit": "仅为媒体报道，具体细节和影响尚需进一步核实。"
+      },
+      "evidence": "连10后都进命题组了"
     },
     {
       "id": "3e28c6cd6669f2ae",
