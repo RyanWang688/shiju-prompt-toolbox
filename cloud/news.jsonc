@@ -7,5 +7,5 @@
   "observability":{"enabled":false},
   "ai":{"binding":"AI"},
   "ratelimits":[{"name":"CHAT_RATE","namespace_id":"8742","simple":{"limit":6,"period":60}}],
-  "vars":{"MODEL":"@cf/mistralai/mistral-small-3.1-24b-instruct"}
+  "vars":{"NEWS_MODEL":"@cf/openai/gpt-oss-120b","MODEL":"@cf/mistralai/mistral-small-3.1-24b-instruct"}
 }

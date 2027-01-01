@@ -62,7 +62,7 @@ window.ShijuNewsChat=ctx=>{
     const links=answer?.ids?.map(id=>getMsg(id)).filter(Boolean)||[];
     return `<div class="conversation" data-time="${Number(h.time)||0}">
     <div class="mine"><small>${esc(tr('我'))} · ${esc(h.at)}</small><p>${h.id&&getMsg(h.id)?`<button type="button" class="news-plain" data-report="${esc(h.id)}">↪ ${esc(title(getMsg(h.id)))}</button>`:''}${esc(h.raw)}</p></div>
-    ${answer?[answer,answer.other].filter(Boolean).map((a,i)=>`<div class="response">${avatar(a.name)}<div><small><b>${agent(a.name)}</b> · ${esc(tr(i?'接话 · 模拟观点':'AI 回答'))}</small>
+    ${answer?[answer,answer.other].filter(Boolean).map((a,i)=>`<div class="response">${avatar(a.name)}<div><small><b>${agent(a.name)}</b> · ${esc(tr(i?'接话':'AI 回答'))}</small>
     <p>${esc(a.text)}</p>${!i?links.map(m=>`<button type="button" class="news-plain citation" data-report="${esc(m.id)}">↗ ${esc(m.source)} · ${esc(title(m))}</button>`).join(''):''}
     ${links[0]?`<button data-ask="${esc(links[0].id)}" data-speaker="${esc(a.name)}">${esc(fill('继续问 {c}',{c:a.name}))}</button>`:''}</div></div>`).join(''):
     `<small class="wait">${h.error?'':'<i class="typing" aria-hidden="true"><b></b><b></b><b></b></i>'}${esc(tr(h.error||'正在查找相关报道…'))}${h.error?` <button data-retry="${history.indexOf(h)}">${esc(tr('重试'))}</button>`:''}</small>`}

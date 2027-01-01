@@ -1,5 +1,5 @@
 // Public newsroom feeds and release logs. Preview discovery is restricted to trusted publishers.
-import {discover} from './news_media.mjs';
+import {article,discover} from './news_media.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -90,7 +90,6 @@ export function select(candidates,existing,limit){
 }
 const media=new Set(['IT之家','量子位','The Robot Report']);
 const text=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/https?:|[<>\r\n]/i.test(s);
-const norm=s=>s.toLowerCase().replace(/\s+/g,'');
 export function prepare(m){
  m.sourceType=media.has(m.source)?'媒体报道':'官方来源';
  const t=m.original;
@@ -101,18 +100,45 @@ export function prepare(m){
   m.highlight=milestone?'官方版本日志中的主版本发布。':'官方发布标题明确提及重要模型或新一代硬件。';
  return m;
 }
+// A message must carry a conclusion. "X published a report" or a copied template label is not one.
+export function hollow(lead,title){
+ const empty=/^据.{1,20}报道$|(?:采访|介绍|讨论|盘点|跟进|报道|聊|谈|谈到|公布|发布|分享|回应)了[^\d]*$/;
+ return lead.length<24||/产品和具体变动|请看原文|详见原文|查阅原文/.test(lead+title)||
+  lead.split(/[，。；！？]/).filter(Boolean).every(v=>empty.test(v.trim()));
+}
+export const sentences=item=>[item.original,item.desc||item.excerpt||'',item.body||''].flatMap(s=>s.split(/(?<=[.!?])\s+|(?<=[。！？])/)).map(s=>s.trim()).filter(Boolean);
+const MONTHS='January February March April May June July August September October November December'.split(' ').map((m,i)=>[new RegExp('\\b'+m+'\\b'),String(i+1)]);
+const COUNTS='one two three four five six seven eight nine ten'.split(' ').map((w,i)=>[new RegExp('\\b'+w+'\\b','i'),String(i+1)]);
 export function attachReport(item,body){
- const keys=['title','lead','facts','impact','try','limit'];
- const raw=item.original+' '+(item.desc||item.excerpt||'');
- if(!keys.every(k=>text(body?.[k],500))||!text(body.evidence,100)||norm(body.evidence).length<4||
-    !norm(raw).includes(norm(body.evidence)))return;
+ const raw=[item.original,item.desc||item.excerpt||'',item.body||''].join(' ');
+ const plain=s=>s.replace(/(\d),(?=\d{3})/g,'$1');
+ // English sources spell out months and small counts that Chinese writes as digits.
+ const numbers=s=>plain(s).match(/\d+(?:\.\d+)*/g)||[];
+ const spelled=s=>[...MONTHS,...COUNTS].flatMap(([re,n])=>re.test(s)?[n]:[]);
+ const known=new Set([...numbers(raw),...spelled(raw)]);
+ // Each row ends with the numbers of the source sentences behind it, and those must contain every figure in the row.
+ const lines=sentences(item);
+ const backed=(n,max)=>v=>{
+  if(!Array.isArray(v)||v.length!==n+1||!v.slice(0,n).every(x=>text(x,max)))return false;
+  const refs=[v[n]].flat();
+  if(!refs.length||refs.length>4||refs.some(i=>!Number.isInteger(i)||!lines[i]))return false;
+  const quote=refs.map(i=>lines[i]).join(' '),quoted=new Set([...numbers(quote),...spelled(quote)]);
+  return v.slice(0,n).every(x=>numbers(x).every(d=>quoted.has(d)));
+ };
+ const keep=(rows,n,max,limit)=>(Array.isArray(rows)?rows:[]).filter(backed(n,max)).slice(0,limit).map(v=>v.slice(0,n).map(x=>x.trim()));
+ if(!text(body?.title,60)||!text(body.lead,150)||!Number.isInteger(body.evidence)||!lines[body.evidence])return;
+ const data=keep(body.data,2,90,5),points=keep(body.points,1,220,4).flat();
+ if(data.length<2||points.length<2)return;
+ const cols=body.compare?.cols,rows=Array.isArray(cols)&&cols.length===2&&cols.every(x=>text(x,40)&&!/上一代或对手|^(?:这次|前者|后者)$|写出/.test(x))?keep(body.compare.rows,3,90,6):[];
+ const compare=rows.length?{cols,rows}:null;
+ const when=backed(1,200)(body.when)?body.when[0].trim():'原文没有给出时间';
+ const limit=text(body.limit,200)&&numbers(body.limit).every(n=>known.has(n))?body.limit.trim():'';
+ if(numbers(body.title+' '+body.lead).some(n=>!known.has(n))||/全球第一|史上最强|业内首个|实锤|吊打|碾压/.test(body.lead)||hollow(body.lead,body.title))return;
  const secondary=media.has(item.source);
- const unsupported=[body.lead,body.title,body.facts].join(' ').match(/\d+(?:\.\d+)*%?/g)||[];
- if(unsupported.some(n=>!raw.includes(n))||/全球第一|史上最强|业内首个|实锤|吊打|碾压/.test(body.lead))return;
  if(secondary&&/我们|我司|本公司/.test(body.lead))return;
- item.report=Object.fromEntries(keys.map(k=>[k,body[k].trim()]));
+ item.report={title:body.title.trim(),lead:body.lead.trim(),data,...(compare?{compare}:{}),points,when,...(limit?{limit}:{})};
  if(secondary&&!item.report.lead.includes(item.source))item.report.lead='据'+item.source+'报道，'+item.report.lead;
- item.evidence=body.evidence;
+ item.evidence=lines[body.evidence].slice(0,100);
  const actors=({
   '机器人':['宇树','NVIDIA','Boston Dynamics','Tesla'],
   '编程工具':['GitHub','Anthropic','OpenAI','Microsoft'],
@@ -142,9 +168,10 @@ export function review(item,body){
 }
 async function edit(item){
  if(!process.env.NEWS_KEY)return;
+ item.body=await article(item);
  const res=await fetch('https://shiju-news-editor.shiju-prompt-toolbox.workers.dev/',{
-  method:'POST',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
-  body:JSON.stringify({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,abstract:item.desc||item.excerpt})});
+  method:'POST',signal:AbortSignal.timeout(90000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
+  body:JSON.stringify({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,sentences:sentences(item).map((s,i)=>'['+i+'] '+s).join('\n')})});
  if(!res.ok)throw Error('editor '+res.status);
  return review(item,await res.json());
 }
@@ -196,7 +223,7 @@ async function main(){
   if(r.ok)markTrending(messages,(await r.json()).hits);
  }catch{console.warn('Community signals unavailable')}
  for(const m of messages){
-  delete m.desc;
+  delete m.desc;delete m.body;
   if(m.report)delete m.excerpt;
  }
  if(JSON.stringify(messages)!==JSON.stringify(prev.messages)){

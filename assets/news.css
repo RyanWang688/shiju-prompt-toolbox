@@ -133,6 +133,18 @@ body.is-news-mode{--n-side:#fff}html[data-theme=dark] body.is-news-mode{--n-side
 .news-sheet h2{font-size:22px;line-height:1.45;margin:0}
 .news-sheet h3{font-size:15px;margin:20px 0 4px}
 .news-sheet p{font-size:15px;line-height:1.85;margin:0;overflow-wrap:anywhere}
+.news-sheet .verdict{margin-top:16px;padding:12px 15px;border-radius:12px;background:var(--n-wash);font-size:16px;line-height:1.75}
+.figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0 0}
+.figures div{display:flex;flex-direction:column;gap:3px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--n-card)}
+.figures dt{font-size:12px;color:var(--muted)}.figures dd{margin:0;font-size:16px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}
+.versus{margin-top:8px;border:1px solid var(--line);border-radius:10px;overflow-x:auto}
+.versus table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.6}
+.versus :is(th,td){padding:9px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.versus thead{background:var(--n-fill)}.versus thead th{font-weight:650}
+.versus tbody tr{border-top:1px solid var(--line)}.versus tbody th{width:27%;font-weight:400;color:var(--muted)}
+.versus td:last-child{font-weight:600}
+.news-sheet ul{margin:6px 0 0;padding-left:20px;font-size:15px;line-height:1.85}.news-sheet li+li{margin-top:5px}
+@media(max-width:560px){.versus table{font-size:13px}.versus :is(th,td){padding:8px 9px}.figures{grid-template-columns:1fr 1fr}.figures dd{font-size:15px}}
 .news-sheet .note{font-size:12px;color:var(--muted);margin-top:14px}
 .news-sheet .note a{text-decoration:underline}
 .sheet-by{display:flex;align-items:center;gap:12px;margin-top:14px}

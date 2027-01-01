@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parse,select,markTrending,prepare,attachReport} from './scripts/update_ai_hot.mjs';
+import {parse,select,markTrending,prepare,attachReport,hollow} from './scripts/update_ai_hot.mjs';
 import editor from './cloud/news.mjs';
 const now=Date.parse('2027-01-01T00:00:00Z');
 const source=['Anthropic','anthropics/claude-code','https://github.com/anthropics/claude-code/releases.atom','编程工具'];
@@ -29,21 +29,41 @@ markTrending([a],[{...hit,url:a.url+'x'},{...hit,points:299},{...hit,created_at_
 assert.equal(a.trend,undefined);
 markTrending([a],[hit],now);
 assert.equal(a.trend.points,300);
-const result={title:'发布',lead:'我们更新了工具',facts:'更新内容',impact:'影响',try:'操作',limit:'范围',evidence:'Introducing',chat:['你怎么看？','我会先试试。']};
-attachReport(launch,{...result,lead:'提速999倍'});
+const Q='Fixes take 12 minutes, down from 30 minutes.',P='It tests each fix and is available to subscribers now.';
+const result={title:'编程模型更省时间',lead:'我们的新模型把修一个错误的时间压到 12 分钟，上一代要 30 分钟，订阅用户现在就能用。',data:[['修复时间','12 分钟',[2]],['开放范围','订阅用户',[3]]],compare:{cols:['上一代','新模型'],rows:[['修复时间','30 分钟','12 分钟',[2]],['准确率','30%','99%',[2]]]},points:[['先定位再改，少走弯路。',[2]],['改完会自己跑测试。',[3]]],when:['订阅用户现在就能用。',[3]],limit:'范围',evidence:0,chat:['你怎么看？','我会先试试。']};
+launch.body=Q+' '+P;
+attachReport(launch,{...result,lead:result.lead+'提速 999 倍。'});
 assert.equal(launch.report,undefined);
-attachReport(launch,{...result,evidence:'not in this source'});
+attachReport(launch,{...result,evidence:99});
 assert.equal(launch.report,undefined);
+for(const bad of [{lead:'量子位采访了清华创业团队，聊了他们对 Skydive 和视觉模型创新的看法。'},{title:'产品和具体变动'},{data:[]},{points:[['只有一条',[2]]]},{data:[['提升','88%',[2]],['范围','全部',[3]]]},{data:[['修复时间','12 分钟',[99]],['范围','全部',[3]]]}]){
+ attachReport(launch,{...result,...bad});
+ assert.equal(launch.report,undefined,JSON.stringify(bad));
+}
+attachReport(launch,{...result,compare:null});
+assert.ok(launch.report&&!launch.report.compare);
 attachReport(launch,result);
+assert.deepEqual(launch.report.compare.rows,[['修复时间','30 分钟','12 分钟']]);
+assert.deepEqual(launch.report.data[0],['修复时间','12 分钟']);
+attachReport(launch,{...result,when:['2030 年普及',[3]]});
+assert.equal(launch.report.when,'原文没有给出时间');
 assert.equal(launch.discussion.length,2);
 assert.ok(!launch.report.chat);
 for(const m of data.messages){
  assert.ok(m.sourceType);
+ // Older automatic items may predate this format, but every stored report must fill the dialog.
+ const r=m.report;
+ if(r){
+  assert.ok(r.title&&r.when&&r.data.length>=2&&r.points.length>=1&&!hollow(r.lead,r.title),m.id);
+  assert.ok(r.data.every(v=>v.length===2)&&(!r.compare||r.compare.cols.length===2&&r.compare.rows.every(v=>v.length===3)),m.id);
+  for(const [,url] of r.refs||[])assert.ok(url.startsWith('https://'));
+ }
  for(const [name,line] of m.discussion||[])assert.ok(name&&line);
 }
 
-import {players} from './scripts/news_media.mjs';
+import {players,readable} from './scripts/news_media.mjs';
 import {ask} from './cloud/group.mjs';
+assert.equal(readable('<nav>Menu</nav><main><h1>A&amp;B</h1><script>x()</script><p>12&nbsp;minutes</p></main>'),'A&B 12 minutes');
 assert.deepEqual(players('<iframe src="//www.youtube.com/embed/QdqXwaX1sqg"></iframe><iframe src="https://player.bilibili.com/player.html?bvid=BV1TT2Yz6EUE"></iframe>'),[{site:'youtube',id:'QdqXwaX1sqg'},{site:'bilibili',id:'BV1TT2Yz6EUE'}]);
 assert.deepEqual(players('<iframe src="https://youtube.com.example.org/embed/QdqXwaX1sqg"></iframe>'),[]);
 {
@@ -74,5 +94,5 @@ assert.equal(eligible({...release,original:'Rumored launch'},now),false);
 assert.equal(eligible({...release,source:'IT之家'},now),false);
 assert.equal(eligible(release,now+7200000),false);
 assert.equal(review({...launch,report:null},{...result,publish:false}),false);
-assert.equal(review({...launch,report:null},{...result,publish:true,evidence:'not supported'}),false);
+assert.equal(review({...launch,report:null},{...result,publish:true,evidence:99}),false);
 assert.equal(review({...launch,report:null},{...result,publish:true}),true);
