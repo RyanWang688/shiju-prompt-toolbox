@@ -27,6 +27,8 @@ function verify(m,now=Date.now()){
  ok(stamp>0&&/Z$/.test(m.at),'time must be UTC');
  ok(DOMAINS.includes(m.domain),'unknown domain');
  ok(r&&words(r.title,2,60)&&words(r.lead,24,170)&&!hollow(r.lead,r.title),'title or lead');
+ const simple=['what','use','now'].map(k=>r.simple?.[k]);
+ ok(simple.every(s=>words(s,6,100)&&!s.includes('\n')&&![r.lead,r.title,...(r.intro||[])].includes(s.trim()))&&new Set(simple.map(s=>s.trim())).size===3,'needs distinct plain-language what/use/now');
  ok(Array.isArray(r.intro)&&r.intro.length===2&&r.intro.every(s=>words(s,40,400)&&s!==r.lead),'needs a two-paragraph introduction');
  ok(Array.isArray(r.data)&&r.data.length>=2&&r.data.every(v=>v.length===2&&v.every(x=>words(x,1,120))),'data');
  ok(!r.compare||r.compare.cols.length===2&&r.compare.rows.length&&r.compare.rows.every(v=>v.length===3&&v.every(x=>words(x,1,140))),'compare');
@@ -51,6 +53,8 @@ const shape=JSON.parse(guide.match(/^\{\n[\s\S]*?^\}/m)[0]);
 const fill={...shape,at:'2027-01-01T09:31:00.000Z',report:{...shape.report,lead:'vLLM 终于不挑食了：三家的显卡都能跑，部分量化模型的吞吐最高提到 3.4 倍。',intro:['甲'.repeat(60),'乙'.repeat(60)]}};
 const then=SINCE+3600000;
 verify(fill,then);
+for(const simple of [undefined,{}, {...fill.report.simple,use:fill.report.lead}, {...fill.report.simple,now:fill.report.simple.what}, {...fill.report.simple,what:'字'.repeat(101)}])
+ assert.throws(()=>verify({...fill,report:{...fill.report,simple}},then),/plain-language/);
 for(const bad of [{sourceType:'媒体报道'},{url:'https://www.ithome.com/1/050/713.htm'},{url:'https://x.com/'},{at:'2027-01-01 09:31'},{at:'2099-01-01T00:00:00Z'},{domain:'其他'},{report:{...fill.report,intro:undefined}},{report:{...fill.report,lead:'量子位采访了清华创业团队，聊了他们对 Skydive 和视觉模型创新的看法。'}},{report:{...fill.report,refs:[['转载','https://www.qbitai.com/x.html']]}}])
  assert.throws(()=>verify({...fill,...bad},then),undefined,JSON.stringify(bad));
 

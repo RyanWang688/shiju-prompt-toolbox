@@ -55,7 +55,7 @@ function controls(m){
 }
 function paint(jump=true){
  const q=query.toLowerCase();
- visible=messages.filter(m=>(!company||company===m.company)&&inTopic(m,topic)&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].flat(3).join(' ').toLowerCase().includes(q)));
+ visible=messages.filter(m=>(!company||company===m.company)&&inTopic(m,topic)&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{}),...Object.values(m.report?.simple||{})].flat(3).join(' ').toLowerCase().includes(q)));
  rooms();
  $('room').textContent=tr(q?'搜索结果':company||(topic===ALL?'AI 公司群':topic));
  $('sub').textContent=messages.length?fill('{n} 位 Agent · {m} 条',{n:new Set(visible.map(m=>m.company)).size,m:visible.length}):'';
@@ -114,6 +114,19 @@ function brief(r){
  +part('什么时候能用上',p(r.when))
  +part('还差什么',p(r.limit));
 }
+const modeKey='shiju-news-reading-mode';
+let mode=get(modeKey,'simple')==='detail'?'detail':'simple';
+function reading(r){
+ const labels={what:'简单说',use:'跟我有什么关系？',now:'现在能用吗？'};
+ const keys=Object.keys(labels);
+ if(!keys.every(k=>typeof r.simple?.[k]==='string'&&r.simple[k].trim()))return brief(r);
+ const choices=[['simple','精简版'],['detail','详细版']];
+ return `<div class="reading-mode" role="group" aria-label="${esc(tr('阅读模式'))}">
+ ${choices.map(([value,label])=>`<button type="button" class="news-plain" data-reading="${value}" aria-pressed="${mode===value}">${esc(tr(label))}</button>`).join('')}
+ </div>
+ <section data-edition="simple" ${mode==='simple'?'':'hidden'}>${keys.map(k=>`<h3>${esc(tr(labels[k]))}</h3><p>${esc(r.simple[k])}</p>`).join('')}</section>
+ <section data-edition="detail" ${mode==='detail'?'':'hidden'}>${brief(r)}</section>`;
+}
 function report(id){
  const m=messages.find(x=>x.id===id);
  if(!m)return;
@@ -122,7 +135,7 @@ function report(id){
  panel(title(m),`<div class="sheet-by">${avatar(m.company)}<div><b>${esc(m.company)} · ${esc(tr(m.domain))}</b><small>${day(m)} ${time(m)} · ${esc(tr(m.sourceType||'公开来源'))} · ${esc(m.source)}</small></div></div>
  ${m.trend?`<p class="note">✦ ${esc(tr('社区热门'))} · <a target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/item?id=${esc(m.trend.id)}">Hacker News · ${esc(m.trend.points)}</a> · ${esc(new Date(m.trend.at).toLocaleString())}</p>`:''}
  ${m.highlight?`<p class="note">✦ ${esc(tr('重点原因'))} · ${esc(m.highlight)}</p>`:''}
- ${r?brief(r):`<p>${esc(m.excerpt)}</p>`}
+ ${r?reading(r):`<p>${esc(m.excerpt)}</p>`}
  <details><summary>${esc(tr('来源'))} · ${esc(m.source)}</summary><p>${esc(m.original)}</p>${(r?.refs||[]).map(([name,url])=>`<p><a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(name)} ↗</a></p>`).join('')}${m.evidence?`<p>${esc(tr('原文摘录'))} · ${esc(m.evidence)}</p>`:''}</details>
  <div class="sheet-actions"><button type="button" class="primary" data-ask="${esc(m.id)}">${esc(tr('回复消息'))}</button><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="visit-site">${esc(tr('阅读原文'))} ↗</a>
  <button type="button" data-react="★" aria-pressed="${isSaved(m)}">${esc(isSaved(m)?tr('取消收藏'):'☆ '+tr('收藏报告'))}</button></div>`)
@@ -132,7 +145,7 @@ function members(){
  panel(tr('群成员'),`<p class="note">${esc(tr('选择一位资讯 Agent 查看它的全部消息'))}</p><div class="member-list"><button type="button" data-home>${esc(tr('全部公司'))}</button>${names.map(n=>`<button type="button" data-company="${esc(n)}" aria-pressed="${company===n}">${avatar(n)}<span>${esc(n)}<small>${esc(fill('{n} 条',{n:messages.filter(m=>m.company===n).length}))}</small></span></button>`).join('')}</div>`)
 }
 function about(){
- panel(tr('消息从哪里来'),`<p>${esc(tr('Gemini 每 3 小时搜索一次，只收官网、官方社区和官方社交账号的第一手消息。没有合适的消息就留空。消息按原文发布时间排列，时间按你的设备时区显示。点击头像可只看一家。'))}</p><h3>${esc(tr('上次内容更新'))}</h3><p>${esc(updated?new Date(updated).toLocaleString():tr('暂无记录'))}</p><p class="note">${esc(tr('社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。收藏保存在当前浏览器。'))}</p><div class="sheet-actions"><button type="button" class="primary" data-refresh>${esc(tr('重新读取'))}</button></div>`)
+ panel(tr('消息从哪里来'),`<p>${esc(tr('Gemini 每 2 小时搜索一次，只收官网、官方社区和官方社交账号的第一手消息。没有合适的消息就留空。消息按原文发布时间排列，时间按你的设备时区显示。点击头像可只看一家。'))}</p><h3>${esc(tr('上次内容更新'))}</h3><p>${esc(updated?new Date(updated).toLocaleString():tr('暂无记录'))}</p><p class="note">${esc(tr('社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。收藏保存在当前浏览器。'))}</p><div class="sheet-actions"><button type="button" class="primary" data-refresh>${esc(tr('重新读取'))}</button></div>`)
 }
 function onClick(e){
  const b=e.target.closest('button');if(!b)return;
@@ -140,6 +153,11 @@ function onClick(e){
  if('home'in a)home();
  if('refresh'in a){sheet.close();load(true)}
  if('reload'in a){failed=false;paint();load(true)}
+ if(a.reading){
+  mode=a.reading;save(modeKey,JSON.stringify(mode));
+  sheet.querySelectorAll('[data-reading]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.reading===mode));
+  sheet.querySelectorAll('[data-edition]').forEach(el=>el.hidden=el.dataset.edition!==mode);
+ }
  if(a.report)report(a.report);
  if(a.company)home(a.company);
  if(a.react){

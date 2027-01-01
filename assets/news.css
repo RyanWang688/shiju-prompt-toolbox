@@ -130,6 +130,13 @@ body.is-news-mode{--n-side:#fff}html[data-theme=dark] body.is-news-mode{--n-side
 .dashboard #news-latest{position:absolute;left:50%;translate:-50% 0;bottom:112px;z-index:2;min-height:36px;padding:6px 14px;font-size:12px}
 
 .dashboard .news-sheet{color:var(--ink)}
+.news-sheet .reading-mode{display:inline-flex;gap:3px;padding:4px;background:var(--n-fill);border:1px solid var(--line);border-radius:13px;margin-top:18px}
+.news-sheet .reading-mode button{border:0;border-radius:9px;padding:8px 19px;font:inherit;font-size:14px;font-weight:600;color:var(--muted);background:transparent;cursor:pointer}
+.news-sheet .reading-mode button:hover{color:var(--ink)}
+.news-sheet .reading-mode button[aria-pressed=true]{background:#ffd43b;color:#191919}
+.news-sheet .reading-mode button:focus-visible{outline:2px solid var(--ink);outline-offset:1px}
+.news-sheet [data-edition][hidden]{display:none}
+.news-sheet [data-edition=simple] p{font-size:16px;line-height:1.75}
 .news-sheet h2{font-size:22px;line-height:1.45;margin:0}
 .news-sheet h3{font-size:15px;margin:20px 0 4px}
 .news-sheet p{font-size:15px;line-height:1.85;margin:0;overflow-wrap:anywhere}
