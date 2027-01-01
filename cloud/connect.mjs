@@ -9,12 +9,14 @@ if (endpoint!=='') {
   const response=await fetch(endpoint+'/recommend',{
     method:'POST',headers:{Origin:config.vars.ORIGIN,'Content-Type':'application/json'},
     body:JSON.stringify({query:'我想做画画教学，需要准备课堂讲义和用自由画笔分步示范',lang:'zh'}),
-    signal:AbortSignal.timeout(18000),redirect:'error'
+    signal:AbortSignal.timeout(24000),redirect:'error'
   });
   assert.equal(response.status,200,'Cloud inference check failed. Endpoint unchanged.');
-  const {steps}=await response.json();
-  assert.ok(steps.some(x=>x.stage===0 && x.id==='website-openmaic'));
-  assert.ok(steps.some(x=>x.stage===1 && ['website-drawnix','website-excalidraw'].includes(x.id)));
+  const responseBody=await response.json();
+  const {steps}=[responseBody,...responseBody.alternatives||[]].find(route=>
+    route.steps.some(x=>x.stage===0&&x.id==='website-openmaic')&&
+    route.steps.some(x=>x.stage===1&&['website-drawnix','website-excalidraw'].includes(x.id)))||{};
+  assert.ok(steps,'No validated teaching route. Endpoint unchanged.');
   console.log('Verified',steps.map(x=>x.id));
 }
 const template=new URL('../index.template.html',import.meta.url);

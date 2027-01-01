@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import worker,{assemble} from './cloud/worker.mjs';
+import worker,{shortlist} from './cloud/worker.mjs';
 
 const read = f => readFileSync(new URL(f,import.meta.url),'utf8');
 const config=JSON.parse(read('./cloud/wrangler.jsonc'));
@@ -16,19 +16,20 @@ env.AI={run:async(model,input)=>{
   if (mode==='invalid') return {response:'not json'};
   const data=JSON.parse(input.messages[1].content);
   if (data.tools) return {response:JSON.stringify({goal:'游戏',check:'重开后计分归零',actions:data.tools.map(()=> '测试操作')})};
-  if (!data.candidates) {
-    const tasks=[{name:'备课',terms:['互动课堂'],why:'列出示范步骤',output:'教案'},{name:'示范',terms:['自由画笔','手绘风'],why:'按教案绘画',output:'分步图'}];
-    return {response:JSON.stringify({goal:'绘画教学',tasks})};
-  }
-  assert.ok(data.candidates.length<=18);
+  if (!data.candidates) return {response:{routes:['课堂演示','协作白板'].map(title=>({title,goal:title+'练习',terms:['互动课堂','自由画笔','手绘风']}))}};
+  assert.ok(data.candidates.length<=14);
   const pick=title=>data.candidates.find(row=>row[1].includes(title))[0];
-  const matches=[[pick('OpenMAIC')],[pick('Drawnix')]];
-  if(mode==='single')matches.shift();
-  if(mode==='incomplete')matches[0]=[];
-  if(mode==='invented')matches[1]=['T99'];
-  if(mode==='duplicate')matches[1]=matches[0];
-  if(mode==='conflict')matches[0]=[pick('Excalidraw')];
-  return {response:JSON.stringify({matches})};
+  const boards=data.candidates.filter(row=>/Excalidraw|Drawnix/.test(row[1]));
+  assert.equal(boards.length,1);
+  const steps=[pick('OpenMAIC'),boards[0][0]].map(n=>({n,basis:data.candidates[n-1][1].slice(0,8),task:'演示',why:'画图',output:'示意图'}));
+  if(mode==='unsupported')steps[0].basis='不存在的能力';
+  if(mode==='single')steps.shift();
+  if(mode==='incomplete')delete steps[0].output;
+  if(mode==='invented')steps[1].n=99;
+  if(mode==='duplicate')steps[1]=steps[0];
+
+  if(mode==='partial'&&data.route==='课堂演示')throw Error('offline');
+  return {response:{steps,check:'检查比例',note:'先确定画布大小'}};
 }};
 const run=async(query='互动课堂搭配自由画笔与手绘风',origin=env.ORIGIN,track)=>{
   const body=JSON.stringify({query,lang:'zh',track});
@@ -42,7 +43,11 @@ try {
   assert.equal((await run('x'.repeat(501))).status,400);
   assert.equal(calls,0);
   assert.deepEqual((await (await run()).json()).steps.map(x=>x.id),['website-openmaic','website-drawnix']);
-  for(const [scenario,status] of Object.entries({quota:429,offline:503,invalid:503,single:422,incomplete:422,invented:422,duplicate:422,conflict:422})) {
+  const multi=await (await run()).json();
+  assert.equal(multi.alternatives[0].title,'协作白板');
+  mode='partial';
+  assert.equal((await (await run()).json()).title,'协作白板');
+  for(const [scenario,status] of Object.entries({quota:429,offline:503,invalid:503,unsupported:422,single:422,incomplete:422,invented:422,duplicate:422})) {
     mode=scenario;
     assert.equal((await run()).status,status,mode);
   }
@@ -57,10 +62,21 @@ try {
   assert.equal((await run()).status,429);
   assert.equal(calls,before);
 } finally {globalThis.fetch=original}
-console.log('Cloud Worker simulation passed: retrieval, validation, conflicts, rate limit, quota and failures.');
 
-const row=(id,task,group=null)=>({id,task,group});
-assert.equal(assemble('test',[[row('a','one','g')],[row('b','two','g')]]),null);
-assert.equal(assemble('test',[[row('a','one')],[row('a','two')]]),null);
-assert.equal(assemble('test',[[row('a','one')],[row('b','two')],[row('a','three')]]).steps.length,3);
-assert.equal(assemble('test',[[row('a','one')],[row('b','two'),row('c','two')]]).alternatives.length,1);
+
+for(const k of ['s','w','p']){
+  const row=['future-'+k,1,null,'新收录新领域','手工装帧','书脊装订',k];
+  assert.equal(shortlist([{row,identity:row[3]+row[4],body:row[5]}],{terms:['装帧']},'我想做书')[0],row);
+}
+assert.ok(catalog.every(r=>['s','w','p'].includes(r[6])));
+
+const records=JSON.parse(read('./prompts.json'));
+const index=JSON.parse(read('./assets/workflow-index.json'));
+const rows=catalog.map(row=>({row,identity:(row[3]+' '+row[4]).toLowerCase(),body:(row[5]+' '+row[7]).toLowerCase()}));
+for(const [i,record] of records.entries()){
+  assert.equal(catalog[i][6],({skill:'s',website:'w'})[record.kind]||'p');
+}
+for(const domain of index.domains){
+  assert.ok(shortlist(rows,{terms:domain.kws.slice(0,6)},domain.zh).length>=2,domain.zh);
+}
+console.log('Cloud routes, grouping, coverage and fallback passed',index.domains.length,'domains',catalog.length,'items');

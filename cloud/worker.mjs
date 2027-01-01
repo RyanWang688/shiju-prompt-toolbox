@@ -20,7 +20,7 @@ async function catalog(url) {
   const response = await fetch(url,{signal:AbortSignal.timeout(3500)});
   if (!response.ok) throw Error('catalog');
   const rows = (await response.json()).map(row=>({
-    row, identity:(row[3]+' '+row[4]).toLowerCase(), body:row[5].toLowerCase()
+    row, identity:(row[3]+' '+row[4]).toLowerCase(), body:(row[5]+' '+(row[7]||'')).toLowerCase()
   }));
   saved={url,rows,until:Date.now()+300000};
   return rows;
@@ -75,74 +75,88 @@ async function specialize(env,query,lang,track,brief){
   return {goal:res.goal,check:res.check,actions:res.actions,track};
 }
 
-export async function plan(env,query,lang) {
-  const drawing=/画画|绘画|素描|美术|水彩|简笔画|手绘|\bdrawing\b|\bpainting\b/i.test(query)
-    && /教学|教案|授课|备课|教孩子|教小朋友|美术课|\bteach|\blesson/i.test(query)
-    && !/开发|搭建|网站|平台|app\b|教我|自学|学习/i.test(query);
-  const intent=await infer(env,
-    (drawing?'绘画授课按备课、示范规划，禁止假设用户要拍视频、录课或做幻灯片。':'')+
-    '先反推用户要交付的成品。把需求拆为3到4个有依赖的任务（简单需求可2个），覆盖准备、核心制作、完善或验收。保留具体约束，区别自学、授课和开发。返回 {"goal":"具体成品","tasks":[{"name":"动宾短语","why":"使用上一步产物进行的实际操作及检查","output":"具体交付物","terms":["能力词","同义词"]}]}。每步2到4个独立中文短检索词，保留指定产品名。不要只重复主题。例如游戏开发可检索游戏开发、游戏制作、测试驱动，2D像素项目可加像素精灵。除terms用中文外均用lang语言。操作不超过45个字，不指定工具名。只返回JSON。',
-    {query,lang},600);
-  if (!valid(intent.goal,100)||!Array.isArray(intent.tasks)||intent.tasks.length<2||intent.tasks.length>4||
-      !intent.tasks.every(t=>valid(t.name,60)&&valid(t.why,180)&&valid(t.output,120)&&!/[<>\r\n]|https?:/i.test(t.name+t.why+t.output)&&Array.isArray(t.terms)&&t.terms.length&&t.terms.length<=5&&t.terms.every(w=>valid(w,32)))) throw Error('intent');
-  const rows=await catalog(env.CATALOG);
-  const lists=intent.tasks.map(t=>retrieve(rows,[...t.terms,t.name]));
-  if(/访谈|口播|interview/i.test(query))lists.unshift(retrieve(rows,['语音转写','字幕','视频剪辑','横竖屏']));
-  if(drawing)lists.unshift(retrieve(rows,['互动课堂','自由画笔','手绘风']));
-  // Interleave capabilities so a broad topic cannot crowd out a later task.
-  const simpleDrawing=drawing&&!/视频|录屏|录制|课件|幻灯|ppt|slides|video/i.test(query);
-  const pool=[...new Set(Array.from({length:18},(_,i)=>lists.map(list=>list[i])).flat().filter(Boolean))]
-    .filter(r=>!simpleDrawing||['website-openmaic','website-drawnix','website-excalidraw'].includes(r[0])).slice(0,18);
-  if(pool.length<2)throw Error('no-candidates');
-  if(simpleDrawing&&!/不用|不要|排除|不需要|without|exclude/i.test(query)){
-    const en=lang==='en';
-    const plan=[['website-openmaic',en?'Lesson plan':'备课',en?'Turn the goal into a model drawing and a practice question.':'围绕目标画题和学生水平准备起形、轮廓、上色三个示范步骤，每步设置一个检查问题。',en?'Lesson outline and checklist':'示范教案和检查清单'],
-      ['website-drawnix',en?'Demonstrate':'分步示范',en?'Draw each step on the board and check student work against the checklist.':'按教案用自由画笔逐步演示，在旁边留出学生练习区，按清单逐项对照形状、比例与色彩。',en?'Annotated student practice':'分步板书与学生练习反馈']];
-    if(plan.every(([id])=>pool.some(r=>r[0]===id)))return {goal:query.slice(0,95),steps:plan.map(([id,task,why,output],stage)=>({id,stage,task,why,output}))};
+const clean=(v,n)=>valid(v,n)&&!/[<>\r\n]|https?:/i.test(v);
+const quota=e=>/quota|neurons|limit exceeded|429|exceeded.*allocation/i.test(String(e));
+
+// Each route gets its own candidate budget. No domain whitelist or fixed IDs.
+export function shortlist(rows,spec,query){
+  const terms=spec.terms.filter(t=>clean(t,40));
+  // Retain explicit capabilities even if the planner paraphrases the subject.
+  const anchors=new Set();
+  for(const {row} of rows)for(const tag of row[4].split(/[/、,，]/)){
+    const t=tag.trim().toLowerCase();
+    if(t.length>=2&&query.toLowerCase().includes(t))anchors.add(t);
   }
-  const result=await infer(env,
-    '为每项任务选择能独立完成该任务的候选工具，按匹配度排序，最多两个。仅用候选第一列的编号。不要推荐重复功能、不符合用户要求或无关的工具。无适用候选填空数组。按任务顺序只输出 JSON {"matches":[["T1","T3"],["T2"],[]]}，数组长度必须等于任务数。'+
-    (drawing?'备课使用互动课堂。示范用自由画笔白板。':''),
-    {query,goal:intent.goal,tasks:intent.tasks.map(t=>t.name),columns:['n','title','description'],candidates:pool.map((r,n)=>['T'+(n+1),r[3],r[5].slice(0,95)])},150);
-  if(!Array.isArray(result.matches)||result.matches.length<intent.tasks.length||result.matches.slice(intent.tasks.length).some(x=>x?.length))throw Error('incomplete');
-  const choices=result.matches.slice(0,intent.tasks.length).map((keys,i)=>{
-    if(typeof keys==='string')keys=[keys];
-    if(!Array.isArray(keys))throw Error('index');
-    keys=keys.slice(0,2);
-    const {name:task,why,output}=intent.tasks[i];
-    return keys.map(key=>{
-      const row=typeof key==='string'&&/^T[1-9][0-9]?$/.test(key)&&pool[Number(key.slice(1))-1];
-      if(!row)throw Error('index');
-      return {id:row[0],group:row[2],task,why,output,stage:i};
-    });
-  });
-  if(simpleDrawing&&choices.length===2){
-    const preferred=['website-openmaic','website-drawnix'];
-    choices.forEach((options,i)=>choices[i]=options.filter(o=>o.id===preferred[i]||i===1&&o.id==='website-excalidraw'));
+  if(/画画教学|绘画教学|美术课|drawing lesson/i.test(query))anchors.add('互动课堂').add('自由画笔');
+  if(/网页|网站|后台|web app|dashboard/i.test(query)&&/开发|做|搭建|build|create/i.test(query)){
+    anchors.add('全栈开发').add('前端开发').add('组件库').add('数据库设计');
   }
-  return assemble(intent.goal,choices);
+  terms.unshift(...[...anchors].sort((a,b)=>b.length-a.length).slice(0,4));
+  const named=rows.filter(({row})=>{
+    const name=row[3].split(/[（(·]/)[0].trim().toLowerCase();
+    return name.length>=3&&query.toLowerCase().includes(name);
+  }).map(x=>x.row);
+  const lists=terms.map(t=>retrieve(rows,[t]));
+  const ranked=retrieve(rows,terms);
+  const pool=[...new Set([...named,...lists.map(l=>l[0]).filter(Boolean),...ranked,...lists.flat()])];
+  const excluded=[...query.toLowerCase().matchAll(/(?:不用|排除|不要|不使用|without |exclude |no )([^，,。；;]+)/g)].map(m=>m[1].trim());
+  return pool.filter(row=>{
+    const name=row[3].split(/[（(·]/)[0].trim().toLowerCase();
+    const kind={p:'提示词 prompt',s:'skill',w:'网站 website'}[row[6]]||'';
+    if(/\bseo\b|搜索引擎优化/i.test(name)&&!/seo|搜索引擎|网站推广/i.test(query))return false;
+    return !excluded.some(x=>x.length>=2&&((name.length>=2&&x.includes(name))||kind.includes(x)||name.includes(x)));
+  }).slice(0,14);
 }
 
-// At most 2^4 paths. Do not bridge a missing dependency, repeat a tool or
-// allow two engines from one exclusion group into the same route.
-export function assemble(goal,choices){
-  let paths=[[]];
-  for(const options of choices){
-    paths=paths.flatMap(path=>options.filter(s=>!path.some(t=>t.id!==s.id&&s.group&&t.group===s.group)).map(s=>[...path,s]));
+async function buildRoute(env,query,lang,spec,rows,index){
+  // Resolve mutually exclusive engines before generation; keep the strongest
+  // explicit match, otherwise distribute peers over independent routes.
+  const candidates=shortlist(rows,spec,query);
+  const pool=[],seenGroups=new Set();
+  for(const row of candidates){
+    if(!row[2]){pool.push(row);continue}
+    if(seenGroups.has(row[2]))continue;
+    seenGroups.add(row[2]);
+    const peers=candidates.filter(r=>r[2]===row[2]);
+    const named=peers.find(r=>query.toLowerCase().includes(r[3].split(/[（(·]/)[0].trim().toLowerCase()));
+    pool.push(named||peers[index%Math.min(3,peers.length)]);
   }
+  if(pool.length<2)throw Error('few');
+  const data=await infer(env,
+    '为指定路线制定可操作的工作流。只输出 JSON 对象 {"steps":[{"n":1,"basis":"原样摘录该资源能做的具体能力短语","task":"短动作名","why":"具体操作","output":"交付物"}],"check":"一条可观察的验收测试","note":"一个具体风险和处理办法"}。steps必须按顺序包含2至4个不同资源，n用候选第一列数字。下一步使用上一步产物，按需求给出具体操作和参数。basis必须逐字取自所选编号的名称、标签或描述，2到16字，必须直接支持本步操作。严格依据资源能力，提示词交给Agent使用，不假设自动集成。不能同时选相同非空互斥组。不要生成学习准备之类的空步骤。无合适组合返回空steps。每个字段不超过45个字。Use lang except for basis, which must be verbatim.',
+    {query,lang,route:spec.title,deliverable:spec.goal,columns:['n','name','kind','tags','capability'],
+      candidates:pool.map((r,i)=>[i+1,r[3],({p:'prompt',s:'skill',w:'website'})[r[6]]||'resource',r[4].slice(0,65),r[5].slice(0,105)])},650);
+  if(!Array.isArray(data.steps)||data.steps.length<2||data.steps.length>4||!clean(data.check,180)||!clean(data.note,180))throw Error('shape');
+  const ids=new Set(),groups=new Set(),steps=[];
+  for(const {n,task,why,output,basis} of data.steps){
+    const row=Number.isInteger(n)&&pool[n-1];
+    if(!row||ids.has(row[0])||row[2]&&groups.has(row[2])||!clean(task,60)||!clean(why,180)||!clean(output,120))throw Error(row&&ids.has(row[0])?'repeat':row&&row[2]&&groups.has(row[2])?'group':'field');
+    const norm=s=>s.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fff]+/g,'');
+    if(!clean(basis,80)||norm(basis).length<2||!row.slice(3,6).some(field=>norm(field).includes(norm(basis))))return null;
+    ids.add(row[0]);groups.add(row[2]);
+    steps.push({id:row[0],stage:steps.length,task,why,output,basis});
+  }
+  return {title:spec.title,goal:spec.goal,steps,check:data.check,note:data.note};
+}
+
+export async function plan(env,query,lang){
+  const [rows,intent]=await Promise.all([catalog(env.CATALOG),infer(env,
+    '把用户需求分成3条可独立选择的专业路线，按适用性排序。第一条从现有输入做到最终成品，其他路线针对不同专项、资源条件或交付物。不要将同一流程换工具冒充新路线，尊重用户限定、否定与受众。每条给出覆盖准备、制作和验证的4到7个简短检索词（中文2到5字，保留产品名），包含具体技术词、同义词，避免用长句。返回纯 JSON {"routes":[{"title":"短路线名","goal":"适用条件与成品","terms":["关键词"]}]}。title和goal用lang语言。除非用户明确只要一条，否则给足三条。',
+    {query,lang},440)]);
+  if(!Array.isArray(intent.routes))throw Error('intent');
+  const specs=intent.routes.slice(0,3).filter(r=>clean(r?.title,60)&&clean(r.goal,100)&&Array.isArray(r.terms)&&r.terms.length<=9);
+  const requested=specs.filter(spec=>!/画画教学|绘画教学|美术课|drawing lesson/i.test(query)||/视频|录屏|录制|video|record/i.test(query)||!/视频|录屏|录制|video|record/i.test(spec.title+spec.goal));
+  const results=await Promise.allSettled(requested.map((spec,i)=>buildRoute(env,query,lang,spec,rows,i)));
   const routes=[],seen=new Set();
-  for(const path of paths){
-    if(new Set(path.map(s=>s.id)).size<2||new Set(path.map(s=>s.task)).size<2)continue;
-    const signature=path.map(s=>s.id).sort().join('|');
-    if(seen.has(signature))continue;
-    seen.add(signature);
-    routes.push({goal,steps:path.map(({group,...s})=>s)});
+  for(const {value:r,reason} of results){
+    if(reason&&quota(reason))throw reason;
+    if(!r)continue;
+    const sig=r.steps.map(s=>s.id).sort().join('|');
+    if(seen.has(sig)||routes.some(other=>other.title===r.title||other.goal===r.goal))continue;
+    routes.push(r);seen.add(sig);
   }
-  if(!routes.length)return null;
-  const first=routes[0];
-  const alternatives=routes.slice(1).sort((a,b)=>distance(b)-distance(a)).slice(0,1);
-  function distance(r){return r.steps.filter((s,i)=>s.id!==first.steps[i].id).length}
-  return {...first,alternatives};
+  if(!routes.length)throw Error('incomplete');
+  return {...routes[0],alternatives:routes.slice(1)};
 }
 
 export default {
@@ -173,7 +187,7 @@ export default {
       if(['intent','tasks-json'].includes(error.message)) return reply(503,{reason:error.message});
       if (['no-candidates','index','incomplete'].includes(error.message)) return reply(422,{reason:error.message});
       // Free accounts reject excess calls. Never retry the request with another provider.
-      return reply(/quota|neurons|limit exceeded|429|exceeded.*allocation/i.test(String(error))?429:503,{reason:error.name==='TypeError'?'type':'provider'});
+      return reply(quota(error)?429:503,{reason:error.name==='TypeError'?'type':'provider'});
     }
   }
 };

@@ -433,7 +433,7 @@
       const submit = hostEl.querySelector('#wfSubmit');
       const label=hostEl.querySelector('#wfCloudLabel');
       const intro=hostEl.querySelector('.wf-sub');
-      if(intro&&label) intro.textContent=lang==='en'?'Describe the outcome and constraints. Cloud AI plans the steps, tools and handoffs.':'写下想做的成品、已有素材和限制。云端 AI 会拆解步骤，为每一步搭配工具，说明怎么做、交付什么。';
+      if(intro&&label) intro.textContent=lang==='en'?'Describe the outcome and constraints. Cloud AI plans the steps, tools and handoffs.':'写下想做的成品、已有素材和限制。云端 AI 会按不同目标规划路线。选一条查看每步产出、协作限制和验收方法。';
       if (label) label.textContent=lang==='en'?'Cloud AI · Submit sends this description to Cloudflare. Omit sensitive information.':'云端 AI · 提交时将需求发送至 Cloudflare，请勿填写敏感信息';
       if (submit) submit.textContent = cfg.tr('生成搭配');
       const presetsBox = hostEl.querySelector('#wfPresets');
@@ -464,35 +464,36 @@
           typeof result.goal!=='string'||!result.goal.trim()||result.goal.length>100) return null;
       const items=new Map(cfg.getItems().map(item=>[item.id,item]));
       const ids=new Set(),groups=new Set(),stages=new Set(),steps=[];
-      for (const {id,stage,why,task,output} of result.steps) {
+      for (const {id,stage,why,task,output,basis} of result.steps) {
         const item=items.get(id), meta=item && workflowMeta(item,intent);
         if (![task,output].every(v=>typeof v==='string'&&v.trim()&&v.length<=120&&!/https?:|[<>\r\n]/i.test(v))) return null;
         if (!meta||!Number.isInteger(stage)||stage<0||stage>3||stages.has(stage)||
             (meta.cg && groups.has(meta.cg)&&!ids.has(id))||typeof why!=='string'||!why.trim()||why.length>180||
             /https?:|[<>\r\n]/i.test(why)) return null;
         // Do not override explicit subject, platform, drawing or website constraints.
-        if ((intent.learning||intent.buildingSite) && !scoreItemForIntent(item,meta,intent,{})) return null;
+        if (intent.learning && !scoreItemForIntent(item,meta,intent,{})) return null;
         if (intent.drawingRoles && stage!==meta.st) return null;
         ids.add(id); stages.add(stage); groups.add(meta.cg);
-        steps.push({item,meta,stageIdx:stage,task,output,reasons:[why],alternatives:[]});
+        steps.push({item,meta,stageIdx:stage,task,output,basis:typeof basis==='string'?basis.slice(0,80):'',reasons:[why],alternatives:[]});
       }
+      if(intent.buildingSite&&!steps.some(s=>s.meta.d?.frontend>=6||/全栈开发|前端开发/.test(s.item.tags)))return null;
       if (ids.size<2||!stages.has(1)) return null;
       if (intent.drawingRoles && [...intent.drawingRoles.values()].some(role=>!stages.has(role.st))) return null;
       return {cloud:true,profile:{badgeZh:'AI 工作流',badgeEn:'AI workflow',subZh:result.goal,subEn:result.goal},
         steps:steps.sort((a,b)=>a.stageIdx-b.stageIdx),intent,conflictFree:true,isolatedConflictGroups:[],
         missingStages:[],skillCount:steps.filter(s=>s.meta.k==='s').length};
     }
-    async function refine(intent,route=currentRecipes.find(r=>r.curated)) {
+    async function refine(intent,route) {
       const query=currentQuery, lang=cfg.getLang();
       if (!window.SHIJU_WORKER || !hostEl.querySelector('#wfCloud')?.checked || !query) return;
       const track=route?.steps.map(s=>s.item.id);
-      const key=JSON.stringify({query,lang,track,brief:route?.steps.map(s=>s.task+' → '+s.output+' · '+s.reasons[0])});
+      const key=JSON.stringify({query,lang,track,brief:route?.steps.map(s=>(s.task+' → '+s.output+' · '+s.reasons[0]).slice(0,220))});
       const cached=memory.get(key);
       if (!cached && (Date.now()<cooldown || query.length>500)) {
         cloudStatus('当前使用本地推荐','Using local suggestions');return;
       }
       const request=pending=new AbortController();
-      const timer=setTimeout(()=>request.abort(),18000);
+      const timer=setTimeout(()=>request.abort(),24000);
       cloudStatus('正在拆解目标、搭配工具，先显示本地推荐…','Refining local suggestions…');
       try {
         let result=cached;
@@ -519,22 +520,20 @@
           cloudStatus('已按项目细化路线 · 其他路线可单独细化','Personalized route · select another to refine');
           return;
         }
-        const recipe=checkedRecipe(result,intent);
-        if (!recipe) throw Error('invalid');
+        const recipes=[];
+        for(const candidate of [result,...(Array.isArray(result.alternatives)?result.alternatives.slice(0,2):[])]){
+          const rec=checkedRecipe(candidate,intent);
+          if(!rec||![candidate.title,candidate.note,candidate.check].every(v=>typeof v==='string'&&v.trim()&&v.length<=180))continue;
+          rec.profile.badgeEn=rec.profile.badgeZh=candidate.title;
+          rec.check=candidate.check;rec.note=candidate.note;rec.generated=true;
+          recipes.push(rec);
+        }
+        if(!recipes.length)throw Error('invalid');
         if (!cached) {
           if (memory.size>=32) memory.delete(memory.keys().next().value);
           memory.set(key,result);
         }
-        const label={zh:result.goal,en:result.goal};
-        const recipes=[recipe];
-        for(const alt of Array.isArray(result.alternatives)?result.alternatives.slice(0,2):[]){
-          const other=checkedRecipe(alt,intent);
-          if(other)recipes.push(other);
-        }
-        if(recipes.length>1)for(const r of recipes){
-          const title=cfg.tx(r.steps.find(s=>s.stageIdx===1).item,'title').split(/[（(]/)[0].slice(0,26)+' · '+r.steps.at(-1).task;
-          r.profile.badgeEn=r.profile.badgeZh='AI · '+title;
-        }
+        const label={zh:'按项目目标规划',en:'Planned for this project'};
         renderResults(false,{intent:{...intent,allDomains:[label]},recipes});
         cloudStatus('已按执行顺序搭配 · 取消勾选可看本地方案','AI workflow · uncheck to restore local results');
       } catch {
@@ -627,7 +626,8 @@
       const routes=projectRoutes(currentQuery,intent);
       if(routes.length){
         if(!selection)recipes.length=0;
-        recipes.push(...routes);
+        const signature=r=>r.steps.map(s=>s.item.id).sort().join('|');
+        for(const route of routes)if(!recipes.some(r=>signature(r)===signature(route)))recipes.push(route);
 
         if(!selection)intent.allDomains=[{zh:'按任务选择路线',en:'Choose a production track'}];
       }
@@ -749,6 +749,7 @@
                   ${rec.cloud ? `
                   <div style="font-size:14px;line-height:1.65;overflow-wrap:anywhere">
                     ${sIdx ? `<div><b>${lang==='en'?'Input':'接收'}</b> · ${esc(rec.steps[sIdx-1].output)}</div>` : ''}
+                    ${st.basis?`<small>${lang==='en'?'Capability':'收录能力'} · ${esc(st.basis)}</small>`:''}
                     <p style="margin:8px 0">${esc(st.reasons[0])}</p>
                     ${st.reasons[1]?`<p style="margin:8px 0"><b>AI</b> · ${esc(st.reasons[1])}</p>`:''}
                     <div><b>${lang==='en'?'Output':'产出'}</b> · ${esc(st.output)}</div>
@@ -771,12 +772,12 @@
           <section class="wf-recipe${animate ? ' is-entering' : ''}" style="--ri:${rIdx}" data-wf-recipe="${rIdx}">
             <header class="wf-recipe-head">
               <div class="wf-recipe-meta">
-                <span class="wf-recipe-badge">${rec.personalized?'AI · ':''}${esc(badge)}</span>
+                <span class="wf-recipe-badge">${rec.personalized||rec.generated?'AI · ':''}${esc(badge)}</span>
                 <p class="wf-recipe-sub">${esc(sub)}</p>
                 ${rec.missingStages.length ? `<p class="wf-recipe-sub">${esc(lang === 'en' ? 'No suitable match for: ' : '未找到合适条目的阶段：')}${esc(rec.missingStages.map(idx => stageMeta(idx,rec.intent).name).join(' · '))}</p>` : ''}
               </div>
               <div class="wf-recipe-acts">
-                ${rec.curated&&!rec.personalized&&hostEl.querySelector('#wfCloud')?.checked?`<button type="button" class="wf-copy-btn" data-wf-refine="${rIdx}">${lang==='en'?'Personalize with AI':'AI 细化本路线'}</button>`:''}
+                ${rec.cloud&&!rec.personalized&&hostEl.querySelector('#wfCloud')?.checked?`<button type="button" class="wf-copy-btn" data-wf-refine="${rIdx}">${lang==='en'?'Personalize with AI':'AI 细化本路线'}</button>`:''}
                 <button type="button" class="wf-shield-btn" data-wf-shield="${rIdx}" aria-expanded="${shieldOpen}">
                   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.8-7 9-4-1.2-7-4.5-7-9V6l7-3z"/><path d="m9 12 2 2 4-4"/></svg>
                   <span>${esc(shieldLabel)}</span>
@@ -838,6 +839,7 @@
         const url = links[0]?.url ? ` (${links[0].url})` : '';
         lines.push(`${idx + 1}. **[${st.task||sm.name}] ${title}** [${kindLabel(st.item)}]${url}`);
         if (rec.cloud) {
+          if(st.basis)lines.push('   '+(lang==='en'?'Capability':'收录能力')+' · '+st.basis);
           if(idx) lines.push('   '+(lang==='en'?'Input':'接收')+' · '+rec.steps[idx-1].output);
           lines.push('   '+st.reasons.join('\n   AI · '),'   '+(lang==='en'?'Output':'产出')+' · '+st.output,'');
           return;
@@ -932,7 +934,7 @@
         const customize=e.target.closest('[data-wf-refine]');
         if(customize){
           const target=currentRecipes[Number(customize.dataset.wfRefine)];
-          if(target?.curated&&!target.personalized)refine(target.intent,target);
+          if(target?.cloud&&!target.personalized)refine(target.intent,target);
           return;
         }
         const route=e.target.closest('[data-wf-route]');

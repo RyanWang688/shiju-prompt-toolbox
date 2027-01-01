@@ -74,8 +74,10 @@ print(f'Built index.html with {len(items)} prompts.')
 # The Worker retrieves only published metadata, never full prompts or private data.
 meta = {row['id']: row for row in json.loads(workflow_data)['items']}
 catalog = [[i['id'], meta[i['id']]['st'], meta[i['id']].get('cg'),
-            i['title'][:72], i.get('tags', '')[:100], i['description'][:110]]
-           for i in items if i['id'] in meta]
+            i['title'][:72], i.get('tags', '')[:100], i['description'][:150],
+            meta[i['id']]['k'], ' '.join([i.get('category',''), i.get('en',{}).get('title',''),
+                *i.get('topics',[]), *i.get('skillTopics',[])])[:180]]
+           for i in items]
 (root / 'assets/workflow-catalog.json').write_text(
     json.dumps(catalog, ensure_ascii=False, separators=(',', ':')), encoding='utf8')
 
