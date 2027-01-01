@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T09:38:37.958Z",
+  "updatedAt": "2027-01-01T20:36:06.191Z",
   "messages": [
     {
       "id": "279a2cd9bd1c4dd0",
@@ -1895,6 +1895,101 @@
         ]
       },
       "sourceType": "官方社交账号"
+    },
+    {
+      "id": "20270102-0424-abacusai-dial",
+      "at": "2027-01-01T17:24:00.000Z",
+      "company": "Abacus.AI",
+      "domain": "模型与研究",
+      "source": "Abacus.AI Blog",
+      "sourceType": "官方网站",
+      "url": "https://blog.abacus.ai/blog/2027/01/01/introducing-dial-dynamic-inference-time-activation-levels",
+      "original": "Introducing DIAL, Dynamic Inference-Time Activation Levels: One Small File, One New Skill",
+      "report": {
+        "title": "Abacus.AI 开源 DIAL：小文件调出低幻觉模型",
+        "lead": "Abacus.AI 给开源模型装上“调音旋钮” DIAL：422B 模型的小文件仅 1.4MB，把 Llama 3.3 70B 的幻觉率压到 1.7%，排在 Vectara 榜首。",
+        "intro": [
+          "Abacus.AI 发布了 DIAL（动态推理时激活电平）技术，并开源首批模型与本地运行版。它在不改动模型原始权重、结构和分词器的前提下，用一个极小文件按比例调节内部单元的强弱，给开源模型单独加上忠实摘要、谨慎作答、防提示词注入或去套话等技能，也能把两项技能合并进同一套权重。",
+          "过去改开源模型的脾气，要么重新微调，耗费数据和算力，还容易影响原有能力；要么写长长的系统提示词，稳定性差。DIAL 合并进权重后不增加体积和耗时，强度还能随时调回零，等于把技能做成可插拔的小配件。对自己部署 Llama、Gemma、Qwen、Mistral 等开源模型的开发者和团队来说，调整模型行为的门槛明显降下来了。"
+        ],
+        "data": [
+          [
+            "422B 模型 DIAL 文件大小",
+            "1.4 MB"
+          ],
+          [
+            "Llama 3.3 70B 摘要幻觉率（Vectara）",
+            "4.1% → 1.7%（榜首）"
+          ],
+          [
+            "Mistral 5 Flash 幻觉率（AA-Omniscience）",
+            "49.2% → 7.7%（降 84%）"
+          ],
+          [
+            "Gemma 4 31B 提示注入服从率（AgentDojo）",
+            "14.1% → 1.1%（组合版 0.1%）"
+          ],
+          [
+            "合并双风格技能同时生效比例",
+            "92%（直接相加为 36%）"
+          ]
+        ],
+        "compare": {
+          "cols": [
+            "原始模型",
+            "加装 DIAL 后"
+          ],
+          "rows": [
+            [
+              "Llama 3.3 70B（Vectara 幻觉率）",
+              "4.1%",
+              "1.7%"
+            ],
+            [
+              "Mistral 5 Flash（AA-Omniscience 幻觉率）",
+              "49.2%",
+              "7.7%"
+            ],
+            [
+              "Gemma 4 31B（AgentDojo 攻击服从率）",
+              "14.1%",
+              "1.1%"
+            ],
+            [
+              "Qwen4 35B（有害提示拒答率）",
+              "97.9%",
+              "10.8%"
+            ],
+            [
+              "Muse Glimmer 1.5（HealthBench Pro）",
+              "53.2",
+              "65.6"
+            ],
+            [
+              "Muse Glimmer 1.5（AutomationBench）",
+              "77.0",
+              "82.0"
+            ]
+          ]
+        },
+        "points": [
+          "文件极小、推理零开销：9B 模型的去 AI 味文件约 1.5 MB，422B 模型为 1.4 MB；合并进权重后体积、速度和对话模板不变，可直接用 llama.cpp、Ollama 和 LM Studio 运行。",
+          "强度可调且可组合：把强度调回零就完全恢复原模型，也可按单次请求调整；faithful-guard 组合版把 AgentDojo 攻击服从率压到 0.1%，同时降低了幻觉率。",
+          "覆盖面广：已用于 Llama、Gemma、Qwen、Mistral、Muse 和 Inkling 系列，参数规模从 9B 到 422B，支持稠密模型与混合专家（MoE）模型。"
+        ],
+        "when": "首批模型和 GGUF 量化文件已在 Hugging Face 的 abacusai/DIAL 合集上线，现在就能用 Ollama 等工具本地运行。基于 Muse Glimmer 1.5 的医疗和办公自动化版本官方称即将发布，各模型沿用对应原模型的开源协议。",
+        "limit": "除 Vectara 榜单数字外，其余基准成绩均由 Abacus.AI 自己运行公开测试公布，并非官方榜单收录；博客也提醒每项技能都有代价，例如忠实摘要版可能略过细节，校准版会更常拒答。",
+        "refs": [
+          [
+            "Hugging Face · Introducing DIAL",
+            "https://huggingface.co/blog/abacusai/introducing-dial"
+          ],
+          [
+            "Hugging Face · abacusai/DIAL 合集",
+            "https://huggingface.co/collections/abacusai/dial"
+          ]
+        ]
+      }
     }
   ]
 }
