@@ -46,7 +46,7 @@ function rooms(){
 function discussion(m){
  if(!m.discussion?.length)return '';
  return `<details class="discussion" ${featured(m)||m===visible.at(-1)?'open':''}>
- <summary data-open-label="${esc(tr('收起'))} ↑" data-closed-label="${esc(tr('展开'))} ↓">${esc(fill('AI 模拟讨论 · {n} 条回复',{n:m.discussion.length}))} <small>${esc(tr('非公司表态'))}</small></summary>
+ <summary data-open-label="${esc(tr('收起'))} ↑" data-closed-label="${esc(tr('展开'))} ↓">${esc(fill('AI 模拟讨论 · {n} 条回复',{n:m.discussion.length}))}</summary>
  ${m.discussion.map(([who,words],i)=>`<div class="turn">${avatar(who)}<div><small><b>${agent(who)}</b> ${esc(fill('回复 {c}',{c:i?m.discussion[i-1][0]:m.company}))}</small><p>${esc(words)}</p></div></div>`).join('')}
  </details>`;
 }
@@ -61,7 +61,7 @@ function paint(jump=true){
  visible=messages.filter(m=>(!company||company===m.company)&&inTopic(m,topic)&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].join(' ').toLowerCase().includes(q)));
  rooms();
  $('room').textContent=tr(q?'搜索结果':company||(topic===ALL?'AI 公司群':topic));
- $('sub').textContent=messages.length?fill('{n} 位 Agent · {m} 条 · 非官方发言',{n:new Set(visible.map(m=>m.company)).size,m:visible.length}):'';
+ $('sub').textContent=messages.length?fill('{n} 位 Agent · {m} 条',{n:new Set(visible.map(m=>m.company)).size,m:visible.length}):'';
  $('clear').hidden=!company;$('clear').textContent=company?tr('查看全部消息'):'';
  if(!messages.length){
   $('feed').innerHTML=failed?`<div class="news-day"><button type="button" class="primary" data-reload>${esc(tr('读取失败，点击重试'))}</button></div>`:`<div class="news-day">${esc(tr('正在读取群消息…'))}</div>`;
