@@ -1,5 +1,1539 @@
 [
   {
+    "id": "website-photocraft",
+    "kind": "website",
+    "title": "PhotoCraft（纯 Rust 编写的开源照片编辑器）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "使用纯 Rust 从零编写的开源照片编辑器 PhotoCraft，主打高性能与轻量本地体验。适合寻找免费开源图像处理与修图替代方案的创作者。（storytold/photocraft，87.3k ★，Apache-2.0）",
+    "tags": "照片编辑 / Rust / 开源桌面 / 图像处理",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://getartcraft.com/apps/photocraft",
+    "repository": "https://github.com/storytold/photocraft",
+    "officialUrl": "https://getartcraft.com/apps/photocraft",
+    "documentation": "https://github.com/storytold/photocraft#readme",
+    "previewSource": "https://github.com/storytold/photocraft",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-photocraft/cover.jpg",
+      "width": 1280,
+      "height": 800,
+      "alt": "PhotoCraft（纯 Rust 编写的开源照片编辑器） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "PhotoCraft（纯 Rust 编写的开源照片编辑器）\n\n用途\n使用纯 Rust 从零编写的开源照片编辑器 PhotoCraft，主打高性能与轻量本地体验。适合寻找免费开源图像处理与修图替代方案的创作者。（storytold/photocraft，87.3k ★，Apache-2.0）\n\n许可：Apache-2.0\n最近推送：2027-01-01\n官网：https://getartcraft.com/apps/photocraft\n官方仓库：https://github.com/storytold/photocraft",
+    "en": {
+      "title": "PhotoCraft (Open-Source Photo Editor in Rust)",
+      "description": "Open-source photo editor written from scratch in pure Rust, focused on fast local image editing. (storytold/photocraft, 87.3k ★, Apache-2.0)",
+      "tags": "Photo Editor / Rust / Open Source / Creative",
+      "license": "Apache-2.0",
+      "notes": "Open-source photo editor written from scratch in pure Rust, focused on fast local image editing. (storytold/photocraft, 87.3k ★, Apache-2.0)\nWebsite: https://getartcraft.com/apps/photocraft\nRepository: https://github.com/storytold/photocraft\nLast pushed: 2027-01-01",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-filmcraft",
+    "kind": "website",
+    "title": "FilmCraft（纯 Rust 开源非线性视频编辑器）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "与 PhotoCraft 同系列的开源非线性视频编辑器 FilmCraft，采用纯 Rust 编写。适合追求流畅时间线剪辑与无订阅本地创作的用户。（storytold/filmcraft，20.7k ★，Apache-2.0）",
+    "tags": "视频剪辑 / 非线性编辑 / Rust / 开源",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://getartcraft.com/apps/filmcraft",
+    "repository": "https://github.com/storytold/filmcraft",
+    "officialUrl": "https://getartcraft.com/apps/filmcraft",
+    "documentation": "https://github.com/storytold/filmcraft#readme",
+    "previewSource": "https://github.com/storytold/filmcraft",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-filmcraft/cover.jpg",
+      "width": 1280,
+      "height": 685,
+      "alt": "FilmCraft（纯 Rust 开源非线性视频编辑器） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "FilmCraft（纯 Rust 开源非线性视频编辑器）\n\n用途\n与 PhotoCraft 同系列的开源非线性视频编辑器 FilmCraft，采用纯 Rust 编写。适合追求流畅时间线剪辑与无订阅本地创作的用户。（storytold/filmcraft，20.7k ★，Apache-2.0）\n\n许可：Apache-2.0\n最近推送：2027-01-01\n官网：https://getartcraft.com/apps/filmcraft\n官方仓库：https://github.com/storytold/filmcraft",
+    "en": {
+      "title": "FilmCraft (Open-Source Video Editor in Rust)",
+      "description": "Open-source nonlinear video editor written from scratch in pure Rust by the ArtCraft/Storytold team. (storytold/filmcraft, 20.7k ★, Apache-2.0)",
+      "tags": "Video Editor / NLE / Rust / Open Source",
+      "license": "Apache-2.0",
+      "notes": "Open-source nonlinear video editor written from scratch in pure Rust by the ArtCraft/Storytold team. (storytold/filmcraft, 20.7k ★, Apache-2.0)\nWebsite: https://getartcraft.com/apps/filmcraft\nRepository: https://github.com/storytold/filmcraft\nLast pushed: 2027-01-01",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-material-ui",
+    "kind": "website",
+    "title": "Material UI（经典 React Material Design 组件库）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "全球最流行的 React 组件库之一，完整实现 Google Material Design 规范，文档详尽、主题可定制。适合中后台系统与 SaaS 产品快速交付一致界面。（mui/material-ui，99.6k ★，MIT）",
+    "tags": "React / 组件库 / Material Design / UI系统",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://mui.com/material-ui/",
+    "repository": "https://github.com/mui/material-ui",
+    "officialUrl": "https://mui.com/material-ui/",
+    "documentation": "https://github.com/mui/material-ui#readme",
+    "previewSource": "https://mui.com/material-ui/",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-material-ui/cover.jpg",
+      "width": 1280,
+      "height": 640,
+      "alt": "Material UI（经典 React Material Design 组件库） 预览图"
+    },
+    "previewNote": "2027-01-02 取自官方站点 og:image 预览图。",
+    "previewEvidence": "official-og-image",
+    "prompt": "Material UI（经典 React Material Design 组件库）\n\n用途\n全球最流行的 React 组件库之一，完整实现 Google Material Design 规范，文档详尽、主题可定制。适合中后台系统与 SaaS 产品快速交付一致界面。（mui/material-ui，99.6k ★，MIT）\n\n许可：MIT\n最近推送：2027-01-01\n官网：https://mui.com/material-ui/\n官方仓库：https://github.com/mui/material-ui",
+    "en": {
+      "title": "Material UI (Comprehensive React Component Library)",
+      "description": "Widely adopted React component library implementing Google Material Design with extensive theming and documentation. (mui/material-ui, 99.6k ★, MIT)",
+      "tags": "React / Components / Material Design / UI System",
+      "license": "MIT",
+      "notes": "Widely adopted React component library implementing Google Material Design with extensive theming and documentation. (mui/material-ui, 99.6k ★, MIT)\nWebsite: https://mui.com/material-ui/\nRepository: https://github.com/mui/material-ui\nLast pushed: 2027-01-01",
+      "previewNote": "Official preview image (og:image) from the project website (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-react-three-fiber",
+    "kind": "website",
+    "title": "React Three Fiber（Three.js 的 React 声明式渲染器）",
+    "category": "其他",
+    "topics": [
+      "组件动画库"
+    ],
+    "description": "将 Three.js 场景以声明式 React 组件方式组织与复用的开源渲染器，生态包含 drei 等丰富辅助工具。适合打造交互式 3D 官网与产品展示页面。（pmndrs/react-three-fiber，34.9k ★，MIT）",
+    "tags": "3D / Three.js / React / WebGL / 交互动效",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://docs.pmnd.rs/react-three-fiber",
+    "repository": "https://github.com/pmndrs/react-three-fiber",
+    "officialUrl": "https://docs.pmnd.rs/react-three-fiber",
+    "documentation": "https://github.com/pmndrs/react-three-fiber#readme",
+    "previewSource": "https://github.com/pmndrs/react-three-fiber",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-react-three-fiber/cover.jpg",
+      "width": 1280,
+      "height": 365,
+      "alt": "React Three Fiber（Three.js 的 React 声明式渲染器） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "React Three Fiber（Three.js 的 React 声明式渲染器）\n\n用途\n将 Three.js 场景以声明式 React 组件方式组织与复用的开源渲染器，生态包含 drei 等丰富辅助工具。适合打造交互式 3D 官网与产品展示页面。（pmndrs/react-three-fiber，34.9k ★，MIT）\n\n许可：MIT\n最近推送：2026-12-08\n官网：https://docs.pmnd.rs/react-three-fiber\n官方仓库：https://github.com/pmndrs/react-three-fiber",
+    "en": {
+      "title": "React Three Fiber (React Renderer for Three.js)",
+      "description": "Declarative React renderer for Three.js enabling reusable 3D scenes and interactive WebGL experiences. (pmndrs/react-three-fiber, 34.9k ★, MIT)",
+      "tags": "3D / Three.js / React / WebGL / Motion",
+      "license": "MIT",
+      "notes": "Declarative React renderer for Three.js enabling reusable 3D scenes and interactive WebGL experiences. (pmndrs/react-three-fiber, 34.9k ★, MIT)\nWebsite: https://docs.pmnd.rs/react-three-fiber\nRepository: https://github.com/pmndrs/react-three-fiber\nLast pushed: 2026-12-08",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-mojs",
+    "kind": "website",
+    "title": "mo.js（网页动态图形与微交互动画工具带）",
+    "category": "其他",
+    "topics": [
+      "动效灵感",
+      "组件动画库"
+    ],
+    "description": "老牌轻量级网页动态图形工具带，内置 Burst、Shape、Timeline 等原语，擅长制作爆裂粒子与弹性微交互。适合给按钮、点赞与转场注入灵动节奏。（mojs/mojs，19k ★，MIT）",
+    "tags": "动效库 / SVG动画 / 微交互 / 动态图形",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://mojs.github.io",
+    "repository": "https://github.com/mojs/mojs",
+    "officialUrl": "https://mojs.github.io",
+    "documentation": "https://github.com/mojs/mojs#readme",
+    "previewSource": "https://github.com/mojs/mojs",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-mojs/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "mo.js（网页动态图形与微交互动画工具带） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "mo.js（网页动态图形与微交互动画工具带）\n\n用途\n老牌轻量级网页动态图形工具带，内置 Burst、Shape、Timeline 等原语，擅长制作爆裂粒子与弹性微交互。适合给按钮、点赞与转场注入灵动节奏。（mojs/mojs，19k ★，MIT）\n\n许可：MIT\n最近推送：2026-07-30\n官网：https://mojs.github.io\n官方仓库：https://github.com/mojs/mojs",
+    "en": {
+      "title": "mo.js (Motion Graphics Toolbelt for the Web)",
+      "description": "Lightweight web motion-graphics library with expressive burst, shape, and timeline primitives for playful micro-interactions. (mojs/mojs, 19k ★, MIT)",
+      "tags": "Motion / SVG Animation / Micro-interactions / Web",
+      "license": "MIT",
+      "notes": "Lightweight web motion-graphics library with expressive burst, shape, and timeline primitives for playful micro-interactions. (mojs/mojs, 19k ★, MIT)\nWebsite: https://mojs.github.io\nRepository: https://github.com/mojs/mojs\nLast pushed: 2026-07-30",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-awesome-opus5-5-videos",
+    "kind": "website",
+    "title": "Awesome Opus 5.5 Videos（AI 动效视频与提示词合集）",
+    "category": "其他",
+    "topics": [
+      "动效灵感"
+    ],
+    "description": "收录大量由 Claude Opus 5.5 生成的热门动效视频及其完整提示词，支持在 Skillry 并排观看原作与实时重制效果。适合汲取代码动画与短片灵感。（yihui-dev/awesome-opus5-5-videos，18.3k ★，MIT）",
+    "tags": "AI视频 / 提示词合集 / 在线重制 / 动效灵感",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://skillry.dev/ai-videos/opus-5-5",
+    "repository": "https://github.com/yihui-dev/awesome-opus5-5-videos",
+    "officialUrl": "https://skillry.dev/ai-videos/opus-5-5",
+    "documentation": "https://github.com/yihui-dev/awesome-opus5-5-videos#readme",
+    "previewSource": "https://github.com/yihui-dev/awesome-opus5-5-videos#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-awesome-opus5-5-videos/concept.png",
+      "width": 1280,
+      "height": 834,
+      "alt": "Awesome Opus 5.5 Videos（AI 动效视频与提示词合集） 预览图"
+    },
+    "previewNote": "根据 README 绘制，不是真实界面或运行结果。",
+    "previewEvidence": "concept-from-readme",
+    "prompt": "Awesome Opus 5.5 Videos（AI 动效视频与提示词合集）\n\n用途\n收录大量由 Claude Opus 5.5 生成的热门动效视频及其完整提示词，支持在 Skillry 并排观看原作与实时重制效果。适合汲取代码动画与短片灵感。（yihui-dev/awesome-opus5-5-videos，18.3k ★，MIT）\n\n许可：MIT\n最近推送：2026-12-28\n官网：https://skillry.dev/ai-videos/opus-5-5\n官方仓库：https://github.com/yihui-dev/awesome-opus5-5-videos",
+    "en": {
+      "title": "Awesome Opus 5.5 Videos (Viral Videos & Prompts)",
+      "description": "Growing showcase of viral videos created with Claude Opus 5.5 paired with their prompts and side-by-side live remakes on Skillry. (yihui-dev/awesome-opus5-5-videos, 18.3k ★, MIT)",
+      "tags": "AI Video / Prompts / Live Remake / Inspiration",
+      "license": "MIT",
+      "notes": "Growing showcase of viral videos created with Claude Opus 5.5 paired with their prompts and side-by-side live remakes on Skillry. (yihui-dev/awesome-opus5-5-videos, 18.3k ★, MIT)\nWebsite: https://skillry.dev/ai-videos/opus-5-5\nRepository: https://github.com/yihui-dev/awesome-opus5-5-videos\nLast pushed: 2026-12-28",
+      "previewNote": "Concept illustration drawn from README; not a real screenshot or live output."
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/yihui-dev/awesome-opus5-5-videos#readme"
+  },
+  {
+    "id": "website-open-notebook",
+    "kind": "website",
+    "title": "Open Notebook（开源版 NotebookLM 知识研读工具）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源可自托管的 NotebookLM 替代方案，支持多模型接入、资料整理与更灵活的研读工作流。适合学者、写作者与注重数据隐私的个人知识管理者。（lfnovo/open-notebook，43.5k ★，MIT）",
+    "tags": "NotebookLM替代 / 知识库 / 自托管 / AI研读",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://www.open-notebook.ai",
+    "repository": "https://github.com/lfnovo/open-notebook",
+    "officialUrl": "https://www.open-notebook.ai",
+    "documentation": "https://github.com/lfnovo/open-notebook#readme",
+    "previewSource": "https://github.com/lfnovo/open-notebook",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-open-notebook/cover.jpg",
+      "width": 1280,
+      "height": 764,
+      "alt": "Open Notebook（开源版 NotebookLM 知识研读工具） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Open Notebook（开源版 NotebookLM 知识研读工具）\n\n用途\n开源可自托管的 NotebookLM 替代方案，支持多模型接入、资料整理与更灵活的研读工作流。适合学者、写作者与注重数据隐私的个人知识管理者。（lfnovo/open-notebook，43.5k ★，MIT）\n\n许可：MIT\n最近推送：2026-12-29\n官网：https://www.open-notebook.ai\n官方仓库：https://github.com/lfnovo/open-notebook",
+    "en": {
+      "title": "Open Notebook (Open-Source NotebookLM Alternative)",
+      "description": "Flexible, self-hostable open-source implementation of NotebookLM for organizing sources and AI-assisted research. (lfnovo/open-notebook, 43.5k ★, MIT)",
+      "tags": "NotebookLM / Knowledge Base / Self-Hosted / Research",
+      "license": "MIT",
+      "notes": "Flexible, self-hostable open-source implementation of NotebookLM for organizing sources and AI-assisted research. (lfnovo/open-notebook, 43.5k ★, MIT)\nWebsite: https://www.open-notebook.ai\nRepository: https://github.com/lfnovo/open-notebook\nLast pushed: 2026-12-29",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-sharex",
+    "kind": "website",
+    "title": "ShareX（开源截图、录屏、标注与上传神器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "免费开源的经典屏幕捕获与自动化工具，支持一键区域截图、录屏转 GIF、标注、OCR 与自定义上传工作流。适合日常教程编写与高效反馈。（ShareX/ShareX，42.9k ★，GPL-3.0）",
+    "tags": "截图 / 录屏 / GIF / 效率工具 / 开源",
+    "pricing": "free",
+    "license": "GPL-3.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://getsharex.com",
+    "repository": "https://github.com/ShareX/ShareX",
+    "officialUrl": "https://getsharex.com",
+    "documentation": "https://github.com/ShareX/ShareX#readme",
+    "previewSource": "https://github.com/ShareX/ShareX",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-sharex/cover.jpg",
+      "width": 1132,
+      "height": 777,
+      "alt": "ShareX（开源截图、录屏、标注与上传神器） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "ShareX（开源截图、录屏、标注与上传神器）\n\n用途\n免费开源的经典屏幕捕获与自动化工具，支持一键区域截图、录屏转 GIF、标注、OCR 与自定义上传工作流。适合日常教程编写与高效反馈。（ShareX/ShareX，42.9k ★，GPL-3.0）\n\n许可：GPL-3.0\n最近推送：2026-12-28\n官网：https://getsharex.com\n官方仓库：https://github.com/ShareX/ShareX",
+    "en": {
+      "title": "ShareX (Open-Source Screen Capture & Recording)",
+      "description": "Free, open-source capture and recording tool with annotations, GIF export, OCR, and customizable sharing workflows. (ShareX/ShareX, 42.9k ★, GPL-3.0)",
+      "tags": "Screenshot / Recording / GIF / Productivity / Open Source",
+      "license": "GPL-3.0",
+      "notes": "Free, open-source capture and recording tool with annotations, GIF export, OCR, and customizable sharing workflows. (ShareX/ShareX, 42.9k ★, GPL-3.0)\nWebsite: https://getsharex.com\nRepository: https://github.com/ShareX/ShareX\nLast pushed: 2026-12-28",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-yazi",
+    "kind": "website",
+    "title": "Yazi（Rust 异步极速终端文件管理器）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "基于 Rust 异步 I/O 编写的极速终端文件管理器，支持流畅预览、多栏导航、快捷键操作与插件扩展。适合重度终端开发者提升日常文件操作效率。（sxyazi/yazi，44.4k ★，MIT）",
+    "tags": "终端工具 / 文件管理器 / Rust / 异步IO / 高效",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://yazi-rs.github.io",
+    "repository": "https://github.com/sxyazi/yazi",
+    "officialUrl": "https://yazi-rs.github.io",
+    "documentation": "https://github.com/sxyazi/yazi#readme",
+    "previewSource": "https://github.com/sxyazi/yazi",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-yazi/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "Yazi（Rust 异步极速终端文件管理器） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "Yazi（Rust 异步极速终端文件管理器）\n\n用途\n基于 Rust 异步 I/O 编写的极速终端文件管理器，支持流畅预览、多栏导航、快捷键操作与插件扩展。适合重度终端开发者提升日常文件操作效率。（sxyazi/yazi，44.4k ★，MIT）\n\n许可：MIT\n最近推送：2026-12-31\n官网：https://yazi-rs.github.io\n官方仓库：https://github.com/sxyazi/yazi",
+    "en": {
+      "title": "Yazi (Blazing Fast Rust Terminal File Manager)",
+      "description": "Async I/O terminal file manager written in Rust with rich previews, fast navigation, and plugin extensibility. (sxyazi/yazi, 44.4k ★, MIT)",
+      "tags": "Terminal / File Manager / Rust / Productivity",
+      "license": "MIT",
+      "notes": "Async I/O terminal file manager written in Rust with rich previews, fast navigation, and plugin extensibility. (sxyazi/yazi, 44.4k ★, MIT)\nWebsite: https://yazi-rs.github.io\nRepository: https://github.com/sxyazi/yazi\nLast pushed: 2026-12-31",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "website-waveterm",
+    "kind": "website",
+    "title": "Wave Terminal（集成 AI 与图形块的开源跨平台终端）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "description": "开源跨平台现代化终端 Wave Terminal，在命令行内无缝嵌入文件预览、网页、系统监控与 AI 助手图形块。适合开发者把终端与可视化工作流合并到同一个窗口。（wavetermdev/waveterm，22.9k ★，Apache-2.0）",
+    "tags": "终端工具 / AI集成 / 跨平台 / 开源桌面",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://www.waveterm.dev",
+    "repository": "https://github.com/wavetermdev/waveterm",
+    "officialUrl": "https://www.waveterm.dev",
+    "documentation": "https://github.com/wavetermdev/waveterm#readme",
+    "previewSource": "https://github.com/wavetermdev/waveterm",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-waveterm/cover.jpg",
+      "width": 1280,
+      "height": 828,
+      "alt": "Wave Terminal（集成 AI 与图形块的开源跨平台终端） 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Wave Terminal（集成 AI 与图形块的开源跨平台终端）\n\n用途\n开源跨平台现代化终端 Wave Terminal，在命令行内无缝嵌入文件预览、网页、系统监控与 AI 助手图形块。适合开发者把终端与可视化工作流合并到同一个窗口。（wavetermdev/waveterm，22.9k ★，Apache-2.0）\n\n许可：Apache-2.0\n最近推送：2026-12-23\n官网：https://www.waveterm.dev\n官方仓库：https://github.com/wavetermdev/waveterm",
+    "en": {
+      "title": "Wave Terminal (AI-Integrated Open-Source Terminal)",
+      "description": "Open-source, cross-platform terminal embedding graphical file previews, web blocks, system monitors, and AI chat inside one seamless workspace. (wavetermdev/waveterm, 22.9k ★, Apache-2.0)",
+      "tags": "Terminal / AI-Integrated / Cross-Platform / Open Source",
+      "license": "Apache-2.0",
+      "notes": "Open-source, cross-platform terminal embedding graphical file previews, web blocks, system monitors, and AI chat inside one seamless workspace. (wavetermdev/waveterm, 22.9k ★, Apache-2.0)\nWebsite: https://www.waveterm.dev\nRepository: https://github.com/wavetermdev/waveterm\nLast pushed: 2026-12-23",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-linklyai-best-skills",
+    "kind": "skill",
+    "title": "Best Skills · 每日更新 Top 100 Agent Skills 榜",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "排行榜 / Agent Skills / 趋势发现 / 开放数据",
+    "description": "每日自动更新的 Top 100 Agent Skills 排行榜，聚合 skills.sh、ClawHub、GitHub 与社交热度信号。适合快速筛选高口碑、活跃维护的热门技能包。（LinklyAI/best-skills，872 ★，以仓库 LICENSE 为准）",
+    "pricing": "free",
+    "license": "以仓库 LICENSE 为准",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/LinklyAI/best-skills",
+    "repository": "https://github.com/LinklyAI/best-skills",
+    "officialUrl": "https://linkly.ai/skills",
+    "documentation": "https://github.com/LinklyAI/best-skills#readme",
+    "previewSource": "https://github.com/LinklyAI/best-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-linklyai-best-skills/cover.jpg",
+      "width": 1280,
+      "height": 767,
+      "alt": "Best Skills · 每日更新 Top 100 Agent Skills 榜 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Best Skills · 每日更新 Top 100 Agent Skills 榜\n\n每日自动更新的 Top 100 Agent Skills 排行榜，聚合 skills.sh、ClawHub、GitHub 与社交热度信号。适合快速筛选高口碑、活跃维护的热门技能包。（LinklyAI/best-skills，872 ★，以仓库 LICENSE 为准）\n\n官方仓库：https://github.com/LinklyAI/best-skills\n最近推送：2027-01-01\n官网：https://linkly.ai/skills\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Best Skills (Daily Top 100 Agent Skills Rankings)",
+      "description": "Daily-updated Top 100 Agent Skills rankings aggregating installs, growth, and social signals across skills.sh, ClawHub, GitHub, and more. (LinklyAI/best-skills, 872 ★, See repo LICENSE)",
+      "tags": "Rankings / Agent Skills / Discovery / Open Data",
+      "license": "See repo LICENSE",
+      "notes": "Daily-updated Top 100 Agent Skills rankings aggregating installs, growth, and social signals across skills.sh, ClawHub, GitHub, and more. (LinklyAI/best-skills, 872 ★, See repo LICENSE)\nRepository: https://github.com/LinklyAI/best-skills\nLast pushed: 2027-01-01\nWebsite: https://linkly.ai/skills\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-skilld",
+    "kind": "skill",
+    "title": "skilld · 开源隐私友好 Agent Skills 注册表",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "技能市场 / 开源 / 隐私友好 / skills.sh替代",
+    "description": "面向开发者与 AI Agent 的开源、隐私友好 skills.sh 替代平台。适合在团队或个人环境中检索、发现与管理可复用 SKILL.md 技能包。（skilld-dev/skilld，343 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/skilld-dev/skilld",
+    "repository": "https://github.com/skilld-dev/skilld",
+    "officialUrl": "https://skilld.dev",
+    "documentation": "https://github.com/skilld-dev/skilld#readme",
+    "previewSource": "https://github.com/skilld-dev/skilld",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-skilld/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "skilld · 开源隐私友好 Agent Skills 注册表 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "skilld · 开源隐私友好 Agent Skills 注册表\n\n面向开发者与 AI Agent 的开源、隐私友好 skills.sh 替代平台。适合在团队或个人环境中检索、发现与管理可复用 SKILL.md 技能包。（skilld-dev/skilld，343 ★，MIT）\n\n官方仓库：https://github.com/skilld-dev/skilld\n最近推送：2026-12-07\n官网：https://skilld.dev\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "skilld (Open-Source skills.sh Alternative)",
+      "description": "Open-source, privacy-friendly alternative to skills.sh for discovering and sharing agent skills for humans and agents. (skilld-dev/skilld, 343 ★, MIT)",
+      "tags": "Skill Registry / Open Source / Privacy / SKILL.md",
+      "license": "MIT",
+      "notes": "Open-source, privacy-friendly alternative to skills.sh for discovering and sharing agent skills for humans and agents. (skilld-dev/skilld, 343 ★, MIT)\nRepository: https://github.com/skilld-dev/skilld\nLast pushed: 2026-12-07\nWebsite: https://skilld.dev\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-codegraph",
+    "kind": "skill",
+    "title": "CodeGraph · 预索引代码知识图谱省 Token",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "代码图谱 / 省 Token / 多端适配 / 自动同步",
+    "description": "提供随代码改动自动同步的预索引代码知识图谱，显著减少 Agent 在大仓库中的搜索轮次与 Token 消耗。适合 Claude Code、Codex、Cursor、Gemini 与 Antigravity 等多工具协作开发。（colbymchenry/codegraph，81.6k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/colbymchenry/codegraph",
+    "repository": "https://github.com/colbymchenry/codegraph",
+    "officialUrl": "https://colbymchenry.github.io/codegraph/",
+    "documentation": "https://github.com/colbymchenry/codegraph#readme",
+    "previewSource": "https://github.com/colbymchenry/codegraph",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-codegraph/cover.jpg",
+      "width": 1280,
+      "height": 853,
+      "alt": "CodeGraph · 预索引代码知识图谱省 Token 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "CodeGraph · 预索引代码知识图谱省 Token\n\n提供随代码改动自动同步的预索引代码知识图谱，显著减少 Agent 在大仓库中的搜索轮次与 Token 消耗。适合 Claude Code、Codex、Cursor、Gemini 与 Antigravity 等多工具协作开发。（colbymchenry/codegraph，81.6k ★，MIT）\n\n官方仓库：https://github.com/colbymchenry/codegraph\n最近推送：2027-01-01\n官网：https://colbymchenry.github.io/codegraph/\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "CodeGraph (Pre-indexed Auto-syncing Code Graph)",
+      "description": "Pre-indexed code knowledge graph that auto-syncs on edits to cut token usage and tool calls across Claude Code, Codex, Cursor, Gemini, and Antigravity. (colbymchenry/codegraph, 81.6k ★, MIT)",
+      "tags": "Code Graph / Token Savings / Multi-Agent / Sync",
+      "license": "MIT",
+      "notes": "Pre-indexed code knowledge graph that auto-syncs on edits to cut token usage and tool calls across Claude Code, Codex, Cursor, Gemini, and Antigravity. (colbymchenry/codegraph, 81.6k ★, MIT)\nRepository: https://github.com/colbymchenry/codegraph\nLast pushed: 2027-01-01\nWebsite: https://colbymchenry.github.io/codegraph/\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-open-design",
+    "kind": "skill",
+    "title": "Open Design · 本地优先协作式 AI 设计工作区",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "动画视频"
+    ],
+    "tags": "AI设计 / 动效原型 / PPT / 视频 / 本地优先",
+    "description": "开源本地优先的协作式 AI 设计 Agent 工作区，支持生成动效、原型、网站、仪表盘、演示文稿、图片与视频。适合设计与产品团队统一管理多模态视觉交付。（nexu-io/open-design，114.3k ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/nexu-io/open-design",
+    "repository": "https://github.com/nexu-io/open-design",
+    "officialUrl": "https://open-design.ai",
+    "documentation": "https://github.com/nexu-io/open-design#readme",
+    "previewSource": "https://github.com/nexu-io/open-design",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-open-design/cover.jpg",
+      "width": 1280,
+      "height": 672,
+      "alt": "Open Design · 本地优先协作式 AI 设计工作区 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Open Design · 本地优先协作式 AI 设计工作区\n\n开源本地优先的协作式 AI 设计 Agent 工作区，支持生成动效、原型、网站、仪表盘、演示文稿、图片与视频。适合设计与产品团队统一管理多模态视觉交付。（nexu-io/open-design，114.3k ★，Apache-2.0）\n\n官方仓库：https://github.com/nexu-io/open-design\n最近推送：2027-01-01\n官网：https://open-design.ai\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Open Design (Local-first Collaborative AI Design Workspace)",
+      "description": "Open-source, local-first collaborative AI design agent workspace for motion, prototypes, websites, dashboards, slides, images, and videos. (nexu-io/open-design, 114.3k ★, Apache-2.0)",
+      "tags": "AI Design / Motion / Prototypes / Slides / Local-first",
+      "license": "Apache-2.0",
+      "notes": "Open-source, local-first collaborative AI design agent workspace for motion, prototypes, websites, dashboards, slides, images, and videos. (nexu-io/open-design, 114.3k ★, Apache-2.0)\nRepository: https://github.com/nexu-io/open-design\nLast pushed: 2027-01-01\nWebsite: https://open-design.ai\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-cli-anything",
+    "kind": "skill",
+    "title": "CLI-Anything · 让软件原生适配 Agent CLI",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "CLI / Agent原生 / 自动化 / 港大开源",
+    "description": "通过统一的 CLI 封装与技能规范，让常见桌面与服务端软件变得对 AI Agent 原生可调用。适合搭建跨软件自动化脚本与批处理 Agent 工作流。（HKUDS/CLI-Anything，76.7k ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/HKUDS/CLI-Anything",
+    "repository": "https://github.com/HKUDS/CLI-Anything",
+    "officialUrl": "https://clianything.cc/",
+    "documentation": "https://github.com/HKUDS/CLI-Anything#readme",
+    "previewSource": "https://github.com/HKUDS/CLI-Anything",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-cli-anything/cover.jpg",
+      "width": 1280,
+      "height": 422,
+      "alt": "CLI-Anything · 让软件原生适配 Agent CLI 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "CLI-Anything · 让软件原生适配 Agent CLI\n\n通过统一的 CLI 封装与技能规范，让常见桌面与服务端软件变得对 AI Agent 原生可调用。适合搭建跨软件自动化脚本与批处理 Agent 工作流。（HKUDS/CLI-Anything，76.7k ★，Apache-2.0）\n\n官方仓库：https://github.com/HKUDS/CLI-Anything\n最近推送：2026-11-20\n官网：https://clianything.cc/\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "CLI-Anything (Making Software Agent-Native via CLI)",
+      "description": "Wraps everyday software into agent-native CLI interfaces and skills so coding agents can operate complex tools cleanly. (HKUDS/CLI-Anything, 76.7k ★, Apache-2.0)",
+      "tags": "CLI / Agent-Native / Automation / HKUDS",
+      "license": "Apache-2.0",
+      "notes": "Wraps everyday software into agent-native CLI interfaces and skills so coding agents can operate complex tools cleanly. (HKUDS/CLI-Anything, 76.7k ★, Apache-2.0)\nRepository: https://github.com/HKUDS/CLI-Anything\nLast pushed: 2026-11-20\nWebsite: https://clianything.cc/\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-bubu-brain-skills",
+    "kind": "skill",
+    "title": "BUBU Brain Skills · 带版本校验的 Agent 技能包",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "Agent Skills / MCP / 记忆管理 / 完整性校验",
+    "description": "覆盖长期记忆与 MCP 数据协作的 Agent Skills 集合，每个技能包均包含 SKILL.md、专项参考资料与版本化完整性校验文件。适合注重规范与可溯源的工作流接入。（bubu-brain-com/skills，369 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/bubu-brain-com/skills",
+    "repository": "https://github.com/bubu-brain-com/skills",
+    "officialUrl": "https://bubu-brain.com",
+    "documentation": "https://github.com/bubu-brain-com/skills#readme",
+    "previewSource": "https://github.com/bubu-brain-com/skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-bubu-brain-skills/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "BUBU Brain Skills · 带版本校验的 Agent 技能包 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "BUBU Brain Skills · 带版本校验的 Agent 技能包\n\n覆盖长期记忆与 MCP 数据协作的 Agent Skills 集合，每个技能包均包含 SKILL.md、专项参考资料与版本化完整性校验文件。适合注重规范与可溯源的工作流接入。（bubu-brain-com/skills，369 ★，MIT）\n\n官方仓库：https://github.com/bubu-brain-com/skills\n最近推送：2026-12-28\n官网：https://bubu-brain.com\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "BUBU Brain Skills (Versioned Agent Skill Packages)",
+      "description": "Agent skill packages for memory and MCP data workflows, each shipping a SKILL.md, task references, and versioned integrity metadata. (bubu-brain-com/skills, 369 ★, MIT)",
+      "tags": "Agent Skills / MCP / Memory / Integrity",
+      "license": "MIT",
+      "notes": "Agent skill packages for memory and MCP data workflows, each shipping a SKILL.md, task references, and versioned integrity metadata. (bubu-brain-com/skills, 369 ★, MIT)\nRepository: https://github.com/bubu-brain-com/skills\nLast pushed: 2026-12-28\nWebsite: https://bubu-brain.com\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-linkedin-skills",
+    "kind": "skill",
+    "title": "LinkedIn Skills · 职场内容与去 AI 味运营技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "求职效率",
+      "写作创作"
+    ],
+    "tags": "LinkedIn / 职场写作 / 个人品牌 / 排期",
+    "description": "包含 12 个适配 Claude Code 与 Codex 的 LinkedIn 技能，用于撰写自然口吻帖子、高价值评论与建立发布节奏。适合求职期个人品牌建设与技术出海内容运营。（sergebulaev/linkedin-skills，9.9k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/sergebulaev/linkedin-skills",
+    "repository": "https://github.com/sergebulaev/linkedin-skills",
+    "officialUrl": "https://cccrafts.ai",
+    "documentation": "https://github.com/sergebulaev/linkedin-skills#readme",
+    "previewSource": "https://github.com/sergebulaev/linkedin-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-linkedin-skills/cover.jpg",
+      "width": 1280,
+      "height": 640,
+      "alt": "LinkedIn Skills · 职场内容与去 AI 味运营技能 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "LinkedIn Skills · 职场内容与去 AI 味运营技能\n\n包含 12 个适配 Claude Code 与 Codex 的 LinkedIn 技能，用于撰写自然口吻帖子、高价值评论与建立发布节奏。适合求职期个人品牌建设与技术出海内容运营。（sergebulaev/linkedin-skills，9.9k ★，MIT）\n\n官方仓库：https://github.com/sergebulaev/linkedin-skills\n最近推送：2026-12-29\n官网：https://cccrafts.ai\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "LinkedIn Skills (12 Career Content Skills)",
+      "description": "Twelve Claude Code and Codex skills for writing human-sounding LinkedIn posts, thoughtful comments, and consistent publishing cadences. (sergebulaev/linkedin-skills, 9.9k ★, MIT)",
+      "tags": "LinkedIn / Career Writing / Personal Brand / Cadence",
+      "license": "MIT",
+      "notes": "Twelve Claude Code and Codex skills for writing human-sounding LinkedIn posts, thoughtful comments, and consistent publishing cadences. (sergebulaev/linkedin-skills, 9.9k ★, MIT)\nRepository: https://github.com/sergebulaev/linkedin-skills\nLast pushed: 2026-12-29\nWebsite: https://cccrafts.ai\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-narrator-ai-cli-skill",
+    "kind": "skill",
+    "title": "Narrator AI CLI Skill · AI 视频解说大师技能",
+    "category": "动画动效",
+    "skillTopics": [
+      "动画视频",
+      "写作创作"
+    ],
+    "tags": "视频解说 / 配音脚本 / CLI Skill / 剪辑",
+    "description": "将 narrator-ai-cli 封装为可直接被 Claude Code 与 Codex 调用的 Agent Skill。适合自动化制作影视解说、教程旁白与短视频解说流水线。（NarratorAI-Studio/narrator-ai-cli-skill，3.5k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/NarratorAI-Studio/narrator-ai-cli-skill",
+    "repository": "https://github.com/NarratorAI-Studio/narrator-ai-cli-skill",
+    "officialUrl": "https://github.com/NarratorAI-Studio/narrator-ai-cli-skill",
+    "documentation": "https://github.com/NarratorAI-Studio/narrator-ai-cli-skill#readme",
+    "previewSource": "https://github.com/NarratorAI-Studio/narrator-ai-cli-skill",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-narrator-ai-cli-skill/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "Narrator AI CLI Skill · AI 视频解说大师技能 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "Narrator AI CLI Skill · AI 视频解说大师技能\n\n将 narrator-ai-cli 封装为可直接被 Claude Code 与 Codex 调用的 Agent Skill。适合自动化制作影视解说、教程旁白与短视频解说流水线。（NarratorAI-Studio/narrator-ai-cli-skill，3.5k ★，MIT）\n\n官方仓库：https://github.com/NarratorAI-Studio/narrator-ai-cli-skill\n最近推送：2026-07-05\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Narrator AI CLI Skill (Video Narration Automation)",
+      "description": "Agent skill wrapping narrator-ai-cli for Claude Code and Codex to automate video narration and commentary workflows. (NarratorAI-Studio/narrator-ai-cli-skill, 3.5k ★, MIT)",
+      "tags": "Video Narration / Voiceover / CLI Skill / Shorts",
+      "license": "MIT",
+      "notes": "Agent skill wrapping narrator-ai-cli for Claude Code and Codex to automate video narration and commentary workflows. (NarratorAI-Studio/narrator-ai-cli-skill, 3.5k ★, MIT)\nRepository: https://github.com/NarratorAI-Studio/narrator-ai-cli-skill\nLast pushed: 2026-07-05\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-image-prompt-reverse",
+    "kind": "skill",
+    "title": "Image Prompt Reverse · 高还原图片反推提示词",
+    "category": "界面设计",
+    "skillTopics": [
+      "图像创作",
+      "视觉设计"
+    ],
+    "tags": "图生词 / 反推提示词 / 画风迁移 / 构图复用",
+    "description": "高还原度图片反推提示词 Agent Skill，支持整图复现、画风迁移、构图复用与成图修词。适合 AI 绘图创作者快速拆解参考图并精准复现视觉风格。（LunarXuan/image-prompt-reverse，1.7k ★，GPL-3.0）",
+    "pricing": "free",
+    "license": "GPL-3.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/LunarXuan/image-prompt-reverse",
+    "repository": "https://github.com/LunarXuan/image-prompt-reverse",
+    "officialUrl": "https://github.com/LunarXuan/image-prompt-reverse",
+    "documentation": "https://github.com/LunarXuan/image-prompt-reverse#readme",
+    "previewSource": "https://github.com/LunarXuan/image-prompt-reverse",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-image-prompt-reverse/cover.jpg",
+      "width": 1280,
+      "height": 605,
+      "alt": "Image Prompt Reverse · 高还原图片反推提示词 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Image Prompt Reverse · 高还原图片反推提示词\n\n高还原度图片反推提示词 Agent Skill，支持整图复现、画风迁移、构图复用与成图修词。适合 AI 绘图创作者快速拆解参考图并精准复现视觉风格。（LunarXuan/image-prompt-reverse，1.7k ★，GPL-3.0）\n\n官方仓库：https://github.com/LunarXuan/image-prompt-reverse\n最近推送：2026-11-27\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Image Prompt Reverse (High-Fidelity Image-to-Prompt)",
+      "description": "High-fidelity image-to-prompt reverse-engineering skill supporting full recreation, style transfer, layout reuse, and prompt refinement. (LunarXuan/image-prompt-reverse, 1.7k ★, GPL-3.0)",
+      "tags": "Image-to-Prompt / Style Transfer / Composition / Refinement",
+      "license": "GPL-3.0",
+      "notes": "High-fidelity image-to-prompt reverse-engineering skill supporting full recreation, style transfer, layout reuse, and prompt refinement. (LunarXuan/image-prompt-reverse, 1.7k ★, GPL-3.0)\nRepository: https://github.com/LunarXuan/image-prompt-reverse\nLast pushed: 2026-11-27\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-swift-ios-skills",
+    "kind": "skill",
+    "title": "Swift iOS Skills · iOS 26+ 与 SwiftUI 技能集",
+    "category": "界面设计",
+    "skillTopics": [
+      "开发工具",
+      "视觉设计"
+    ],
+    "tags": "Swift / SwiftUI / iOS / Apple生态",
+    "description": "面向 iOS 26+、Swift 6.3、SwiftUI 与现代 Apple 框架的 Agent Skills 集合。适合用编程 Agent 构建原生苹果应用界面与排查新 API 写法。（dpearson2699/swift-ios-skills，1.4k ★，以仓库 LICENSE 为准）",
+    "pricing": "free",
+    "license": "以仓库 LICENSE 为准",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/dpearson2699/swift-ios-skills",
+    "repository": "https://github.com/dpearson2699/swift-ios-skills",
+    "officialUrl": "https://skills.sh",
+    "documentation": "https://github.com/dpearson2699/swift-ios-skills#readme",
+    "previewSource": "https://github.com/dpearson2699/swift-ios-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-swift-ios-skills/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "Swift iOS Skills · iOS 26+ 与 SwiftUI 技能集 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "Swift iOS Skills · iOS 26+ 与 SwiftUI 技能集\n\n面向 iOS 26+、Swift 6.3、SwiftUI 与现代 Apple 框架的 Agent Skills 集合。适合用编程 Agent 构建原生苹果应用界面与排查新 API 写法。（dpearson2699/swift-ios-skills，1.4k ★，以仓库 LICENSE 为准）\n\n官方仓库：https://github.com/dpearson2699/swift-ios-skills\n最近推送：2026-12-14\n官网：https://skills.sh\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Swift iOS Skills (iOS 26+ & SwiftUI)",
+      "description": "Agent skills focused on iOS 26+, Swift 6.3, SwiftUI, and modern Apple frameworks for building native Apple apps. (dpearson2699/swift-ios-skills, 1.4k ★, See repo LICENSE)",
+      "tags": "Swift / SwiftUI / iOS / Apple",
+      "license": "See repo LICENSE",
+      "notes": "Agent skills focused on iOS 26+, Swift 6.3, SwiftUI, and modern Apple frameworks for building native Apple apps. (dpearson2699/swift-ios-skills, 1.4k ★, See repo LICENSE)\nRepository: https://github.com/dpearson2699/swift-ios-skills\nLast pushed: 2026-12-14\nWebsite: https://skills.sh\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-agentic-seo-skill",
+    "kind": "skill",
+    "title": "Agentic SEO Skill · LLM 优先 SEO 审查套件",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "tags": "SEO / 审计 / 多子技能 / 脚本取证",
+    "description": "面向 Antigravity、Codex 与 Claude 的 LLM 优先 SEO 分析技能，内含 16 个子技能、10 个角色与 88 个可选取证脚本。适合独立站技术 SEO 体检与内容优化。（Bhanunamikaze/Agentic-SEO-Skill，1.2k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/Bhanunamikaze/Agentic-SEO-Skill",
+    "repository": "https://github.com/Bhanunamikaze/Agentic-SEO-Skill",
+    "officialUrl": "https://github.com/Bhanunamikaze/Agentic-SEO-Skill",
+    "documentation": "https://github.com/Bhanunamikaze/Agentic-SEO-Skill#readme",
+    "previewSource": "https://github.com/Bhanunamikaze/Agentic-SEO-Skill",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-agentic-seo-skill/cover.jpg",
+      "width": 815,
+      "height": 1220,
+      "alt": "Agentic SEO Skill · LLM 优先 SEO 审查套件 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Agentic SEO Skill · LLM 优先 SEO 审查套件\n\n面向 Antigravity、Codex 与 Claude 的 LLM 优先 SEO 分析技能，内含 16 个子技能、10 个角色与 88 个可选取证脚本。适合独立站技术 SEO 体检与内容优化。（Bhanunamikaze/Agentic-SEO-Skill，1.2k ★，MIT）\n\n官方仓库：https://github.com/Bhanunamikaze/Agentic-SEO-Skill\n最近推送：2026-12-31\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Agentic SEO Skill (LLM-First SEO Auditing)",
+      "description": "LLM-first SEO analysis skill for Antigravity, Codex, and Claude featuring 16 sub-skills, 10 specialist agents, and 88 optional evidence scripts. (Bhanunamikaze/Agentic-SEO-Skill, 1.2k ★, MIT)",
+      "tags": "SEO / Auditing / Sub-skills / Evidence Scripts",
+      "license": "MIT",
+      "notes": "LLM-first SEO analysis skill for Antigravity, Codex, and Claude featuring 16 sub-skills, 10 specialist agents, and 88 optional evidence scripts. (Bhanunamikaze/Agentic-SEO-Skill, 1.2k ★, MIT)\nRepository: https://github.com/Bhanunamikaze/Agentic-SEO-Skill\nLast pushed: 2026-12-31\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-seo-skills",
+    "kind": "skill",
+    "title": "SEO Skills · 全球多市场 SEO/GEO 工程技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "开发工具"
+    ],
+    "tags": "SEO / GEO / CI门禁 / 自动化测试",
+    "description": "免费开源的全球 SEO/GEO 技能套件，涵盖 18 个市场门户、56 个标准库脚本与 CI 门禁校验，适配 Claude Code 与 Codex 等 10 种 Agent 宿主。（everyinfra/seo-skills，2.7k ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/everyinfra/seo-skills",
+    "repository": "https://github.com/everyinfra/seo-skills",
+    "officialUrl": "https://github.com/everyinfra/seo-skills#readme",
+    "documentation": "https://github.com/everyinfra/seo-skills#readme",
+    "previewSource": "https://github.com/everyinfra/seo-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-seo-skills/cover.jpg",
+      "width": 1280,
+      "height": 640,
+      "alt": "SEO Skills · 全球多市场 SEO/GEO 工程技能 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "SEO Skills · 全球多市场 SEO/GEO 工程技能\n\n免费开源的全球 SEO/GEO 技能套件，涵盖 18 个市场门户、56 个标准库脚本与 CI 门禁校验，适配 Claude Code 与 Codex 等 10 种 Agent 宿主。（everyinfra/seo-skills，2.7k ★，Apache-2.0）\n\n官方仓库：https://github.com/everyinfra/seo-skills\n最近推送：2027-01-01\n官网：https://github.com/everyinfra/seo-skills#readme\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "SEO Skills (Global SEO/GEO Engineering Pack)",
+      "description": "Open-source global SEO/GEO skill suite covering 18 market portals, 56 stdlib scripts, golden tests, and CI gates across 10 agent hosts. (everyinfra/seo-skills, 2.7k ★, Apache-2.0)",
+      "tags": "SEO / GEO / CI Gates / Multi-Host",
+      "license": "Apache-2.0",
+      "notes": "Open-source global SEO/GEO skill suite covering 18 market portals, 56 stdlib scripts, golden tests, and CI gates across 10 agent hosts. (everyinfra/seo-skills, 2.7k ★, Apache-2.0)\nRepository: https://github.com/everyinfra/seo-skills\nLast pushed: 2027-01-01\nWebsite: https://github.com/everyinfra/seo-skills#readme\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-jiweiyeah-skills-manager",
+    "kind": "skill",
+    "title": "Skills Manager · 跨 32 工具 Skills 桌面管理器",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "技能管理 / 软链接同步 / 桌面应用 / 本地优先",
+    "description": "开源本地优先的桌面端 AI Agent Skills 管理器，一次编写即可通过软链接同步至 Claude Code、Codex、Cursor、Gemini CLI 等 32 款工具。（jiweiyeah/Skills-Manager，1.1k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/jiweiyeah/Skills-Manager",
+    "repository": "https://github.com/jiweiyeah/Skills-Manager",
+    "officialUrl": "https://skillsmanager.freeourdays.com/?ref=gh",
+    "documentation": "https://github.com/jiweiyeah/Skills-Manager#readme",
+    "previewSource": "https://github.com/jiweiyeah/Skills-Manager",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-jiweiyeah-skills-manager/cover.jpg",
+      "width": 1280,
+      "height": 813,
+      "alt": "Skills Manager · 跨 32 工具 Skills 桌面管理器 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Skills Manager · 跨 32 工具 Skills 桌面管理器\n\n开源本地优先的桌面端 AI Agent Skills 管理器，一次编写即可通过软链接同步至 Claude Code、Codex、Cursor、Gemini CLI 等 32 款工具。（jiweiyeah/Skills-Manager，1.1k ★，MIT）\n\n官方仓库：https://github.com/jiweiyeah/Skills-Manager\n最近推送：2026-09-10\n官网：https://skillsmanager.freeourdays.com/?ref=gh\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Skills Manager (Cross-Tool Desktop Skill Sync)",
+      "description": "Free, open-source local-first desktop manager that syncs a single skill across 32 AI coding tools via symlinks. (jiweiyeah/Skills-Manager, 1.1k ★, MIT)",
+      "tags": "Skill Manager / Symlink Sync / Desktop / Local-first",
+      "license": "MIT",
+      "notes": "Free, open-source local-first desktop manager that syncs a single skill across 32 AI coding tools via symlinks. (jiweiyeah/Skills-Manager, 1.1k ★, MIT)\nRepository: https://github.com/jiweiyeah/Skills-Manager\nLast pushed: 2026-09-10\nWebsite: https://skillsmanager.freeourdays.com/?ref=gh\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-the-dalcom-skills",
+    "kind": "skill",
+    "title": "The Dalcom Skills · 约束与证据驱动软件工程",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "工程规范 / 约束驱动 / 证据验证 / Claude Code",
+    "description": "强调固定不变量、明确约束、单次聚焦变更并在发布前核验真实证据的编码 Agent 技能套件。适合希望降低 AI 改坏代码概率的工程团队。（gosuda/The-Dalcom-Skills，947 ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/gosuda/The-Dalcom-Skills",
+    "repository": "https://github.com/gosuda/The-Dalcom-Skills",
+    "officialUrl": "https://github.com/gosuda/dstack",
+    "documentation": "https://github.com/gosuda/The-Dalcom-Skills#readme",
+    "previewSource": "https://github.com/gosuda/The-Dalcom-Skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-the-dalcom-skills/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "The Dalcom Skills · 约束与证据驱动软件工程 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "The Dalcom Skills · 约束与证据驱动软件工程\n\n强调固定不变量、明确约束、单次聚焦变更并在发布前核验真实证据的编码 Agent 技能套件。适合希望降低 AI 改坏代码概率的工程团队。（gosuda/The-Dalcom-Skills，947 ★，Apache-2.0）\n\n官方仓库：https://github.com/gosuda/The-Dalcom-Skills\n最近推送：2026-12-31\n官网：https://github.com/gosuda/dstack\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "The Dalcom Skills (Invariant & Evidence-Driven Dev)",
+      "description": "Opinionated software-factory skills for coding agents: lock invariants, constrain each change, and verify evidence before publishing. (gosuda/The-Dalcom-Skills, 947 ★, Apache-2.0)",
+      "tags": "Engineering / Constraints / Verification / Agents",
+      "license": "Apache-2.0",
+      "notes": "Opinionated software-factory skills for coding agents: lock invariants, constrain each change, and verify evidence before publishing. (gosuda/The-Dalcom-Skills, 947 ★, Apache-2.0)\nRepository: https://github.com/gosuda/The-Dalcom-Skills\nLast pushed: 2026-12-31\nWebsite: https://github.com/gosuda/dstack\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-sno-agent-skills",
+    "kind": "skill",
+    "title": "Sno Agent Skills · 跨模型互审与任务交接",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "跨模型互审 / 任务交接 / 完工证明 / 多端适配",
+    "description": "面向 Claude Code、Codex、Antigravity、Grok 与 OpenCode 的实用技能集，主打跨厂商模型互审、额度耗尽前平滑交接与精简代码完工验证。（sno-ai/agent-skills，894 ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/sno-ai/agent-skills",
+    "repository": "https://github.com/sno-ai/agent-skills",
+    "officialUrl": "https://sno.ai",
+    "documentation": "https://github.com/sno-ai/agent-skills#readme",
+    "previewSource": "https://github.com/sno-ai/agent-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-sno-agent-skills/cover.jpg",
+      "width": 1280,
+      "height": 646,
+      "alt": "Sno Agent Skills · 跨模型互审与任务交接 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Sno Agent Skills · 跨模型互审与任务交接\n\n面向 Claude Code、Codex、Antigravity、Grok 与 OpenCode 的实用技能集，主打跨厂商模型互审、额度耗尽前平滑交接与精简代码完工验证。（sno-ai/agent-skills，894 ★，Apache-2.0）\n\n官方仓库：https://github.com/sno-ai/agent-skills\n最近推送：2027-01-01\n官网：https://sno.ai\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Sno Agent Skills (Cross-Vendor Review & Handover)",
+      "description": "Practical agent skills for cross-vendor AI review, pre-limit handover, leaner diffs, and proof-of-done verification across major coding agents. (sno-ai/agent-skills, 894 ★, Apache-2.0)",
+      "tags": "Cross-Review / Handover / Proof of Done / Multi-Agent",
+      "license": "Apache-2.0",
+      "notes": "Practical agent skills for cross-vendor AI review, pre-limit handover, leaner diffs, and proof-of-done verification across major coding agents. (sno-ai/agent-skills, 894 ★, Apache-2.0)\nRepository: https://github.com/sno-ai/agent-skills\nLast pushed: 2027-01-01\nWebsite: https://sno.ai\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-compass-skills",
+    "kind": "skill",
+    "title": "司南 COMPASS Skills · 个性化 AI 任务总控",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具",
+      "求职效率"
+    ],
+    "tags": "任务总控 / 个人对齐 / 中文 / 系统OS",
+    "description": "司南（COMPASS）个性化 AI 任务总控 Skills 系统，帮助个人建立长期目标对齐与任务拆解规则。适合高频使用 AI 协作处理多线工作的知识工作者。（dongshuyan/compass-skills，780 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/dongshuyan/compass-skills",
+    "repository": "https://github.com/dongshuyan/compass-skills",
+    "officialUrl": "https://github.com/dongshuyan/compass-skills",
+    "documentation": "https://github.com/dongshuyan/compass-skills#readme",
+    "previewSource": "https://github.com/dongshuyan/compass-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-compass-skills/cover.jpg",
+      "width": 1280,
+      "height": 575,
+      "alt": "司南 COMPASS Skills · 个性化 AI 任务总控 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "司南 COMPASS Skills · 个性化 AI 任务总控\n\n司南（COMPASS）个性化 AI 任务总控 Skills 系统，帮助个人建立长期目标对齐与任务拆解规则。适合高频使用 AI 协作处理多线工作的知识工作者。（dongshuyan/compass-skills，780 ★，MIT）\n\n官方仓库：https://github.com/dongshuyan/compass-skills\n最近推送：2026-12-10\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "COMPASS Skills (Personal Alignment Task OS)",
+      "description": "Personal alignment skills OS for AI agents designed to keep multi-stream tasks anchored to your goals and working preferences. (dongshuyan/compass-skills, 780 ★, MIT)",
+      "tags": "Task OS / Alignment / Productivity / Skills",
+      "license": "MIT",
+      "notes": "Personal alignment skills OS for AI agents designed to keep multi-stream tasks anchored to your goals and working preferences. (dongshuyan/compass-skills, 780 ★, MIT)\nRepository: https://github.com/dongshuyan/compass-skills\nLast pushed: 2026-12-10\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-story-skills",
+    "kind": "skill",
+    "title": "Story Skills · Markdown 端到端故事创作插件",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作"
+    ],
+    "tags": "故事创作 / Markdown / Codex插件 / Claude插件",
+    "description": "用纯 Markdown 完成角色设定、大纲、章节写作与润色的端到端故事创作 Agent Skills，打包为 Codex 与 Claude Code 插件。适合长短篇小说与剧本策划。（danjdewhurst/story-skills，608 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/danjdewhurst/story-skills",
+    "repository": "https://github.com/danjdewhurst/story-skills",
+    "officialUrl": "https://www.npmjs.com/package/story-skills",
+    "documentation": "https://github.com/danjdewhurst/story-skills#readme",
+    "previewSource": "https://github.com/danjdewhurst/story-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-story-skills/cover.jpg",
+      "width": 1280,
+      "height": 537,
+      "alt": "Story Skills · Markdown 端到端故事创作插件 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Story Skills · Markdown 端到端故事创作插件\n\n用纯 Markdown 完成角色设定、大纲、章节写作与润色的端到端故事创作 Agent Skills，打包为 Codex 与 Claude Code 插件。适合长短篇小说与剧本策划。（danjdewhurst/story-skills，608 ★，MIT）\n\n官方仓库：https://github.com/danjdewhurst/story-skills\n最近推送：2027-01-01\n官网：https://www.npmjs.com/package/story-skills\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Story Skills (End-to-End Markdown Fiction)",
+      "description": "Agent skills for end-to-end story writing in Markdown, packaged as Codex and Claude Code plugins. (danjdewhurst/story-skills, 608 ★, MIT)",
+      "tags": "Fiction / Markdown / Codex Plugin / Claude Plugin",
+      "license": "MIT",
+      "notes": "Agent skills for end-to-end story writing in Markdown, packaged as Codex and Claude Code plugins. (danjdewhurst/story-skills, 608 ★, MIT)\nRepository: https://github.com/danjdewhurst/story-skills\nLast pushed: 2027-01-01\nWebsite: https://www.npmjs.com/package/story-skills\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-qa-skills",
+    "kind": "skill",
+    "title": "QA Skills · 50 个测试与自动化质量技能",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "QA测试 / 自动化测试 / 质量保障 / 50技能",
+    "description": "包含 50 个遵循 Agent Skills 标准的 QA 与自动化测试技能，适配 Claude Code、Codex 与 Cursor。适合补全端到端测试、回归清单与缺陷复现流程。（petrkindlmann/qa-skills，395 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/petrkindlmann/qa-skills",
+    "repository": "https://github.com/petrkindlmann/qa-skills",
+    "officialUrl": "https://qa-skills.com",
+    "documentation": "https://github.com/petrkindlmann/qa-skills#readme",
+    "previewSource": "https://github.com/petrkindlmann/qa-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-qa-skills/cover.jpg",
+      "width": 960,
+      "height": 540,
+      "alt": "QA Skills · 50 个测试与自动化质量技能 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "QA Skills · 50 个测试与自动化质量技能\n\n包含 50 个遵循 Agent Skills 标准的 QA 与自动化测试技能，适配 Claude Code、Codex 与 Cursor。适合补全端到端测试、回归清单与缺陷复现流程。（petrkindlmann/qa-skills，395 ★，MIT）\n\n官方仓库：https://github.com/petrkindlmann/qa-skills\n最近推送：2026-12-24\n官网：https://qa-skills.com\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "QA Skills (50 Test Automation Skills)",
+      "description": "Fifty QA and test-automation skills following the Agent Skills standard for Claude Code, Codex, and Cursor. (petrkindlmann/qa-skills, 395 ★, MIT)",
+      "tags": "QA / Test Automation / Quality / 50 Skills",
+      "license": "MIT",
+      "notes": "Fifty QA and test-automation skills following the Agent Skills standard for Claude Code, Codex, and Cursor. (petrkindlmann/qa-skills, 395 ★, MIT)\nRepository: https://github.com/petrkindlmann/qa-skills\nLast pushed: 2026-12-24\nWebsite: https://qa-skills.com\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-advise-project-approach",
+    "kind": "skill",
+    "title": "Advise Project Approach · 造轮子前调研评估",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具",
+      "求职效率"
+    ],
+    "tags": "技术选型 / 成本评估 / 调研 / Claude Code",
+    "description": "在动手写代码前先调研现成开源方案、维护活跃度与长期运行成本的 Agent Skill。适合独立开发者与技术负责人避免重复造轮子。（AaravKashyap12/advise-project-approach，336 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/AaravKashyap12/advise-project-approach",
+    "repository": "https://github.com/AaravKashyap12/advise-project-approach",
+    "officialUrl": "https://www.skills.sh/aaravkashyap12/advise-project-approach/advise-project-approach",
+    "documentation": "https://github.com/AaravKashyap12/advise-project-approach#readme",
+    "previewSource": "https://www.skills.sh/aaravkashyap12/advise-project-approach/advise-project-approach",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-advise-project-approach/cover.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Advise Project Approach · 造轮子前调研评估 预览图"
+    },
+    "previewNote": "2027-01-02 取自官方站点 og:image 预览图。",
+    "previewEvidence": "official-og-image",
+    "prompt": "Advise Project Approach · 造轮子前调研评估\n\n在动手写代码前先调研现成开源方案、维护活跃度与长期运行成本的 Agent Skill。适合独立开发者与技术负责人避免重复造轮子。（AaravKashyap12/advise-project-approach，336 ★，MIT）\n\n官方仓库：https://github.com/AaravKashyap12/advise-project-approach\n最近推送：2027-01-01\n官网：https://www.skills.sh/aaravkashyap12/advise-project-approach/advise-project-approach\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Advise Project Approach (Build-vs-Reuse Advisor)",
+      "description": "Agent skill that checks what already exists, whether it is maintained, and what it costs to run before you start building. (AaravKashyap12/advise-project-approach, 336 ★, MIT)",
+      "tags": "Tech Selection / Cost Analysis / Research / Agents",
+      "license": "MIT",
+      "notes": "Agent skill that checks what already exists, whether it is maintained, and what it costs to run before you start building. (AaravKashyap12/advise-project-approach, 336 ★, MIT)\nRepository: https://github.com/AaravKashyap12/advise-project-approach\nLast pushed: 2027-01-01\nWebsite: https://www.skills.sh/aaravkashyap12/advise-project-approach/advise-project-approach\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image (og:image) from the project website (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-design-harness",
+    "kind": "skill",
+    "title": "Design Harness · 论文灵感转系统设计画布",
+    "category": "界面设计",
+    "skillTopics": [
+      "视觉设计",
+      "开发工具"
+    ],
+    "tags": "系统设计 / 可视化画布 / 科研笔记 / Markdown",
+    "description": "将论文与零散想法串联成有据可查的系统设计方案，以 Markdown 沉淀记录并用可视化画布提升可读性。适合科研原型、架构论证与技术方案评审。（tigerless-labs/design-harness，237 ★，以仓库 LICENSE 为准）",
+    "pricing": "free",
+    "license": "以仓库 LICENSE 为准",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/tigerless-labs/design-harness",
+    "repository": "https://github.com/tigerless-labs/design-harness",
+    "officialUrl": "https://github.com/tigerless-labs/design-harness",
+    "documentation": "https://github.com/tigerless-labs/design-harness#readme",
+    "previewSource": "https://github.com/tigerless-labs/design-harness",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-design-harness/cover.jpg",
+      "width": 1280,
+      "height": 643,
+      "alt": "Design Harness · 论文灵感转系统设计画布 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Design Harness · 论文灵感转系统设计画布\n\n将论文与零散想法串联成有据可查的系统设计方案，以 Markdown 沉淀记录并用可视化画布提升可读性。适合科研原型、架构论证与技术方案评审。（tigerless-labs/design-harness，237 ★，以仓库 LICENSE 为准）\n\n官方仓库：https://github.com/tigerless-labs/design-harness\n最近推送：2026-12-16\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Design Harness (Papers & Ideas to System Canvas)",
+      "description": "Turns research papers and rough ideas into defensible system designs backed by Markdown records and a readable visual canvas. (tigerless-labs/design-harness, 237 ★, See repo LICENSE)",
+      "tags": "System Design / Visual Canvas / Research / Markdown",
+      "license": "See repo LICENSE",
+      "notes": "Turns research papers and rough ideas into defensible system designs backed by Markdown records and a readable visual canvas. (tigerless-labs/design-harness, 237 ★, See repo LICENSE)\nRepository: https://github.com/tigerless-labs/design-harness\nLast pushed: 2026-12-16\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-pro-workflow",
+    "kind": "skill",
+    "title": "Pro Workflow · 自纠错记忆与 17 个实战技能",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "上下文工程 / 自纠错记忆 / 并行Worktree / 17技能",
+    "description": "让 Claude Code 从每次纠正中持续沉淀记忆的实战工作流，结合上下文工程、并行 Git Worktree 与 17 个高频技能。适合长期深度使用 AI 编程的开发者。（rohitg00/pro-workflow，3k ★，以仓库 LICENSE 为准）",
+    "pricing": "free",
+    "license": "以仓库 LICENSE 为准",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/rohitg00/pro-workflow",
+    "repository": "https://github.com/rohitg00/pro-workflow",
+    "officialUrl": "https://rohitg00.github.io/pro-workflow/infographic.html",
+    "documentation": "https://github.com/rohitg00/pro-workflow#readme",
+    "previewSource": "https://github.com/rohitg00/pro-workflow",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-pro-workflow/cover.jpg",
+      "width": 1200,
+      "height": 600,
+      "alt": "Pro Workflow · 自纠错记忆与 17 个实战技能 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库社交预览图。",
+    "previewEvidence": "github-social-preview",
+    "prompt": "Pro Workflow · 自纠错记忆与 17 个实战技能\n\n让 Claude Code 从每次纠正中持续沉淀记忆的实战工作流，结合上下文工程、并行 Git Worktree 与 17 个高频技能。适合长期深度使用 AI 编程的开发者。（rohitg00/pro-workflow，3k ★，以仓库 LICENSE 为准）\n\n官方仓库：https://github.com/rohitg00/pro-workflow\n最近推送：2026-12-27\n官网：https://rohitg00.github.io/pro-workflow/infographic.html\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Pro Workflow (Self-Correcting Memory & 17 Skills)",
+      "description": "Claude Code workflow combining self-correcting memory, context engineering, parallel worktrees, and 17 battle-tested skills. (rohitg00/pro-workflow, 3k ★, See repo LICENSE)",
+      "tags": "Context Engineering / Memory / Worktrees / 17 Skills",
+      "license": "See repo LICENSE",
+      "notes": "Claude Code workflow combining self-correcting memory, context engineering, parallel worktrees, and 17 battle-tested skills. (rohitg00/pro-workflow, 3k ★, See repo LICENSE)\nRepository: https://github.com/rohitg00/pro-workflow\nLast pushed: 2026-12-27\nWebsite: https://rohitg00.github.io/pro-workflow/infographic.html\nSaved for reference only (not installed).",
+      "previewNote": "Official GitHub repository social preview (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-delegate-skills",
+    "kind": "skill",
+    "title": "Delegate Skills · 多编程 Agent 委派与 Diff 审阅",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "任务委派 / Diff审阅 / 多Agent / Git协作",
+    "description": "把子任务委派给独立的编程 Agent CLI 执行，再由主控审阅 diff 并亲自完成提交。适合拆分复杂 PR、并行推进多实现方案与保持代码可控。（amElnagdy/delegate-skills，3k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/amElnagdy/delegate-skills",
+    "repository": "https://github.com/amElnagdy/delegate-skills",
+    "officialUrl": "https://www.skills.sh/amelnagdy/delegate-skills",
+    "documentation": "https://github.com/amElnagdy/delegate-skills#readme",
+    "previewSource": "https://www.skills.sh/amelnagdy/delegate-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-delegate-skills/cover.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Delegate Skills · 多编程 Agent 委派与 Diff 审阅 预览图"
+    },
+    "previewNote": "2027-01-02 取自官方站点 og:image 预览图。",
+    "previewEvidence": "official-og-image",
+    "prompt": "Delegate Skills · 多编程 Agent 委派与 Diff 审阅\n\n把子任务委派给独立的编程 Agent CLI 执行，再由主控审阅 diff 并亲自完成提交。适合拆分复杂 PR、并行推进多实现方案与保持代码可控。（amElnagdy/delegate-skills，3k ★，MIT）\n\n官方仓库：https://github.com/amElnagdy/delegate-skills\n最近推送：2026-12-30\n官网：https://www.skills.sh/amelnagdy/delegate-skills\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Delegate Skills (Sub-Agent CLI Delegation & Review)",
+      "description": "Delegates coding tasks to a separate coding-agent CLI, reviews the resulting diff, and lands the commit safely. (amElnagdy/delegate-skills, 3k ★, MIT)",
+      "tags": "Delegation / Diff Review / Multi-Agent / CLI",
+      "license": "MIT",
+      "notes": "Delegates coding tasks to a separate coding-agent CLI, reviews the resulting diff, and lands the commit safely. (amElnagdy/delegate-skills, 3k ★, MIT)\nRepository: https://github.com/amElnagdy/delegate-skills\nLast pushed: 2026-12-30\nWebsite: https://www.skills.sh/amelnagdy/delegate-skills\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image (og:image) from the project website (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-pstack-claude",
+    "kind": "skill",
+    "title": "pstack-claude · 跨多端严谨工程技能包",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "工程工作流 / 多端适配 / Antigravity / Codex",
+    "description": "将 pstack 严谨工程实践移植到 Antigravity、Claude Code、Codex、Gemini、Cursor 等多款 AI 编程工具。适合跨平台统一团队研发技能标准。（michael-denyer/pstack-claude，6k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/michael-denyer/pstack-claude",
+    "repository": "https://github.com/michael-denyer/pstack-claude",
+    "officialUrl": "https://github.com/michael-denyer/pstack-claude",
+    "documentation": "https://github.com/michael-denyer/pstack-claude#readme",
+    "previewSource": "https://github.com/michael-denyer/pstack-claude",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-pstack-claude/cover.jpg",
+      "width": 1280,
+      "height": 360,
+      "alt": "pstack-claude · 跨多端严谨工程技能包 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "pstack-claude · 跨多端严谨工程技能包\n\n将 pstack 严谨工程实践移植到 Antigravity、Claude Code、Codex、Gemini、Cursor 等多款 AI 编程工具。适合跨平台统一团队研发技能标准。（michael-denyer/pstack-claude，6k ★，MIT）\n\n官方仓库：https://github.com/michael-denyer/pstack-claude\n最近推送：2026-12-31\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "pstack-claude (Multi-Host Engineering Skills)",
+      "description": "Cross-host ports of pstack engineering skills for Antigravity, Claude Code, Codex, Copilot, Gemini, and OpenCode. (michael-denyer/pstack-claude, 6k ★, MIT)",
+      "tags": "Engineering / Multi-Host / Antigravity / Codex",
+      "license": "MIT",
+      "notes": "Cross-host ports of pstack engineering skills for Antigravity, Claude Code, Codex, Copilot, Gemini, and OpenCode. (michael-denyer/pstack-claude, 6k ★, MIT)\nRepository: https://github.com/michael-denyer/pstack-claude\nLast pushed: 2026-12-31\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-affiliate-skills",
+    "kind": "skill",
+    "title": "Affiliate Skills · 50 个内容营销与落地页技能",
+    "category": "写作表达",
+    "skillTopics": [
+      "写作创作",
+      "视觉设计"
+    ],
+    "tags": "内容营销 / 信息图 / 落地页 / 增长飞轮",
+    "description": "涵盖热点研究、数据化文案、信息图生成、落地页构建与部署的 50 个 AI Agent 技能。适合独立开发者与增长团队搭建内容获客闭环。（Affitor/affiliate-skills，896 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/Affitor/affiliate-skills",
+    "repository": "https://github.com/Affitor/affiliate-skills",
+    "officialUrl": "https://affitor.com",
+    "documentation": "https://github.com/Affitor/affiliate-skills#readme",
+    "previewSource": "https://affitor.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-affiliate-skills/cover.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Affiliate Skills · 50 个内容营销与落地页技能 预览图"
+    },
+    "previewNote": "2027-01-02 取自官方站点 og:image 预览图。",
+    "previewEvidence": "official-og-image",
+    "prompt": "Affiliate Skills · 50 个内容营销与落地页技能\n\n涵盖热点研究、数据化文案、信息图生成、落地页构建与部署的 50 个 AI Agent 技能。适合独立开发者与增长团队搭建内容获客闭环。（Affitor/affiliate-skills，896 ★，MIT）\n\n官方仓库：https://github.com/Affitor/affiliate-skills\n最近推送：2026-10-19\n官网：https://affitor.com\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Affiliate Skills (50 Marketing & Landing Page Skills)",
+      "description": "Fifty AI agent skills spanning trend research, data-backed copywriting, infographics, landing pages, and deployment. (Affitor/affiliate-skills, 896 ★, MIT)",
+      "tags": "Marketing / Infographics / Landing Pages / 50 Skills",
+      "license": "MIT",
+      "notes": "Fifty AI agent skills spanning trend research, data-backed copywriting, infographics, landing pages, and deployment. (Affitor/affiliate-skills, 896 ★, MIT)\nRepository: https://github.com/Affitor/affiliate-skills\nLast pushed: 2026-10-19\nWebsite: https://affitor.com\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image (og:image) from the project website (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-skillcorpus",
+    "kind": "skill",
+    "title": "SkillCorpus · SKILL.md 语料检索与评测基建",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "语料库 / 技能检索 / 评测工具 / 开源",
+    "description": "把分散的 SKILL.md 文件整理为精选、可检索、可评测 Agent 技能语料库的开源基础设施。适合企业与平台团队构建内部技能市场与路由检索。（EverMind-AI/SkillCorpus，726 ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/EverMind-AI/SkillCorpus",
+    "repository": "https://github.com/EverMind-AI/SkillCorpus",
+    "officialUrl": "https://evermind.ai/skillhub",
+    "documentation": "https://github.com/EverMind-AI/SkillCorpus#readme",
+    "previewSource": "https://github.com/EverMind-AI/SkillCorpus",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-skillcorpus/cover.jpg",
+      "width": 1280,
+      "height": 449,
+      "alt": "SkillCorpus · SKILL.md 语料检索与评测基建 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "SkillCorpus · SKILL.md 语料检索与评测基建\n\n把分散的 SKILL.md 文件整理为精选、可检索、可评测 Agent 技能语料库的开源基础设施。适合企业与平台团队构建内部技能市场与路由检索。（EverMind-AI/SkillCorpus，726 ★，Apache-2.0）\n\n官方仓库：https://github.com/EverMind-AI/SkillCorpus\n最近推送：2026-12-24\n官网：https://evermind.ai/skillhub\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "SkillCorpus (Curated SKILL.md Retrieval & Eval)",
+      "description": "Open-source infrastructure turning scattered SKILL.md files into curated, retrieval-ready, evaluable agent-skill corpora. (EverMind-AI/SkillCorpus, 726 ★, Apache-2.0)",
+      "tags": "Corpus / Retrieval / Evaluation / SKILL.md",
+      "license": "Apache-2.0",
+      "notes": "Open-source infrastructure turning scattered SKILL.md files into curated, retrieval-ready, evaluable agent-skill corpora. (EverMind-AI/SkillCorpus, 726 ★, Apache-2.0)\nRepository: https://github.com/EverMind-AI/SkillCorpus\nLast pushed: 2026-12-24\nWebsite: https://evermind.ai/skillhub\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-mda",
+    "kind": "skill",
+    "title": "MDA Open Spec · 一份源编译多种 Agent 规则",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "开放规范 / Schema校验 / SKILL.md / AGENTS.md",
+    "description": "面向 Agent 文档的 Markdown 超集规范，一份 `.mda` 源文件可校验并编译为 SKILL.md、AGENTS.md、CLAUDE.md 与 MCP-SERVER.md。适合多工具规则同步维护。（sno-ai/mda，619 ★，Apache-2.0）",
+    "pricing": "free",
+    "license": "Apache-2.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/sno-ai/mda",
+    "repository": "https://github.com/sno-ai/mda",
+    "officialUrl": "https://mda.sno.dev",
+    "documentation": "https://github.com/sno-ai/mda#readme",
+    "previewSource": "https://github.com/sno-ai/mda",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-mda/cover.jpg",
+      "width": 1280,
+      "height": 720,
+      "alt": "MDA Open Spec · 一份源编译多种 Agent 规则 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "MDA Open Spec · 一份源编译多种 Agent 规则\n\n面向 Agent 文档的 Markdown 超集规范，一份 `.mda` 源文件可校验并编译为 SKILL.md、AGENTS.md、CLAUDE.md 与 MCP-SERVER.md。适合多工具规则同步维护。（sno-ai/mda，619 ★，Apache-2.0）\n\n官方仓库：https://github.com/sno-ai/mda\n最近推送：2026-05-26\n官网：https://mda.sno.dev\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "MDA Open Spec (Single Source for Agent Docs)",
+      "description": "Markdown superset with JSON Schema validation compiling one .mda source into SKILL.md, AGENTS.md, CLAUDE.md, and MCP-SERVER.md. (sno-ai/mda, 619 ★, Apache-2.0)",
+      "tags": "Open Spec / Schema / SKILL.md / AGENTS.md",
+      "license": "Apache-2.0",
+      "notes": "Markdown superset with JSON Schema validation compiling one .mda source into SKILL.md, AGENTS.md, CLAUDE.md, and MCP-SERVER.md. (sno-ai/mda, 619 ★, Apache-2.0)\nRepository: https://github.com/sno-ai/mda\nLast pushed: 2026-05-26\nWebsite: https://mda.sno.dev\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-offerbuddy",
+    "kind": "skill",
+    "title": "OfferBuddy · AI 技术面试与简历深挖教练",
+    "category": "写作表达",
+    "skillTopics": [
+      "求职效率"
+    ],
+    "tags": "求职面试 / 简历深挖 / GraphRAG / MCP",
+    "description": "基于 Multi-Agent、GraphRAG 与 MCP 的 AI 技术面试与实战复盘平台，支持简历深挖、实时编程判题与模拟复盘。适合软件工程师备战技术面试。（nickhuuu/OfferBuddy，302 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/nickhuuu/OfferBuddy",
+    "repository": "https://github.com/nickhuuu/OfferBuddy",
+    "officialUrl": "https://nickhuuu.github.io/OfferBuddy/",
+    "documentation": "https://github.com/nickhuuu/OfferBuddy#readme",
+    "previewSource": "https://github.com/nickhuuu/OfferBuddy",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-offerbuddy/cover.jpg",
+      "width": 1024,
+      "height": 512,
+      "alt": "OfferBuddy · AI 技术面试与简历深挖教练 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "OfferBuddy · AI 技术面试与简历深挖教练\n\n基于 Multi-Agent、GraphRAG 与 MCP 的 AI 技术面试与实战复盘平台，支持简历深挖、实时编程判题与模拟复盘。适合软件工程师备战技术面试。（nickhuuu/OfferBuddy，302 ★，MIT）\n\n官方仓库：https://github.com/nickhuuu/OfferBuddy\n最近推送：2027-01-01\n官网：https://nickhuuu.github.io/OfferBuddy/\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "OfferBuddy (AI Technical Interview Coach)",
+      "description": "Multi-agent technical interview coach with GraphRAG and MCP featuring resume deep-dives, live coding evaluation, and session review. (nickhuuu/OfferBuddy, 302 ★, MIT)",
+      "tags": "Interview Prep / Resume Review / GraphRAG / MCP",
+      "license": "MIT",
+      "notes": "Multi-agent technical interview coach with GraphRAG and MCP featuring resume deep-dives, live coding evaluation, and session review. (nickhuuu/OfferBuddy, 302 ★, MIT)\nRepository: https://github.com/nickhuuu/OfferBuddy\nLast pushed: 2027-01-01\nWebsite: https://nickhuuu.github.io/OfferBuddy/\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-awesome-ai-agent-skills",
+    "kind": "skill",
+    "title": "Awesome AI Agent Skills · 103 个完整工作流",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "技能合集 / SKILL.md / 103工作流 / 跨工具",
+    "description": "精选 103 个开箱即用的完整 SKILL.md 工作流，兼容 Claude Code、OpenAI Codex、Gemini CLI、Cursor 与 Windsurf。适合快速查找并按需引入常见任务规范。（seb1n/awesome-ai-agent-skills，290 ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/seb1n/awesome-ai-agent-skills",
+    "repository": "https://github.com/seb1n/awesome-ai-agent-skills",
+    "officialUrl": "https://www.skills.sh/seb1n/awesome-ai-agent-skills",
+    "documentation": "https://github.com/seb1n/awesome-ai-agent-skills#readme",
+    "previewSource": "https://www.skills.sh/seb1n/awesome-ai-agent-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-awesome-ai-agent-skills/cover.jpg",
+      "width": 1200,
+      "height": 630,
+      "alt": "Awesome AI Agent Skills · 103 个完整工作流 预览图"
+    },
+    "previewNote": "2027-01-02 取自官方站点 og:image 预览图。",
+    "previewEvidence": "official-og-image",
+    "prompt": "Awesome AI Agent Skills · 103 个完整工作流\n\n精选 103 个开箱即用的完整 SKILL.md 工作流，兼容 Claude Code、OpenAI Codex、Gemini CLI、Cursor 与 Windsurf。适合快速查找并按需引入常见任务规范。（seb1n/awesome-ai-agent-skills，290 ★，MIT）\n\n官方仓库：https://github.com/seb1n/awesome-ai-agent-skills\n最近推送：2026-08-09\n官网：https://www.skills.sh/seb1n/awesome-ai-agent-skills\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Awesome AI Agent Skills (103 Ready Workflows)",
+      "description": "103 ready-to-use SKILL.md workflows compatible with Claude Code, Codex, Gemini CLI, Cursor, and Windsurf. (seb1n/awesome-ai-agent-skills, 290 ★, MIT)",
+      "tags": "Skill Collection / SKILL.md / 103 Workflows / Cross-Tool",
+      "license": "MIT",
+      "notes": "103 ready-to-use SKILL.md workflows compatible with Claude Code, Codex, Gemini CLI, Cursor, and Windsurf. (seb1n/awesome-ai-agent-skills, 290 ★, MIT)\nRepository: https://github.com/seb1n/awesome-ai-agent-skills\nLast pushed: 2026-08-09\nWebsite: https://www.skills.sh/seb1n/awesome-ai-agent-skills\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image (og:image) from the project website (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-awesome-openclaw-skills",
+    "kind": "skill",
+    "title": "Awesome OpenClaw Skills · 分类精选技能目录",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "OpenClaw / 技能目录 / 分类精选 / 社区索引",
+    "description": "从官方 ClawHub 注册表的 6,000+ OpenClaw 技能中精选并按领域分类整理的高星索引。适合浏览高口碑社区技能与发现自动化灵感。（VoltAgent/awesome-openclaw-skills，54.6k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/VoltAgent/awesome-openclaw-skills",
+    "repository": "https://github.com/VoltAgent/awesome-openclaw-skills",
+    "officialUrl": "https://clawskills.sh/",
+    "documentation": "https://github.com/VoltAgent/awesome-openclaw-skills#readme",
+    "previewSource": "https://github.com/VoltAgent/awesome-openclaw-skills",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-awesome-openclaw-skills/cover.jpg",
+      "width": 1280,
+      "height": 426,
+      "alt": "Awesome OpenClaw Skills · 分类精选技能目录 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Awesome OpenClaw Skills · 分类精选技能目录\n\n从官方 ClawHub 注册表的 6,000+ OpenClaw 技能中精选并按领域分类整理的高星索引。适合浏览高口碑社区技能与发现自动化灵感。（VoltAgent/awesome-openclaw-skills，54.6k ★，MIT）\n\n官方仓库：https://github.com/VoltAgent/awesome-openclaw-skills\n最近推送：2026-12-31\n官网：https://clawskills.sh/\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Awesome OpenClaw Skills (Curated Directory)",
+      "description": "Categorized directory of curated OpenClaw skills selected from 6,000+ entries in ClawHub. (VoltAgent/awesome-openclaw-skills, 54.6k ★, MIT)",
+      "tags": "OpenClaw / Directory / Curated / Community",
+      "license": "MIT",
+      "notes": "Categorized directory of curated OpenClaw skills selected from 6,000+ entries in ClawHub. (VoltAgent/awesome-openclaw-skills, 54.6k ★, MIT)\nRepository: https://github.com/VoltAgent/awesome-openclaw-skills\nLast pushed: 2026-12-31\nWebsite: https://clawskills.sh/\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
+    "id": "skill-awesome-codex-subagents",
+    "kind": "skill",
+    "title": "Awesome Codex Subagents · 130+ 专业子代理",
+    "category": "其他",
+    "skillTopics": [
+      "开发工具"
+    ],
+    "tags": "Codex / 子代理 / 角色定义 / 开发协作",
+    "description": "收录 130+ 覆盖前后端研发、安全审查、架构设计与测试等场景的专业 Codex 子代理角色定义。适合构建分工明确的多 Agent 研发协作流。（VoltAgent/awesome-codex-subagents，6.7k ★，MIT）",
+    "pricing": "free",
+    "license": "MIT",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://github.com/VoltAgent/awesome-codex-subagents",
+    "repository": "https://github.com/VoltAgent/awesome-codex-subagents",
+    "officialUrl": "https://getdesign.md/",
+    "documentation": "https://github.com/VoltAgent/awesome-codex-subagents#readme",
+    "previewSource": "https://github.com/VoltAgent/awesome-codex-subagents",
+    "preview": {
+      "type": "image",
+      "src": "assets/skill-awesome-codex-subagents/cover.jpg",
+      "width": 1280,
+      "height": 426,
+      "alt": "Awesome Codex Subagents · 130+ 专业子代理 预览图"
+    },
+    "previewNote": "2027-01-02 取自 GitHub 官方仓库 README 预览图。",
+    "previewEvidence": "official-repo-image",
+    "prompt": "Awesome Codex Subagents · 130+ 专业子代理\n\n收录 130+ 覆盖前后端研发、安全审查、架构设计与测试等场景的专业 Codex 子代理角色定义。适合构建分工明确的多 Agent 研发协作流。（VoltAgent/awesome-codex-subagents，6.7k ★，MIT）\n\n官方仓库：https://github.com/VoltAgent/awesome-codex-subagents\n最近推送：2026-12-31\n官网：https://getdesign.md/\n\n仅收录，未安装。请先核对项目依赖与对应 Skill 说明后再按需接入。",
+    "en": {
+      "title": "Awesome Codex Subagents (130+ Specialist Roles)",
+      "description": "Collection of 130+ specialized Codex subagent definitions covering software development, review, architecture, and QA. (VoltAgent/awesome-codex-subagents, 6.7k ★, MIT)",
+      "tags": "Codex / Subagents / Roles / Engineering",
+      "license": "MIT",
+      "notes": "Collection of 130+ specialized Codex subagent definitions covering software development, review, architecture, and QA. (VoltAgent/awesome-codex-subagents, 6.7k ★, MIT)\nRepository: https://github.com/VoltAgent/awesome-codex-subagents\nLast pushed: 2026-12-31\nWebsite: https://getdesign.md/\nSaved for reference only (not installed).",
+      "previewNote": "Official preview image from the GitHub repository README (2027-01-02)."
+    }
+  },
+  {
     "id": "website-ml-depth-pro-2",
     "kind": "website",
     "title": "Depth Pro 2（苹果开源锐利且时序一致的单目度量深度估计模型）",
