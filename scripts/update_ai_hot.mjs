@@ -118,17 +118,18 @@ export function attachReport(item,body){
  const known=new Set([...numbers(raw),...spelled(raw)]);
  // Each row ends with the numbers of the source sentences behind it, and those must contain every figure in the row.
  const lines=sentences(item);
- const backed=(n,max)=>v=>{
+ const backed=(n,max,most=4)=>v=>{
   if(!Array.isArray(v)||v.length!==n+1||!v.slice(0,n).every(x=>text(x,max)))return false;
   const refs=[v[n]].flat();
-  if(!refs.length||refs.length>4||refs.some(i=>!Number.isInteger(i)||!lines[i]))return false;
+  if(!refs.length||refs.length>most||refs.some(i=>!Number.isInteger(i)||!lines[i]))return false;
   const quote=refs.map(i=>lines[i]).join(' '),quoted=new Set([...numbers(quote),...spelled(quote)]);
   return v.slice(0,n).every(x=>numbers(x).every(d=>quoted.has(d)));
  };
- const keep=(rows,n,max,limit)=>(Array.isArray(rows)?rows:[]).filter(backed(n,max)).slice(0,limit).map(v=>v.slice(0,n).map(x=>x.trim()));
+ const keep=(rows,n,max,limit,most)=>(Array.isArray(rows)?rows:[]).filter(backed(n,max,most)).slice(0,limit).map(v=>v.slice(0,n).map(x=>x.trim()));
  if(!text(body?.title,60)||!text(body.lead,150)||!Number.isInteger(body.evidence)||!lines[body.evidence])return;
  const data=keep(body.data,2,90,5),points=keep(body.points,1,220,4).flat();
- if(data.length<2||points.length<2)return;
+ const intro=keep(body.intro,1,260,2,6).flat();
+ if(data.length<2||points.length<2||intro.length!==2||intro.some(s=>s.length<40))return;
  const cols=body.compare?.cols,rows=Array.isArray(cols)&&cols.length===2&&cols.every(x=>text(x,40)&&!/上一代或对手|^(?:这次|前者|后者)$|写出/.test(x))?keep(body.compare.rows,3,90,6):[];
  const compare=rows.length?{cols,rows}:null;
  const when=backed(1,200)(body.when)?body.when[0].trim():'原文没有给出时间';
@@ -136,7 +137,7 @@ export function attachReport(item,body){
  if(numbers(body.title+' '+body.lead).some(n=>!known.has(n))||/全球第一|史上最强|业内首个|实锤|吊打|碾压/.test(body.lead)||hollow(body.lead,body.title))return;
  const secondary=media.has(item.source);
  if(secondary&&/我们|我司|本公司/.test(body.lead))return;
- item.report={title:body.title.trim(),lead:body.lead.trim(),data,...(compare?{compare}:{}),points,when,...(limit?{limit}:{})};
+ item.report={title:body.title.trim(),lead:body.lead.trim(),intro,data,...(compare?{compare}:{}),points,when,...(limit?{limit}:{})};
  if(secondary&&!item.report.lead.includes(item.source))item.report.lead='据'+item.source+'报道，'+item.report.lead;
  item.evidence=lines[body.evidence].slice(0,100);
  const actors=({

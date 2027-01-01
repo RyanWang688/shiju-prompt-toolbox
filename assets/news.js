@@ -101,14 +101,16 @@ function panel(heading,html){
  if(!sheet.open)sheet.showModal();
  sheet.scrollTop=0;
 }
-// Conclusion first, then the numbers, what changed against the last version or a rival, how, and when people can use it.
+// The story first (what happened, why it matters), then how it works, the numbers, what changed against the last version or a rival, how, and when people can use it.
 function brief(r){
  const part=(heading,html)=>html?`<h3>${esc(tr(heading))}</h3>${html}`:'';
  const p=s=>s?`<p>${esc(s)}</p>`:'';
- return `<p class="verdict">${esc(r.lead)}</p>`
+ const [what,why]=r.intro||[r.lead];
+ return part('发生了什么',p(what))
+ +part('为什么值得看',p(why))
+ +part('关键在哪',`<ul>${r.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)
  +part('关键数据',`<dl class="figures">${r.data.map(([k,v])=>`<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`)
  +part('对比',r.compare?`<div class="versus"><table><thead><tr><td></td>${r.compare.cols.map(c=>`<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>${r.compare.rows.map(([k,...v])=>`<tr><th scope="row">${esc(k)}</th>${v.map(x=>`<td>${esc(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`:'')
- +part('关键在哪',`<ul>${r.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`)
  +part('什么时候能用上',p(r.when))
  +part('还差什么',p(r.limit));
 }

@@ -133,7 +133,6 @@ body.is-news-mode{--n-side:#fff}html[data-theme=dark] body.is-news-mode{--n-side
 .news-sheet h2{font-size:22px;line-height:1.45;margin:0}
 .news-sheet h3{font-size:15px;margin:20px 0 4px}
 .news-sheet p{font-size:15px;line-height:1.85;margin:0;overflow-wrap:anywhere}
-.news-sheet .verdict{margin-top:16px;padding:12px 15px;border-radius:12px;background:var(--n-wash);font-size:16px;line-height:1.75}
 .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px;margin:8px 0 0}
 .figures div{display:flex;flex-direction:column;gap:3px;padding:10px 13px;border:1px solid var(--line);border-radius:10px;background:var(--n-card)}
 .figures dt{font-size:12px;color:var(--muted)}.figures dd{margin:0;font-size:16px;font-weight:650;line-height:1.45;overflow-wrap:anywhere}

@@ -48,13 +48,13 @@ assert.equal(a.trend,undefined);
 markTrending([a],[hit],now);
 assert.equal(a.trend.points,300);
 const Q='Fixes take 12 minutes, down from 30 minutes.',P='It tests each fix and is available to subscribers now.';
-const result={title:'编程模型更省时间',lead:'我们的新模型把修一个错误的时间压到 12 分钟，上一代要 30 分钟，订阅用户现在就能用。',data:[['修复时间','12 分钟',[2]],['开放范围','订阅用户',[3]]],compare:{cols:['上一代','新模型'],rows:[['修复时间','30 分钟','12 分钟',[2]],['准确率','30%','99%',[2]]]},points:[['先定位再改，少走弯路。',[2]],['改完会自己跑测试。',[3]]],when:['订阅用户现在就能用。',[3]],limit:'范围',evidence:0,chat:['你怎么看？','我会先试试。']};
+const result={title:'编程模型更省时间',lead:'我们的新模型把修一个错误的时间压到 12 分钟，上一代要 30 分钟，订阅用户现在就能用。',intro:[['我们推出了新的编程模型，它能自己定位错误、修改代码并运行测试，订阅用户现在就可以在编辑器里直接使用它。',[2,3]],['以前修一个错误要来回折腾很久，新模型会先找到问题在哪，再动手改，改完自己检查一遍，适合每天写代码的人。',[2]]],data:[['修复时间','12 分钟',[2]],['开放范围','订阅用户',[3]]],compare:{cols:['上一代','新模型'],rows:[['修复时间','30 分钟','12 分钟',[2]],['准确率','30%','99%',[2]]]},points:[['先定位再改，少走弯路。',[2]],['改完会自己跑测试。',[3]]],when:['订阅用户现在就能用。',[3]],limit:'范围',evidence:0,chat:['你怎么看？','我会先试试。']};
 launch.body=Q+' '+P;
 attachReport(launch,{...result,lead:result.lead+'提速 999 倍。'});
 assert.equal(launch.report,undefined);
 attachReport(launch,{...result,evidence:99});
 assert.equal(launch.report,undefined);
-for(const bad of [{lead:'量子位采访了清华创业团队，聊了他们对 Skydive 和视觉模型创新的看法。'},{title:'产品和具体变动'},{data:[]},{points:[['只有一条',[2]]]},{data:[['提升','88%',[2]],['范围','全部',[3]]]},{data:[['修复时间','12 分钟',[99]],['范围','全部',[3]]]}]){
+for(const bad of [{lead:'量子位采访了清华创业团队，聊了他们对 Skydive 和视觉模型创新的看法。'},{title:'产品和具体变动'},{data:[]},{points:[['只有一条',[2]]]},{intro:null},{intro:[['太短',[2]],['也太短',[2]]]},{intro:[['以前修一个错误要来回折腾很久，新模型会先找到问题在哪，再动手改，改完自己检查一遍，适合每天写代码的人。',[2]],['以前修一个错误要来回折腾很久，新模型会先找到问题在哪，再动手改，改完自己检查一遍，适合每天写代码的人。提速 88%。',[2]]]},{data:[['提升','88%',[2]],['范围','全部',[3]]]},{data:[['修复时间','12 分钟',[99]],['范围','全部',[3]]]}]){
  attachReport(launch,{...result,...bad});
  assert.equal(launch.report,undefined,JSON.stringify(bad));
 }
@@ -68,6 +68,7 @@ assert.equal(launch.report.when,'原文没有给出时间');
 assert.equal(launch.discussion.length,2);
 assert.ok(!launch.report.chat);
 for(const m of data.messages){
+ if(m.report)assert.ok(Array.isArray(m.report.intro)&&m.report.intro.length===2&&m.report.intro.every(s=>typeof s==='string'&&s.length>=40&&s!==m.report.lead),m.id+' needs a two-paragraph introduction');
  assert.ok(m.sourceType);
  // Older automatic items may predate this format, but every stored report must fill the dialog.
  const r=m.report;
