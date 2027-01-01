@@ -1,4 +1,5 @@
 // Public newsroom feeds and release logs. Preview discovery is restricted to trusted publishers.
+import {write} from './news_editor.mjs';
 import {article,discover} from './news_media.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -157,7 +158,8 @@ export function eligible(m,now=Date.now()){
  const feed=feeds.find(([company,source])=>m.company===company&&m.source===source);
  if(!feed||media.has(m.source)||!(age>=0&&age<10800000)||!m.desc?.trim())return false;
  const url=new URL(m.url);
- if(url.origin!==new URL(feed[2]).origin)return false;
+ // GitHub serves its changelog feed from github.blog but links to blog.github.com.
+ if(url.origin!==new URL(feed[2]).origin.replace('//github.blog','//blog.github.com'))return false;
  if(url.hostname==='github.com'&&!url.pathname.startsWith('/'+m.source+'/releases/tag/'))return false;
  if(/\b(?:rumou?r(?:s|ed)?|reportedly|leaked|webinar|roundup|recap|tutorial|how to)\b|据传|疑似|爆料|周报|教程/i.test(m.original))return false;
  return !/ · v?\d+\.\d+\.[1-9]\d*$/i.test(m.original)||/security advisory|critical vulnerability|CVE-\d+/i.test(m.desc);
@@ -168,13 +170,8 @@ export function review(item,body){
  return Boolean(item.report&&item.evidence);
 }
 async function edit(item){
- if(!process.env.NEWS_KEY)return;
  item.body=await article(item);
- const res=await fetch('https://shiju-news-editor.shiju-prompt-toolbox.workers.dev/',{
-  method:'POST',signal:AbortSignal.timeout(150000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
-  body:JSON.stringify({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,sentences:sentences(item).map((s,i)=>'['+i+'] '+s).join('\n')})});
- if(!res.ok)throw Error('editor '+res.status);
- return review(item,await res.json());
+ return review(item,await write({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,sentences:sentences(item).map((s,i)=>'['+i+'] '+s).join('\n')}));
 }
 export function markTrending(messages,hits,now=Date.now()){
  for(const hit of hits){
@@ -186,6 +183,7 @@ export function markTrending(messages,hits,now=Date.now()){
  }
 }
 async function main(){
+ if(!process.env.GEMINI_API_KEY){console.log('::warning::GEMINI_API_KEY is not set, so no news was written. Add it under Settings > Secrets and variables > Actions.');return}
  const prev=JSON.parse(fs.readFileSync(file,'utf8'));
  const existing=prev.version===2?prev.messages:prev.messages.filter(m=>new URL(m.sourceUrl).pathname!=='/').map(m=>({
   id:m.id,company:prev.companies[m.companyId].shortName,source:m.sourceName,url:m.sourceUrl,original:m.title,excerpt:m.details.slice(0,230),domain:'模型与研究',at:m.date+'T'+m.time+':00.000Z'}));
@@ -201,15 +199,11 @@ async function main(){
  if(!all.flat().length)throw Error('No recent dated items; keeping previous feed');
  const now=Date.now();
  const candidates=select(all.flat().filter(m=>eligible(m,now)),existing,8);
- if(!process.env.NEWS_KEY&&candidates.length)throw Error('Missing editor credentials');
  const accepted=[];
  let failed=0;
- for(let i=0;i<candidates.length;i+=2){
-  const batch=await Promise.all(candidates.slice(i,i+2).map(async m=>{
-   try{return await edit(prepare(m))?m:null}
-   catch(e){failed++;console.warn('Review unavailable',e.name);return null}
-  }));
-  accepted.push(...batch.filter(Boolean));
+ for(const m of candidates){
+  try{if(await edit(prepare(m)))accepted.push(m)}
+  catch(e){failed++;console.warn('Review unavailable',e.message)}
  }
  if(failed&&failed===candidates.length)throw Error('Editorial service unavailable');
  const added=select(accepted,existing,3);

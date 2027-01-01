@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {parse,select,markTrending,prepare,attachReport,hollow} from './scripts/update_ai_hot.mjs';
 import editor from './cloud/news.mjs';
+import {write,gemini} from './scripts/news_editor.mjs';
 const now=Date.parse('2027-01-01T00:00:00Z');
 const source=['Anthropic','anthropics/claude-code','https://github.com/anthropics/claude-code/releases.atom','编程工具'];
 const atom='<entry><title>v2.1</title><published>2026-12-31T23:00:00Z</published><link href="https://github.com/example/release"/><content>Fix</content></entry>';
@@ -14,24 +15,25 @@ assert.equal(parse(atom.replace('https:','javascript:'),source,now).length,0);
 assert.equal(parse(atom.replace('2026-','2028-'),source,now).length,0);
 assert.deepEqual(select([b,a,a,{...a,url:'https://example.com/two',original:'Other'}],[],2),[a,b]);
 assert.deepEqual(select([a,b],[a],4),[b]);
-assert.equal((await editor.fetch(new Request('https://local',{method:'POST'}),{})).status,403);
+// The built-in AI serves chat only: any other request ends before reaching a model.
+let spent=0;
+const quota={NEWS_KEY:'k',MODEL:'m',AI:{run:async()=>{spent++;return {response:'{}'}}}};
+assert.equal((await editor.fetch(new Request('https://local',{method:'POST',headers:{Authorization:'Bearer k'},body:'{}'}),quota)).status,404);
+assert.equal(spent,0);
 {
- // Tone pass: a lively line replaces the plain one only when its figures and the second check hold.
- const plain='修一个错误只要 12 分钟，上一代要 30 分钟。',fun='我们的新模型修错误像泡了杯浓咖啡：12 分钟收工，上一代要磨蹭 30 分钟，订阅用户现在就能使唤它。';
- const draft={publish:true,title:'修错更快',lead:plain,data:[['耗时','12 分钟',[1]]],points:[['先定位再改',[1]]],when:['现在',[1]],compare:null,limit:''};
- const lead=async(...replies)=>{
-  const queue=[draft,{wrong:[]},...replies];
-  const env={NEWS_KEY:'k',MODEL:'m',AI:{run:async()=>{const r=queue.length>1?queue.shift():queue[0];if(r instanceof Error)throw r;return {choices:[{message:{content:JSON.stringify(r)}}]}}}};
-  const res=await editor.fetch(new Request('https://local',{method:'POST',headers:{Authorization:'Bearer k'},body:JSON.stringify({company:'Test',sentences:'[0] x'})}),env);
-  assert.equal(res.status,200);
-  return (await res.json()).lead;
- };
- const wild=fun.replace('12','3');
- assert.equal(await lead({serious:false,options:[wild,fun]},{wrong:[]}),fun);
- assert.equal(await lead({serious:false,options:[fun]},{wrong:['option0']}),plain);
- assert.equal(await lead({serious:false,options:[wild]},{wrong:[]}),plain);
- assert.equal(await lead({serious:true,options:[fun]},{wrong:[]}),plain);
- assert.equal(await lead(Error('quota')),plain);
+ const draft=()=>({publish:true,title:'修错更快',lead:'十二分钟收工',intro:[['甲',[1]],['乙',[1]]],data:[['耗时','12 分钟',[1]],['范围','全部',[1]]],points:[['先定位',[1]]],when:['现在',[1]],compare:{cols:['旧','新'],rows:[['耗时','30','12',[1]]]},limit:'自测'});
+ const run=(...replies)=>write({company:'Test'},async()=>replies.shift());
+ assert.deepEqual(await run({publish:false}),{publish:false});
+ assert.deepEqual(await run(draft(),{wrong:['intro1']}),{publish:false});
+ const kept=await run(draft(),{wrong:['data0','compare0','when','limit']});
+ assert.deepEqual([kept.data.length,kept.compare.rows.length,kept.when[0],kept.limit],[1,0,'原文没有给出时间','']);
+ await assert.rejects(run(draft(),{}));
+ // Gemini: one retry when the free tier is busy, thinking text ignored, key kept out of the URL.
+ const real=globalThis.fetch,calls=[];
+ globalThis.fetch=async(url,init)=>{calls.push([url,init]);return calls.length===1?new Response('',{status:429}):Response.json({candidates:[{content:{parts:[{thought:true,text:'{x'},{text:'{"publish":false}'}]}}]})};
+ try{assert.deepEqual(await gemini('s','c',{key:'secret',wait:0}),{publish:false})}finally{globalThis.fetch=real}
+ assert.equal(calls.length,2);
+ assert.ok(!calls[1][0].includes('secret')&&calls[1][1].headers['x-goog-api-key']==='secret');
 }
 const data=JSON.parse(readFileSync(new URL('./assets/ai-hot-news.json',import.meta.url)));
 assert.equal(data.version,2);
@@ -109,6 +111,7 @@ const release={...a,url:'https://github.com/anthropics/claude-code/releases/tag/
 assert.ok(eligible(release,now));
 assert.equal(eligible({...release,original:'claude-code · v3.0.1'},now),false);
 assert.equal(eligible({...release,url:'https://github.com/fake/fake/releases/tag/v3.0.0'},now),false);
+assert.equal(eligible({...release,company:'GitHub',source:'GitHub Changelog',original:'Copilot agents can now schedule work',url:'https://blog.github.com/changelog/x/'},now),true);
 assert.equal(eligible({...release,original:'Rumored launch'},now),false);
 assert.equal(eligible({...release,source:'IT之家'},now),false);
 assert.equal(eligible(release,now+7200000),false);

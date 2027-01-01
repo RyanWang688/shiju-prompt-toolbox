@@ -26,9 +26,9 @@ jobs:
 
       - run: node check-news.mjs
 
-      - name: Collect and summarize company updates
+      - name: Collect company updates and write them with Gemini
         env:
-          NEWS_KEY: ${{ secrets.SHIJU_NEWS_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: node scripts/update_ai_hot.mjs
 
       - name: Commit and push if updated

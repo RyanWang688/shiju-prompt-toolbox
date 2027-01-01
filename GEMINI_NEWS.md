@@ -1,8 +1,20 @@
 # 拾句 · Gemini 全天 AI 资讯巡查
 
-[项目规则](AGENTS.md)中的「AI 热搜榜选题与群聊」为准。两条任务各自独立。Gemini 在你的会话里交付候选，拾句通过 [GitHub Actions](https://github.com/RyanWang688/shiju-prompt-toolbox/actions/workflows/ai-hot-refresh.yml) 每 3 小时的第 17 分钟（UTC）检查订阅源，经现有 Cloudflare 编辑审核后发布。Gemini 结果不会自动写进网站。两者都不需要个人电脑开机。
+[项目规则](AGENTS.md)中的「AI 热搜榜选题与群聊」为准。网站更新和 Gemini 应用里的推送是两回事。
 
-## 设置
+## 让 Gemini 自动更新网站
+
+[GitHub 定时任务](https://github.com/RyanWang688/shiju-prompt-toolbox/actions/workflows/ai-hot-refresh.yml)每 3 小时的第 17 分钟（UTC）检查订阅源，读取正文后交给 Gemini（`gemini-helium`）写稿和复核，合格才发布。不使用网站内置 AI 的额度，也不需要个人电脑开机。只需设置一次：
+
+1. 在 [Google AI Studio](https://aistudio.google.com/api-keys) 创建 API 密钥。
+2. 打开仓库的 [Actions secrets](https://github.com/RyanWang688/shiju-prompt-toolbox/settings/secrets/actions/new)，Name 填 `GEMINI_API_KEY`，Secret 粘贴密钥并保存。
+3. 在定时任务页面点 Run workflow 试跑一次。
+
+没有密钥时任务会跳过并给出提醒，网站保持原样。免费额度以 AI Studio 里显示的为准，免费版不含联网搜索，所以新闻线索来自订阅源。
+
+## 在 Gemini 应用里收推送（可选）
+
+这条任务只把候选发到你的 Gemini 会话，不会写进网站。
 
 打开 [Gemini](https://gemini.google.com/)，新建对话，复制下方整段并发送。查看任务确认卡和下一次执行时间，再到设置里的定时任务核对，只有普通文字答复不算创建成功。默认按墨尔本当地时间交付，夏令时随当地时区。只启用一种排程，避免重复。
 
