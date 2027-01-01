@@ -34,7 +34,7 @@ function verify(m,now=Date.now()){
  ok(words(r.when,2,400)&&(!r.limit||words(r.limit,2,400)),'when or limit');
  for(const v of r.refs||[])ok(v.length===2&&new URL(v[1]).protocol==='https:','refs');
  for(const [name,line] of m.discussion||[])ok(name&&line,'discussion');
- if(stamp<=SINCE)return;
+ if(stamp<=SINCE&&!FIRSTHAND.includes(m.sourceType))return;
  ok(stamp<=now+600000,'published in the future');
  ok(FIRSTHAND.includes(m.sourceType),'source must be first-hand');
  for(const u of [m.url,...(r.refs||[]).map(v=>v[1])])ok(!RESOLD.test(new URL(u).hostname),'second-hand source '+u);
