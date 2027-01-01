@@ -1,6 +1,8 @@
+import {ask} from './group.mjs';
 // Only the scheduled importer has this credential. No public inference API.
 export default {
   async fetch(request, env) {
+    if(new URL(request.url).pathname==='/ask')return ask(request,env);
     if(request.method!=='POST'||!env.NEWS_KEY||request.headers.get('Authorization')!=='Bearer '+env.NEWS_KEY)
       return new Response(null,{status:403});
     const raw=await request.text();

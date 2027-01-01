@@ -18,7 +18,14 @@
         "try": "读结果表时分别标出拒答率、内容风险和样本量，核对三个指标是否覆盖同一批测试。",
         "limit": "研究中的结果不能外推到所有模型或应用。"
       },
-      "sourceType": "官方来源"
+      "sourceType": "官方来源",
+      "clips": [
+        {
+          "site": "youtube",
+          "id": "vo0t_4a5ZKs",
+          "label": "Microsoft Research"
+        }
+      ]
     },
     {
       "id": "d19121d78f4ce345",
@@ -639,7 +646,22 @@
           "我选搬沙发那段。另一头的人突然停下，机器人打算怎么办？"
         ]
       ],
-      "highlight": "新一代人形机器人实机展示，覆盖运动控制与协同搬运。"
+      "highlight": "新一代人形机器人实机展示，覆盖运动控制与协同搬运。",
+      "clips": [
+        {
+          "site": "youtube",
+          "id": "QdqXwaX1sqg",
+          "label": "Tesla 官方演示"
+        },
+        {
+          "site": "bilibili",
+          "id": "BV1TT2Yz6EUE"
+        },
+        {
+          "site": "bilibili",
+          "id": "BV1Av2azaEMh"
+        }
+      ]
     },
     {
       "id": "70fdbfb89fe6913c",
@@ -689,6 +711,17 @@
           "Tesla",
           "你俩这是来验收的吧？那就把拧歪以后能不能自己退出来也记上。"
         ]
+      ],
+      "clips": [
+        {
+          "site": "bilibili",
+          "id": "BV1Ms2azuEpx"
+        },
+        {
+          "site": "youtube",
+          "id": "QdqXwaX1sqg",
+          "label": "Tesla 官方演示"
+        }
       ]
     },
     {

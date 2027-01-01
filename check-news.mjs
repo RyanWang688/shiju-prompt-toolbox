@@ -41,3 +41,26 @@ for(const m of data.messages){
  assert.ok(m.sourceType);
  for(const [name,line] of m.discussion||[])assert.ok(name&&line);
 }
+
+import {players} from './scripts/news_media.mjs';
+import {ask} from './cloud/group.mjs';
+assert.deepEqual(players('<iframe src="//www.youtube.com/embed/QdqXwaX1sqg"></iframe><iframe src="https://player.bilibili.com/player.html?bvid=BV1TT2Yz6EUE"></iframe>'),[{site:'youtube',id:'QdqXwaX1sqg'},{site:'bilibili',id:'BV1TT2Yz6EUE'}]);
+assert.deepEqual(players('<iframe src="https://youtube.com.example.org/embed/QdqXwaX1sqg"></iframe>'),[]);
+{
+ const originalFetch=globalThis.fetch;
+ const request=(id='first',origin='https://ryanwang688.github.io')=>new Request('https://local/ask',{method:'POST',headers:{origin,'Content-Type':'application/json'},body:JSON.stringify({id,question:'可以量产了吗？',who:'Google'})});
+ const response={answer:'尚不能判断。',refs:[1],peer:'需要看产线数据。'};
+ const env={CHAT_RATE:{limit:()=>({success:true})},AI:{run:()=>({response})}};
+ try{
+  globalThis.fetch=async()=>Response.json({messages:[{...b,id:'first'},{...a,company:'Google',id:'second'}]});
+  assert.equal((await ask(request('first','https://example.org'),env)).status,403);
+  assert.equal((await ask(request('unknown'),env)).status,410);
+  const answer=await (await ask(request(),env)).json();
+  assert.deepEqual(answer.ids,['first']);
+  assert.equal(answer.other.name,'Tesla');
+  response.refs=[88];
+  assert.equal((await ask(request(),env)).status,422);
+  env.CHAT_RATE.limit=()=>({success:false});
+  assert.equal((await ask(request(),env)).status,429);
+ }finally{globalThis.fetch=originalFetch}
+}

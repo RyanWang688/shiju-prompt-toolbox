@@ -33,7 +33,7 @@ function row(value,name,caption,icon,selected=false,attr='room'){
 function threads(){
  const domains=[...new Set([...messages].reverse().map(m=>m.domain))];
  const group=(k,label,symbol,list)=>row(k,label,list.length?title(list.at(-1)):'暂无消息',`<i class="symbol">${symbol}</i>`,k===channel&&!company);
- $('threads').innerHTML=group('','公司群聊','✦',messages)+group('重点','重点消息','✧',messages.filter(featured))+group('★','收藏的报告','☆',messages.filter(isSaved))+'<h3>专题群</h3>'+domains.map(d=>group(d,d,marks[d]||'#',messages.filter(m=>m.domain===d))).join('');
+ $('threads').innerHTML=group('','公司群聊','✦',messages)+group('视频','发布短片','▷',messages.filter(m=>m.clips?.length))+group('重点','重点消息','✧',messages.filter(featured))+group('★','收藏的报告','☆',messages.filter(isSaved))+'<h3>专题群</h3>'+domains.map(d=>group(d,d,marks[d]||'#',messages.filter(m=>m.domain===d))).join('');
 }
 function choose(value='',name=''){
  channel=value;company=name;$('search').value='';document.body.classList.remove('browse');sheet.close();render()
@@ -45,7 +45,7 @@ $('menu').onclick=()=>document.body.classList.add('browse');
 $('search').oninput=()=>{company=channel='';render()};
 $('search').onkeydown=e=>{if(e.key==='Enter')closeMenu()};
 function controls(m){
- return [...reacts,'★'].map(emoji=>{
+ return `<button data-ask="${esc(m.id)}">↩ 回复</button>`+[...reacts,'★'].map(emoji=>{
   const on=!!reactions[m.id+'|'+emoji],label=emoji==='★'?(on?'★ 已收藏':'☆ 收藏'):emoji;
   return `<button data-react="${emoji}" aria-label="${emoji==='★'?'收藏报告':emoji}" aria-pressed="${on}">${label}</button>`;
  }).join('')
@@ -53,7 +53,7 @@ function controls(m){
 function render(jump=true){
  threads();
  const q=$('search').value.trim().toLowerCase();
- visible=messages.filter(m=>(!company||company===m.company)&&(!channel||(channel==='★'?isSaved(m):channel==='重点'?featured(m):channel===m.domain))&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].join(' ').toLowerCase().includes(q)));
+ visible=messages.filter(m=>(!company||company===m.company)&&(!channel||(channel==='★'?isSaved(m):channel==='视频'?m.clips?.length:channel==='重点'?featured(m):channel===m.domain))&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].join(' ').toLowerCase().includes(q)));
  $('results').hidden=!q;
  $('results').textContent='查看 '+visible.length+' 条结果 →';
  $('random').disabled=!visible.length;
@@ -71,8 +71,9 @@ function render(jump=true){
     ${m.trend?'<span class="flash">✦ 社区热门</span>':m.highlight?'<span class="flash">✦ 重点消息</span>':''}
     <span class="lead">${esc(m.report?.lead||'来源快讯 · '+m.original)}</span>
     <span class="source"><span class="doc">▤</span><span>${esc(m.report?title(m):m.source)}</span><b>${m.report?'读报告':'看快讯'}</b></span></button>
-    <div class="controls">${controls(m)}</div>${discussion(m)}</div></article>`
+    ${NewsChat.media(m)}<div class="controls">${controls(m)}</div>${discussion(m)}</div></article>`
  }).join('')||'<div class="day">这里暂时没有消息<br><button class="primary" data-home>查看全部消息</button></div>';
+ NewsChat.paint();
  if(jump)follow();
 }
 function panel(html){
@@ -92,7 +93,7 @@ function report(id){
  ${m.highlight?`<p class="note">✦ 重点原因 · ${esc(m.highlight)}</p>`:''}
  ${r?['facts','impact','try','limit'].map((k,i)=>`<h3>${['发生了什么','跟谁有关','可以怎么验证','还有哪些未知'][i]}</h3><p>${esc(r[k])}</p>`).join(''):`<p>${esc(m.excerpt)}</p>`}
  <details><summary>来源 · ${esc(m.source)}</summary><p>${esc(m.original)}</p>${m.evidence?`<p>原文摘录 · ${esc(m.evidence)}</p>`:''}</details>
- <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="primary">阅读原文 ↗</a>
+ <button class="primary" data-ask="${esc(m.id)}">回复消息</button><a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="primary">阅读原文 ↗</a>
  <button data-react="★" aria-pressed="${isSaved(m)}">${isSaved(m)?'取消收藏':'☆ 收藏报告'}</button>
  <p class="note">拾句根据公开资料整理，含 AI 解读。群内对话为 AI 模拟，未用作报道依据。公司名称用于归类，报道与判断请以原始资料为准。</p>`)
 }
@@ -129,12 +130,12 @@ sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
 $('status').onclick=()=>panel('<h2>消息从哪里来</h2><p>每小时检查企业博客、开源项目版本日志与科技媒体。消息按源站发布时间排列，时间按你的设备时区显示。点击头像可只看一家。</p><h3>上次内容更新</h3><p>'+esc(updated?new Date(updated).toLocaleString():'暂无记录')+'</p><p class="note">社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。模拟讨论仅供交流。收藏与表情保存在当前浏览器。</p><button class="primary" id="refresh">重新读取</button>');
 $('panel').addEventListener('click',e=>{if(e.target.id==='refresh'){sheet.close();load(true)}});
 document.addEventListener('keydown',e=>{
- if(sheet.open)return;
+ if(sheet.open||e.target.id==='question')return;
  if(e.key==='Escape')closeMenu();
  if(e.key==='/'&&document.activeElement!==$('search')){e.preventDefault();if(matchMedia('(max-width:800px)').matches)document.body.classList.add('browse');$('search').focus()}
 });
 async function load(manual=false){
- if(loading)return;
+ if(loading||!manual&&document.querySelector('.screen iframe'))return;
  loading=true;
  const base='assets/ai-hot-news.json';
  async function read(url){
@@ -164,6 +165,7 @@ async function load(manual=false){
   else if(manual)$('sub').textContent='更新失败，仍显示上次的消息';
  }finally{loading=false}
 }
+NewsChat.init();
 load();
 setInterval(()=>{if(!document.hidden)load()},600000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});

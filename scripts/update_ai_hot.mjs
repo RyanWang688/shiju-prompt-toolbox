@@ -1,4 +1,5 @@
-// Public newsroom feeds and release logs only. Never fetch URLs found in an item.
+// Public newsroom feeds and release logs. Preview discovery is restricted to trusted publishers.
+import {discover} from './news_media.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
@@ -156,6 +157,7 @@ async function main(){
  if(!all.flat().length)throw Error('No recent dated items; keeping previous feed');
  const recent=all.flat().filter(m=>Date.now()-Date.parse(m.at)<(prev.version===2?3:35)*86400000);
  const added=select(recent,existing,prev.version===2?10:22);
+ await Promise.all(added.map(discover));
  const messages=structuredClone([...existing,...added]).sort((a,b)=>a.at.localeCompare(b.at)).slice(-160);
  for(const m of messages)if(!m.sourceType)prepare(m);
  try{

@@ -6,5 +6,6 @@
   "preview_urls":false,
   "observability":{"enabled":false},
   "ai":{"binding":"AI"},
+  "ratelimits":[{"name":"CHAT_RATE","namespace_id":"8742","simple":{"limit":6,"period":60}}],
   "vars":{"MODEL":"@cf/mistralai/mistral-small-3.1-24b-instruct"}
 }
