@@ -24,7 +24,7 @@ console.log('Website filtering and safe link checks passed.');
 const groupsLine=source.split('\n').find(line=>line.startsWith('const navGroups='));
 const groups=new Function(`${groupsLine};return navGroups`)();
 assert.equal(groups.length,3);
-assert.equal(new Set(groups.flatMap(g=>g.items.map(([label])=>label))).size,5);
+assert.equal(new Set(groups.flatMap(g=>g.items.map(([label])=>label))).size,6);
 assert.deepEqual(groups.at(-1).items.map(([label])=>label),['分类'],'Theme entries collapse into one 分类 / Categories entry');
 assert.ok(!groups.some(g=>g.items.some(([label])=>label==='全部内容')),'All content is reached through the logo, not a rail button');
 assert.ok(source.includes('id="brandHome"')&&!source.includes('class="rail-brand" href='),'The logo is a button that opens all content');
@@ -92,22 +92,32 @@ for(const label of [...groups.flatMap(g=>[g.label,...g.items.map(([name])=>name)
 const notes=new Function(`${source.match(/^const categoryNotes=[\s\S]*?\};$/m)[0]};return categoryNotes`)();
 for(const [section,names] of Object.entries(topicAPI.topicNames))for(const topic of names)assert.equal(notes[`${section}/${topic}`]?.filter(Boolean).length,2,`Missing category note: ${section}/${topic}`);
 console.log('Prompt and website topics, English entries, labels and category notes passed.');
-const animateCode=source.split('\n').filter(line=>/^(const springRise=|function transitionCards\()/.test(line)).join('\n');
+const animateCode=source.split('\n').filter(line=>/^(const (springRise|newsSection|stageEl|entranceEls)=|function transitionCards\()/.test(line)).join('\n');
 let calls=0;const frames=[];
 const mockCard={dataset:{card:'one'},style:{},getBoundingClientRect:()=>({top:200,left:10,bottom:400}),animate:()=>{calls++;return {cancel(){}}}};
 const mockGrid={querySelectorAll:()=>[mockCard]};
-const transitions=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(()=>mockGrid,()=>({matches:false}),fn=>frames.push(fn),800);
+const transitions=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let category='全部内容',filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(()=>mockGrid,()=>({matches:false}),fn=>frames.push(fn),800);
 transitions(()=>{});transitions(()=>{});while(frames.length)frames.shift()();
 assert.equal(calls,1,'Interrupted transition must not animate a stale filter');
-const reduced=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(()=>mockGrid,()=>({matches:true}),()=>{throw Error('Reduced motion must not enqueue animation')},800);
+const reduced=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let category='全部内容',filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(()=>mockGrid,()=>({matches:true}),()=>{throw Error('Reduced motion must not enqueue animation')},800);
 reduced(()=>{});
 // Section changes cascade in with a spring: hidden until the frame, then one staggered animation per card.
 let cascadeOptions;const cascadeFrames=[];
 mockCard.animate=(keyframes,options)=>{cascadeOptions={keyframes,options};return {cancel(){}}};
-const cascade=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(()=>mockGrid,()=>({matches:false}),fn=>cascadeFrames.push(fn),800);
+const cascade=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let category='全部内容',filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(()=>mockGrid,()=>({matches:false}),fn=>cascadeFrames.push(fn),800);
 cascade(()=>{},true);assert.equal(mockCard.style.opacity,'0');while(cascadeFrames.length)cascadeFrames.shift()();
 assert.equal(mockCard.style.opacity,'');assert.equal(cascadeOptions.options.fill,'backwards');
 assert.ok(cascadeOptions.keyframes.some(frame=>parseFloat(frame.transform.replace('translateY(',''))<0),'Spring must overshoot above its resting place');
+// AI 热搜榜 is a section of this page, so it shares the rail, tabs and entrance motion instead of a copy of them.
+{
+  const queued=[],asked=[],post={dataset:{},style:{},played:0,getBoundingClientRect:()=>({left:0,top:100,bottom:180}),animate(){this.played++;return {cancel(){}}}};
+  const stage={querySelectorAll:s=>(asked.push(s),[post]),getBoundingClientRect:()=>({top:0})};
+  const run=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let category='AI 热搜榜',filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(id=>{assert.equal(id,'newsStage');return stage},()=>({matches:false}),fn=>queued.push(fn),800);
+  run(()=>{},true);while(queued.length)queued.shift()();
+  assert.equal(post.played,1);assert.ok(asked.every(s=>s.includes('.news-post')));
+  assert.ok(groups[0].items.some(([label])=>label==='AI 热搜榜')&&!source.includes('href="ai-hot.html"'));
+  assert.ok(readFileSync(new URL('./ai-hot.html',import.meta.url),'utf8').includes("encodeURIComponent('AI 热搜榜')"),'Old hot-news links must open the section');
+}
 console.log('Skills topic membership, saved favorites, rapid switching and reduced motion passed.');
 
 // Exercise indicator geometry and its real frame loop: the trailing edge must wait six frames.

@@ -1,5 +1,6 @@
 // UI for the private, browser-local conversation and publisher video players.
-window.NewsChat=(()=>{
+window.ShijuNewsChat=ctx=>{
+ const {$,esc,get,save,avatar,agent,title,tr,fill,log,stage,sheet,follow,bottom,home}=ctx;
  const historyKey='shiju-personal-chat-v1';
  let history=[],replyId='',pending=false,abort,selected=-1;
  const clipOK=c=>c?.site==='youtube'?/^[\w-]{11}$/.test(c.id):c?.site==='bilibili'&&/^BV[A-Za-z0-9]{10}$/.test(c.id);
@@ -7,16 +8,16 @@ window.NewsChat=(()=>{
   const clips=m.clips?.filter(clipOK)||[];
   if(!clips.length)return '';
   const poster=clips.find(c=>c.site==='youtube');
-  return `<section class="media" aria-label="相关视频">
-   <div class="screen"><button class="cover" data-play="0" aria-label="播放相关视频">
+  return `<section class="media" aria-label="${esc(tr('相关视频'))}">
+   <div class="screen"><button class="news-plain cover" data-play="0" aria-label="${esc(tr('播放相关视频'))}">
    ${poster?`<img src="https://i.ytimg.com/vi/${poster.id}/hqdefault.jpg" alt="" loading="lazy" referrerpolicy="no-referrer">`:''}
-   <span>▶</span><b>播放演示</b></button></div>
+   <span>▶</span><b>${esc(tr('播放演示'))}</b></button></div>
    <div class="sources">${clips.map((c,i)=>`<button data-play="${i}" aria-pressed="${!i}">${esc(c.label|| (c.site==='youtube'?'YouTube':'B 站 · '+(i+1)))}</button>`).join('')}</div>
-   <small>可拖动进度 · 优先开启 YouTube 中文字幕，实际字幕取决于片源</small>
+   <small>${esc(tr('可拖动进度 · 优先开启 YouTube 中文字幕，实际字幕取决于片源'))}</small>
   </section>`
  }
  function play(btn){
-  const box=btn.closest('.media'),m=messages.find(x=>x.id===btn.closest('article').dataset.id);
+  const box=btn.closest('.media'),m=ctx.messages.find(x=>x.id===btn.closest('article').dataset.id);
   const c=m.clips.filter(clipOK)[+btn.dataset.play];
   if(!c)return;
   const f=document.createElement('iframe');
@@ -25,19 +26,19 @@ window.NewsChat=(()=>{
   f.src=c.site==='youtube'?
    'https://www.youtube-nocookie.com/embed/'+c.id+'?controls=1&playsinline=1&cc_load_policy=1&cc_lang_pref=zh-Hans&hl=zh-CN&rel=0&autoplay=1':
    'https://player.bilibili.com/player.html?bvid='+c.id+'&page=1&autoplay=1&danmaku=0';
-  document.querySelectorAll('[data-stop]').forEach(stop=>{if(!box.contains(stop))stop.click()});
+  stage.querySelectorAll('[data-stop]').forEach(stop=>{if(!box.contains(stop))stop.click()});
   box.querySelector('.screen').replaceChildren(f);
-  if(!box.querySelector('[data-stop]'))box.querySelector('.sources').insertAdjacentHTML('beforeend','<button data-stop>关闭视频</button>');
+  if(!box.querySelector('[data-stop]'))box.querySelector('.sources').insertAdjacentHTML('beforeend','<button type="button" data-stop>'+esc(tr('关闭视频'))+'</button>');
   box.querySelectorAll('button[data-play]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.play===btn.dataset.play)));
   box.scrollIntoView({block:'nearest'});
  }
- const names=()=>[...new Set(messages.map(m=>m.company))];
- const getMsg=id=>messages.find(m=>m.id===id);
+ const names=()=>[...new Set(ctx.messages.map(m=>m.company))];
+ const getMsg=id=>ctx.messages.find(m=>m.id===id);
  function showTarget(id){
   replyId=id;
   const m=getMsg(id);
   $('target').hidden=!m;
-  $('target').innerHTML=m?`<span>回复 ${esc(m.company)} · ${esc(title(m))}</span><button type="button" id="discard" aria-label="取消引用">×</button>`:'';
+  $('target').innerHTML=m?`<span>${esc(tr('回复'))} ${esc(m.company)} · ${esc(title(m))}</span><button type="button" id="news-discard" class="news-plain" aria-label="${esc(tr('取消引用'))}">×</button>`:'';
   $('question').focus();
  }
  function picker(force=false){
@@ -45,7 +46,7 @@ window.NewsChat=(()=>{
   const part=input.value.match(/^@([^@，,：:\n]{0,30})$/);
   const list=names().filter(n=>force||part&&n.toLowerCase().includes(part[1].toLowerCase()));
   box.hidden=!list.length;selected=-1;
-  box.innerHTML=list.map(n=>`<button type="button" data-who="${esc(n)}">${avatar(n)}${esc(n)}</button>`).join('');
+  box.innerHTML=list.map(n=>`<button type="button" class="news-plain" data-who="${esc(n)}">${avatar(n)}${esc(n)}</button>`).join('');
  }
  function pick(n){
   const el=$('question');
@@ -57,34 +58,34 @@ window.NewsChat=(()=>{
  function paint(){
   const stream=$('personal');
   $('feed').querySelectorAll('.conversation').forEach(el=>el.remove());
-  stream.innerHTML=history.filter(h=>!channel&&!company&&!$('search').value.trim()||visible.some(m=>m.id===h.id||h.answer?.ids?.includes(m.id))).map(h=>{
+  stream.innerHTML=history.filter(h=>!ctx.filtered||ctx.visible.some(m=>m.id===h.id||h.answer?.ids?.includes(m.id))).map(h=>{
     const answer=h.answer;
     const links=answer?.ids?.map(id=>getMsg(id)).filter(Boolean)||[];
     return `<div class="conversation" data-time="${Number(h.time)||0}">
-    <div class="mine"><small>我 · ${esc(h.at)}</small><p>${h.id&&getMsg(h.id)?`<button data-report="${esc(h.id)}">↪ ${esc(title(getMsg(h.id)))}</button>`:''}${esc(h.raw)}</p></div>
-    ${answer?[answer,answer.other].filter(Boolean).map((a,i)=>`<div class="response">${avatar(a.name)}<div><small><b>${agent(a.name)}</b> · ${i?'接话 · 模拟观点':'AI 回答 · 非官方'}</small>
-    <p>${esc(a.text)}</p>${!i?links.map(m=>`<button class="citation" data-report="${esc(m.id)}">↗ ${esc(m.source)} · ${esc(title(m))}</button>`).join(''):''}
-    ${links[0]?`<button data-ask="${esc(links[0].id)}" data-speaker="${esc(a.name)}">继续问 ${esc(a.name)}</button>`:''}</div></div>`).join(''):
-    `<small class="wait">${esc(h.error||'正在查找相关报道…')}${h.error?` <button data-retry="${history.indexOf(h)}">重试</button>`:''}</small>`}
+    <div class="mine"><small>${esc(tr('我'))} · ${esc(h.at)}</small><p>${h.id&&getMsg(h.id)?`<button type="button" class="news-plain" data-report="${esc(h.id)}">↪ ${esc(title(getMsg(h.id)))}</button>`:''}${esc(h.raw)}</p></div>
+    ${answer?[answer,answer.other].filter(Boolean).map((a,i)=>`<div class="response">${avatar(a.name)}<div><small><b>${agent(a.name)}</b> · ${esc(tr(i?'接话 · 模拟观点':'AI 回答 · 非官方'))}</small>
+    <p>${esc(a.text)}</p>${!i?links.map(m=>`<button type="button" class="news-plain citation" data-report="${esc(m.id)}">↗ ${esc(m.source)} · ${esc(title(m))}</button>`).join(''):''}
+    ${links[0]?`<button data-ask="${esc(links[0].id)}" data-speaker="${esc(a.name)}">${esc(fill('继续问 {c}',{c:a.name}))}</button>`:''}</div></div>`).join(''):
+    `<small class="wait">${esc(tr(h.error||'正在查找相关报道…'))}${h.error?` <button data-retry="${history.indexOf(h)}">${esc(tr('重试'))}</button>`:''}</small>`}
     </div>`
   }).join('');
   const posts=$('feed').querySelectorAll('article');
   for(const el of [...stream.children]){
-   const next=visible.findIndex(m=>Date.parse(m.at)>Number(el.dataset.time));
+   const next=ctx.visible.findIndex(m=>Date.parse(m.at)>Number(el.dataset.time));
    const post=posts[next];
-   if(post)(post.previousElementSibling?.classList.contains('day')?post.previousElementSibling:post).before(el);
+   if(post)(post.previousElementSibling?.classList.contains('news-day')?post.previousElementSibling:post).before(el);
   }
  }
- const persist=()=>save(historyKey,history.filter(h=>h.answer||h.error));
+ const persist=()=>save(historyKey,JSON.stringify(history.filter(h=>h.answer||h.error)));
  async function send(raw){
   if(pending||!raw.trim())return;
   const mention=names().sort((a,b)=>b.length-a.length).find(n=>raw.toLowerCase().startsWith('@'+n.toLowerCase()));
   const question=raw.slice(mention?mention.length+1:0).replace(/^[\s,，:：]+/,'');
   if(raw.startsWith('@')&&!mention){picker(true);return}
   if(!question){$('question').focus();return}
-  const id=replyId,who=mention||getMsg(id)?.company||company||'';
+  const id=replyId,who=mention||getMsg(id)?.company||ctx.company||'';
   const entry={raw,id,time:Date.now(),at:new Date().toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})};
-  if(!id&&(company||channel||$('search').value))choose();
+  if(!id&&ctx.filtered)home();
   history.push(entry);history=history.slice(-40);
   pending=true;$('send').disabled=true;$('question').value='';$('question').style.height='auto';$('picks').hidden=true;
   replyId='';$('target').hidden=true;
@@ -126,20 +127,22 @@ window.NewsChat=(()=>{
    }
   };
   $('mention').onclick=()=>{if($('picks').hidden)picker(true);else $('picks').hidden=true;input.focus()};
-  $('erase').onclick=()=>{if(history.length&&confirm('清空这个浏览器里的群聊问答？不会删除报道或收藏。')){abort?.abort();history=[];persist();paint()}};
+  $('erase').onclick=()=>{if(history.length&&confirm(tr('清空这个浏览器里的群聊问答？不会删除报道或收藏。'))){abort?.abort();history=[];persist();paint()}};
   document.addEventListener('click',e=>{
-   if(!e.target.closest('#composer'))$('picks').hidden=true;
+   if(!e.target.closest('#news-composer'))$('picks').hidden=true;
+   if(!stage.contains(e.target)&&!sheet.contains(e.target))return;
    const b=e.target.closest('button');if(!b)return;
    const d=b.dataset;
    if('play'in d)play(b);
    if('stop'in d)b.closest('.media').outerHTML=media(getMsg(b.closest('article').dataset.id));
    if(d.ask){sheet.close();showTarget(d.ask);if(d.speaker)pick(d.speaker)}
-   if(b.id==='discard')showTarget('');
+   if(b.id==='news-discard')showTarget('');
    if(d.who)pick(d.who);
    if('retry'in d&&!pending){
     const h=history[+d.retry];history.splice(+d.retry,1);replyId=h.id;send(h.raw);
    }
   });
  }
- return {init,paint,media};
-})();
+ init();
+ return {paint,media};
+};
