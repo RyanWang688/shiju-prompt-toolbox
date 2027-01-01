@@ -87,15 +87,57 @@ export function select(candidates,existing,limit){
  }
  return result;
 }
+const media=new Set(['IT之家','量子位','The Robot Report']);
+const text=(s,n)=>typeof s==='string'&&s.trim()&&s.length<=n&&!/https?:|[<>\r\n]/i.test(s);
+const norm=s=>s.toLowerCase().replace(/\s+/g,'');
+export function prepare(m){
+ m.sourceType=media.has(m.source)?'媒体报道':'官方来源';
+ const t=m.original;
+ const major=/\b(?:introducing|announcing|launching|unveiling|releasing)\b/i.test(t)&&
+   /(?:GPT[-‑ ]\d|Claude (?:Opus|Sonnet|Haiku)|Gemini \d|Llama \d|DeepSeek[- ]V\d|Veo \d|new flagship|next.generation (?:GPU|robot|model))/i.test(t);
+ const milestone=/^[\w.-]+ · v?[1-9]\d*\.0\.0$/i.test(t);
+ if(!media.has(m.source)&&(major||milestone))
+  m.highlight=milestone?'官方版本日志中的主版本发布。':'官方发布标题明确提及重要模型或新一代硬件。';
+ return m;
+}
+export function attachReport(item,body){
+ const keys=['title','lead','facts','impact','try','limit'];
+ const raw=item.original+' '+(item.desc||item.excerpt||'');
+ if(!keys.every(k=>text(body?.[k],500))||!text(body.evidence,100)||norm(body.evidence).length<4||
+    !norm(raw).includes(norm(body.evidence)))return;
+ const secondary=media.has(item.source);
+ const unsupported=[body.lead,body.title,body.facts].join(' ').match(/\d+(?:\.\d+)*%?/g)||[];
+ if(unsupported.some(n=>!raw.includes(n))||/全球第一|史上最强|业内首个|实锤|吊打|碾压/.test(body.lead))return;
+ if(secondary&&/我们|我司|本公司/.test(body.lead))return;
+ item.report=Object.fromEntries(keys.map(k=>[k,body[k].trim()]));
+ if(secondary&&!item.report.lead.includes(item.source))item.report.lead='据'+item.source+'报道，'+item.report.lead;
+ item.evidence=body.evidence;
+ const actors=({
+  '机器人':['宇树','NVIDIA','Boston Dynamics','Tesla'],
+  '编程工具':['GitHub','Anthropic','OpenAI','Microsoft'],
+  '芯片与算力':['NVIDIA','Cloudflare','Microsoft','Google'],
+  '创意工具':['ComfyUI','Google','OpenAI'],
+  '开源生态':['Hugging Face','Ollama','Dify','GitHub']
+ }[item.domain]||['Google','Anthropic','OpenAI','Microsoft']).filter(x=>x!==item.company);
+ if(Array.isArray(body.chat)&&body.chat.length===2&&body.chat[0]!==body.chat[1]&&
+    body.chat.every(v=>text(v,75)&&!/\d|官宣|证实|据说|已发布|实测|宣布|我们公司|内部消息|[“”]/.test(v)))
+   item.discussion=body.chat.map((v,i)=>[actors[i],v.trim()]);
+}
 async function edit(item){
  if(!process.env.NEWS_KEY)return;
  const res=await fetch('https://shiju-news-editor.shiju-prompt-toolbox.workers.dev/',{
   method:'POST',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
-  body:JSON.stringify({title:item.original,source:item.source,abstract:item.desc||item.excerpt})});
+  body:JSON.stringify({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,abstract:item.desc||item.excerpt})});
  if(!res.ok)throw Error('editor '+res.status);
- const body=await res.json(),keys=['title','lead','facts','impact','try','limit'];
- if(keys.every(k=>typeof body[k]==='string'&&body[k].trim()&&body[k].length<=500&&!/https?:|[<>]/i.test(body[k]))){
-  item.report=Object.fromEntries(keys.map(k=>[k,body[k].trim()]));
+ attachReport(item,await res.json());
+}
+export function markTrending(messages,hits,now=Date.now()){
+ for(const hit of hits){
+  if(!Number.isInteger(hit.points)||hit.points<300||!/^\d+$/.test(hit.objectID)||!Number.isInteger(hit.created_at_i))continue;
+  const age=now-hit.created_at_i*1000;
+  if(age<0||age>48*3600000)continue;
+  const m=messages.find(v=>v.url===hit.url);
+  if(m&&!m.trend)m.trend={points:hit.points,id:hit.objectID,at:new Date(now).toISOString()};
  }
 }
 async function main(){
@@ -114,7 +156,13 @@ async function main(){
  if(!all.flat().length)throw Error('No recent dated items; keeping previous feed');
  const recent=all.flat().filter(m=>Date.now()-Date.parse(m.at)<(prev.version===2?3:35)*86400000);
  const added=select(recent,existing,prev.version===2?10:22);
- const messages=[...existing,...added].sort((a,b)=>a.at.localeCompare(b.at)).slice(-160);
+ const messages=structuredClone([...existing,...added]).sort((a,b)=>a.at.localeCompare(b.at)).slice(-160);
+ for(const m of messages)if(!m.sourceType)prepare(m);
+ try{
+  const since=Math.floor(Date.now()/1000-172800);
+  const r=await fetch('https://hn.algolia.com/api/v1/search?tags=story&numericFilters=points%3E%3D300,created_at_i%3E'+since+'&hitsPerPage=100',{signal:AbortSignal.timeout(8000)});
+  if(r.ok)markTrending(messages,(await r.json()).hits);
+ }catch{console.warn('Community signals unavailable')}
  const queue=messages.filter(m=>!m.report).reverse().slice(0,prev.version===2?8:26);
  for(let i=0;i<queue.length;i+=2){
   await Promise.all(queue.slice(i,i+2).map(item=>edit(item).catch(e=>console.warn('Digest unavailable',e.name))));

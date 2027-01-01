@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {parse,select} from './scripts/update_ai_hot.mjs';
+import {parse,select,markTrending,prepare,attachReport} from './scripts/update_ai_hot.mjs';
 import editor from './cloud/news.mjs';
 const now=Date.parse('2027-01-01T00:00:00Z');
 const source=['Anthropic','anthropics/claude-code','https://github.com/anthropics/claude-code/releases.atom','编程工具'];
@@ -20,3 +20,24 @@ assert.equal(data.version,2);
 assert.equal(new Set(data.messages.map(m=>m.id)).size,data.messages.length);
 assert.ok(data.messages.every((m,i)=>/^https:/.test(m.url)&&new URL(m.url).pathname!=='/'&&Date.parse(m.at)>0&&(!i||m.at>=data.messages[i-1].at)));
 console.log('Checked news sources, publication order, deduplication, source rotation and editor access');
+
+const launch=prepare({...a,original:'Introducing GPT-7'});
+assert.ok(launch.highlight);
+assert.equal(prepare({...launch,highlight:null,source:'IT之家'}).highlight,null);
+const hit={points:300,objectID:'1234',created_at_i:now/1000-100,url:a.url};
+markTrending([a],[{...hit,url:a.url+'x'},{...hit,points:299},{...hit,created_at_i:now/1000-180000}],now);
+assert.equal(a.trend,undefined);
+markTrending([a],[hit],now);
+assert.equal(a.trend.points,300);
+const result={title:'发布',lead:'我们更新了工具',facts:'更新内容',impact:'影响',try:'操作',limit:'范围',evidence:'Introducing',chat:['你怎么看？','我会先试试。']};
+attachReport(launch,{...result,lead:'提速999倍'});
+assert.equal(launch.report,undefined);
+attachReport(launch,{...result,evidence:'not in this source'});
+assert.equal(launch.report,undefined);
+attachReport(launch,result);
+assert.equal(launch.discussion.length,2);
+assert.ok(!launch.report.chat);
+for(const m of data.messages){
+ assert.ok(m.sourceType);
+ for(const [name,line] of m.discussion||[])assert.ok(name&&line);
+}

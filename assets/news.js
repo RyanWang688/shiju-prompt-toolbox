@@ -4,11 +4,17 @@ const log=$('log'),sheet=$('sheet'),root=document.documentElement;
 const get=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch{return def}};
 const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
 const key='shiju-ai-hot-reactions-v1',reactions=get(key,{});
-const brands={'OpenAI':['OA','#212126'],'Anthropic':['An','#bf603c'],'Google':['G','#3269cd'],'DeepMind':['DM','#4559cd'],'NVIDIA':['NV','#457619'],'Tesla':['T','#c62839'],'Hugging Face':['HF','#ffd43b'],'Microsoft':['MS','#126d97'],'GitHub':['GH','#343138'],'xAI':['𝕏','#19191c'],'IT之家':['IT','#ca3333'],'量子位':['Q','#205ec4'],'机器人观察':['R','#226e68']};
+const domains={"Microsoft":"microsoft.com","NVIDIA":"nvidia.com","OpenAI":"openai.com","Cloudflare":"cloudflare.com","ComfyUI":"comfy.org","GitHub":"github.com","Ollama":"ollama.com","Dify":"dify.ai","vLLM":"vllm.ai","DeepMind":"deepmind.google","LangChain":"langchain.com","Google":"google.com","机器人观察":"therobotreport.com","Hugging Face":"huggingface.co","量子位":"qbitai.com","IT之家":"ithome.com","Tesla":"tesla.com","Anthropic":"anthropic.com","xAI":"x.ai","DeepSeek":"deepseek.com","阿里通义":"qwen.ai","字节跳动":"bytedance.com","宇树":"unitree.com","Boston Dynamics":"bostondynamics.com","Figure":"figure.ai","小米":"mi.com","腾讯":"tencent.com","百度":"baidu.com","华为":"huawei.com"};
 const marks={'模型与研究':'∑','产业动态':'↗','产品应用':'◎','开源生态':'⌘','芯片与算力':'▦','机器人':'⚙','编程工具':'{ }','创意工具':'✳','安全与隐私':'◇'};
-const avatar=name=>{
- const [text,color]=brands[name]||[name.slice(0,2),['#6b4c95','#0d7165','#4a60b2','#a35815'][name.length%4]];
- return `<span class="avatar" style="background:${color};color:${color==='#ffd43b'?'#171717':'white'}">${esc(text)}</span>`;
+const avatar=name=>`<span class="avatar">${Object.hasOwn(domains,name)?`<img src="assets/news-logos/${domains[name]}.png" alt="" width="30" height="30">`:esc(name.slice(0,2))}</span>`;
+const featured=m=>m.highlight||m.trend;
+const agent=name=>esc(name)+(/AI$/i.test(name)?'':' AI');
+const discussion=m=>{
+ if(!m.discussion?.length)return '';
+ return `<details class="discussion" ${featured(m)||m===visible.at(-1)?'open':''}>
+ <summary>AI 模拟讨论 · ${m.discussion.length} 条回复 <small>非公司表态</small></summary>
+ ${m.discussion.map(([who,words],i)=>`<div class="turn">${avatar(who)}<div><small><b>${agent(who)}</b> 回复 ${esc(i?m.discussion[i-1][0]:m.company)}</small><p>${esc(words)}</p></div></div>`).join('')}
+ </details>`;
 };
 let messages=[],visible=[],updated='',channel='',company='',activeId='',loading=false;
 const title=m=>m.report?.title||m.original;
@@ -27,7 +33,7 @@ function row(value,name,caption,icon,selected=false,attr='room'){
 function threads(){
  const domains=[...new Set([...messages].reverse().map(m=>m.domain))];
  const group=(k,label,symbol,list)=>row(k,label,list.length?title(list.at(-1)):'暂无消息',`<i class="symbol">${symbol}</i>`,k===channel&&!company);
- $('threads').innerHTML=group('','公司群聊','✦',messages)+group('★','收藏的报告','☆',messages.filter(isSaved))+'<h3>专题群</h3>'+domains.map(d=>group(d,d,marks[d]||'#',messages.filter(m=>m.domain===d))).join('');
+ $('threads').innerHTML=group('','公司群聊','✦',messages)+group('重点','重点消息','✧',messages.filter(featured))+group('★','收藏的报告','☆',messages.filter(isSaved))+'<h3>专题群</h3>'+domains.map(d=>group(d,d,marks[d]||'#',messages.filter(m=>m.domain===d))).join('');
 }
 function choose(value='',name=''){
  channel=value;company=name;$('search').value='';document.body.classList.remove('browse');sheet.close();render()
@@ -47,24 +53,25 @@ function controls(m){
 function render(jump=true){
  threads();
  const q=$('search').value.trim().toLowerCase();
- visible=messages.filter(m=>(!company||company===m.company)&&(!channel||(channel==='★'?isSaved(m):channel===m.domain))&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].join(' ').toLowerCase().includes(q)));
+ visible=messages.filter(m=>(!company||company===m.company)&&(!channel||(channel==='★'?isSaved(m):channel==='重点'?featured(m):channel===m.domain))&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].join(' ').toLowerCase().includes(q)));
  $('results').hidden=!q;
  $('results').textContent='查看 '+visible.length+' 条结果 →';
  $('random').disabled=!visible.length;
  $('room').textContent=q?'搜索结果':company|| (channel==='★'?'收藏的报告':channel)||'AI 公司群';
- $('sub').textContent=new Set(visible.map(m=>m.company)).size+' 个资讯 Agent · '+visible.length+' 条消息 · 非官方发言';
+ $('sub').textContent=new Set(visible.map(m=>m.company)).size+' 位 Agent · '+visible.length+' 条 · 非官方发言';
  let last='',prior=new Map();
  $('feed').innerHTML=visible.map(m=>{
    const d=day(m),divider=d===last?'':`<div class="day">${d}</div>`;last=d;
    const prev=prior.get(m.domain);prior.set(m.domain,m);
    const related=prev&&prev.company!==m.company&&new Date(m.at)-new Date(prev.at)<86400000&&['机器人','编程工具','安全与隐私','芯片与算力'].includes(m.domain);
    return divider+`<article data-id="${esc(m.id)}"><button data-company="${esc(m.company)}" aria-label="只看${esc(m.company)}">${avatar(m.company)}</button>
-    <div class="post"><div class="meta"><b>${esc(m.company)}</b><small>${esc(m.domain)} · ${time(m)}</small><small>${esc(m.source)}</small></div>
+    <div class="post"><div class="meta"><b>${agent(m.company)}</b><small>${esc(m.sourceType||m.domain)} · ${time(m)}</small><small>${esc(m.source)}</small></div>
     ${related?`<button class="reply" data-report="${esc(prev.id)}">同话题 · ${esc(prev.company)}　${esc(title(prev))}</button>`:''}
-    <button class="bubble" data-report="${esc(m.id)}">
-    <span class="lead">${esc(m.report?.lead||m.excerpt?.slice(0,116)||'来源尚未提供摘要。')}</span>
-    <span class="source"><span class="doc">▤</span><span>${esc(title(m))}</span><b>${m.report?'读报告':'看快讯'}</b></span></button>
-    <div class="controls">${controls(m)}</div></div></article>`
+    <button class="bubble${featured(m)?' spotlight':''}" data-report="${esc(m.id)}">
+    ${m.trend?'<span class="flash">✦ 社区热门</span>':m.highlight?'<span class="flash">✦ 重点消息</span>':''}
+    <span class="lead">${esc(m.report?.lead||'来源快讯 · '+m.original)}</span>
+    <span class="source"><span class="doc">▤</span><span>${esc(m.report?title(m):m.source)}</span><b>${m.report?'读报告':'看快讯'}</b></span></button>
+    <div class="controls">${controls(m)}</div>${discussion(m)}</div></article>`
  }).join('')||'<div class="day">这里暂时没有消息<br><button class="primary" data-home>查看全部消息</button></div>';
  if(jump)follow();
 }
@@ -80,11 +87,14 @@ function report(id){
  const r=m.report;
  panel(`<div id="byline">${avatar(m.company)}<div><b>${esc(m.company)} · ${esc(m.domain)}</b><br><small>${day(m)} ${time(m)}</small></div></div>
  <h2>${esc(title(m))}</h2>
+ <small>${esc(m.sourceType||'公开来源')} · ${esc(m.source)}</small>
+ ${m.trend?`<p class="note">✦ 社区热门 · <a style="text-decoration:underline" target="_blank" rel="noopener noreferrer" href="https://news.ycombinator.com/item?id=${esc(m.trend.id)}">Hacker News · ${esc(m.trend.points)} 分</a> · ${esc(new Date(m.trend.at).toLocaleString())} 采集</p>`:''}
+ ${m.highlight?`<p class="note">✦ 重点原因 · ${esc(m.highlight)}</p>`:''}
  ${r?['facts','impact','try','limit'].map((k,i)=>`<h3>${['发生了什么','跟谁有关','可以怎么验证','还有哪些未知'][i]}</h3><p>${esc(r[k])}</p>`).join(''):`<p>${esc(m.excerpt)}</p>`}
- <details><summary>来源 · ${esc(m.source)}</summary><p>${esc(m.original)}</p></details>
+ <details><summary>来源 · ${esc(m.source)}</summary><p>${esc(m.original)}</p>${m.evidence?`<p>原文摘录 · ${esc(m.evidence)}</p>`:''}</details>
  <a href="${esc(m.url)}" target="_blank" rel="noopener noreferrer" class="primary">阅读原文 ↗</a>
  <button data-react="★" aria-pressed="${isSaved(m)}">${isSaved(m)?'取消收藏':'☆ 收藏报告'}</button>
- <p class="note">拾句根据公开资料整理，含 AI 解读。公司名称用于归类，报道与判断请以原始资料为准。</p>`)
+ <p class="note">拾句根据公开资料整理，含 AI 解读。群内对话为 AI 模拟，未用作报道依据。公司名称用于归类，报道与判断请以原始资料为准。</p>`)
 }
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -116,7 +126,7 @@ function theme(){
 theme();
 $('theme').onclick=()=>{root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';try{localStorage.setItem('shiju-theme-v1',root.dataset.theme)}catch{}theme()};
 sheet.onclick=e=>{if(e.target===sheet)sheet.close()};
-$('status').onclick=()=>panel('<h2>消息从哪里来</h2><p>每小时检查企业博客、开源项目版本日志与科技媒体。消息按源站发布时间排列，时间按你的设备时区显示。点击头像可只看一家。</p><h3>上次内容更新</h3><p>'+esc(updated?new Date(updated).toLocaleString():'暂无记录')+'</p><p class="note">收藏与表情仅保存在当前浏览器。</p><button class="primary" id="refresh">重新读取</button>');
+$('status').onclick=()=>panel('<h2>消息从哪里来</h2><p>每小时检查企业博客、开源项目版本日志与科技媒体。消息按源站发布时间排列，时间按你的设备时区显示。点击头像可只看一家。</p><h3>上次内容更新</h3><p>'+esc(updated?new Date(updated).toLocaleString():'暂无记录')+'</p><p class="note">社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。模拟讨论仅供交流。收藏与表情保存在当前浏览器。</p><button class="primary" id="refresh">重新读取</button>');
 $('panel').addEventListener('click',e=>{if(e.target.id==='refresh'){sheet.close();load(true)}});
 document.addEventListener('keydown',e=>{
  if(sheet.open)return;
