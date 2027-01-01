@@ -1,5 +1,83 @@
 [
   {
+    "id": "website-recordly",
+    "kind": "website",
+    "title": "Recordly（开源录屏与演示视频美化）",
+    "category": "动画动效",
+    "topics": [
+      "创作工具"
+    ],
+    "tags": "录屏 / 演示视频 / 自动缩放 / 跨平台 / AGPL-3.0",
+    "description": "开源桌面录屏与剪辑软件，录完自动放大操作位置、平滑光标，还能加背景、摄像头画面和标注，导出 MP4 或 GIF。适合做产品演示、教程和网页动效展示。",
+    "pricing": "free",
+    "license": "AGPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/webadderallorg/Recordly",
+    "officialUrl": "https://www.recordly.dev",
+    "repository": "https://github.com/webadderallorg/Recordly",
+    "documentation": "https://github.com/webadderallorg/Recordly#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-recordly/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Recordly（开源录屏与演示视频美化） 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。取得官网真实截图后替换。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/webadderallorg/Recordly#readme",
+    "prompt": "Recordly（开源录屏与演示视频美化）\n\n用途\n录制屏幕后，用自动缩放、光标美化、背景边框和摄像头画面快速做成演示视频。时间线可调整缩放、剪切、变速、标注和额外音频，导出 MP4 或 GIF，工程可保存为 .recordly 文件。\n\n平台\nmacOS 14 及以上、Windows 10（Build 19041 及以上）、较新的 Linux 发行版。\n\n注意\nLinux 暂不支持隐藏系统光标。\n\n许可：AGPL-3.0\n官网：https://www.recordly.dev\n官方仓库：https://github.com/webadderallorg/Recordly",
+    "en": {
+      "title": "Recordly (Open-Source Screen Recorder and Demo Editor)",
+      "description": "Open-source desktop screen recorder and editor with auto-zoom, smooth cursors, styled backgrounds, webcam overlay and annotations. Exports MP4 or GIF. Good for product demos and tutorials.",
+      "tags": "Screen recording / Demo video / Auto zoom / Cross-platform / AGPL-3.0",
+      "license": "AGPL-3.0",
+      "notes": "Runs on macOS 14+, Windows 10 Build 19041+ and modern Linux distributions. The timeline handles zooms, trims, speed changes, annotations and extra audio. Hiding the system cursor is not supported on Linux.\nOfficial URL: https://www.recordly.dev\nRepository: https://github.com/webadderallorg/Recordly",
+      "previewNote": "Concept illustration drawn from the README on 2027-01-01. Not a real UI or output. To be replaced with a real screenshot."
+    }
+  },
+  {
+    "id": "website-vert",
+    "kind": "website",
+    "title": "VERT（浏览器本地文件格式转换）",
+    "category": "其他",
+    "topics": [
+      "实用软件"
+    ],
+    "tags": "格式转换 / WebAssembly / 本地处理 / 自托管 / AGPL-3.0",
+    "description": "开源文件格式转换工具，在浏览器里转换图片、音频和文档，支持 250 多种格式，也可用 Docker 自行部署。适合临时转换素材，又不想把文件传给陌生网站。",
+    "pricing": "free",
+    "license": "AGPL-3.0",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "source": "https://github.com/VERT-sh/VERT",
+    "officialUrl": "https://vert.sh",
+    "repository": "https://github.com/VERT-sh/VERT",
+    "documentation": "https://github.com/VERT-sh/VERT#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-vert/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "VERT（浏览器本地文件格式转换） 概念示意图（根据 README 绘制，不是真实界面或运行结果）"
+    },
+    "previewNote": "2027-01-01 根据 README 绘制概念示意图，不是真实界面或运行结果。取得官网真实截图后替换。",
+    "previewEvidence": "concept-from-readme",
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/VERT-sh/VERT#readme",
+    "prompt": "VERT（浏览器本地文件格式转换）\n\n用途\n打开网页即可转换图片、音频、文档和视频，支持 250 多种格式，不限制文件大小。图片、音频和文档主要通过 WebAssembly 在浏览器中处理，也可以用 Docker 自行部署。\n\n注意\n部分视频转换可能需要服务端处理，官方站点通过 vertd 提供。处理私密视频前先确认转换方式，或自行部署 vertd。\n\n许可：AGPL-3.0\n官网：https://vert.sh\n官方仓库：https://github.com/VERT-sh/VERT",
+    "en": {
+      "title": "VERT (In-Browser File Converter)",
+      "description": "Open-source converter for images, audio and documents that runs in the browser, with 250+ formats and Docker self-hosting. Good for quick conversions without handing files to an unknown site.",
+      "tags": "File conversion / WebAssembly / Local processing / Self-hosted / AGPL-3.0",
+      "license": "AGPL-3.0",
+      "notes": "No file size limit. Some video conversions may need server-side processing through vertd, which the official instance provides. Check the conversion mode before using private videos, or host vertd yourself.\nOfficial URL: https://vert.sh\nRepository: https://github.com/VERT-sh/VERT",
+      "previewNote": "Concept illustration drawn from the README on 2027-01-01. Not a real UI or output. To be replaced with a real screenshot."
+    }
+  },
+  {
     "id": "skill-apple-design-skill",
     "kind": "skill",
     "title": "Apple Design Skill · Apple HIG 跨平台设计审查",
