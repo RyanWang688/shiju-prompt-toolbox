@@ -1,5 +1,77 @@
 [
   {
+    "id": "website-ml-depth-pro-2",
+    "kind": "website",
+    "title": "Depth Pro 2（苹果开源锐利且时序一致的单目度量深度估计模型）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "Apple AI/ML Research 开源的单目深度估计模型（apple-aiml-research/ml-depth-pro-2，1.5k+ ★）：让普通单摄像头也能获得锐利且时间上连贯的度量级深度图（Metric Monocular Depth），支持图片与视频深度估计。许可条款请以官方仓库说明为准。",
+    "tags": "深度估计 / 单目深度 / 视频深度 / Apple / 端侧 AI / 开源",
+    "pricing": "free",
+    "prompt": "Depth Pro 2（苹果开源锐利且时序一致的单目度量深度估计模型）\n\n用途\n使用普通单摄像头对图像与视频进行锐利、时序一致的度量级深度估计（Metric Monocular Depth）。\n\n许可：请以官方仓库 LICENSE 为准\n项目主页：https://apple-aiml-research.github.io/ml-depth-pro-2/\n官方仓库：https://github.com/apple-aiml-research/ml-depth-pro-2",
+    "source": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+    "repository": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+    "officialUrl": "https://apple-aiml-research.github.io/ml-depth-pro-2/",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-ml-depth-pro-2/cover.jpg",
+      "alt": "Depth Pro 2 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/apple-aiml-research/ml-depth-pro-2",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "Depth Pro 2 (Apple Sharp & Temporally Consistent Metric Monocular Depth)",
+      "description": "Open-source monocular depth model from Apple AI/ML Research (apple-aiml-research/ml-depth-pro-2) delivering sharp, temporally consistent metric depth for images and video. Check the repo for licence terms.",
+      "tags": "Depth Estimation / Monocular Depth / Video Depth / Apple / Open Source",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only."
+    },
+    "documentation": "https://github.com/apple-aiml-research/ml-depth-pro-2#readme"
+  },
+  {
+    "id": "website-vlx-flow",
+    "kind": "website",
+    "title": "VLX-Flow（500+ Star 面向实时通用视觉智能的流式 VLM 模型）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "开源流式视觉语言模型（om-ai-lab/VLX-Flow，503 ★，Apache-2.0）：面向实时通用视觉理解（Streaming VLM for real-time general vision intelligence），适合持续视频流感知、监控分析与端侧视觉应用开发。",
+    "tags": "流式 VLM / 实时视觉 / 多模态 / 端侧 AI / 开源 / Apache-2.0",
+    "pricing": "free",
+    "prompt": "VLX-Flow（面向实时通用视觉智能的流式 VLM 模型）\n\n用途\n针对连续视频流的实时通用视觉语言理解（Streaming VLM），可用于智能监控、实时交互与端侧多模态视觉任务。\n\n许可：Apache-2.0\n官方平台：https://platform.om-ai.com\n官方仓库：https://github.com/om-ai-lab/VLX-Flow",
+    "source": "https://github.com/om-ai-lab/VLX-Flow",
+    "repository": "https://github.com/om-ai-lab/VLX-Flow",
+    "officialUrl": "https://platform.om-ai.com",
+    "addedAt": "2027-01-01",
+    "verifiedAt": "2027-01-01",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-vlx-flow/cover.jpg",
+      "alt": "VLX-Flow 预览图",
+      "width": 1200,
+      "height": 600
+    },
+    "previewSource": "https://github.com/om-ai-lab/VLX-Flow",
+    "previewEvidence": "author-official-site-screenshot",
+    "previewNote": "2027-01-01 取自 GitHub 官方仓库预览图；仅收藏。",
+    "en": {
+      "title": "VLX-Flow (500+ Star Streaming VLM for Real-Time Vision Intelligence)",
+      "description": "Apache-2.0 streaming vision-language model (om-ai-lab/VLX-Flow) built for real-time general vision intelligence over continuous video feeds.",
+      "tags": "Streaming VLM / Real-Time Vision / Multimodal / Edge AI / Apache-2.0",
+      "previewNote": "Official GitHub repository preview captured on 2027-01-01; saved for reference only.",
+      "license": "Apache-2.0"
+    },
+    "documentation": "https://github.com/om-ai-lab/VLX-Flow#readme",
+    "license": "Apache-2.0"
+  },
+  {
     "id": "website-recordly",
     "kind": "website",
     "title": "Recordly（开源录屏与演示视频美化）",
