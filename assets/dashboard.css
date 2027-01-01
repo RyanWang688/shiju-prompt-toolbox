@@ -386,27 +386,20 @@ html.theme-fade *,html.theme-fade *::before,html.theme-fade *::after{transition:
  .fav-steps{grid-template-columns:1fr}.fav-steps li{padding:16px 20px}.fav-steps li+li{border-left:0;border-top:1px solid #eeeeee}.fav-picks{padding:18px 16px 20px}.fav-picks-head{flex-direction:column;gap:2px}.dashboard .empty.start.empty-favorites .empty-note{justify-content:flex-start;text-align:left}}
 @media(prefers-reduced-motion:reduce){.fav-mini,.fav-mini-c .fav-mini-mark,.fav-mini-c .fav-mini-mark svg,.fav-toast{animation:none}.fav-mini-c{translate:0 -10px}.fav-mini-c .fav-mini-mark{background:#fff4c2;color:#e0a800}.fav-mini-c .fav-mini-mark svg{fill:#ffd43b}.fav-toast{opacity:1}.fav-pick{transition:none}}
 
-/* Format switch (Cards vs Obsidian Knowledge Graph) in the toolbar. */
-.dashboard .view-switch{display:inline-flex;align-items:center;gap:2px;height:46px;padding:3px;border:1px solid #dedede;border-radius:9px;background:#fff;flex-shrink:0}
-.dashboard .view-btn{display:grid;place-items:center;width:38px;height:38px;min-height:0;padding:0;border:0;border-radius:7px;background:transparent;color:#6b6b6b;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+/* Keep both views anchored to the same heading, independent of toolbar wrapping. */
+html{scrollbar-gutter:stable}
+.dashboard:not(.is-news-mode) .dashboard-heading{position:relative;min-height:46px;align-items:center;padding-right:98px}
+.dashboard .view-switch{--slot:38px;position:absolute;top:0;right:0;display:inline-flex;align-items:center;gap:2px;height:46px;padding:3px;border:1px solid #dedede;border-radius:9px;background:#fff}
+.dashboard .view-switch::before{content:"";position:absolute;left:3px;top:50%;width:var(--slot);height:38px;border-radius:7px;background:#191919;box-shadow:0 2px 6px #1919191f;transform:translate(0,-50%);transition:transform .36s cubic-bezier(.22,1.12,.32,1)}
+.dashboard.is-workflow-mode .view-switch::before{transform:translate(calc(100% + 2px),-50%)}
+.dashboard .view-btn{position:relative;display:grid;place-items:center;width:var(--slot);height:38px;min-height:0;padding:0;border:0;border-radius:7px;background:transparent;color:#6b6b6b;cursor:pointer;transition:color .16s ease .06s}
 .dashboard .view-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.dashboard .view-btn:hover{background:#f4f4f2;color:var(--ink)}
-.dashboard .view-btn[aria-pressed=true]{background:#191919;color:#ffd43b;box-shadow:0 2px 6px #1919191f}
-.dashboard .view-btn:focus-visible{outline:none}
+.dashboard .view-btn:hover{color:var(--ink)}
+.dashboard .view-btn[aria-pressed=true]{color:#ffd43b}
+.dashboard .view-btn:focus-visible{outline:2px solid #d9a600;outline-offset:1px}
 .dashboard .grid[hidden],.dashboard .sort-menu[hidden]{display:none!important}
-
-/* Workflow Studio: Conflict-Free Project Stack Composer. */
 ::view-transition{pointer-events:none}
-body.dashboard.is-workflow-mode .main{position:relative}
-body.dashboard.is-workflow-mode .dashboard-heading{min-height:46px;align-items:center;padding-right:104px}
-body.dashboard.is-workflow-mode #resultCount{display:none}
-body.dashboard.is-workflow-mode .toolbar{position:absolute;right:32px;top:30px;margin:0}
-@media(min-width:721px) and (max-width:1100px){body.dashboard.is-workflow-mode .toolbar{right:24px;top:26px}}
-@media(max-width:720px){
- body.dashboard.is-workflow-mode .toolbar{right:16px;top:22px}
- body.dashboard.is-workflow-mode .dashboard-heading h1{font-size:20px}
-}
-body.dashboard.is-workflow-mode .search,body.dashboard.is-workflow-mode .skill-topics{display:none!important}
+body.dashboard.is-workflow-mode :is(#resultCount,.toolbar,.skill-topics){display:none!important}
 
 .workflow-stage{display:flex;flex-direction:column;gap:20px}
 .workflow-stage[hidden]{display:none}
@@ -516,7 +509,7 @@ body.dashboard.is-workflow-mode .search,body.dashboard.is-workflow-mode .skill-t
 @media(max-width:720px){
  .dashboard .toolbar .sort-menu{flex:1;min-width:0}
  .dashboard .view-switch{height:44px}
- body.dashboard.is-workflow-mode .toolbar{margin-bottom:10px}
+
  .wf-hero{padding:18px 16px 16px;border-radius:16px}
  .wf-input-wrap{flex-wrap:wrap;padding:8px 10px;gap:8px}
  .wf-input-wrap input{flex:1 1 160px;font-size:13px}
@@ -535,7 +528,7 @@ body.dashboard.is-workflow-mode .search,body.dashboard.is-workflow-mode .skill-t
 }
 @media(prefers-reduced-motion:reduce){
  .wf-hero.is-scanning .wf-beam,.wf-recipe.is-entering,.wf-recipe.is-entering .wf-step-wrap,.wf-conn-line i{animation:none!important}
- .dashboard .view-btn,.wf-preset-chip,.wf-step,.wf-step-thumb img,.wf-shield-btn,.wf-copy-btn,.wf-step-detail,.wf-step-swap,.wf-swap-opt{transition:none}
+ .dashboard .view-switch::before,.dashboard .view-btn,.wf-preset-chip,.wf-step,.wf-step-thumb img,.wf-shield-btn,.wf-copy-btn,.wf-step-detail,.wf-step-swap,.wf-swap-opt{transition:none}
 }
 
 /* Cross-app draggable cards (Grid & Workflow Studio). */
@@ -654,11 +647,13 @@ body.is-multi-select .dashboard .card{cursor:pointer}
 @media(max-width:360px){
  .dashboard .toolbar{gap:6px}
  .dashboard .toolbar .sort-trigger{padding:0 5px;gap:2px}
- .dashboard .view-btn{width:32px}
+ .dashboard .view-switch{--slot:32px}
+ .dashboard:not(.is-news-mode) .dashboard-heading{padding-right:82px}
+ .dashboard .dashboard-heading h1{font-size:clamp(17px,5.4vw,20px)}
  .dashboard .toolbar .multi-toggle{width:36px}
  .dashboard .main{padding-inline:12px}
  .dashboard .top{padding-inline:12px}
- body.dashboard.is-workflow-mode .toolbar{right:12px}
+
 }
 
 /* Agent Lab shares the detail footer and the original resource links. */
@@ -693,6 +688,6 @@ body.is-multi-select .dashboard .card{cursor:pointer}
  #agentLab dt{margin:12px 0 2px}
 }
 
-.dashboard #openLab{margin-left:auto;align-self:center;min-height:36px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:13px}
+.dashboard #openLab{white-space:nowrap;align-self:center;min-height:46px;padding:6px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);font-size:13px}
 .dashboard #openLab:is(:hover,:focus-visible){background:#ffd43b;color:#191919;border-color:#191919}
 @media(max-width:420px){.dashboard #openLab{padding:5px 7px;font-size:12px}}
