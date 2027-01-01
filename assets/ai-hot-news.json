@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-01T07:27:04.424Z",
+  "updatedAt": "2027-01-01T07:33:54.232Z",
   "messages": [
     {
       "id": "a70ebebad4f48ceb",
@@ -241,6 +241,40 @@
       }
     },
     {
+      "id": "3a38614c1e110685",
+      "at": "2026-12-29T15:00:00.000Z",
+      "company": "Google",
+      "domain": "产品应用",
+      "source": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-december-2026/",
+      "original": "The latest AI news we announced in December 2026",
+      "report": {
+        "title": "谷歌2026年12月AI更新",
+        "lead": "谷歌在2026年12月发布了多项AI更新，具体内容是什么？",
+        "facts": "信息不足，无法提供具体改动、原理或使用条件。",
+        "impact": "信息不足，无法推测对什么人、工作中的哪一步有何影响。",
+        "try": "关注谷歌官方渠道，获取更多详细信息。",
+        "limit": "原文没有提供具体内容，尚需确认具体更新细节。"
+      }
+    },
+    {
+      "id": "eff67e4d7a97e480",
+      "at": "2026-12-29T22:19:22.000Z",
+      "company": "机器人观察",
+      "domain": "机器人",
+      "source": "The Robot Report",
+      "url": "https://www.therobotreport.com/10-robotics-funding-deals-worth-more-than-1b-in-2026/",
+      "original": "10 robotics funding deals worth more than $1B in 2026",
+      "report": {
+        "title": "2026年机器人领域十大融资超10亿美元",
+        "lead": "Waymo、Zipline等公司在2026年获得了超10亿美元的融资，这背后有哪些秘密？",
+        "facts": "2026年，机器人领域有十大融资交易，每笔交易金额均超过10亿美元。这些公司包括Waymo、Zipline、Physical Intelligence和NEURA Robotics。具体的融资细节和公司背景信息不足。",
+        "impact": "这些融资可能会推动机器人技术的快速发展，影响到自动驾驶、物流和医疗等领域。投资者和行业从业者可能会更加关注这些公司的技术创新和市场表现。",
+        "try": "关注这些公司的官方公告和媒体报道，了解它们的技术路线和市场策略。",
+        "limit": "原文没有提供具体的融资细节和公司背景信息，尚需确认这些公司的具体技术方向和市场表现。"
+      }
+    },
+    {
       "id": "bd9980bea6647d2d",
       "at": "2026-12-30T00:00:00.000Z",
       "company": "Hugging Face",
@@ -258,6 +292,23 @@
       }
     },
     {
+      "id": "c8139012ed7b84f4",
+      "at": "2026-12-30T21:19:04.000Z",
+      "company": "机器人观察",
+      "domain": "机器人",
+      "source": "The Robot Report",
+      "url": "https://www.therobotreport.com/why-demos-dont-ship-inside-anyware-robotics-deployment-engine-for-physical-ai/",
+      "original": "Why demos don’t ship: Inside Anyware Robotics’ deployment engine for physical AI",
+      "report": {
+        "title": "Anyware机器人工业AI部署引擎",
+        "lead": "Anyware Robotics 如何将90% AI演示转化为99.9%可靠的工业劳动？",
+        "facts": "Anyware Robotics 结合基础模型、Instinct记忆和Pixmo机器人，旨在提高AI演示在工业场景中的可靠性。Instinct记忆可能是一种专门用于机器人学习和适应的技术。Pixmo机器人则可能是Anyware Robotics的核心产品。",
+        "impact": "工业AI演示的成功率提升，可能减少企业在AI应用上的试错成本。对AI开发者和工业企业有直接影响，但具体效果尚需验证。",
+        "try": "对比Anyware Robotics的AI演示与其他公司的AI演示，看看是否有显著差异。",
+        "limit": "原文未提供具体技术细节和实际应用案例，尚需确认Instinct记忆和Pixmo机器人的具体工作原理和效果。"
+      }
+    },
+    {
       "id": "9441f26591e7598f",
       "at": "2026-12-31T03:41:23.000Z",
       "company": "量子位",
@@ -272,6 +323,40 @@
         "impact": "机器人团队需要核对具体指标，才能判断这项比较与自己的设备是否相关。",
         "try": "找到原文中的对照组、测试设备和任务成功率，确认效率数字采用相同口径。",
         "limit": "标题不足以验证倍数，也不能换算成现实产线效率。"
+      }
+    },
+    {
+      "id": "3e28c6cd6669f2ae",
+      "at": "2026-12-31T07:40:32.000Z",
+      "company": "量子位",
+      "domain": "产业动态",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520348.html",
+      "original": "清华三兄弟：Skydive还需要更本质的创新",
+      "report": {
+        "title": "清华三兄弟发布时空稀疏视觉大模型",
+        "lead": "清华三兄弟发布了时空稀疏视觉大模型XeeAGI，这款模型有何独特之处？",
+        "facts": "XeeAGI是一款时空稀疏视觉大模型，旨在通过对时空数据的稀疏处理来提升视觉任务的效率和准确性。该模型可能在处理动态场景和视频分析中表现出色，能够在保持高性能的同时降低计算资源的消耗。",
+        "impact": "对从事视频分析、动态场景识别等任务的研究人员和工程师有直接影响。如果模型表现如预期，将推动相关领域的技术进步。",
+        "try": "尝试在实际项目中使用XeeAGI，观察其在处理动态视频数据时的性能表现，并与现有模型进行对比。",
+        "limit": "原文未提供具体的技术细节和实验数据，尚需进一步验证XeeAGI的实际效果和应用场景。"
+      }
+    },
+    {
+      "id": "10945b895bc8e3c6",
+      "at": "2026-12-31T07:51:19.000Z",
+      "company": "量子位",
+      "domain": "产业动态",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520392.html",
+      "original": "马未都谈AI短剧：中国人的审美，三千年来一直在由雅到俗",
+      "report": {
+        "title": "马未都谈AI短剧审美变迁",
+        "lead": "马未都认为，中国人的审美从雅到俗，三千年来一直在变化，AI短剧是否会成为新的文化现象？",
+        "facts": "马未都提到，中国文化经历了唐诗、宋词、元曲、明清小说等不同阶段的审美变迁。他认为，AI短剧可能是这一审美变迁的最新表现形式。AI短剧通过人工智能技术生成的短视频内容，吸引了大量年轻观众。",
+        "impact": "AI短剧可能会改变传统文化的传播方式，吸引更多年轻人关注中国传统文化。但也可能导致文化内容的快餐化，影响深度文化传承。",
+        "try": "观察AI短剧的制作流程，了解其技术原理和创作过程。比较AI短剧与传统文化作品的差异，看看年轻观众的反应。",
+        "limit": "AI短剧的长期影响尚未可知，需要更多时间和数据来验证其文化价值。马未都的观点是否代表主流意见也有待进一步确认。"
       }
     },
     {
