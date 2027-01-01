@@ -170,7 +170,7 @@ async function edit(item){
  if(!process.env.NEWS_KEY)return;
  item.body=await article(item);
  const res=await fetch('https://shiju-news-editor.shiju-prompt-toolbox.workers.dev/',{
-  method:'POST',signal:AbortSignal.timeout(90000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
+  method:'POST',signal:AbortSignal.timeout(150000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
   body:JSON.stringify({title:item.original,source:item.source,sourceType:item.sourceType,company:item.company,sentences:sentences(item).map((s,i)=>'['+i+'] '+s).join('\n')})});
  if(!res.ok)throw Error('editor '+res.status);
  return review(item,await res.json());
