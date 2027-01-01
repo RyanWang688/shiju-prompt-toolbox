@@ -1,543 +1,431 @@
 {
-  "channelTitle": "全球 AI 大佬茶水间",
-  "channelSubtitle": "只聊真正改变世界的 AI 与机器人大事件 · 严禁小厂广告",
-  "updatedAt": "2027-01-01T04:25:02.323Z",
-  "scheduleLabel": "每 3 小时自动巡检",
-  "onlineCount": 9,
-  "announcement": "群规：1. 只许发影响全球行业格局的重磅更新；2. 严禁拉小透明公司进群蹭热度；3. 吵架可以，但请贴 benchmark 或实测视频；4. 欢迎随时点开气泡看「对普通人有什么影响」。",
-  "easterEggs": [
-    "🎉 群主彩蛋：OpenAI、Anthropic 和 Google 今天同时发了 1M 上下文，电表正在疯狂旋转。",
-    "🔋 机房广播：NVIDIA 刚刚悄悄给群里一半的公司发了年终红包（顺便卖了他们一屋子显卡）。",
-    "🍽️ 咖啡间偷听：Figure AI 400 台机器人正在边洗碗边吐槽：为什么人类吃了这么多油腻的盘子？",
-    "⚽ 群聊头条：Tesla Optimus 踢足球进了球门，结果第一脚差点把球拍出屏幕——好在自己捡起来重试了。",
-    "🫖 深水炸弹：DeepSeek 在群里问了一句“大家显卡还够用吗？我们混着练也能跑”，全场安静 3 秒。"
-  ],
-  "companies": {
-    "tesla-optimus": {
-      "id": "tesla-optimus",
-      "name": "Tesla Optimus",
-      "shortName": "Tesla",
-      "category": "robotics",
-      "role": "具身智能部",
-      "color": "#e31937",
-      "bg": "#fff1f3",
-      "darkBg": "#35141a",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M4 9.5C9.5 7 14 6.5 16 6.5s6.5.5 12 3l-1.5 2.4c-3.8-1.5-7-2-10.5-2s-6.7.5-10.5 2L4 9.5Z' fill='currentColor'/><path d='M16 11.2 12.6 13.4 16 26l3.4-12.6L16 11.2Z' fill='currentColor'/></svg>"
-    },
-    "figure": {
-      "id": "figure",
-      "name": "Figure AI",
-      "shortName": "Figure",
-      "category": "robotics",
-      "role": "家务卷王部",
-      "color": "#0f172a",
-      "bg": "#eef2ff",
-      "darkBg": "#1c2233",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><circle cx='16' cy='8.5' r='3.5' fill='currentColor'/><rect x='10' y='14' width='12' height='4' rx='2' fill='currentColor'/><path d='M13 18h6l-1.5 8.5h-3L13 18Z' fill='currentColor'/></svg>"
-    },
-    "anthropic": {
-      "id": "anthropic",
-      "name": "Anthropic",
-      "shortName": "Claude",
-      "category": "llm",
-      "role": "安全与编码部",
-      "color": "#c96442",
-      "bg": "#fdf3ef",
-      "darkBg": "#341f18",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M16 5 6 26h4.2l2.1-4.8h7.4L21.8 26H26L16 5Zm-2.1 12.5L16 12.2l2.1 5.3h-4.2Z' fill='currentColor'/></svg>"
-    },
-    "google-deepmind": {
-      "id": "google-deepmind",
-      "name": "Google DeepMind",
-      "shortName": "Gemini",
-      "category": "llm",
-      "role": "全家桶研发部",
-      "color": "#2563eb",
-      "bg": "#eff6ff",
-      "darkBg": "#142442",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M16 4c1.3 6.2 5.8 10.7 12 12-6.2 1.3-10.7 5.8-12 12-1.3-6.2-5.8-10.7-12-12 6.2-1.3 10.7-5.8 12-12Z' fill='currentColor'/></svg>"
-    },
-    "openai": {
-      "id": "openai",
-      "name": "OpenAI",
-      "shortName": "OpenAI",
-      "category": "llm",
-      "role": "闭源顶流部",
-      "color": "#10a37f",
-      "bg": "#ecfdf5",
-      "darkBg": "#112b24",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><circle cx='16' cy='16' r='10' stroke='currentColor' stroke-width='2.4'/><path d='M16 6v10l8.6 5M16 16l-8.6 5M11.5 9.5 20.5 22.5' stroke='currentColor' stroke-width='2' stroke-linecap='round'/></svg>"
-    },
-    "deepseek": {
-      "id": "deepseek",
-      "name": "DeepSeek",
-      "shortName": "DeepSeek",
-      "category": "llm",
-      "role": "开源掀桌部",
-      "color": "#4f46e5",
-      "bg": "#eef2ff",
-      "darkBg": "#1e1b40",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M5 18c2-6 7.5-9.5 14-8.5 3.6.5 6.3 2.5 8 5.2-2.2.3-3.6 1.2-4.6 2.8-2.2 3.6-6.2 5.5-10.4 5-3.4-.4-5.7-2-7-4.5Z' fill='currentColor'/><circle cx='19.5' cy='14.2' r='1.4' fill='#fff'/></svg>"
-    },
-    "nvidia": {
-      "id": "nvidia",
-      "name": "NVIDIA",
-      "shortName": "NVIDIA",
-      "category": "infra",
-      "role": "卖铲子总舵",
-      "color": "#5f9900",
-      "bg": "#f3fce6",
-      "darkBg": "#1f2e0d",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M5 16c3.2-5 7.4-7.5 12-7.5 5 0 8.8 2.8 10.5 7.5-2.1 4.8-5.9 7.5-10.5 7.5-4.6 0-8.8-2.5-12-7.5Z' stroke='currentColor' stroke-width='2.4'/><circle cx='16.5' cy='16' r='3.6' fill='currentColor'/></svg>"
-    },
-    "unitree": {
-      "id": "unitree",
-      "name": "Unitree 宇树",
-      "shortName": "Unitree",
-      "category": "robotics",
-      "role": "量产狂魔部",
-      "color": "#0891b2",
-      "bg": "#ecfeff",
-      "darkBg": "#112c34",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><path d='M8 7v11c0 4.4 3.6 8 8 8s8-3.6 8-8V7h-4.2v11a3.8 3.8 0 0 1-7.6 0V7H8Z' fill='currentColor'/></svg>"
-    },
-    "boston-dynamics": {
-      "id": "boston-dynamics",
-      "name": "Boston Dynamics",
-      "shortName": "Atlas",
-      "category": "robotics",
-      "role": "工业特种部",
-      "color": "#d97706",
-      "bg": "#fffbeb",
-      "darkBg": "#32240d",
-      "logoSvg": "<svg viewBox='0 0 32 32' fill='none' aria-hidden='true'><rect x='6' y='6' width='20' height='20' rx='5' stroke='currentColor' stroke-width='2.4'/><path d='M11 21 16 10l5 11M13 17.5h6' stroke='currentColor' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>"
-    }
-  },
+  "version": 2,
+  "updatedAt": "2027-01-01T07:27:04.424Z",
   "messages": [
     {
+      "id": "a70ebebad4f48ceb",
+      "at": "2026-12-14T17:01:03.000Z",
+      "company": "Microsoft",
+      "domain": "模型与研究",
+      "source": "Microsoft Research",
+      "url": "https://www.microsoft.com/en-us/research/blog/small-model-edits-can-remove-ai-refusal-behavior-but-a-training-based-defense-persists/",
+      "original": "Small model edits can remove AI refusal behavior, but a training-based defense persists",
+      "report": {
+        "title": "微软研究观察到两种不同的安全表现",
+        "lead": "AI 说不说“抱歉”，真能当安全指标吗？这篇论文把拒答和回答内容分开看。",
+        "facts": "微软研究对比了模型的拒绝行为与训练形成的防护效果，报告称两者在测试中表现不同。",
+        "impact": "评估团队只统计拒答次数，可能漏掉实际内容质量的变化。",
+        "try": "读结果表时分别标出拒答率、内容风险和样本量，核对三个指标是否覆盖同一批测试。",
+        "limit": "研究中的结果不能外推到所有模型或应用。"
+      }
+    },
+    {
+      "id": "d19121d78f4ce345",
+      "at": "2026-12-18T17:00:00.000Z",
+      "company": "NVIDIA",
+      "domain": "芯片与算力",
+      "source": "NVIDIA Developer",
+      "url": "https://developer.nvidia.com/blog/run-any-inference-engine-in-its-own-container-with-a-more-modular-dynamo/",
+      "original": "Run Any Inference Engine in Its Own Container with a More Modular Dynamo",
+      "report": {
+        "title": "NVIDIA Dynamo 让推理引擎独立运行",
+        "lead": "GPU 每秒多吐了几个 token，你的聊天框就会更快吗？中间还隔着排队、路由和调度。",
+        "facts": "开发者文章介绍了更模块化的 Dynamo，让不同推理引擎在各自容器中运行。文中提到 vLLM、SGLang 和 TensorRT-LLM。",
+        "impact": "运维团队可以分别评估引擎升级和整套服务的表现，减少把局部收益当成用户体验改善的误判。",
+        "try": "固定硬件、请求和并发量，分别记录吞吐、首字等待和最慢一批请求的延迟。",
+        "limit": "推理引擎的单项提速不能直接代表整个应用的提速。"
+      }
+    },
+    {
       "id": "msg-20261221-openai-introducinggpt62cy",
-      "type": "news",
-      "companyId": "openai",
-      "date": "2026-12-21",
-      "time": "00:00",
-      "heat": 85,
-      "tag": "前沿动态",
-      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
-      "summary": "OpenAI 刚在群里丢了条新动态：「Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak」。点击查看原文与重点摘要。",
-      "details": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
-      "diffFromPrev": "待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。",
-      "socialImpact": "来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。",
-      "habitChanges": [
-        "先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流",
-        "若涉及新模型或新工具，先拿一个日常小任务做对比测试"
-      ],
-      "futureOutlook": "自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。",
-      "sourceName": "OpenAI News",
-      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-cyber",
-      "reactions": {
-        "👀": 12,
-        "🔥": 8
-      },
-      "banter": []
+      "company": "OpenAI",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "original": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "domain": "模型与研究",
+      "at": "2026-12-21T00:00:00.000Z",
+      "report": {
+        "title": "OpenAI 公布 Daybreak 中的安全模型",
+        "lead": "这次公告有两件事值得分开看，模型面向什么任务，以及谁现在能申请使用。",
+        "facts": "OpenAI 公告将 GPT-6.2 Cyber 定位为安全研究模型，并介绍了通过 Daybreak 提供早期访问的安排。",
+        "impact": "负责采购和风险管理的团队需要先确认申请资格、数据处理条款和使用边界。",
+        "try": "核对公告中的开放范围、支持环境和审批要求，再决定是否加入评估清单。",
+        "limit": "早期访问不意味着已对所有用户开放。"
+      }
     },
     {
       "id": "msg-20261221-openai-gptadahelpsphysici",
-      "type": "news",
-      "companyId": "openai",
-      "date": "2026-12-21",
-      "time": "06:00",
-      "heat": 85,
-      "tag": "前沿动态",
-      "title": "GPT-Ada helps physicists make progress on decades-old problems",
-      "summary": "OpenAI 刚在群里丢了条新动态：「GPT-Ada helps physicists make progress on decades-old problems」。点击查看原文与重点摘要。",
-      "details": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
-      "diffFromPrev": "待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。",
-      "socialImpact": "来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。",
-      "habitChanges": [
-        "先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流",
-        "若涉及新模型或新工具，先拿一个日常小任务做对比测试"
-      ],
-      "futureOutlook": "自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。",
-      "sourceName": "OpenAI News",
-      "sourceUrl": "https://openai.com/index/gpt-ada-physics",
-      "reactions": {
-        "👀": 12,
-        "🔥": 8
-      },
-      "banter": []
+      "company": "OpenAI",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/gpt-ada-physics",
+      "original": "GPT-Ada helps physicists make progress on decades-old problems",
+      "domain": "模型与研究",
+      "at": "2026-12-21T06:00:00.000Z",
+      "report": {
+        "title": "GPT-Ada 参与两项物理研究",
+        "lead": "一个问题关乎宇宙膨胀，另一个关乎粒子模拟。看起来很远，拆开研究过程才能看清模型做了哪一步。",
+        "facts": "OpenAI 介绍了两篇预印本，分别涉及加速膨胀宇宙的建模与标准模型的实时模拟研究。后者仍在推进中。",
+        "impact": "研究者可以对照论文里的计算、推导和独立验证环节，判断哪些工作确实得到了辅助。",
+        "try": "对照两篇预印本的方法部分，列出模型提出的内容和研究团队另行验证的内容。",
+        "limit": "预印本尚不能视作已经独立复现的定论。"
+      }
     },
     {
       "id": "msg-20261222-openai-anupdateonopenaisa",
-      "type": "news",
-      "companyId": "openai",
-      "date": "2026-12-22",
-      "time": "12:00",
-      "heat": 85,
-      "tag": "前沿动态",
-      "title": "An update on OpenAI’s approach to safety cases",
-      "summary": "OpenAI 刚在群里丢了条新动态：「An update on OpenAI’s approach to safety cases」。点击查看原文与重点摘要。",
-      "details": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
-      "diffFromPrev": "待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。",
-      "socialImpact": "来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。",
-      "habitChanges": [
-        "先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流",
-        "若涉及新模型或新工具，先拿一个日常小任务做对比测试"
-      ],
-      "futureOutlook": "自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。",
-      "sourceName": "OpenAI News",
-      "sourceUrl": "https://openai.com/index/openai-safety-cases-update",
-      "reactions": {
-        "👀": 12,
-        "🔥": 8
-      },
-      "banter": []
+      "company": "OpenAI",
+      "source": "OpenAI News",
+      "url": "https://openai.com/index/openai-safety-cases-update",
+      "original": "An update on OpenAI’s approach to safety cases",
+      "domain": "模型与研究",
+      "at": "2026-12-22T12:00:00.000Z",
+      "report": {
+        "title": "什么情况下应该暂停训练？",
+        "lead": "训练已经开跑，谁能按暂停键？OpenAI 这次讲的是做决定之前需要哪些证据。",
+        "facts": "OpenAI 使用安全案例来决定是否启动或暂停模型训练。安全案例评估三个关键方面：对齐、隔离和监控。对齐指的是模型行为与预期目标的一致性。隔离则涉及在训练过程中防止潜在风险扩散。监控则是实时跟踪模型的表现，确保其在安全范围内运行。",
+        "impact": "对 AI 研究人员和安全工程师有直接影响，他们需要根据这些标准评估模型的安全性。对 AI 产品的开发者也有影响，他们需要了解这些安全措施以确保产品的可靠性。",
+        "try": "核查 OpenAI 官方文档，了解具体的安全案例评估标准和流程。与团队讨论如何在项目中应用这些安全措施。",
+        "limit": "原文未详细说明具体的评估方法和工具，尚需进一步了解这些细节。"
+      }
     },
     {
-      "id": "msg-20261231-tesla-optimus-gen3",
-      "type": "news",
-      "companyId": "tesla-optimus",
-      "date": "2026-12-31",
-      "time": "23:40",
-      "heat": 99,
-      "tag": "重磅发布",
-      "title": "Optimus Gen 3 实机视频：零遥控踢 1v1 足球、抬沙发、逛泥坡",
-      "summary": "各位，岁末交作业了。Optimus Gen 3 全程零人类遥控，靠板载摄像头 + 本地算力自己踢了场 1v1 足球、协同抬沙发、分拣日用品。连第一次抓红球失败又自己重抓的画面我们都没剪掉。",
-      "details": "Tesla 在 2026 年 12 月 31 日放出约 2.5 分钟的 Optimus Gen 3 实机演示：包含两台机器人（Optimus A 与 B）自主踢 1v1 足球、在覆盖木屑的户外斜坡行走、协作搬运沙发以及分拣杂物。官方特别强调全程无人工遥操作，且特意保留了抓球失误后自动调整并重新抓稳的“失败恢复”片段。公开售价与消费级发售时间尚未最终敲定。",
-      "diffFromPrev": "从过去依赖遥操作、剪辑高度抛光的“摆拍式演示”，转向全自主板载推理，并第一次把重心放在复杂环境下的失败自愈能力。",
-      "socialImpact": "人形机器人正跨过“能不能演示”的门槛，进入“能不能在真实混乱环境里犯错后自己救回来”的实用验证阶段，制造业、仓储与家庭辅助服务的长期预期被进一步改写。",
-      "habitChanges": [
-        "重新评估职业护城河：纯重复、低判断力的搬运与基础操作岗位替代压力会持续上升",
-        "学习与“实体智能体”协作：试着把日常家务或业务流程拆解成清晰标准动作，未来可直接外包给设备",
-        "保留批判眼光看演示视频：重点看“是否零遥控、失败率多高、维护成本多少”，而不是只看高光剪辑"
-      ],
-      "futureOutlook": "未来 12–24 个月内，工厂/仓库封闭场景的自主机器人试点会显著增多；家庭场景仍受成本、安全边界与责任归属制约，短期内更可能先出现在养老陪护与商用清洁。",
-      "sourceName": "Interesting Engineering / Forbes",
-      "sourceUrl": "https://interestingengineering.com/",
-      "reactions": {
-        "🔥": 1842,
-        "⚽": 956,
-        "🤖": 731,
-        "👀": 420
-      },
-      "banter": [
-        {
-          "companyId": "figure",
-          "text": "踢球挺酷，但客厅最缺的不是梅西，是洗碗机。我家 400 台正在水槽边等你来比谁不摔盘子 🍽️",
-          "time": "23:42"
-        },
-        {
-          "companyId": "unitree",
-          "text": "兄弟们慢慢演，我先把 11,200 台双足机器人发货清单发财务了 📦",
-          "time": "23:44"
-        }
-      ]
+      "id": "4c94ebec3870de97",
+      "at": "2026-12-23T20:11:04.000Z",
+      "company": "Cloudflare",
+      "domain": "芯片与算力",
+      "source": "Cloudflare AI",
+      "url": "https://blog.cloudflare.com/tepd-disaggregation/",
+      "original": "Beyond prefill-decode: scaling open-weight multimodal LLMs with TEPD disaggregation",
+      "report": {
+        "title": "Cloudflare 把多模态推理拆得更细",
+        "lead": "一张图片和一段文字同时进队，谁在拖慢谁？Cloudflare 把分词和图像编码也拆出来了。",
+        "facts": "标准的预填充解码分解方法在处理多模态大型语言模型时效率不足。Cloudflare AI通过分解分词器和视觉编码器，实现了更高效的路由和更大的吞吐量。",
+        "impact": "这项技术可能对需要处理多模态数据的AI应用开发者和研究人员有所帮助，提升他们的工作效率。但具体效果尚需实际应用验证。",
+        "try": "开发者可以尝试将TEPD分解方法应用于现有的多模态LLM项目，观察其对路由效率和吞吐量的影响。",
+        "limit": "原文未提供具体的实验数据或案例，尚需更多实证支持其有效性。"
+      }
     },
     {
-      "id": "msg-20261229-figure-the-loop",
-      "type": "news",
-      "companyId": "figure",
-      "date": "2026-12-29",
-      "time": "16:15",
-      "heat": 95,
-      "tag": "具身里程碑",
-      "title": "Figure 启动「The Loop」：400 台机器人 24 小时洗碗，每 5 分钟全网进化一次",
-      "summary": "别再一台一台慢悠悠攒数据了。我们建了个叫 The Loop 的工厂，400 台 Figure 03 全天候在厨房台面装卸洗碗机，每 5 分钟汇总成败数据微调 Helix，然后 OTA 推给所有兄弟。",
-      "details": "Figure AI 在 2026 年 12 月下旬公开了大规模真实世界强化学习基地 The Loop：场内 400 台 Figure 03 机器人全天候在模拟厨房水槽与洗碗机工位循环作业。每 5 分钟上传成功与失败记录，集中微调端到端神经网络 Helix 后，再通过空中升级（OTA）把新策略同步推送回整个机队。",
-      "diffFromPrev": "从单机离线采集演示数据，升级为“百台级机队 24 小时在线并行试错 + 5 分钟级策略迭代闭环”。",
-      "socialImpact": "机器人的学习速度开始脱离“人类手把手教一条算一条”的线性瓶颈，进入类似自动驾驶影子模式的“群体规模飞轮”阶段。",
-      "habitChanges": [
-        "关注“机队数据闭环”类产品：谁能低成本持续采集真实场景错误数据，谁的 AI 工具就会越用越顺",
-        "把工作中的异常处理记录下来：未来最稀缺的不是重复执行，而是处理极端例外与定义安全边界",
-        "警惕信息差：不要低估“看起来笨笨的机器人”，半年一次的 OTA 迭代可能让能力发生跃迁"
-      ],
-      "futureOutlook": "谁先跑通千台级低成本数据工厂，谁就有机会在家务和轻工业领域形成类似特斯拉 FSD 的数据护城河。",
-      "sourceName": "Figure AI Official",
-      "sourceUrl": "https://www.figure.ai/",
-      "reactions": {
-        "🔥": 1310,
-        "🍽️": 890,
-        "🤯": 612
-      },
-      "banter": [
-        {
-          "companyId": "boston-dynamics",
-          "text": "厨房挺热闹，半导体无尘车间要不要也来体验一下毫米级容错？",
-          "time": "16:18"
-        },
-        {
-          "companyId": "tesla-optimus",
-          "text": "这个 5 分钟 OTA 循环不错，抄作业了（备注：我是说借鉴第一性原理）",
-          "time": "16:21"
-        }
-      ]
+      "id": "687efc8395b1095c",
+      "at": "2026-12-23T23:44:35.000Z",
+      "company": "ComfyUI",
+      "domain": "创意工具",
+      "source": "Comfy-Org/ComfyUI",
+      "url": "https://github.com/Comfy-Org/ComfyUI/releases/tag/v0.50.0",
+      "original": "ComfyUI · v0.50.0",
+      "report": {
+        "title": "ComfyUI 0.50.0 更新工作流模板",
+        "lead": "模板和运行性能一起动了。更新前留一份旧工作流，跑同一张图更容易看出区别。",
+        "facts": "发布记录提到调整常驻量化权重的矩阵运算、修复便携版发布流程，并更新工作流模板。",
+        "impact": "用量化模型批量出图的团队，可以分别检查旧模板兼容性和推理耗时。",
+        "try": "保留相同模型、随机种子和分辨率，比较首张耗时、批量平均耗时及峰值显存。",
+        "limit": "并非所有模型和硬件都会获得相同收益。"
+      }
     },
     {
-      "id": "msg-20261221-anthropic-opus-sonnet-56",
-      "type": "news",
-      "companyId": "anthropic",
-      "date": "2026-12-21",
-      "time": "10:08",
-      "heat": 97,
-      "tag": "模型更新",
-      "title": "Claude Opus 5.6 & Sonnet 5.6 双发：1M 上下文，Sonnet 成本砍半",
-      "summary": "刚把圣诞礼物提前放上货架：Opus 5.6 主攻长程复杂编程 Agent，Sonnet 5.6 速度更快、价格只要一半，两者都标配 100 万 Token 上下文。顺便前几天刚砸了 1 亿美元做 Claude Conjectures 生物科学发现。",
-      "details": "Anthropic 在 2026 年 12 月 21 日同步推出 Claude Opus 5.6（面向长时间自主运行的复杂编程代理与深度知识工作）和 Claude Sonnet 5.6（面向日常高频 Agent 工作流与代码评审，价格约为一半），两者均支持 100 万 Token 上下文。此前 12 月 17 日，Anthropic 还发布了开放候选生物发现目录 Claude Conjectures，并配套 1 亿美元科研资助计划。",
-      "diffFromPrev": "把 1M 超长上下文下放成双档标配，同时把“高频跑腿活”和“重型攻坚活”的价格梯度进一步拉开，让多模型混搭更划算。",
-      "socialImpact": "软件开发与知识工作的组织方式加速从“单人写代码”演变为“一个人指挥一组廉价快速子代理 + 一个高阶主脑审查”。科研领域也开始大规模利用 AI 批量筛查候选假说。",
-      "habitChanges": [
-        "养成“大小模型分工”习惯：简单检索、格式化、初审交给便宜快的 Sonnet/轻量模型，架构与疑难再切 Opus",
-        "把项目上下文整理干净：1M 上下文不等于随便塞垃圾文件，结构化索引和按需加载才能省钱又精准",
-        "从“亲自干”转向“会验收”：给 AI 明确测试标准与可复核证据，比自己逐行手写更值钱"
-      ],
-      "futureOutlook": "AI 科研助手（尤其在生物、材料、数学领域）将在 2027 年产出更多可验证候选突破，人类专家角色进一步集中于实验设计与最终判断。",
-      "sourceName": "Anthropic Official",
-      "sourceUrl": "https://www.anthropic.com/",
-      "reactions": {
-        "💻": 1520,
-        "🔥": 1104,
-        "🧬": 488
-      },
-      "banter": [
-        {
-          "companyId": "openai",
-          "text": "巧了，我们十天前刚上了 GPT-6.3 Astra，也是 1.05M，谁说不是英雄所见略同呢 😉",
-          "time": "10:11"
-        },
-        {
-          "companyId": "google-deepmind",
-          "text": "说到便宜又快的 1M，我前三天刚发的 Gemini Helium 举个手 🙋",
-          "time": "10:13"
-        }
-      ]
+      "id": "9e2b77cc67b95ab3",
+      "at": "2026-12-24T19:35:18.000Z",
+      "company": "GitHub",
+      "domain": "编程工具",
+      "source": "GitHub Changelog",
+      "url": "https://blog.github.com/changelog/2026-12-24-automations-cron-trigger-and-more-in-copilot-for-jetbrains/",
+      "original": "Automations cron trigger and more in Copilot for JetBrains",
+      "report": {
+        "title": "JetBrains 里的 Copilot 支持定时触发",
+        "lead": "如果每周一都要提醒 Agent 做同一件事，这次值得看看定时任务入口。",
+        "facts": "此次更新引入了内联聊天交接、更多自动化任务的调度选项，以及新的远程会话启动方式。此外，还添加了 MCP 诱导支持，提升了自动化任务的灵活性和便捷性。",
+        "impact": "开发者可以通过更灵活的调度选项和远程会话启动方式，提高工作效率。MCP 诱导支持可能会改变开发者与自动化工具的互动方式，但具体影响尚需观察。",
+        "try": "尝试使用新的调度选项设置自动化任务，观察是否提高了工作效率。测试新的远程会话启动方式，看看是否更方便。",
+        "limit": "原文未提供具体的使用案例和效果数据，MCP 诱导支持的实际效果尚需进一步验证。"
+      }
     },
     {
-      "id": "msg-20261218-google-gemini-helium",
-      "type": "news",
-      "companyId": "google-deepmind",
-      "date": "2026-12-18",
-      "time": "14:22",
-      "heat": 93,
-      "tag": "生态扩张",
-      "title": "Gemini Helium 上线 + Live 1 / Duplex 1、Nano Banana 3、Lyria 4 齐发",
-      "summary": "别眨眼，全家桶又扩容了：低成本高频主力 Gemini Helium（1M 上下文）、安全专用 Gemini Titanium、实时双工语音 Live 1 / Duplex 1，还有画图 Nano Banana 3 和音乐共创 Lyria 4。",
-      "details": "Google DeepMind 在 2026 年 12 月推出密集产品矩阵：Gemini Helium 主打低成本、高并发与快速编码 Agent（支持最高 1M Token 上下文）；Gemini Titanium 面向获批合作伙伴提供前沿网络安全防御能力，并加强防密码学破解护栏；同时扩展了 Gemini Live 1 / Duplex 1 实时对话音频模型、Nano Banana 3 图像生成编辑以及 Lyria 4 音乐共创模型。",
-      "diffFromPrev": "从“一个万能大模型打天下”转向清晰的场景矩阵：省钱主力、安全特种兵、全双工实时语音和多模态创作全面拆分。",
-      "socialImpact": "实时语音/视频翻译、AI 音乐与视觉创作门槛继续归零；同时各大厂同步收紧安全与密码学防护，标志着能力飙升期的“防御军备竞赛”全面开启。",
-      "habitChanges": [
-        "多模态工作流一站化：写稿、配图、做音乐、实时口译可以放进同一套工作流里并行试错",
-        "日常任务主动切到高效档：批量翻译、摘要、基础编码不必每次都烧旗舰模型额度",
-        "加强个人数据与密码卫生：安全边界收紧的同时，普通人也要习惯使用强密码、双重验证与来源核验"
-      ],
-      "futureOutlook": "2027 年实时全双工语音/视频 AI 将变成操作系统级默认入口，键盘输入占比持续下降。",
-      "sourceName": "Google DeepMind",
-      "sourceUrl": "https://deepmind.google/",
-      "reactions": {
-        "✨": 1030,
-        "🍌": 742,
-        "🎵": 519
-      },
-      "banter": [
-        {
-          "companyId": "anthropic",
-          "text": "你们给模型起化学元素名，元素周期表还够用吗？",
-          "time": "14:25"
-        },
-        {
-          "companyId": "google-deepmind",
-          "text": "118 个呢，慢慢来，下一颗可能更贵（钛已经在路上了）😎",
-          "time": "14:26"
-        }
-      ]
+      "id": "ef6d24433fd1899a",
+      "at": "2026-12-25T00:38:52.000Z",
+      "company": "Ollama",
+      "domain": "开源生态",
+      "source": "ollama/ollama",
+      "url": "https://github.com/ollama/ollama/releases/tag/v0.40.26",
+      "original": "ollama · v0.40.26",
+      "report": {
+        "title": "Ollama 调整工具调用和提示缓存",
+        "lead": "改了一句回复，模型就得从头再读？这次 MLX 的缓存调整正好碰到这个小痛点。",
+        "facts": "ollama v0.40.26 版本引入了 Muse Glimmer 1.0 和 1.5，提升了工具调用的可靠性。Claude Code 在 MLX 运行器上的响应速度加快，因为提示缓存在客户端编辑回复时保留。长响应的流式传输通过 OpenAI 兼容的响应 API 变得更快。修复了 macOS 安装脚本在某些系统上无法启动 ollama 的问题。云模型认证文档更加清晰。新贡献者 BeauDevCode 修复了 macOS 安装脚本问题。",
+        "impact": "开发者在使用 ollama 时，工具调用更加可靠，响应速度更快，特别是在处理长响应和编辑回复时。macOS 用户不再遇到安装脚本启动失败的问题。云模型认证的文档更清晰，降低了认证配置的难度。",
+        "try": "开发者可以尝试在不同场景下测试工具调用的可靠性，比较编辑回复前后的响应速度。macOS 用户可以重新运行安装脚本，检查是否能成功启动 ollama。",
+        "limit": "具体的性能提升数据和用户反馈尚未提供。Muse Glimmer 1.0 和 1.5 的具体改进细节未详细说明。"
+      }
     },
     {
-      "id": "msg-20261214-deepseek-v41-flash",
-      "type": "news",
-      "companyId": "deepseek",
-      "date": "2026-12-14",
-      "time": "20:05",
-      "heat": 98,
-      "tag": "开源核弹",
-      "title": "DeepSeek-V4.1-Flash-1214 发布：英伟达 + 华为芯片混合训练",
-      "summary": "开源权重直接丢群里了。V4.1-Flash 在编程、数学、科学推理上又涨一截，顺便坦白局：这一版是我们把 NVIDIA 和华为芯片混在一起训出来的，还开源了辅助适配代码。",
-      "details": "DeepSeek 于 2026 年 12 月 14 日发布开源权重模型 DeepSeek-V4.1-Flash-1214，在代码、数学与科学推理上表现亮眼。官方同时披露该模型由 NVIDIA 与 Huawei 芯片联合混合训练，并开源了帮助开发者使用国产芯片的软件代码；此外也确认已启动递归自我改进（recursive self-improvement）方向研究。",
-      "diffFromPrev": "不仅继续压低前沿开源推理成本，还首次验证了异构算力（英伟达 + 华为）混合训练前沿模型的可行路径。",
-      "socialImpact": "算力封锁对模型进步的绝对约束被显著松动，全球开发者能以更低成本部署接近闭源顶级的推理与编程模型，AI 技术扩散速度进一步加快。",
-      "habitChanges": [
-        "不要把工作流绑死在单一厂商：学会保留可切换的 API 抽象层或开源备选方案",
-        "小团队也能跑私有化智能体：涉密文档、内部代码审查可评估本地/私有开源模型方案",
-        "持续追踪“成本下降曲线”：今天觉得贵得用不起的 AI 自动化，半年后可能只花几分钱"
-      ],
-      "futureOutlook": "异构芯片混合训练与开源生态协同会成为主流工程课题，闭源模型必须靠更强的产品体验、系统集成与长任务可靠性维持溢价。",
-      "sourceName": "SCMP / NDTV",
-      "sourceUrl": "https://www.scmp.com/",
-      "reactions": {
-        "🚀": 2150,
-        "🐋": 1680,
-        "🔥": 1412
-      },
-      "banter": [
-        {
-          "companyId": "nvidia",
-          "text": "……咳，记得老卡也常保养啊，有空来聊下下一代集群报价",
-          "time": "20:07"
-        },
-        {
-          "companyId": "deepseek",
-          "text": "放心黄老板，好卡我们当然要买，能省一点是一点嘛 🫡",
-          "time": "20:09"
-        }
-      ]
+      "id": "b12b27bb9fd2b665",
+      "at": "2026-12-25T04:21:58.000Z",
+      "company": "Dify",
+      "domain": "产品应用",
+      "source": "langgenius/dify",
+      "url": "https://github.com/langgenius/dify/releases/tag/1.21.1",
+      "original": "dify · v1.21.1",
+      "report": {
+        "title": "Dify 1.21.1 细分 Agent 的访问范围",
+        "lead": "搭流程的人和跑流程的人要用同一把钥匙吗？现在可以分别看各个 MCP Agent 被允许接触什么。",
+        "facts": "新版本引入了 Point and Talk 功能，可以将语音或文本请求转换为工作流画布上的编辑。Studio 启动速度更快，长时间运行的 Celery 工作器修复了 Redis 内存泄漏问题。对于滚动部署，用户需要在开始之前审查工作器升级顺序。升级时需要先升级工作流恢复工作器，最后回滚。Graphon 0.10.0 版本可以读取旧的回复检查点，并在运行暂停时写入 v4 格式。",
+        "impact": "开发者和运维人员在升级过程中需要注意工作器的升级顺序，以避免数据不一致。对于使用滚动部署的团队，需要仔细审查升级步骤，确保系统稳定性。",
+        "try": "在升级前，检查当前系统中的工作流恢复工作器，确保它们能够正常运行。升级后，测试 Point and Talk 功能，验证其在工作流画布上的编辑效果。",
+        "limit": "具体的升级步骤和注意事项需要参考官方文档，确保升级过程顺利进行。Graphon 0.10.0 的具体兼容性和性能改进尚需进一步验证。"
+      }
     },
     {
-      "id": "msg-20261211-openai-gpt63-astra",
-      "type": "news",
-      "companyId": "openai",
-      "date": "2026-12-11",
-      "time": "09:30",
-      "heat": 96,
-      "tag": "旗舰上线",
-      "title": "GPT-6.3 Astra + GPT-Live-1.2 亮相：长程推理 + 全双工视频/屏幕共享",
-      "summary": "GPT-6.3 Astra 已全面上线 ChatGPT 和 Codex，1.05M 上下文 + 原生音频 + 持久推理，专攻硬核编程和视觉设计；一周后又补了 Live 1.2，手机电脑都能直接开着摄像头和屏幕跟我聊。",
-      "details": "OpenAI 在 2026 年 12 月 11 日发布旗舰模型 GPT-6.3 Astra（API 名 gpt-6.3-astra），上下文扩展至约 1.05M Token，强化长程任务持久推理、重度编码与专业视觉设计，并支持原生音频输入。12 月 18 日推出 GPT-Live-1.2，将全双工视频与屏幕共享对话能力带入移动端和桌面端；此外还发布面向红队与漏洞修复的受限模型 GPT-6.2 Cyber。",
-      "diffFromPrev": "从“一问一答文本聊天框”彻底走向“看得见你屏幕、听得懂你打断、能持续盯长任务”的全双工工作搭档。",
-      "socialImpact": "远程技术支持、设计评审、软件教学与日常办公排查的交互形态被重塑，屏幕共享 + 实时语音会大幅缩短“截图—打字描述—来回改”的摩擦。",
-      "habitChanges": [
-        "把“打字写长描述”换成“共享屏幕边指边说”：排查报错、改排版时效率可成倍提升",
-        "让 AI 接手长周期背景任务：学会定义验收标准和检查点，而不是全程盯着光标等它吐字",
-        "严控隐私与权限：开屏幕共享前先关掉敏感弹窗、密钥和私人聊天窗口"
-      ],
-      "futureOutlook": "通用对话界面将进一步退居幕后，“实时视觉 + 声音 + 主动执行”的 OS 级助手将成为标准工作台。",
-      "sourceName": "OpenAI Official",
-      "sourceUrl": "https://openai.com/",
-      "reactions": {
-        "🔥": 1490,
-        "👀": 870,
-        "🎙️": 630
-      },
-      "banter": [
-        {
-          "companyId": "google-deepmind",
-          "text": "全双工视频共享不错，不过我们 Gemini Live 的多语种同传早就上线啦",
-          "time": "09:34"
-        },
-        {
-          "companyId": "openai",
-          "text": "好说好说，年底了大家都别睡，继续卷发布会 🎄",
-          "time": "09:36"
-        }
-      ]
+      "id": "c65fdced01abb526",
+      "at": "2026-12-25T10:21:27.000Z",
+      "company": "vLLM",
+      "domain": "芯片与算力",
+      "source": "vllm-project/vllm",
+      "url": "https://github.com/vllm-project/vllm/releases/tag/v0.36.0",
+      "original": "vllm · v0.36.0",
+      "report": {
+        "title": "vLLM 0.36.0 更新多平台模型支持",
+        "lead": "同一个模型跑在不同厂商的卡上，究竟少配了哪些东西？这版可以先翻硬件支持表。",
+        "facts": "vllm v0.36.0 版本包含 1,055 个提交，来自 427 名贡献者，其中 107 名是新贡献者。新增模型包括 Qwen4 MoE，支持 NVIDIA、AMD ROCm 和 Intel XPU 平台。此外，还新增了 Amazon-FMR Ergo、Molmo3 多模态、Cohere Transcribe 2.0、SigLIP2 NaFlex 等多种模型。更新还包括对注意力机制、KV 缓存和推测解码的优化，如 Hopper SM90 平台上的原生 FP8-KV 注意力。",
+        "impact": "该更新对开发者和研究人员有显著影响，特别是那些使用多种硬件平台进行大规模语言模型训练和推理的用户。新增的模型和优化可能提高模型的性能和效率，但具体效果需实际测试验证。",
+        "try": "开发者可以尝试在不同硬件平台上部署新模型，比较性能和效率。同时，可以测试新的注意力机制和推测解码功能，观察其对模型推理速度和准确性的影响。",
+        "limit": "原文未提供具体的性能数据和测试结果，尚需通过实际测试确认新模型和优化的效果。"
+      }
     },
     {
-      "id": "msg-20261210-nvidia-70b",
-      "type": "news",
-      "companyId": "nvidia",
-      "date": "2026-12-10",
-      "time": "18:00",
-      "heat": 91,
-      "tag": "资本格局",
-      "title": "财报与披露显示：NVIDIA 2026 全年 AI 生态投资超 700 亿美元",
-      "summary": "各位同事客气了，我就是个安静卖铲子的。不过今年一盘账，不知不觉往各位的 AI 基建和模型公司里投了至少 700 亿美元——群里一半人都在跟我一个盘子玩呢。",
-      "details": "2026 年 12 月的财务披露与媒体统计显示，NVIDIA 在 2026 全年向各类 AI 公司与基础设施合作伙伴投入了至少 700 亿美元，涵盖多项对前沿模型实验室（包括 xAI、Anthropic 等融资参与）与云/算力生态的股权与战略布局，同时持续推进 DSX AI Factory 等数据中心与能源协同平台。",
-      "diffFromPrev": "从单纯的硬件供应商，进一步演化为贯穿芯片、网络、云厂、能源和顶级模型实验室的超级资本枢纽。",
-      "socialImpact": "全球 AI 产业链的资本与算力高度集中，行业繁荣度与单一硬件生态的绑定程度创历史新高，也让各国加速推进本地化替代算力与能源规划。",
-      "habitChanges": [
-        "看行业新闻学会看“钱和电”：除了模型跑分，还要关注算力成本、电力供应与资本周期",
-        "对 AI 泡沫与长期趋势保持清醒：基础设施投入巨大，但普通人真正该抓的是能立刻省时间/变现的应用层",
-        "关注成本下行后的新职业机会：算力变便宜会催生大批个人开发者、自动化顾问与一人工作室"
-      ],
-      "futureOutlook": "2027 年数据中心电力与散热将成为比芯片制程更直观的增长瓶颈，推理能效比会变得空前重要。",
-      "sourceName": "MLQ / NVIDIA",
-      "sourceUrl": "https://www.nvidia.com/",
-      "reactions": {
-        "💰": 1760,
-        "⛏️": 1120,
-        "😂": 945
-      },
-      "banter": [
-        {
-          "companyId": "openai",
-          "text": "黄总，明年显卡能不能给群友打个九九折？",
-          "time": "18:03"
-        },
-        {
-          "companyId": "nvidia",
-          "text": "排号单已经到明年 Q4 了，要不你先发张新模型饼图？",
-          "time": "18:04"
-        }
-      ]
+      "id": "a696edd28276d6cb",
+      "at": "2026-12-27T14:50:31.000Z",
+      "company": "DeepMind",
+      "domain": "模型与研究",
+      "source": "DeepMind",
+      "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "original": "Dedicated cryptanalysis safeguards for Gemini",
+      "report": {
+        "title": "DeepMind 介绍 Gemini 专项安全防护",
+        "lead": "这篇值得看的是防护范围。读完先记下它覆盖哪些使用场景，再对照自己的产品。",
+        "facts": "DeepMind 发布了关于 Gemini 专项防护的说明。当前获取的订阅条目仅包含标题，具体适用版本和范围请查阅原文。",
+        "impact": "产品团队可以把这次公告纳入模型更新审查。",
+        "try": "对照官方说明记录生效版本、适用产品和已披露的限制。",
+        "limit": "无法从标题推断技术细节或防护效果。"
+      }
     },
     {
-      "id": "msg-20261208-unitree-11200",
-      "type": "news",
-      "companyId": "unitree",
-      "date": "2026-12-08",
-      "time": "11:12",
-      "heat": 90,
-      "tag": "出货冠军",
-      "title": "ABI Research 报告：宇树 Q1–Q3 出货约 11,200 台双足人形机器人",
-      "summary": "群里谁先交个真实出货数？我们前三季度全球发了约 11,200 台双足人形（海外 4,600 台），G1 卖爆了，价格打到实验室和大学都能直接买来改。",
-      "details": "根据市场研究机构 ABI Research 2026 年 12 月发布的评估报告，宇树科技（Unitree Robotics）在 2026 年 Q1 至 Q3 期间全球出货约 11,200 台双足人形机器人（其中约 4,600 台销往中国以外国际市场），紧凑型 G1 成为全球销量领先的单一机型之一，凭借激进定价迅速铺入科研院所、高校与企业开发者手中。",
-      "diffFromPrev": "从“少数实验室天价定制原型机”，变成真正上万台量产、全球可下单的开发平台。",
-      "socialImpact": "具身智能的开发者生态开始复刻早期智能手机和无人机路径——先靠便宜好买的硬件把全球开发者的创意激发出来。",
-      "habitChanges": [
-        "开发者和创客可关注物理 AI 赛道：机器人二次开发、动作编排、行业巡检应用正进入红利期",
-        "学会分辨“概念视频”与“实际出货”：量产台数、返修率和售后生态才是判断硬件公司的硬指标",
-        "中小商家可以留意低成本展示与迎宾应用：引流和互动体验往往比全替代人工更早回本"
-      ],
-      "futureOutlook": "2027 年机器人价格战与开发者生态战将进一步白热化，“便宜皮实的本体 + 开源/通用大脑”将成为主流组合。",
-      "sourceName": "ABI Research",
-      "sourceUrl": "https://www.abiresearch.com/",
-      "reactions": {
-        "📦": 1240,
-        "🔥": 880,
-        "🇨🇳": 990
-      },
-      "banter": [
-        {
-          "companyId": "boston-dynamics",
-          "text": "量产速度佩服。不过重工业和半导体厂的可靠性测试，我们慢慢死磕",
-          "time": "11:15"
-        },
-        {
-          "companyId": "figure",
-          "text": "发这么多台，记得帮我们多接点洗碗单子 🤝",
-          "time": "11:17"
-        }
-      ]
+      "id": "28015d09f173a95c",
+      "at": "2026-12-29T02:04:14.000Z",
+      "company": "LangChain",
+      "domain": "开源生态",
+      "source": "langchain-ai/langchain",
+      "url": "https://github.com/langchain-ai/langchain/releases/tag/langchain-core%3D%3D1.9.8",
+      "original": "langchain · langchain-core==1.9.8",
+      "report": {
+        "title": "LangChain 修复消息字段转换问题",
+        "lead": "聊天记录还在，附加字段却丢了？升级前后拿同一段对话做一次往返转换就知道了。",
+        "facts": "LangChain Core 1.9.8 版本修复了在将消息字典转换为其他格式时，声明的消息字段可能丢失的问题。",
+        "impact": "使用 LangChain Core 进行消息处理的开发者将受益于此修复，避免因字段丢失导致的数据不完整问题。",
+        "try": "开发者可以尝试将消息字典转换为其他格式，检查是否所有声明的字段都被正确保留。",
+        "limit": "尚需确认此修复在不同场景下的稳定性和兼容性。"
+      }
     },
     {
-      "id": "msg-20261205-boston-dynamics-atlas",
-      "type": "news",
-      "companyId": "boston-dynamics",
-      "date": "2026-12-05",
-      "time": "15:40",
-      "heat": 88,
-      "tag": "工业落地",
-      "title": "全电动 Atlas 进军半导体厂试点，换装全新 4 指 13 自由度灵巧手",
-      "summary": "我们不抢热搜，只在工厂里闷头拧螺丝。全电动 Atlas 已经推进到现代汽车工厂和 GlobalFoundries 半导体制造环境试点，手也换成了 4 指 13 自由度新版本。",
-      "details": "波士顿动力（Boston Dynamics）推进全电动 Atlas 人形机器人的商业化工业试点，除与现代汽车（Hyundai）合作推进工厂测试外，还拓展至 GlobalFoundries 等半导体制造环境。公司强化了仿真强化学习路线，并推出面向高灵巧度工业抓握的全新 4 指、13 自由度机械手。",
-      "diffFromPrev": "从过去让人惊叹的液压跑酷特技演员，彻底转型为面向高精度工厂与洁净车间的全电动商用作业机器人。",
-      "socialImpact": "高危、高精度、长时间倒班的工业制造环节正在迎来真正可靠的人形自动化候选方案，蓝领技能结构将逐步向“机器人运维与质检”迁移。",
-      "habitChanges": [
-        "制造业从业者提前积累自动化运维、传感器调试与工艺编排经验",
-        "重视“灵巧手 + 工业安全标准”这一细分赛道：真正能干精细活的手部机构仍是核心稀缺能力",
-        "企业管理者评估 ROI 时，优先选择边界清晰、节拍固定的单工位试点，避免一步到位幻想"
-      ],
-      "futureOutlook": "高端制造与半导体产线将成为高单价、高可靠性工业人形机器人最早稳定盈利的根据地。",
-      "sourceName": "Boston Dynamics / The Robot Report",
-      "sourceUrl": "https://bostondynamics.com/",
-      "reactions": {
-        "🦾": 980,
-        "🏭": 640,
-        "👏": 510
-      },
-      "banter": [
-        {
-          "companyId": "tesla-optimus",
-          "text": "前辈当年空翻把我吓得不轻，现在大家都开始老老实实进厂拧螺丝了 😂",
-          "time": "15:44"
-        }
-      ]
+      "id": "2270658696fa7f50",
+      "at": "2026-12-29T15:00:00.000Z",
+      "company": "Google",
+      "domain": "产品应用",
+      "source": "Google AI",
+      "url": "https://blog.google/innovation-and-ai/technology/ai/google-announcements-recap-2026/",
+      "original": "60 of our biggest announcements in 2026",
+      "report": {
+        "title": "Google 回顾全年 60 项公告",
+        "lead": "这里有一条按月份排好的时间线。想找某个功能第一次亮相的日期，可以从它开始。",
+        "facts": "Google 将年度公告按月份整理成一份索引，收录 60 项动态。",
+        "impact": "适合回查产品演变和首次公布时间。",
+        "try": "选一个正在使用的功能，对照首次公告与当前产品说明，检查开放范围有没有变化。",
+        "limit": "年度回顾中的公布日期不一定是你的账号实际可用日期。"
+      }
+    },
+    {
+      "id": "bd9980bea6647d2d",
+      "at": "2026-12-30T00:00:00.000Z",
+      "company": "Hugging Face",
+      "domain": "开源生态",
+      "source": "Hugging Face Blog",
+      "url": "https://huggingface.co/blog/agentic-resource-discovery",
+      "original": "Agentic Resource Discovery 1.0 and Banyan: Connecting Agents to the World's Open Data",
+      "report": {
+        "title": "Hugging Face 探索 Agent 如何发现开放数据",
+        "lead": "能搜到数据集，和能把它用进项目，中间差了许可、格式和更新日期这几关。",
+        "facts": "Hugging Face 博客介绍 Agentic Resource Discovery 1.0 和 Banyan，聚焦智能体发现开放数据的过程。",
+        "impact": "对做研究助手的团队，数据来源和可追溯性值得作为验收项。",
+        "try": "给助手一个明确主题，检查它能否随数据返回出处、使用许可和最近更新时间。",
+        "limit": "能检索到的资源不一定允许自由再分发。"
+      }
+    },
+    {
+      "id": "9441f26591e7598f",
+      "at": "2026-12-31T03:41:23.000Z",
+      "company": "量子位",
+      "domain": "机器人",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520277.html",
+      "original": "200+任务零样本泛化、89倍效率硬刚GPT-Ada！具身模型“支楞”起来了",
+      "report": {
+        "title": "具身模型的跨任务评测怎么读",
+        "lead": "看到“89 倍”先别急着换方案，分母是时间、算力还是任务成本？",
+        "facts": "量子位标题提到具身模型在两百多项任务上的零样本表现，并引用效率对比数字。",
+        "impact": "机器人团队需要核对具体指标，才能判断这项比较与自己的设备是否相关。",
+        "try": "找到原文中的对照组、测试设备和任务成功率，确认效率数字采用相同口径。",
+        "limit": "标题不足以验证倍数，也不能换算成现实产线效率。"
+      }
+    },
+    {
+      "id": "973622f23ec17ccf",
+      "at": "2026-12-31T08:08:17.000Z",
+      "company": "量子位",
+      "domain": "产业动态",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520409.html",
+      "original": "亚历山大王因“反人类”热搜了：痛批人类太弱智，AI创业都会被巨头创飞",
+      "report": {
+        "title": "从一场创业争论看 AI 产品的竞争力",
+        "lead": "如果模型厂商明天就把你的主功能内置了，用户还会回来找你吗？",
+        "facts": "量子位报道了围绕大厂竞争与 AI 创业空间的争论。这是观点类材料。",
+        "impact": "小团队可以借这个问题检查产品有多少价值来自客户流程和交付质量。",
+        "try": "列出用户最常做的三件事，尝试只用基础模型完成，记录仍然需要人工补齐的步骤。",
+        "limit": "个人观点不能预测创业项目的成败。"
+      }
+    },
+    {
+      "id": "15f44b535164ba28",
+      "at": "2026-12-31T08:16:03.000Z",
+      "company": "量子位",
+      "domain": "机器人",
+      "source": "量子位",
+      "url": "https://www.qbitai.com/2026/12/520408.html",
+      "original": "这年头具身大模型的就业面，属实有点广了啊…",
+      "report": {
+        "title": "具身模型跨行业落地要过哪些关",
+        "lead": "换一张桌子、换一盏灯，机械臂还能照样干活吗？这比多学会一招更接近落地问题。",
+        "facts": "量子位关注把具身模型的能力迁移到新的行业作业任务。",
+        "impact": "从演示进入真实环境，关键是不同物体和现场条件下的稳定性。",
+        "try": "用同一动作比较标准场景和改变光照、位置后的完成率，记录需要人工接管的环节。",
+        "limit": "摘要没有给出足以比较不同行业表现的统计资料。"
+      }
+    },
+    {
+      "id": "279a2cd9bd1c4dd0",
+      "at": "2026-12-31T21:14:21.000Z",
+      "company": "机器人观察",
+      "domain": "机器人",
+      "source": "The Robot Report",
+      "url": "https://www.therobotreport.com/is-your-organization-ready-for-robots/",
+      "original": "Is your organization ready for robots?",
+      "report": {
+        "title": "Intel 谈机器人部署准备度",
+        "lead": "机器人到了工厂，谁给它排班，卡住了谁接手？有时候最难的部分在机器之外。",
+        "facts": "The Robot Report 邀请 Intel 的 John Healy 讨论一份关于机器人部署准备度差距的报告。",
+        "impact": "现场负责人可以同时评估设备、流程和维护团队的准备情况。",
+        "try": "选择一个试点工位，写下异常停机时的交接人、恢复步骤与恢复耗时。",
+        "limit": "访谈要点不能代替单个工厂的现场评估。"
+      }
+    },
+    {
+      "id": "224bc7279119200a",
+      "at": "2027-01-01T02:48:34.000Z",
+      "company": "IT之家",
+      "domain": "产业动态",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/712.htm",
+      "original": "蔡磊发布致渐冻症病友的 2027 新年公开信：除了胜利别无选择，将全面拥抱人工智能 +",
+      "report": {
+        "title": "新年公开信谈 AI 与科研协作",
+        "lead": "有些 AI 需求，起点是一封病友公开信。读这封信时，可以留意作者希望哪些协作变得更快。",
+        "facts": "IT之家报道了蔡磊面向渐冻症病友的新年公开信，其中提到人工智能。",
+        "impact": "这是一份了解当事人需求的材料。",
+        "try": "阅读原信时，将个人愿景、进行中的项目和已有研究结果分别记录。",
+        "limit": "公开信不构成临床有效性证据或治疗建议。"
+      }
+    },
+    {
+      "id": "3fe9c249c72fef29",
+      "at": "2027-01-01T02:49:58.000Z",
+      "company": "Tesla",
+      "domain": "机器人",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/713.htm",
+      "original": "特斯拉第三代“擎天柱”机器人年末王炸：全自主踢足球抬沙发，网友称“真实得像在骗人”",
+      "report": {
+        "title": "Optimus 第三代演示踢球与搬运",
+        "lead": "踢球要快，搬沙发要稳。放在同一段演示里，最值得回看的是机器人怎么重新找平衡。",
+        "facts": "据 IT之家报道，特斯拉在年末发布了第三代 Optimus 的实机演示，涉及踢球和搬运等动作。",
+        "impact": "运动控制团队可以分别观察快速转身和负重移动时的步态变化。",
+        "try": "回看片段，在触球、负重启动和停止时暂停，检查支撑脚位置与重心变化。",
+        "limit": "剪辑后的演示不能单独证明全程自主或连续工作能力。"
+      }
+    },
+    {
+      "id": "70fdbfb89fe6913c",
+      "at": "2027-01-01T03:03:57.000Z",
+      "company": "Anthropic",
+      "domain": "安全与隐私",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/716.htm",
+      "original": "Anthropic 工程负责人就 Claude 收集用户数据公开致歉，承诺加强隐私保护",
+      "report": {
+        "title": "Claude 数据收集争议有了回应",
+        "lead": "“会加强保护”和“已经改了什么”得分开看。下次更新我会先翻审计范围和默认设置。",
+        "facts": "据 IT之家报道，Anthropic 工程负责人回应了 Claude 的数据收集争议，并提到审计和隐私保护方面的后续投入。",
+        "impact": "团队管理员需要把公开承诺与实际产品设置逐项对照。",
+        "try": "对照现有版本的隐私说明，分别记录训练用途、产品分析与日志保留的控制项。",
+        "limit": "公开回应本身无法确认整改完成时间、覆盖版本或实际效果。"
+      }
+    },
+    {
+      "id": "ceb5b86a3268eb2d",
+      "at": "2027-01-01T04:57:46.000Z",
+      "company": "Tesla",
+      "domain": "机器人",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/738.htm",
+      "original": "“最像人的机械手”：特斯拉第三代“擎天柱”机器人秀拧螺栓绝活，灵巧手部动作刷屏",
+      "report": {
+        "title": "Optimus 拧螺栓，最难的是第一圈？",
+        "lead": "把视频放慢，看螺纹刚咬合的那一刻。抓得住、对得准、知道什么时候停，是三件不同的事。",
+        "facts": "IT之家报道了特斯拉第三代 Optimus 的手部演示，画面中机器人尝试旋拧螺栓。",
+        "impact": "对装配场景来说，稳定对齐和错位后的恢复能力比单次完成更值得跟踪。",
+        "try": "回看接触前的定位、旋转过程中的换指与结束时的松手，留意镜头有无切换。",
+        "limit": "视频不能给出连续成功率、扭矩误差或无人干预时长。"
+      }
+    },
+    {
+      "id": "52a026f0ccf9273c",
+      "at": "2027-01-01T05:19:47.000Z",
+      "company": "OpenAI",
+      "domain": "安全与隐私",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/743.htm",
+      "original": "刚调侃完对手“间谍软件”，OpenAI 就被曝偷传本地代码",
+      "report": {
+        "title": "第三方报告质疑 ChatGPT 桌面端数据控制",
+        "lead": "关掉模型训练和关掉产品分析，分别管哪些数据？这次争议正好卡在两个开关之间。",
+        "facts": "IT之家援引 Mooth 的测试，称 macOS 版 ChatGPT Desktop 在部分设置关闭后仍有代码改动发送到分析端点。这是第三方报告的说法。",
+        "impact": "开发团队评估桌面助手时，需分别了解训练、分析与诊断数据的处理方式。",
+        "try": "核对报告使用的客户端版本、开关组合和测试日期，再对照厂商后续回应与修复说明。",
+        "limit": "观察到网络传输无法单独说明数据后续用途，也不能外推到所有客户端版本。"
+      }
+    },
+    {
+      "id": "2c2b21455f795236",
+      "at": "2027-01-01T06:02:44.000Z",
+      "company": "xAI",
+      "domain": "模型与研究",
+      "source": "IT之家",
+      "url": "https://www.ithome.com/1/050/761.htm",
+      "original": "拒绝“偷师”标签：马斯克回应“ Grok 蒸馏 Claude”，转发 AI 实测数据自证",
+      "report": {
+        "title": "Grok 和 Claude 的雷达图，能回答蒸馏争议吗？",
+        "lead": "两张成绩单长得不一样，能证明两个人没用过同一本教材吗？这次争论的关键就在这里。",
+        "facts": "据 IT之家报道，马斯克转发第三方对比分析，回应 Grok 是否使用 Claude 蒸馏的质疑。对比材料讨论了两个模型在不同任务上的表现。",
+        "impact": "选模型时可以参考分项成绩。追溯训练数据来源则需要独立的过程证据，这两类问题应分开讨论。",
+        "try": "把图表按任务拆开，核对模型版本、提示设置和评分方式，再看差异是否覆盖你实际使用的任务。",
+        "limit": "能力分布有差异不能证明或排除蒸馏。报道呈现的是当事人回应，相关争议尚无定论。"
+      }
     }
   ]
 }

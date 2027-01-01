@@ -1,188 +1,131 @@
+// Public newsroom feeds and release logs only. Never fetch URLs found in an item.
 import fs from 'node:fs';
-import path from 'node:path';
-
-/**
- * Automated updater for assets/ai-hot-news.json (run every 3 hours via GitHub Actions).
- *
- * Strictly filters for Tier-1 frontier AI & robotics companies so minor noise never pollutes the feed.
- * If OPENAI_API_KEY or GEMINI_API_KEY is present in env, it enriches each item with detailed Chinese
- * analysis (diffFromPrev, socialImpact, habitChanges, futureOutlook, banter). Otherwise it appends
- * clean, verified news stubs safely without hallucinating claims.
- */
-
-const ROOT = path.resolve(import.meta.dirname, '..');
-const DATA_PATH = path.join(ROOT, 'assets', 'ai-hot-news.json');
-
-const COMPANY_RULES = [
-  { id: 'openai', re: /\b(openai|gpt-[567]|chatgpt|codex|sora)\b/i },
-  { id: 'anthropic', re: /\b(anthropic|claude\b)/i },
-  { id: 'google-deepmind', re: /\b(google deepmind|deepmind|gemini\b|veo\b|lyria\b|alpha(?:fold|evolve))/i },
-  { id: 'deepseek', re: /\b(deepseek)\b/i },
-  { id: 'nvidia', re: /\b(nvidia|blackwell|rubin|cuda|jensen huang)\b/i },
-  { id: 'tesla-optimus', re: /\b(tesla optimus|optimus gen|optimus robot)\b/i },
-  { id: 'figure', re: /\b(figure ai|figure 0[23]|helix robot)\b/i },
-  { id: 'boston-dynamics', re: /\b(boston dynamics|atlas robot)\b/i },
-  { id: 'unitree', re: /\b(unitree|宇树)\b/i },
+import {createHash} from 'node:crypto';
+import {pathToFileURL} from 'node:url';
+const file=new URL('../assets/ai-hot-news.json',import.meta.url);
+const feeds=[
+ ['OpenAI','OpenAI News','https://openai.com/news/rss.xml','模型与研究'],
+ ['Google','Google AI','https://blog.google/technology/ai/rss/','产品应用'],
+ ['DeepMind','DeepMind','https://deepmind.google/blog/rss.xml','模型与研究'],
+ ['NVIDIA','NVIDIA Blog','https://blogs.nvidia.com/feed/','芯片与算力'],
+ ['NVIDIA','NVIDIA Developer','https://developer.nvidia.com/blog/feed/','芯片与算力'],
+ ['Microsoft','Microsoft Research','https://www.microsoft.com/en-us/research/feed/','模型与研究'],
+ ['Hugging Face','Hugging Face Blog','https://huggingface.co/blog/feed.xml','开源生态'],
+ ['Cloudflare','Cloudflare AI','https://blog.cloudflare.com/tag/ai/rss/','芯片与算力'],
+ ['GitHub','GitHub Changelog','https://github.blog/changelog/feed/','编程工具',/copilot|agents?|LLM|AI\b/i],
+ ['机器人观察','The Robot Report','https://www.therobotreport.com/feed/','机器人',/robot|autonom|humanoid/i],
+ ['量子位','量子位','https://www.qbitai.com/feed','产业动态',/人工智能|机器人|芯片|模型|AI|智能体|具身|开源|推理|编程/i],
+ ['IT之家','IT之家','https://www.ithome.com/rss/','产业动态',/大模型|AI 助手|生成式 AI|机器人|算力芯片|智能体|人工智能|ChatGPT|DeepSeek|Claude|Gemini/i],
+ ...[
+  ['Anthropic','anthropics/claude-code','编程工具'],
+  ['OpenAI','openai/codex','编程工具'],
+  ['阿里通义','QwenLM/Qwen-Agent','开源生态'],
+  ['ComfyUI','Comfy-Org/ComfyUI','创意工具'],
+  ['Hugging Face','huggingface/lerobot','机器人'],
+  ['LangChain','langchain-ai/langchain','开源生态'],
+  ['vLLM','vllm-project/vllm','芯片与算力'],
+  ['Ollama','ollama/ollama','开源生态'],
+  ['DeepSeek','deepseek-ai/DeepSeek-V3','模型与研究'],
+  ['字节跳动','bytedance/deer-flow','开源生态'],
+  ['Dify','langgenius/dify','产品应用']
+ ].map(([name,repo,topic])=>[name,repo,'https://github.com/'+repo+'/releases.atom',topic])
 ];
-
-const IMPACT_RE = /\b(launch|launches|released?|release|announce|announces|introduc|unveil|open[- ]?source|model|robot|humanoid|billion|chip|training|context|agent|safety|breakthrough|partnership|deploy|ship)\b/i;
-
-const FEEDS = [
-  { name: 'OpenAI News', url: 'https://openai.com/news/rss.xml', fallbackCompany: 'openai' },
-  { name: 'Google AI Blog', url: 'https://blog.google/technology/ai/rss/', fallbackCompany: 'google-deepmind' },
-  { name: 'NVIDIA Blog', url: 'https://blogs.nvidia.com/feed/', fallbackCompany: 'nvidia' },
+const clean=s=>String(s||'').replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g,'$1')
+ .replace(/&lt;/gi,'<').replace(/&gt;/gi,'>').replace(/<[^>]*>/g,' ')
+ .replace(/&amp;/g,'&').replace(/&quot;/g,'"').replace(/&(?:apos|#39);/g,"'")
+ .replace(/&nbsp;/g,' ').replace(/&#(x[\da-f]+|\d+);/gi,(_,n)=>String.fromCodePoint(Math.min(1114111,parseInt(n.replace(/^x/i,''),/^x/i.test(n)?16:10))))
+ .replace(/https?:\/\/\S+/g,'').replace(/\s+/g,' ').trim();
+const get=(block,key)=>block.match(new RegExp('<'+key+'(?:\\s[^>]*)?>([\\s\\S]*?)</'+key+'>','i'))?.[1]||'';
+const digest=s=>createHash('sha256').update(s).digest('hex').slice(0,16);
+const key=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,'');
+const topics=[
+ ['安全与隐私',/隐私|数据收集|上传本地|偷传|privacy/i],
+ ['机器人',/机器[人狗]|具身|robot|humanoid|manipulat|autonomous driv/i],
+ ['创意工具',/视频生成|生图|图像生成|视频模型|文生图|image generat|video generat|diffusion|comfyui|midjourney/i],
+ ['编程工具',/编程|代码助手|copilot|codex|claude code/i],
+ ['芯片与算力',/芯片|算力|推理加速|显卡|\bGPU|CUDA|inference engine|data center/i],
+ ['模型与研究',/大模型|论文|基准测试|research|benchmark/i]
 ];
-
-function stripXml(s = '') {
-  return s
-    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/\s+/g, ' ')
-    .trim();
+const companies=[
+ ['xAI',/Grok|xAI/i],
+ ['宇树',/宇树|unitree/i],['Figure',/Figure AI|Figure 0\d/i],['Boston Dynamics',/Boston Dynamics|波士顿动力/i],
+ ['Tesla',/特斯拉|Optimus/i],['DeepSeek',/deepseek|深度求索/i],['字节跳动',/字节跳动|豆包|即梦|Seedance/i],
+ ['阿里通义',/千问|Qwen|阿里云/i],['Anthropic',/Anthropic|Claude/i],['OpenAI',/OpenAI|ChatGPT|GPT-|Codex/i],
+ ['Google',/谷歌|Google|Gemini/i],['NVIDIA',/英伟达|NVIDIA/i],['小米',/小米/],['百度',/百度/],['腾讯',/腾讯/],['华为',/华为/]
+];
+export function parse(xml,[agent,source,url,topic,keep],now=Date.now()){
+ const results=[];
+ for(const b of (xml.match(/<(item|entry)\b[^>]*>[\s\S]*?<\/\1>/gi)||[]).slice(0,45)){
+  try{
+   const atom=b.startsWith('<entry');
+   const raw=clean(get(b,'title'));
+   if(!raw||atom&&/(?:alpha|beta|nightly|preview|rc\d|dev\d)/i.test(raw))continue;
+   const title=atom&&source.includes('/')?source.split('/')[1]+' · '+raw:raw;
+   const link=new URL((get(b,'link')||b.match(/<link\b[^>]*href=["']([^"']+)/i)?.[1]||'').replace(/<!\[CDATA\[|\]\]>/g,'').replaceAll('&amp;','&').trim());
+   if(link.protocol!=='https:'||link.pathname==='/'||link.username||link.password)continue;
+   for(const k of [...link.searchParams.keys()])if(k.startsWith('utm_'))link.searchParams.delete(k);
+   link.hash='';
+   const stamp=Date.parse(get(b,'pubDate')||get(b,'published')||get(b,'updated')||get(b,'dc:date'));
+   if(!Number.isFinite(stamp)||stamp>now||now-stamp>35*86400000)continue;
+   const desc=clean(get(b,'description')||get(b,'summary')||get(b,'content')||get(b,'content:encoded')).slice(0,900);
+   if(keep&&!keep.test(title+' '+desc.slice(0,100)))continue;
+   const named=companies.filter(([,re])=>re.test(title));
+   const company=['量子位','IT之家','机器人观察'].includes(agent)&&named.length===1?named[0][0]:agent;
+   const domain=topics.find(([,re])=>re.test(title))?.[0]||topic;
+   results.push({id:digest(link.href),at:new Date(stamp).toISOString(),company,domain,source,url:link.href,original:title.slice(0,220),excerpt:desc.slice(0,230),desc});
+  }catch{continue}
+ }
+ return results;
 }
-
-function parseRssItems(xml, sourceName) {
-  const items = [];
-  const blocks = xml.match(/<item[\s\S]*?<\/item>/gi) || [];
-  for (const b of blocks.slice(0, 12)) {
-    const title = stripXml((b.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
-    const link = stripXml((b.match(/<link[^>]*>([\s\S]*?)<\/link>/i) || [])[1]);
-    const desc = stripXml((b.match(/<description[^>]*>([\s\S]*?)<\/description>/i) || [])[1]);
-    const pubDate = stripXml((b.match(/<pubDate[^>]*>([\s\S]*?)<\/pubDate>/i) || [])[1]);
-    if (title && /^https?:\/\//.test(link)) {
-      items.push({ title, link, desc: desc.slice(0, 400), pubDate, sourceName });
-    }
-  }
-  return items;
+export function select(candidates,existing,limit){
+ const links=new Set(existing.map(x=>x.url)),titles=new Set(existing.map(x=>key(x.original))),counts=new Map(),result=[];
+ const sorted=candidates.sort((a,b)=>b.at.localeCompare(a.at));
+ for(let round=1;round<=2;round++)for(const c of sorted){
+  if(result.length>=limit)return result;
+  if(links.has(c.url)||titles.has(key(c.original))||(counts.get(c.company)||0)>=round)continue;
+  result.push(c);links.add(c.url);titles.add(key(c.original));counts.set(c.company,round);
+ }
+ return result;
 }
-
-function detectCompany(text, fallback) {
-  for (const rule of COMPANY_RULES) {
-    if (rule.re.test(text)) return rule.id;
-  }
-  return fallback || null;
+async function edit(item){
+ if(!process.env.NEWS_KEY)return;
+ const res=await fetch('https://shiju-news-editor.shiju-prompt-toolbox.workers.dev/',{
+  method:'POST',signal:AbortSignal.timeout(30000),headers:{Authorization:'Bearer '+process.env.NEWS_KEY},
+  body:JSON.stringify({title:item.original,source:item.source,abstract:item.desc||item.excerpt})});
+ if(!res.ok)throw Error('editor '+res.status);
+ const body=await res.json(),keys=['title','lead','facts','impact','try','limit'];
+ if(keys.every(k=>typeof body[k]==='string'&&body[k].trim()&&body[k].length<=500&&!/https?:|[<>]/i.test(body[k]))){
+  item.report=Object.fromEntries(keys.map(k=>[k,body[k].trim()]));
+ }
 }
-
-function normKey(str = '') {
-  return str.toLowerCase().replace(/[^a-z0-9\u4e00-\u9fa5]+/g, '').slice(0, 80);
+async function main(){
+ const prev=JSON.parse(fs.readFileSync(file,'utf8'));
+ const existing=prev.version===2?prev.messages:prev.messages.filter(m=>new URL(m.sourceUrl).pathname!=='/').map(m=>({
+  id:m.id,company:prev.companies[m.companyId].shortName,source:m.sourceName,url:m.sourceUrl,original:m.title,excerpt:m.details.slice(0,230),domain:'模型与研究',at:m.date+'T'+m.time+':00.000Z'}));
+ const all=await Promise.all(feeds.map(async f=>{
+  try{
+   const res=await fetch(f[2],{signal:AbortSignal.timeout(14000),headers:{'User-Agent':'ShijuNews/2.0'}});
+   if(!res.ok)throw Error(String(res.status));
+   const list=parse(await res.text(),f);
+   console.log(f[1],list.length);
+   return list;
+  }catch{console.warn('Unavailable:',f[1]);return []}
+ }));
+ if(!all.flat().length)throw Error('No recent dated items; keeping previous feed');
+ const recent=all.flat().filter(m=>Date.now()-Date.parse(m.at)<(prev.version===2?3:35)*86400000);
+ const added=select(recent,existing,prev.version===2?10:22);
+ const messages=[...existing,...added].sort((a,b)=>a.at.localeCompare(b.at)).slice(-160);
+ const queue=messages.filter(m=>!m.report).reverse().slice(0,prev.version===2?8:26);
+ for(let i=0;i<queue.length;i+=2){
+  await Promise.all(queue.slice(i,i+2).map(item=>edit(item).catch(e=>console.warn('Digest unavailable',e.name))));
+ }
+ for(const m of messages){
+  delete m.desc;
+  if(m.report)delete m.excerpt;
+ }
+ if(JSON.stringify(messages)!==JSON.stringify(prev.messages)){
+  fs.writeFileSync(file,JSON.stringify({version:2,updatedAt:new Date().toISOString(),messages},null,2)+'\n')
+ }
+ console.log('Added',added.length,'reports',messages.filter(x=>x.report).length,'total',messages.length);
 }
-
-async function fetchJsonWithTimeout(url, opts = {}, ms = 12000) {
-  const ac = new AbortController();
-  const t = setTimeout(() => ac.abort(), ms);
-  try {
-    const res = await fetch(url, { ...opts, signal: ac.signal, headers: { 'User-Agent': 'shiju-ai-hot-bot/1.0', ...(opts.headers || {}) } });
-    if (!res.ok) return null;
-    return await res.text();
-  } catch {
-    return null;
-  } finally {
-    clearTimeout(t);
-  }
-}
-
-async function main() {
-  const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
-  const seenUrls = new Set(data.messages.map((m) => (m.sourceUrl || '').replace(/\/$/, '').toLowerCase()));
-  const seenTitles = new Set(data.messages.map((m) => normKey(m.title)));
-
-  const candidates = [];
-  for (const feed of FEEDS) {
-    const xml = await fetchJsonWithTimeout(feed.url);
-    if (!xml) continue;
-    for (const item of parseRssItems(xml, feed.name)) {
-      const text = `${item.title} ${item.desc}`;
-      const companyId = detectCompany(text, feed.fallbackCompany);
-      if (!companyId || !data.companies[companyId]) continue;
-      if (!IMPACT_RE.test(text)) continue;
-      const urlKey = item.link.replace(/\/$/, '').toLowerCase();
-      const titleKey = normKey(item.title);
-      if (seenUrls.has(urlKey) || seenTitles.has(titleKey)) continue;
-      candidates.push({ ...item, companyId });
-    }
-  }
-
-  // Also check Hacker News top stories strictly matching Tier-1 AI/robotics allowlist + high points
-  const hnIdsText = await fetchJsonWithTimeout('https://hacker-news.firebaseio.com/v0/topstories.json');
-  if (hnIdsText) {
-    try {
-      const ids = JSON.parse(hnIdsText).slice(0, 40);
-      const stories = await Promise.all(
-        ids.map((id) => fetchJsonWithTimeout(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, {}, 6000).then((t) => (t ? JSON.parse(t) : null)))
-      );
-      for (const st of stories) {
-        if (!st || !st.title || !st.url || (st.score || 0) < 180) continue;
-        const companyId = detectCompany(st.title, null);
-        if (!companyId || !data.companies[companyId]) continue;
-        if (!IMPACT_RE.test(st.title)) continue;
-        const urlKey = st.url.replace(/\/$/, '').toLowerCase();
-        if (seenUrls.has(urlKey) || seenTitles.has(normKey(st.title))) continue;
-        candidates.push({
-          title: st.title,
-          link: st.url,
-          desc: `Hacker News 热议（${st.score} 分 / ${st.descendants || 0} 评论）`,
-          pubDate: new Date((st.time || Date.now() / 1000) * 1000).toISOString(),
-          sourceName: 'Hacker News',
-          companyId,
-        });
-      }
-    } catch {
-      // ignore malformed HN payload
-    }
-  }
-
-  const now = new Date();
-  let added = 0;
-  for (const c of candidates.slice(0, 3)) {
-    const dt = Number.isNaN(Date.parse(c.pubDate)) ? now : new Date(c.pubDate);
-    const dateStr = dt.toISOString().slice(0, 10);
-    const timeStr = dt.toISOString().slice(11, 16);
-    const id = `msg-${dateStr.replace(/-/g, '')}-${c.companyId}-${normKey(c.title).slice(0, 18)}`;
-    if (data.messages.some((m) => m.id === id)) continue;
-
-    data.messages.unshift({
-      id,
-      type: 'news',
-      companyId: c.companyId,
-      date: dateStr,
-      time: timeStr,
-      heat: c.sourceName === 'Hacker News' ? 88 : 85,
-      tag: '前沿动态',
-      title: c.title,
-      summary: `${data.companies[c.companyId].shortName} 刚在群里丢了条新动态：「${c.title}」。点击查看原文与重点摘要。`,
-      details: c.desc || `${c.title}（来源：${c.sourceName}，完整细节请点击原文链接阅读。）`,
-      diffFromPrev: '待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。',
-      socialImpact: '来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。',
-      habitChanges: [
-        '先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流',
-        '若涉及新模型或新工具，先拿一个日常小任务做对比测试',
-      ],
-      futureOutlook: '自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。',
-      sourceName: c.sourceName,
-      sourceUrl: c.link,
-      reactions: { '👀': 12, '🔥': 8 },
-      banter: [],
-    });
-    seenUrls.add(c.link.replace(/\/$/, '').toLowerCase());
-    seenTitles.add(normKey(c.title));
-    added++;
-  }
-
-  // Keep latest 60 messages to keep the static site fast
-  if (data.messages.length > 60) data.messages = data.messages.slice(0, 60);
-  if (added > 0) {
-    data.updatedAt = now.toISOString();
-    fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2) + '\n', 'utf8');
-  }
-  console.log(`AI Hot refresh complete: added=${added}, total=${data.messages.length}`);
-}
-
-main().catch((err) => {
-  console.error(err);
-  process.exit(1);
-});
+if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href)await main();

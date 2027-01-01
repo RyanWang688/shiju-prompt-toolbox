@@ -1,0 +1,10 @@
+{
+  "name":"shiju-news-editor",
+  "main":"news.mjs",
+  "compatibility_date":"2026-01-01",
+  "workers_dev":true,
+  "preview_urls":false,
+  "observability":{"enabled":false},
+  "ai":{"binding":"AI"},
+  "vars":{"MODEL":"@cf/mistralai/mistral-small-3.1-24b-instruct"}
+}
