@@ -132,7 +132,7 @@ function members(){
  panel(tr('群成员'),`<p class="note">${esc(tr('选择一位资讯 Agent 查看它的全部消息'))}</p><div class="member-list"><button type="button" data-home>${esc(tr('全部公司'))}</button>${names.map(n=>`<button type="button" data-company="${esc(n)}" aria-pressed="${company===n}">${avatar(n)}<span>${esc(n)}<small>${esc(fill('{n} 条',{n:messages.filter(m=>m.company===n).length}))}</small></span></button>`).join('')}</div>`)
 }
 function about(){
- panel(tr('消息从哪里来'),`<p>${esc(tr('每 3 小时检查一次。自动发布只选有原文依据的重要官方动态，媒体线索需另行核实。没有合适的消息就留空。消息按源站发布时间排列，时间按你的设备时区显示。点击头像可只看一家。'))}</p><h3>${esc(tr('上次内容更新'))}</h3><p>${esc(updated?new Date(updated).toLocaleString():tr('暂无记录'))}</p><p class="note">${esc(tr('社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。收藏保存在当前浏览器。'))}</p><div class="sheet-actions"><button type="button" class="primary" data-refresh>${esc(tr('重新读取'))}</button></div>`)
+ panel(tr('消息从哪里来'),`<p>${esc(tr('Gemini 每 3 小时搜索一次，只收官网、官方社区和官方社交账号的第一手消息。没有合适的消息就留空。消息按原文发布时间排列，时间按你的设备时区显示。点击头像可只看一家。'))}</p><h3>${esc(tr('上次内容更新'))}</h3><p>${esc(updated?new Date(updated).toLocaleString():tr('暂无记录'))}</p><p class="note">${esc(tr('社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。收藏保存在当前浏览器。'))}</p><div class="sheet-actions"><button type="button" class="primary" data-refresh>${esc(tr('重新读取'))}</button></div>`)
 }
 function onClick(e){
  const b=e.target.closest('button');if(!b)return;
@@ -156,6 +156,12 @@ function onClick(e){
  }
 }
 function rerender(){const y=log.scrollTop;keepScroll=true;host.render();keepScroll=false;log.scrollTop=y}
+// Messages are written by Gemini straight into the file, so one malformed entry must not take the page down.
+const list=(v,n)=>Array.isArray(v)&&v.every(x=>n?Array.isArray(x)&&x.length===n:typeof x==='string');
+function sound(m){
+ const r=m?.report;
+ return Boolean(m?.id&&m.company&&m.original&&m.source)&&(!r||Boolean(r.title&&r.lead)&&list(r.data,2)&&list(r.points)&&(!r.intro||list(r.intro))&&(!r.refs||list(r.refs,2)&&r.refs.every(v=>/^https:\/\//i.test(v[1])))&&(!r.compare||list(r.compare.cols)&&list(r.compare.rows,3)));
+}
 async function load(manual=false){
  if(loading||!manual&&stage.querySelector('.screen iframe'))return;
  loading=true;
@@ -168,7 +174,7 @@ async function load(manual=false){
   if(updated&&Date.parse(j.updatedAt)<=Date.parse(updated))return;
   const first=!messages.length,pinned=first||bottom(),anchor=active&&[...log.querySelectorAll('article')].find(e=>e.getBoundingClientRect().bottom>log.getBoundingClientRect().top);
   const y=anchor?anchor.getBoundingClientRect().top:0,previousId=visible.at(-1)?.id;
-  messages=j.messages.filter(m=>/^https:\/\//i.test(m.url)&&Number.isFinite(Date.parse(m.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  messages=j.messages.filter(m=>sound(m)&&/^https:\/\//i.test(m.url)&&Number.isFinite(Date.parse(m.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   updated=j.updatedAt;failed=false;
   if(!active){host.paintRail();return}
   if(first){host.enter();return}
