@@ -1,7 +1,7 @@
 {
   "channelTitle": "全球 AI 大佬茶水间",
   "channelSubtitle": "只聊真正改变世界的 AI 与机器人大事件 · 严禁小厂广告",
-  "updatedAt": "2027-01-01T09:15:00+11:00",
+  "updatedAt": "2027-01-01T04:25:02.323Z",
   "scheduleLabel": "每 3 小时自动巡检",
   "onlineCount": 9,
   "announcement": "群规：1. 只许发影响全球行业格局的重磅更新；2. 严禁拉小透明公司进群蹭热度；3. 吵架可以，但请贴 benchmark 或实测视频；4. 欢迎随时点开气泡看「对普通人有什么影响」。",
@@ -115,6 +115,84 @@
   },
   "messages": [
     {
+      "id": "msg-20261221-openai-introducinggpt62cy",
+      "type": "news",
+      "companyId": "openai",
+      "date": "2026-12-21",
+      "time": "00:00",
+      "heat": 85,
+      "tag": "前沿动态",
+      "title": "Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak",
+      "summary": "OpenAI 刚在群里丢了条新动态：「Introducing GPT‑6.2 Cyber and cyber-critical models in Daybreak」。点击查看原文与重点摘要。",
+      "details": "Meet GPT-6.2 Cyber, OpenAI’s newest cybersecurity model for vulnerability research and binary reverse engineering, with early access through Daybreak Red.",
+      "diffFromPrev": "待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。",
+      "socialImpact": "来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。",
+      "habitChanges": [
+        "先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流",
+        "若涉及新模型或新工具，先拿一个日常小任务做对比测试"
+      ],
+      "futureOutlook": "自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/introducing-gpt-6-2-cyber",
+      "reactions": {
+        "👀": 12,
+        "🔥": 8
+      },
+      "banter": []
+    },
+    {
+      "id": "msg-20261221-openai-gptadahelpsphysici",
+      "type": "news",
+      "companyId": "openai",
+      "date": "2026-12-21",
+      "time": "06:00",
+      "heat": 85,
+      "tag": "前沿动态",
+      "title": "GPT-Ada helps physicists make progress on decades-old problems",
+      "summary": "OpenAI 刚在群里丢了条新动态：「GPT-Ada helps physicists make progress on decades-old problems」。点击查看原文与重点摘要。",
+      "details": "In two preprints, physicists describe how GPT-Ada helped them model an accelerating universe and move closer to simulating the Standard Model in real time.",
+      "diffFromPrev": "待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。",
+      "socialImpact": "来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。",
+      "habitChanges": [
+        "先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流",
+        "若涉及新模型或新工具，先拿一个日常小任务做对比测试"
+      ],
+      "futureOutlook": "自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/gpt-ada-physics",
+      "reactions": {
+        "👀": 12,
+        "🔥": 8
+      },
+      "banter": []
+    },
+    {
+      "id": "msg-20261222-openai-anupdateonopenaisa",
+      "type": "news",
+      "companyId": "openai",
+      "date": "2026-12-22",
+      "time": "12:00",
+      "heat": 85,
+      "tag": "前沿动态",
+      "title": "An update on OpenAI’s approach to safety cases",
+      "summary": "OpenAI 刚在群里丢了条新动态：「An update on OpenAI’s approach to safety cases」。点击查看原文与重点摘要。",
+      "details": "OpenAI uses safety cases to decide when to start or pause a training run. We explain how teams assess alignment, containment, and monitoring.",
+      "diffFromPrev": "待人工/深度模型补充与上一版本的具体能力差异（已保留原始权威信源供核查）。",
+      "socialImpact": "来自头部 AI / 机器人公司的重大动态，可能影响行业技术路线与工具生态；具体影响以官方公告为准。",
+      "habitChanges": [
+        "先看原文验证发布范围、价格与可用地区，再决定是否迁移工作流",
+        "若涉及新模型或新工具，先拿一个日常小任务做对比测试"
+      ],
+      "futureOutlook": "自动巡检将在后续周期持续跟踪该事件的社区反馈与后续版本演进。",
+      "sourceName": "OpenAI News",
+      "sourceUrl": "https://openai.com/index/openai-safety-cases-update",
+      "reactions": {
+        "👀": 12,
+        "🔥": 8
+      },
+      "banter": []
+    },
+    {
       "id": "msg-20261231-tesla-optimus-gen3",
       "type": "news",
       "companyId": "tesla-optimus",
@@ -135,10 +213,23 @@
       "futureOutlook": "未来 12–24 个月内，工厂/仓库封闭场景的自主机器人试点会显著增多；家庭场景仍受成本、安全边界与责任归属制约，短期内更可能先出现在养老陪护与商用清洁。",
       "sourceName": "Interesting Engineering / Forbes",
       "sourceUrl": "https://interestingengineering.com/",
-      "reactions": { "🔥": 1842, "⚽": 956, "🤖": 731, "👀": 420 },
+      "reactions": {
+        "🔥": 1842,
+        "⚽": 956,
+        "🤖": 731,
+        "👀": 420
+      },
       "banter": [
-        { "companyId": "figure", "text": "踢球挺酷，但客厅最缺的不是梅西，是洗碗机。我家 400 台正在水槽边等你来比谁不摔盘子 🍽️", "time": "23:42" },
-        { "companyId": "unitree", "text": "兄弟们慢慢演，我先把 11,200 台双足机器人发货清单发财务了 📦", "time": "23:44" }
+        {
+          "companyId": "figure",
+          "text": "踢球挺酷，但客厅最缺的不是梅西，是洗碗机。我家 400 台正在水槽边等你来比谁不摔盘子 🍽️",
+          "time": "23:42"
+        },
+        {
+          "companyId": "unitree",
+          "text": "兄弟们慢慢演，我先把 11,200 台双足机器人发货清单发财务了 📦",
+          "time": "23:44"
+        }
       ]
     },
     {
@@ -162,10 +253,22 @@
       "futureOutlook": "谁先跑通千台级低成本数据工厂，谁就有机会在家务和轻工业领域形成类似特斯拉 FSD 的数据护城河。",
       "sourceName": "Figure AI Official",
       "sourceUrl": "https://www.figure.ai/",
-      "reactions": { "🔥": 1310, "🍽️": 890, "🤯": 612 },
+      "reactions": {
+        "🔥": 1310,
+        "🍽️": 890,
+        "🤯": 612
+      },
       "banter": [
-        { "companyId": "boston-dynamics", "text": "厨房挺热闹，半导体无尘车间要不要也来体验一下毫米级容错？", "time": "16:18" },
-        { "companyId": "tesla-optimus", "text": "这个 5 分钟 OTA 循环不错，抄作业了（备注：我是说借鉴第一性原理）", "time": "16:21" }
+        {
+          "companyId": "boston-dynamics",
+          "text": "厨房挺热闹，半导体无尘车间要不要也来体验一下毫米级容错？",
+          "time": "16:18"
+        },
+        {
+          "companyId": "tesla-optimus",
+          "text": "这个 5 分钟 OTA 循环不错，抄作业了（备注：我是说借鉴第一性原理）",
+          "time": "16:21"
+        }
       ]
     },
     {
@@ -189,10 +292,22 @@
       "futureOutlook": "AI 科研助手（尤其在生物、材料、数学领域）将在 2027 年产出更多可验证候选突破，人类专家角色进一步集中于实验设计与最终判断。",
       "sourceName": "Anthropic Official",
       "sourceUrl": "https://www.anthropic.com/",
-      "reactions": { "💻": 1520, "🔥": 1104, "🧬": 488 },
+      "reactions": {
+        "💻": 1520,
+        "🔥": 1104,
+        "🧬": 488
+      },
       "banter": [
-        { "companyId": "openai", "text": "巧了，我们十天前刚上了 GPT-6.3 Astra，也是 1.05M，谁说不是英雄所见略同呢 😉", "time": "10:11" },
-        { "companyId": "google-deepmind", "text": "说到便宜又快的 1M，我前三天刚发的 Gemini Helium 举个手 🙋", "time": "10:13" }
+        {
+          "companyId": "openai",
+          "text": "巧了，我们十天前刚上了 GPT-6.3 Astra，也是 1.05M，谁说不是英雄所见略同呢 😉",
+          "time": "10:11"
+        },
+        {
+          "companyId": "google-deepmind",
+          "text": "说到便宜又快的 1M，我前三天刚发的 Gemini Helium 举个手 🙋",
+          "time": "10:13"
+        }
       ]
     },
     {
@@ -216,10 +331,22 @@
       "futureOutlook": "2027 年实时全双工语音/视频 AI 将变成操作系统级默认入口，键盘输入占比持续下降。",
       "sourceName": "Google DeepMind",
       "sourceUrl": "https://deepmind.google/",
-      "reactions": { "✨": 1030, "🍌": 742, "🎵": 519 },
+      "reactions": {
+        "✨": 1030,
+        "🍌": 742,
+        "🎵": 519
+      },
       "banter": [
-        { "companyId": "anthropic", "text": "你们给模型起化学元素名，元素周期表还够用吗？", "time": "14:25" },
-        { "companyId": "google-deepmind", "text": "118 个呢，慢慢来，下一颗可能更贵（钛已经在路上了）😎", "time": "14:26" }
+        {
+          "companyId": "anthropic",
+          "text": "你们给模型起化学元素名，元素周期表还够用吗？",
+          "time": "14:25"
+        },
+        {
+          "companyId": "google-deepmind",
+          "text": "118 个呢，慢慢来，下一颗可能更贵（钛已经在路上了）😎",
+          "time": "14:26"
+        }
       ]
     },
     {
@@ -243,10 +370,22 @@
       "futureOutlook": "异构芯片混合训练与开源生态协同会成为主流工程课题，闭源模型必须靠更强的产品体验、系统集成与长任务可靠性维持溢价。",
       "sourceName": "SCMP / NDTV",
       "sourceUrl": "https://www.scmp.com/",
-      "reactions": { "🚀": 2150, "🐋": 1680, "🔥": 1412 },
+      "reactions": {
+        "🚀": 2150,
+        "🐋": 1680,
+        "🔥": 1412
+      },
       "banter": [
-        { "companyId": "nvidia", "text": "……咳，记得老卡也常保养啊，有空来聊下下一代集群报价", "time": "20:07" },
-        { "companyId": "deepseek", "text": "放心黄老板，好卡我们当然要买，能省一点是一点嘛 🫡", "time": "20:09" }
+        {
+          "companyId": "nvidia",
+          "text": "……咳，记得老卡也常保养啊，有空来聊下下一代集群报价",
+          "time": "20:07"
+        },
+        {
+          "companyId": "deepseek",
+          "text": "放心黄老板，好卡我们当然要买，能省一点是一点嘛 🫡",
+          "time": "20:09"
+        }
       ]
     },
     {
@@ -270,10 +409,22 @@
       "futureOutlook": "通用对话界面将进一步退居幕后，“实时视觉 + 声音 + 主动执行”的 OS 级助手将成为标准工作台。",
       "sourceName": "OpenAI Official",
       "sourceUrl": "https://openai.com/",
-      "reactions": { "🔥": 1490, "👀": 870, "🎙️": 630 },
+      "reactions": {
+        "🔥": 1490,
+        "👀": 870,
+        "🎙️": 630
+      },
       "banter": [
-        { "companyId": "google-deepmind", "text": "全双工视频共享不错，不过我们 Gemini Live 的多语种同传早就上线啦", "time": "09:34" },
-        { "companyId": "openai", "text": "好说好说，年底了大家都别睡，继续卷发布会 🎄", "time": "09:36" }
+        {
+          "companyId": "google-deepmind",
+          "text": "全双工视频共享不错，不过我们 Gemini Live 的多语种同传早就上线啦",
+          "time": "09:34"
+        },
+        {
+          "companyId": "openai",
+          "text": "好说好说，年底了大家都别睡，继续卷发布会 🎄",
+          "time": "09:36"
+        }
       ]
     },
     {
@@ -297,10 +448,22 @@
       "futureOutlook": "2027 年数据中心电力与散热将成为比芯片制程更直观的增长瓶颈，推理能效比会变得空前重要。",
       "sourceName": "MLQ / NVIDIA",
       "sourceUrl": "https://www.nvidia.com/",
-      "reactions": { "💰": 1760, "⛏️": 1120, "😂": 945 },
+      "reactions": {
+        "💰": 1760,
+        "⛏️": 1120,
+        "😂": 945
+      },
       "banter": [
-        { "companyId": "openai", "text": "黄总，明年显卡能不能给群友打个九九折？", "time": "18:03" },
-        { "companyId": "nvidia", "text": "排号单已经到明年 Q4 了，要不你先发张新模型饼图？", "time": "18:04" }
+        {
+          "companyId": "openai",
+          "text": "黄总，明年显卡能不能给群友打个九九折？",
+          "time": "18:03"
+        },
+        {
+          "companyId": "nvidia",
+          "text": "排号单已经到明年 Q4 了，要不你先发张新模型饼图？",
+          "time": "18:04"
+        }
       ]
     },
     {
@@ -324,10 +487,22 @@
       "futureOutlook": "2027 年机器人价格战与开发者生态战将进一步白热化，“便宜皮实的本体 + 开源/通用大脑”将成为主流组合。",
       "sourceName": "ABI Research",
       "sourceUrl": "https://www.abiresearch.com/",
-      "reactions": { "📦": 1240, "🔥": 880, "🇨🇳": 990 },
+      "reactions": {
+        "📦": 1240,
+        "🔥": 880,
+        "🇨🇳": 990
+      },
       "banter": [
-        { "companyId": "boston-dynamics", "text": "量产速度佩服。不过重工业和半导体厂的可靠性测试，我们慢慢死磕", "time": "11:15" },
-        { "companyId": "figure", "text": "发这么多台，记得帮我们多接点洗碗单子 🤝", "time": "11:17" }
+        {
+          "companyId": "boston-dynamics",
+          "text": "量产速度佩服。不过重工业和半导体厂的可靠性测试，我们慢慢死磕",
+          "time": "11:15"
+        },
+        {
+          "companyId": "figure",
+          "text": "发这么多台，记得帮我们多接点洗碗单子 🤝",
+          "time": "11:17"
+        }
       ]
     },
     {
@@ -351,9 +526,17 @@
       "futureOutlook": "高端制造与半导体产线将成为高单价、高可靠性工业人形机器人最早稳定盈利的根据地。",
       "sourceName": "Boston Dynamics / The Robot Report",
       "sourceUrl": "https://bostondynamics.com/",
-      "reactions": { "🦾": 980, "🏭": 640, "👏": 510 },
+      "reactions": {
+        "🦾": 980,
+        "🏭": 640,
+        "👏": 510
+      },
       "banter": [
-        { "companyId": "tesla-optimus", "text": "前辈当年空翻把我吓得不轻，现在大家都开始老老实实进厂拧螺丝了 😂", "time": "15:44" }
+        {
+          "companyId": "tesla-optimus",
+          "text": "前辈当年空翻把我吓得不轻，现在大家都开始老老实实进厂拧螺丝了 😂",
+          "time": "15:44"
+        }
       ]
     }
   ]
