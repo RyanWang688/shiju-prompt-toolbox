@@ -58,8 +58,16 @@ async function specialize(env,query,lang,track,brief){
     if(row[2])groups.add(row[2]);
     return [row[3],row[5]];
   });
+  const scope={
+    'skill-claude-code-game-studios':'只交付可玩原型。没有指定玩法时举例30秒躲避障碍，检查碰撞结束、重开分数归零。',
+    'skill-agent-sprite-forge':'只交付像素角色和动作特效演示。检查角色在连续帧的锚点与特效触发时机。',
+    'website-blender-mcp':'只交付一个游戏道具模型与独立 GLB 预览。未指定道具可用一米高木箱。验收时重新加载 GLB，测量尺寸、检查贴图。',
+    'website-losslesscut':'只交付骨骼动画和回放记录。已有解算文件时检查循环接缝、脚底滑动。缺少解算文件时停止在参考视频阶段。',
+    'skill-tdd':'只交付网页版游戏回归测试报告。验收时重复触发同一输入并记录实际与预期状态。',
+    'website-whisperx':'只交付按选段导出的字幕成片，验收时检查口型与时间轴。',
+  }[track[0]]||'按最后一步的成品来验收。';
   const res=await infer(env,
-    '根据用户需求，为指定路线定制执行说明。保留用户具体玩法、题材、平台或交付数量。只输出 JSON {"goal":"本路线具体成品","actions":["每个工具按顺序一句针对需求的操作，说明如何使用前一步交付物"],"check":"可观察的验收用例"}。actions长度必须等于工具数，每项限60字。仅描述该工具支持的操作，不写工具名称。动作捕捉需要外部已解算文件。不要编造安装命令、自动对接。不得重复工具简介或假设能直接导入工作流。每步只补一个具体例子或参数，严格遵循brief的分工和交付物。check用输入、操作、预期结果来说明。若用户只说做游戏，以30秒躲避障碍、碰撞结束、重开分数归零为示例。Use lang for all output.',
+    '根据用户需求，为指定路线定制执行说明。保留用户具体玩法、题材、平台或交付数量。只输出 JSON {"goal":"本路线具体成品","actions":["每个工具按顺序一句针对需求的操作，说明如何使用前一步交付物"],"check":"可观察的验收用例"}。actions长度必须等于工具数，每项限60字。仅描述该工具支持的操作，不写工具名称。动作捕捉需要外部已解算文件。不要编造安装命令、自动对接。不得重复工具简介或假设能直接导入工作流。每步只补一个具体例子或参数，严格遵循brief的分工和交付物。check只写一条具体验收操作和可观测结果，不能复述交付物或写“按照上述步骤”。以下是本路线的职责边界，例子仅在需求未指定时使用。'+scope+' Use lang for all output.',
     {query,lang,tools,brief},470);
   const clean=(v,n)=>valid(v,n)&&!/[<>\r\n]|https?:/i.test(v);
   if(!clean(res.goal,100)||!clean(res.check,180)||!Array.isArray(res.actions)||
