@@ -35,6 +35,14 @@ function land(){
  landed=log.scrollTop;$('latest').hidden=true;
 }
 const atNewest=()=>bottom()||log.scrollTop>=landed-8;
+const marks={'模型与研究':'∑','产业动态':'↗','产品应用':'◎','开源生态':'⌘','芯片与算力':'▦','机器人':'⚙','编程工具':'{ }','创意工具':'✳','安全与隐私':'◇',[ALL]:'✦',[CLIPS]:'▷',[HOT]:'✧',[SAVED]:'☆'};
+// The chat list mirrors the topic tabs, which take over on narrow screens.
+function rooms(){
+ const row=t=>{const list=messages.filter(m=>inTopic(m,t)),on=t===topic&&!company&&!query;return `<button type="button" class="news-plain news-row" data-room="${esc(t)}" aria-pressed="${on}"><i aria-hidden="true">${marks[t]||'#'}</i><span><strong>${esc(tr(t===ALL?'公司群聊':t))}</strong><small>${esc(list.length?title(list.at(-1)):messages.length?tr('暂无消息'):'…')}</small></span><em>${messages.length?list.length:''}</em></button>`};
+ const all=topics(),box=$('rooms'),y=box.scrollTop;
+ box.innerHTML=[ALL,...all.slice(0,3)].map(row).join('')+`<h3>${esc(tr('专题群'))}</h3>`+all.slice(3).map(row).join('');
+ box.scrollTop=y;
+}
 function discussion(m){
  if(!m.discussion?.length)return '';
  return `<details class="discussion" ${featured(m)||m===visible.at(-1)?'open':''}>
@@ -51,9 +59,10 @@ function controls(m){
 function paint(jump=true){
  const q=query.toLowerCase();
  visible=messages.filter(m=>(!company||company===m.company)&&inTopic(m,topic)&&(!q||[m.original,m.company,m.domain,m.source,...Object.values(m.report||{})].join(' ').toLowerCase().includes(q)));
- $('random').disabled=!visible.length;
- $('sub').textContent=messages.length?fill('{n} 位 Agent · 非官方发言',{n:new Set(visible.map(m=>m.company)).size}):'';
- $('clear').hidden=!company;$('clear').textContent=company?fill('只看 {c}',{c:company})+' ×':'';
+ rooms();
+ $('room').textContent=tr(q?'搜索结果':company||(topic===ALL?'AI 公司群':topic));
+ $('sub').textContent=messages.length?fill('{n} 位 Agent · {m} 条 · 非官方发言',{n:new Set(visible.map(m=>m.company)).size,m:visible.length}):'';
+ $('clear').hidden=!company;$('clear').textContent=company?tr('查看全部消息'):'';
  if(!messages.length){
   $('feed').innerHTML=failed?`<div class="news-day"><button type="button" class="primary" data-reload>${esc(tr('读取失败，点击重试'))}</button></div>`:`<div class="news-day">${esc(tr('正在读取群消息…'))}</div>`;
   $('personal').innerHTML='';return;
@@ -132,7 +141,7 @@ function onClick(e){
   else{
    const bar=stage.querySelector('article[data-id="'+CSS.escape(id)+'"] .controls');
    if(bar)bar.innerHTML=controls(m);
-   host.renderTopics();
+   host.renderTopics();rooms();
   }
   if(sheet.open){b.textContent=isSaved(m)?tr('取消收藏'):'☆ '+tr('收藏报告');b.setAttribute('aria-pressed',isSaved(m))}
  }
@@ -179,7 +188,7 @@ function init(options){
  $('latest').onclick=follow;
  $('clear').onclick=()=>home();
  $('members').onclick=members;$('status').onclick=about;
- $('random').onclick=()=>{if(visible.length)report(visible[Math.floor(Math.random()*visible.length)].id)};
+ $('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const t=b.dataset.room,filtered=company||query;if(filtered)host.reset();if(t===(filtered?ALL:topic))home();else host.openTopic(t)};
  setInterval(()=>{if(active&&!document.hidden)load()},600000);
  document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden)load()});
 }

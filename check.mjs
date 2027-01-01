@@ -92,7 +92,7 @@ for(const label of [...groups.flatMap(g=>[g.label,...g.items.map(([name])=>name)
 const notes=new Function(`${source.match(/^const categoryNotes=[\s\S]*?\};$/m)[0]};return categoryNotes`)();
 for(const [section,names] of Object.entries(topicAPI.topicNames))for(const topic of names)assert.equal(notes[`${section}/${topic}`]?.filter(Boolean).length,2,`Missing category note: ${section}/${topic}`);
 console.log('Prompt and website topics, English entries, labels and category notes passed.');
-const animateCode=source.split('\n').filter(line=>/^(const (springRise|newsSection|stageEl|entranceEls)=|function transitionCards\()/.test(line)).join('\n');
+const animateCode=source.split('\n').filter(line=>/^(const (springRise|newsSection|entranceEls)=|function transitionCards\()/.test(line)).join('\n');
 let calls=0;const frames=[];
 const mockCard={dataset:{card:'one'},style:{},getBoundingClientRect:()=>({top:200,left:10,bottom:400}),animate:()=>{calls++;return {cancel(){}}}};
 const mockGrid={querySelectorAll:()=>[mockCard]};
@@ -112,7 +112,7 @@ assert.ok(cascadeOptions.keyframes.some(frame=>parseFloat(frame.transform.replac
 {
   const queued=[],asked=[],post={dataset:{},style:{},played:0,getBoundingClientRect:()=>({left:0,top:100,bottom:180}),animate(){this.played++;return {cancel(){}}}};
   const stage={querySelectorAll:s=>(asked.push(s),[post]),getBoundingClientRect:()=>({top:0})};
-  const run=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let category='AI 热搜榜',filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(id=>{assert.equal(id,'newsStage');return stage},()=>({matches:false}),fn=>queued.push(fn),800);
+  const run=new Function('$','matchMedia','requestAnimationFrame','innerHeight',`let category='AI 热搜榜',filterRevision=0,filterAnimations=[];${animateCode};return transitionCards`)(id=>{assert.ok(['main','newsStage'].includes(id));return stage},()=>({matches:false}),fn=>queued.push(fn),800);
   run(()=>{},true);while(queued.length)queued.shift()();
   assert.equal(post.played,1);assert.ok(asked.every(s=>s.includes('.news-post')));
   assert.ok(groups[0].items.some(([label])=>label==='AI 热搜榜')&&!source.includes('href="ai-hot.html"'));

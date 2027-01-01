@@ -66,7 +66,7 @@ window.ShijuNewsChat=ctx=>{
     ${answer?[answer,answer.other].filter(Boolean).map((a,i)=>`<div class="response">${avatar(a.name)}<div><small><b>${agent(a.name)}</b> · ${esc(tr(i?'接话 · 模拟观点':'AI 回答 · 非官方'))}</small>
     <p>${esc(a.text)}</p>${!i?links.map(m=>`<button type="button" class="news-plain citation" data-report="${esc(m.id)}">↗ ${esc(m.source)} · ${esc(title(m))}</button>`).join(''):''}
     ${links[0]?`<button data-ask="${esc(links[0].id)}" data-speaker="${esc(a.name)}">${esc(fill('继续问 {c}',{c:a.name}))}</button>`:''}</div></div>`).join(''):
-    `<small class="wait">${esc(tr(h.error||'正在查找相关报道…'))}${h.error?` <button data-retry="${history.indexOf(h)}">${esc(tr('重试'))}</button>`:''}</small>`}
+    `<small class="wait">${h.error?'':'<i class="typing" aria-hidden="true"><b></b><b></b><b></b></i>'}${esc(tr(h.error||'正在查找相关报道…'))}${h.error?` <button data-retry="${history.indexOf(h)}">${esc(tr('重试'))}</button>`:''}</small>`}
     </div>`
   }).join('');
   const posts=$('feed').querySelectorAll('article');
