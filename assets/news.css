@@ -184,3 +184,26 @@ body.is-news-mode{--n-side:#fff}html[data-theme=dark] body.is-news-mode{--n-side
  .news-stage .controls{gap:2px}.news-stage .controls button{min-height:36px;padding:3px 7px}
 }
 @media(prefers-reduced-motion:reduce){.typing b{animation:none}.news-stage .bubble,.news-stage .who,.cover span{transition:none}.news-stage .who:hover{translate:none}.cover:hover span{scale:1}}
+
+/* The same message can appear in multiple rooms. Keep counters out of the scroll flow. */
+.dashboard .icon-rail .rail-button[data-unread]::after,
+.dashboard .skill-topics .topic-list .topic-chip small.news-unread,
+.dashboard .news-row em.news-unread{
+ box-sizing:border-box;display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;
+ border-radius:20px;background:#d62642!important;color:white!important;font:700 11px/1 system-ui;
+}
+.dashboard .icon-rail .rail-button[data-unread]::after{
+ content:attr(data-unread);position:absolute;top:0;right:0;z-index:3;pointer-events:none;
+}
+.news-new{display:none;font-size:11px;font-weight:600;color:#d62642}
+[data-theme=dark] .news-new{color:#ff8697}
+.is-unread .news-new{display:inline}
+.dashboard #news-readAll{flex:none;font-size:12px;min-height:32px;color:var(--muted);padding:0 6px;border-radius:8px}
+.dashboard #news-readAll:hover{background:#80808020;color:var(--ink)}
+@media(max-width:600px){
+ .news-head{gap:4px;padding-inline:8px}
+ .news-head .news-group{width:26px;height:26px;border-radius:8px}
+ .news-head .news-group svg{width:16px;height:16px}
+ @media(max-width:370px){.news-head .news-group{display:none}}
+ .news-head .news-tool{padding-inline:6px}
+}

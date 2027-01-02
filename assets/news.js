@@ -34,14 +34,60 @@ const day=m=>fmt(m,{year:'numeric',month:'long',day:'numeric',weekday:'short'});
 const time=m=>(new Date(m.at).toDateString()===new Date().toDateString()?'':fmt(m,{month:'numeric',day:'numeric'})+' ')+fmt(m,{hour:'2-digit',minute:'2-digit',hour12:false});
 const isSaved=m=>Boolean(reactions[m.id+'|★']);
 const inTopic=(m,t)=>t===ALL||(t===SAVED?isSaved(m):t===CLIPS?!!m.clips?.length:t===HOT?!!featured(m):t===m.domain);
+const readKey='shiju-news-read-v1';
+const savedReads=()=>{const ids=get(readKey,null);return Array.isArray(ids)?ids:null};
+let seen=null;
+const unread=(t=ALL)=>messages.filter(m=>!seen?.has(m.id)&&inTopic(m,t)).length;
 const count=t=>messages.filter(m=>inTopic(m,t)).length;
 // Before the feed arrives every tab is listed, so the layout does not jump when it does.
 const topics=()=>[HOT,CLIPS,SAVED,...domainNames.filter(d=>!messages.length||count(d)),...new Set(messages.map(m=>m.domain).filter(d=>!domainNames.includes(d)))];
 const bottom=()=>log.scrollHeight-log.scrollTop-log.clientHeight<68;
+let readTimer;
+function refreshBadges(){
+ host.paintRail();
+ if(!active)return;
+ host.renderTopics();
+ $('rooms').querySelectorAll('[data-room]').forEach(row=>{
+  const t=row.dataset.room,n=unread(t),badge=row.querySelector('em');
+  badge.classList.toggle('news-unread',n>0);
+  badge.textContent=n||count(t);
+  badge.setAttribute('aria-label',fill(n?'{n} 条未读':'{n} 条',{n:n||count(t)}));
+ });
+ for(const post of $('feed').querySelectorAll('.is-unread')){
+  if(seen.has(post.dataset.id))post.classList.remove('is-unread');
+ }
+ $('readAll').hidden=!visible.some(m=>!seen.has(m.id));
+}
+function markRead(...ids){
+ if(!seen||!ids.some(id=>!seen.has(id)))return;
+ for(const id of [...(savedReads()||[]),...ids])seen.add(id);
+ save(readKey,JSON.stringify([...seen]));
+ refreshBadges();
+}
+function scheduleRead(){
+ clearTimeout(readTimer);
+ if(!active||document.hidden)return;
+ readTimer=setTimeout(()=>{
+  if(!active||document.hidden||!document.hasFocus()||document.querySelector('dialog[open]'))return;
+  const box=log.getBoundingClientRect(),ids=[];
+  for(const post of $('feed').querySelectorAll('.is-unread')){
+   const r=post.querySelector('.bubble').getBoundingClientRect();
+   const height=Math.min(box.bottom,r.bottom,innerHeight)-Math.max(box.top,r.top,0);
+   if(height>0&&height>=Math.min(r.height,box.height)*.6)ids.push(post.dataset.id);
+  }
+  markRead(...ids);
+ },1200);
+}
 function follow(){log.scrollTop=log.scrollHeight;$('latest').hidden=true;$('latest').textContent='↓ '+tr('回到最新')}
-// Opening a tab lands on the newest message; when it is taller than the window, start at its first line.
+// Resume at the first unread message, otherwise show the latest one.
 function land(){
  landed=Infinity;follow();
+ const first=$('feed').querySelector('.is-unread');
+ if(first){
+  log.scrollTop+=first.getBoundingClientRect().top-log.getBoundingClientRect().top-10;
+  $('latest').hidden=bottom();
+  return;
+ }
  const newest=$('personal').lastElementChild||$('feed').lastElementChild;
  if(newest)log.scrollTop=Math.min(log.scrollTop,log.scrollTop+newest.getBoundingClientRect().top-log.getBoundingClientRect().top-8);
  landed=log.scrollTop;$('latest').hidden=true;
@@ -82,8 +128,8 @@ function paint(jump=true){
    const d=day(m),divider=d===last?'':`<div class="news-day">${d}</div>`;last=d;
    const prev=prior.get(m.domain);prior.set(m.domain,m);
    const related=prev&&prev.company!==m.company&&new Date(m.at)-new Date(prev.at)<86400000&&['机器人','编程工具','安全与隐私','芯片与算力'].includes(m.domain);
-   return divider+`<article class="news-post" data-id="${esc(m.id)}"><button type="button" class="news-plain who" data-company="${esc(m.company)}" aria-label="${esc(fill('只看 {c}',{c:m.company}))}">${avatar(m.company)}</button>
-    <div class="post"><div class="byline"><b>${agent(m.company)}</b><small>${esc(tr(m.sourceType||m.domain))} · ${time(m)}</small><small>${esc(m.source)}</small></div>
+   return divider+`<article class="news-post${seen.has(m.id)?'':' is-unread'}" data-id="${esc(m.id)}"><button type="button" class="news-plain who" data-company="${esc(m.company)}" aria-label="${esc(fill('只看 {c}',{c:m.company}))}">${avatar(m.company)}</button>
+    <div class="post"><div class="byline"><b>${agent(m.company)}</b><span class="news-new">${esc(tr('未读'))}</span><small>${esc(tr(m.sourceType||m.domain))} · ${time(m)}</small><small>${esc(m.source)}</small></div>
     ${related?`<button type="button" class="news-plain reply" data-report="${esc(prev.id)}">${esc(tr('同话题'))} · ${esc(prev.company)}　${esc(title(prev))}</button>`:''}
     <button type="button" class="news-plain bubble${featured(m)?' spotlight':''}" data-report="${esc(m.id)}">
     ${featured(m)?`<span class="flash">✦ ${esc(tr(m.trend?'社区热门':'重点消息'))}</span>`:''}
@@ -92,7 +138,9 @@ function paint(jump=true){
     ${chat.media(m)}<div class="controls">${controls(m)}</div>${discussion(m)}</div></article>`
  }).join('')||`<div class="news-day">${esc(tr('这里暂时没有消息'))}<br><button type="button" class="primary" data-home>${esc(tr('查看全部消息'))}</button></div>`;
  chat.paint();
+ refreshBadges();
  if(jump)land();
+ scheduleRead();
 }
 // Called by the page's render(); returns how many messages match.
 function show(next,q){
@@ -143,6 +191,7 @@ function reading(r){
 function report(id){
  const m=messages.find(x=>x.id===id);
  if(!m)return;
+ markRead(id);
  activeId=id;
  const r=m.report;
  panel(title(m),`<div class="sheet-by">${avatar(m.company)}<div><b>${esc(m.company)} · ${esc(tr(m.domain))}</b><small>${day(m)} ${time(m)} · ${esc(tr(m.sourceType||'公开来源'))} · ${esc(m.source)}</small></div></div>
@@ -210,6 +259,11 @@ async function load(manual=false){
   const first=!messages.length,pinned=first||bottom(),anchor=active&&[...log.querySelectorAll('article')].find(e=>e.getBoundingClientRect().bottom>log.getBoundingClientRect().top);
   const y=anchor?anchor.getBoundingClientRect().top:0,previousId=visible.at(-1)?.id;
   messages=j.messages.filter(m=>sound(m)&&/^https:\/\//i.test(m.url)&&Number.isFinite(Date.parse(m.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
+  if(!messages.length)throw Error();
+  if(!seen){
+   seen=new Set(savedReads()??messages.slice(0,-1).map(m=>m.id));
+   save(readKey,JSON.stringify([...seen]));
+  }
   updated=j.updatedAt;failed=false;
   if(!active){host.paintRail();return}
   if(first){host.enter();return}
@@ -221,9 +275,10 @@ async function load(manual=false){
   $('latest').hidden=bottom();
  }
  try{
-  if(!messages.length)await read(base).catch(()=>{});
+  const firstLoad=!messages.length;
+  if(firstLoad)await read(base).catch(()=>{});
   if(location.hostname==='ryanwang688.github.io')await read('https://raw.githubusercontent.com/RyanWang688/shiju-prompt-toolbox/main/'+base);
-  else if(manual||!messages.length)await read(base);
+  else if(!firstLoad||!messages.length)await read(base);
  }catch{
   if(!messages.length){failed=true;if(active)paint()}
   else if(manual)host.toast(tr('更新失败，仍显示上次的消息'));
@@ -234,13 +289,24 @@ function init(options){
  chat=window.ShijuNewsChat({$,esc,get,save,avatar,agent,title,tr,fill,log,stage,sheet,follow,bottom,home,
   get messages(){return messages},get visible(){return visible},get company(){return company},get filtered(){return topic!==ALL||!!company||!!query}});
  stage.addEventListener('click',onClick);sheet.addEventListener('click',e=>{if(e.target===sheet)sheet.close();else onClick(e)});
+ $('readAll').onclick=()=>markRead(...visible.map(m=>m.id));
+ document.addEventListener('scroll',scheduleRead,true);
+ document.addEventListener('close',scheduleRead,true);
+ window.addEventListener('resize',scheduleRead);
+ window.addEventListener('focus',scheduleRead);
+ window.addEventListener('blur',()=>clearTimeout(readTimer));
+ window.addEventListener('storage',e=>{
+  if(e.key!==readKey||!seen)return;
+  for(const id of savedReads()||[])seen.add(id);
+  refreshBadges();
+ });
  log.onscroll=()=>{$('latest').hidden=atNewest()};
  $('latest').onclick=follow;
  $('clear').onclick=()=>home();
  $('members').onclick=members;$('status').onclick=about;
  $('rooms').onclick=e=>{const b=e.target.closest('[data-room]');if(!b)return;const t=b.dataset.room,filtered=company||query;if(filtered)host.reset();if(t===(filtered?ALL:topic))home();else host.openTopic(t)};
- setInterval(()=>{if(active&&!document.hidden)load()},600000);
- document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden)load()});
+ setInterval(()=>{if(!document.hidden)load()},600000);
+ document.addEventListener('visibilitychange',()=>{scheduleRead();if(!document.hidden)load()});
 }
-return {init,show,hide,guestIds,applySaved,topics,count,total:()=>messages.length,preload:()=>{if(!messages.length)load()}};
+return {init,show,hide,guestIds,applySaved,topics,count,unread,markRead,total:()=>messages.length,preload:()=>{if(!messages.length)load()}};
 })();
