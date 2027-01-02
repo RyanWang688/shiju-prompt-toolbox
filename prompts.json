@@ -1,5 +1,84 @@
 [
   {
+    "id": "website-poly-haven",
+    "kind": "website",
+    "title": "Poly Haven（免费 CC0 三维素材库）",
+    "category": "其他",
+    "topics": [
+      "设计素材"
+    ],
+    "description": "提供 HDRI 环境光、PBR 贴图和 3D 模型，全部采用 CC0，可以商用，不必署名，也不用注册。适合给 Three.js 网页、Blender 场景和动画短片找素材。",
+    "tags": "HDRI / PBR 贴图 / 3D 模型 / CC0 / 免费素材",
+    "pricing": "free",
+    "license": "CC0（素材）；网站文字、标志和示例渲染图不在其内",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://polyhaven.com",
+    "officialUrl": "https://polyhaven.com",
+    "documentation": "https://polyhaven.com/faq",
+    "previewSource": "https://polyhaven.com",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-poly-haven/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Poly Haven（免费 CC0 三维素材库） 概念示意图"
+    },
+    "previewNote": "根据官网说明绘制，不是真实界面或运行结果。真实网页截图待补：本次运行环境无法打开该网站截图。",
+    "previewEvidence": "concept-from-official-site",
+    "prompt": "Poly Haven（免费 CC0 三维素材库）\n\n用途\n提供 HDRI 环境光、PBR 贴图和 3D 模型，全部采用 CC0，可以商用，不必署名，也不用注册。适合给 Three.js 网页、Blender 场景和动画短片找素材。\n\n许可：素材为 CC0，可商用、可再分发，不必署名。网站的文字、标志和示例渲染图不属于 CC0，条款也禁止未经许可批量抓取。\n许可页：https://polyhaven.com/license\n官网：https://polyhaven.com",
+    "en": {
+      "title": "Poly Haven (Free CC0 3D Asset Library)",
+      "description": "HDRIs, PBR textures and 3D models, all CC0: free for commercial work, with no attribution or signup needed. Useful for Three.js pages, Blender scenes and animated shorts.",
+      "tags": "HDRI / PBR textures / 3D models / CC0 / Free assets",
+      "license": "CC0 (assets); site text, logos and example renders are excluded",
+      "notes": "Assets are CC0: commercial use and redistribution are allowed without attribution. The site's own text, logos and example renders are not CC0, and its terms prohibit scraping without permission.\nWebsite: https://polyhaven.com\nLicence: https://polyhaven.com/license",
+      "previewNote": "Concept illustration based on the official site's description; not a real screenshot or live output. A real screenshot is pending because the site could not be opened for capture in this run."
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://polyhaven.com"
+  },
+  {
+    "id": "website-blockbench",
+    "kind": "website",
+    "title": "Blockbench（开源低多边形 3D 建模工具）",
+    "category": "其他",
+    "topics": [
+      "创作工具"
+    ],
+    "description": "免费开源的低多边形建模工具，可以建模型、画像素贴图和做动画，并导出给渲染、3D 打印或游戏引擎使用。适合制作风格化的小场景、角色和网页 3D 素材。",
+    "tags": "3D 建模 / 低多边形 / 像素贴图 / 动画 / 开源",
+    "pricing": "free",
+    "license": "GPL-3.0",
+    "addedAt": "2027-01-02",
+    "verifiedAt": "2027-01-02",
+    "source": "https://www.blockbench.net",
+    "officialUrl": "https://www.blockbench.net",
+    "repository": "https://github.com/JannisX11/blockbench",
+    "documentation": "https://github.com/JannisX11/blockbench#readme",
+    "previewSource": "https://github.com/JannisX11/blockbench#readme",
+    "preview": {
+      "type": "image",
+      "src": "assets/website-blockbench/concept.png",
+      "width": 1380,
+      "height": 900,
+      "alt": "Blockbench（开源低多边形 3D 建模工具） 概念示意图"
+    },
+    "previewNote": "根据 README 与应用说明绘制，不是真实界面或运行结果。真实网页截图待补：本次运行环境无法打开该网站截图。",
+    "previewEvidence": "concept-from-readme",
+    "prompt": "Blockbench（开源低多边形 3D 建模工具）\n\n用途\n免费开源的低多边形建模工具，可以建模型、画像素贴图和做动画，并导出给渲染、3D 打印或游戏引擎使用。适合制作风格化的小场景、角色和网页 3D 素材。\n\n许可：软件为 GPL-3.0。README 说明用它制作的模型、贴图和动画归作者自己所有。\n最新版本：5.2.4（上游标注发布于 2026-11-30）\n官网：https://www.blockbench.net\n官方仓库：https://github.com/JannisX11/blockbench",
+    "en": {
+      "title": "Blockbench (Open-Source Low-Poly 3D Modeler)",
+      "description": "Free, open-source low-poly modeler for building models, painting pixel-art textures and animating, with exports for rendering, 3D printing or game engines. Good for stylised scenes, characters and web 3D assets.",
+      "tags": "3D modeling / Low poly / Pixel textures / Animation / Open source",
+      "license": "GPL-3.0",
+      "notes": "The software is GPL-3.0. The README says models, textures and animations made with it are your own.\nLatest version: 5.2.4 (upstream date 2026-11-30)\nWebsite: https://www.blockbench.net\nRepository: https://github.com/JannisX11/blockbench",
+      "previewNote": "Concept illustration based on the README and app description; not a real screenshot or live output. A real screenshot is pending because the site could not be opened for capture in this run."
+    },
+    "previewStatus": "concept",
+    "conceptBasis": "https://github.com/JannisX11/blockbench#readme"
+  },
+  {
     "id": "website-photocraft",
     "kind": "website",
     "title": "PhotoCraft（纯 Rust 编写的开源照片编辑器）",
