@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2027-01-02T05:11:44.591Z",
+  "updatedAt": "2027-01-02T12:00:14.691Z",
   "messages": [
     {
       "id": "279a2cd9bd1c4dd0",
@@ -2189,6 +2189,110 @@
           [
             "NVIDIA · Cosmos-Reason1-7B 模型卡",
             "https://huggingface.co/nvidia/Cosmos-Reason1-7B"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "20270102-2207-inclusionai-unimerge-32in1",
+      "at": "2027-01-02T11:07:39.000Z",
+      "company": "蚂蚁集团 inclusionAI",
+      "domain": "开源生态",
+      "source": "inclusionAI · Hugging Face",
+      "sourceType": "官方网站",
+      "url": "https://huggingface.co/inclusionAI/Uni-Merge-Qwen3.5-0.8B-DomainMix-32in1",
+      "original": "Uni-Merge-Qwen3.5-0.8B-DomainMix-32in1",
+      "report": {
+        "title": "蚂蚁开源 32 合 1 小模型，免重训提分 8.75",
+        "simple": {
+          "what": "以前想要一个既会做题又能看图识字的小模型很麻烦，现在蚂蚁团队把 32 个专长小模型直接合并成了一个。",
+          "use": "比如想在普通电脑或手机上离线跑多用途小助手的人，可能少装很多个模型。目前偏向开发者测试。",
+          "now": "模型和精简版都已在网上免费开放下载，但数学等高分部分是因为原模型在测试里卡住没答完。"
+        },
+        "lead": "蚂蚁 inclusionAI 把 32 个 Qwen3.5 小模型融成一颗 1.75 GB 的“全能胶囊”，不用重训也不加耗时，36 项评测平均分从 38.01 涨到 46.76。",
+        "intro": [
+          "蚂蚁集团 inclusionAI 团队在 Hugging Face 开源了 Uni-Merge-Qwen3.5-0.8B-DomainMix-32in1。它把 32 个开源专精小模型（覆盖推理、数学、工具调用、多语言、文档识别与医疗等）免训练合并成一份权重，并同步提供本地量化版。",
+          "以前小模型往往只能专精一件事，想兼顾多个领域就得重新训练或来回切换多个模型，对电脑或手机内存很不友好。这次合并不用额外算力重训，运行速度也不变，36 项测试里有 24 项超过基础模型，方便做端侧应用、插件式工具和模型合并研究的开发者直接下载使用。"
+        ],
+        "data": [
+          [
+            "合并专精模型数",
+            "32 个（14 个文本 + 18 个多模态）"
+          ],
+          [
+            "36 项评测平均分",
+            "38.01 → 46.76（+8.75，24 项提升）"
+          ],
+          [
+            "完整精度权重大小",
+            "1.75 GB（bfloat16）"
+          ],
+          [
+            "最小推荐量化版（Q4_K_M）",
+            "581.5 MiB（视觉组件另 197.7 MiB）"
+          ],
+          [
+            "MMLU 与 ARC-Challenge",
+            "3.86 → 55.09；43.43 → 71.16"
+          ]
+        ],
+        "compare": {
+          "cols": [
+            "Qwen3.5-0.8B 基础版",
+            "Uni-Merge 32 合 1 版"
+          ],
+          "rows": [
+            [
+              "36 项评测平均分",
+              "38.01",
+              "46.76"
+            ],
+            [
+              "ARC-Challenge（推理）",
+              "43.43",
+              "71.16"
+            ],
+            [
+              "MMMU（多模态）",
+              "22.33",
+              "39.33"
+            ],
+            [
+              "MMBench-EN（图文理解）",
+              "62.70",
+              "77.70"
+            ],
+            [
+              "When2Call（工具调用）",
+              "31.11",
+              "44.11"
+            ],
+            [
+              "ScreenSpot-v2（界面定位）",
+              "68.32",
+              "74.53"
+            ]
+          ]
+        },
+        "points": [
+          "采用免训练合并方法 Uni-Merge（结合激活校准谱流与非线性模块校准），直接把 32 个已训练好的权重融成一份，零重训成本、零额外推理开销。",
+          "32 个上游模型均为宽松开源协议（29 个 Apache-2.0、3 个 MIT），融合了文本与视觉多模态能力，覆盖中、英、法、泰、日等多语言与垂直场景。",
+          "官方同仓库放出了 3 档 GGUF 量化文件（Q8_0 为 795.5 MiB、Q6_K 为 676.0 MiB、Q4_K_M 为 581.5 MiB）及未量化的视觉编码器，保留文字识别和界面定位精度。"
+        ],
+        "when": "现在即可在 Hugging Face 免费下载完整权重和量化版本，采用 Apache-2.0 协议，支持 transformers、vLLM、SGLang、llama.cpp、Ollama 和 LM Studio。",
+        "limit": "评测成绩由 inclusionAI 团队自己公布；模型卡特别注明，在 16K 思考模式测试下基础版因未闭合思考标记而循环中断（导致 GSM8K、MATH-500、GPQA-Diamond 等得分为 0.00），因此部分大幅涨分反映的是修复了死循环，并不等同于凭空学会全部新知识。",
+        "refs": [
+          [
+            "inclusionAI · Uni-merge GitHub 工具箱",
+            "https://github.com/inclusionAI/Uni-merge"
+          ],
+          [
+            "CalibFlow 论文（arXiv:2612.38977）",
+            "https://arxiv.org/abs/2612.38977"
+          ],
+          [
+            "Qwen/Qwen3.5-0.8B 基础模型卡",
+            "https://huggingface.co/Qwen/Qwen3.5-0.8B"
           ]
         ]
       }
