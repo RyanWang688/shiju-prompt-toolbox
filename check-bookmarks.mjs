@@ -45,7 +45,17 @@ console.log('Bookmark merge, two devices, offline edits, in-flight edits and acc
 const elements={},listeners={},storage=memory();
 storage.removeItem=k=>storage.setItem(k,null);
 const $=id=>elements[id]??={dataset:{},setAttribute(){},showModal(){this.open=true}};
-let shown,redirect,sent;
+let shown,redirect,sent,reader,readCalls=0;
+const reads={
+ setReader(id){reader=id},
+ async syncReads(owner,request){
+  assert.equal(owner,reader);
+  const ids=await request({owner_id:owner,initial_ids:[],additions:['opened']});
+  assert.equal(ids[0],'opened');
+  readCalls++;
+  return false;
+ }
+};
 const user={id:'test',email:'test@example.com'};
 const api={
  auth:{
@@ -55,6 +65,7 @@ const api={
   async signInWithOtp(params){sent=params;return {}}
  },
  rpc(name,args){
+  if(name==='sync_shiju_news_reads')return {abortSignal:async()=>({data:args.additions})};
   assert.equal(name,'sync_shiju_bookmarks');
   return {abortSignal:async()=>({data:await rpc(args)})};
  }
@@ -64,10 +75,12 @@ const env={window:context.window,localStorage:storage,URL,URLSearchParams,AbortS
  location:{href:'https://example.com/?code=test&section=news'},history:{replaceState(a,b,url){redirect=url.search}}};
 env.window.addEventListener=(name,fn)=>listeners[name]=fn;
 vm.runInNewContext(readFileSync('assets/account.js','utf8'),env);
-const controller=env.window.startBookmarkAccount({$,tr:x=>x,client:async()=>api,
+const controller=env.window.startBookmarkAccount({reads,$,tr:x=>x,client:async()=>api,
  guest:()=>['news:guest','card:guest'],display:ids=>shown=ids});
 const tick=()=>new Promise(resolve=>setImmediate(resolve));
 await tick();
+assert.equal(reader,'test');
+assert(readCalls>0);
 assert.equal(redirect,'?section=news');
 assert.equal($('accountLogin').hidden,true);
 assert.equal($('accountBtn').dataset.state,'ready');
@@ -86,6 +99,7 @@ await tick();
 assert(cloud.get('test').has('news:offline'));
 await $('accountLogout').onclick();
 assert.equal(shown,null);
+assert.equal(reader,null);
 assert.equal(controller.edit([['card:guest',false]]),false);
 $('loginEmail').value=user.email;
 await $('accountLogin').onsubmit({preventDefault(){}});

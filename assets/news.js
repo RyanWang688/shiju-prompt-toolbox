@@ -36,7 +36,49 @@ const isSaved=m=>Boolean(reactions[m.id+'|★']);
 const inTopic=(m,t)=>t===ALL||(t===SAVED?isSaved(m):t===CLIPS?!!m.clips?.length:t===HOT?!!featured(m):t===m.domain);
 const readKey='shiju-news-read-v1';
 const savedReads=()=>{const ids=get(readKey,null);return Array.isArray(ids)?ids:null};
-let seen=null;
+let seen=null,reader=null,queueReads;
+const accountKey=id=>readKey+':account:'+id;
+const explicitKey=readKey+':opened';
+const readerState=id=>get(accountKey(id),{ids:null,pending:[]});
+const inherits=id=>get(readKey+':owner',null)===id;
+const baseline=()=>messages.slice(0,-1).map(m=>m.id);
+function restoreReads(){
+ const guest=savedReads()??baseline();
+ if(!reader){seen=new Set(guest);return}
+ const state=readerState(reader);
+ seen=new Set([...(state.ids??(inherits(reader)?guest:baseline())),...state.pending]);
+}
+function setReader(owner,queue){
+ if(owner===reader)return;
+ reader=owner;
+ queueReads=queue;
+ if(owner){
+  const claim=readKey+':owner';
+  if(!get(claim,null))save(claim,JSON.stringify(localStorage.getItem('shiju-bookmark-import-owner')||owner));
+  if(inherits(owner)){
+   const state=readerState(owner);
+   const known=new Set(state.ids||[]);
+   state.pending=[...new Set([...state.pending,...get(explicitKey,[])])].filter(id=>!known.has(id));
+   save(accountKey(owner),JSON.stringify(state));
+  }
+ }
+ if(messages.length){restoreReads();refreshBadges()}
+}
+async function syncReads(owner,request){
+ if(!messages.length||owner!==reader)return false;
+ const state=readerState(owner);
+ const initial=state.ids??(inherits(owner)?savedReads()??baseline():baseline());
+ const ids=await request({owner_id:owner,initial_ids:state.ids?[]:initial,additions:state.pending});
+ if(!Array.isArray(ids))throw Error('Invalid read state');
+ if(owner!==reader)return false;
+ const known=new Set(ids);
+ const pending=readerState(owner).pending.filter(id=>!known.has(id));
+ save(accountKey(owner),JSON.stringify({ids,pending}));
+ const previous=seen;
+ restoreReads();
+ if(messages.some(m=>previous.has(m.id)!==seen.has(m.id)))refreshBadges();
+ return pending.length>0;
+}
 const unread=(t=ALL)=>messages.filter(m=>!seen?.has(m.id)&&inTopic(m,t)).length;
 const count=t=>messages.filter(m=>inTopic(m,t)).length;
 // Before the feed arrives every tab is listed, so the layout does not jump when it does.
@@ -53,15 +95,24 @@ function refreshBadges(){
   badge.textContent=n||count(t);
   badge.setAttribute('aria-label',fill(n?'{n} 条未读':'{n} 条',{n:n||count(t)}));
  });
- for(const post of $('feed').querySelectorAll('.is-unread')){
-  if(seen.has(post.dataset.id))post.classList.remove('is-unread');
+ for(const post of $('feed').querySelectorAll('.news-post')){
+  post.classList.toggle('is-unread',!seen.has(post.dataset.id));
  }
  $('readAll').hidden=!visible.some(m=>!seen.has(m.id));
 }
 function markRead(...ids){
  if(!seen||!ids.some(id=>!seen.has(id)))return;
- for(const id of [...(savedReads()||[]),...ids])seen.add(id);
- save(readKey,JSON.stringify([...seen]));
+ if(reader){
+  const state=readerState(reader);
+  state.pending=[...new Set([...state.pending,...ids])];
+  save(accountKey(reader),JSON.stringify(state));
+  queueReads();
+ }else{
+  for(const id of savedReads()||[])seen.add(id);
+  save(explicitKey,JSON.stringify([...new Set([...get(explicitKey,[]),...ids])]));
+ }
+ for(const id of ids)seen.add(id);
+ if(!reader)save(readKey,JSON.stringify([...seen]));
  refreshBadges();
 }
 function scheduleRead(){
@@ -261,8 +312,9 @@ async function load(manual=false){
   messages=j.messages.filter(m=>sound(m)&&/^https:\/\//i.test(m.url)&&Number.isFinite(Date.parse(m.at))).sort((a,b)=>Date.parse(a.at)-Date.parse(b.at));
   if(!messages.length)throw Error();
   if(!seen){
-   seen=new Set(savedReads()??messages.slice(0,-1).map(m=>m.id));
-   save(readKey,JSON.stringify([...seen]));
+   if(!savedReads())save(readKey,JSON.stringify(baseline()));
+   restoreReads();
+   if(reader)queueReads();
   }
   updated=j.updatedAt;failed=false;
   if(!active){host.paintRail();return}
@@ -296,8 +348,8 @@ function init(options){
  window.addEventListener('focus',scheduleRead);
  window.addEventListener('blur',()=>clearTimeout(readTimer));
  window.addEventListener('storage',e=>{
-  if(e.key!==readKey||!seen)return;
-  for(const id of savedReads()||[])seen.add(id);
+  if(!seen||e.key!==(reader?accountKey(reader):readKey))return;
+  restoreReads();
   refreshBadges();
  });
  log.onscroll=()=>{$('latest').hidden=atNewest()};
@@ -308,5 +360,5 @@ function init(options){
  setInterval(()=>{if(!document.hidden)load()},600000);
  document.addEventListener('visibilitychange',()=>{scheduleRead();if(!document.hidden)load()});
 }
-return {init,show,hide,guestIds,applySaved,topics,count,unread,markRead,total:()=>messages.length,preload:()=>{if(!messages.length)load()}};
+return {init,show,hide,guestIds,applySaved,topics,count,unread,markRead,setReader,syncReads,total:()=>messages.length,preload:()=>{if(!messages.length)load()}};
 })();

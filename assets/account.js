@@ -1,5 +1,5 @@
 // Separate PKCE login from the anonymous session used by likes.
-window.startBookmarkAccount=function({$,tr,client,guest,display,notify}){
+window.startBookmarkAccount=function({$,tr,client,guest,display,notify,reads}){
  const storageKey='shiju-bookmark-auth',ownerKey='shiju-bookmark-current';
  const modal=$('accountDialog'),button=$('accountBtn'),form=$('accountLogin');
  const url=new URL(location.href),code=url.searchParams.get('code');
@@ -29,34 +29,43 @@ window.startBookmarkAccount=function({$,tr,client,guest,display,notify}){
    if(target)message('暂时离线，联网后自动同步');
    return;
   }
-  if(target.running)return;
+  if(target.running){target.again=true;return}
+  target.again=false;
   target.running=true;
   const run=async()=>{
    if(target!==account)return;
-   await target.sync(async args=>{
-    const {data,error}=await db.rpc('sync_shiju_bookmarks',args).abortSignal(AbortSignal.timeout(15000));
+   const request=name=>async args=>{
+    const {data,error}=await db.rpc(name,args).abortSignal(AbortSignal.timeout(15000));
     if(error)throw error;
     return data;
-   });
+   };
+   const [favorites,progress]=await Promise.allSettled([
+    target.sync(request('sync_shiju_bookmarks')),
+    reads.syncReads(target.owner,request('sync_shiju_news_reads'))
+   ]);
+   if(account!==target)return;
+   if(favorites.status==='fulfilled')display(target.ids());
+   if(favorites.status==='rejected'||progress.status==='rejected')throw Error('Sync failed');
+   if(progress.value)target.again=true;
   };
   try{
    if(navigator.locks)await navigator.locks.request(target.key,run);else await run();
    if(account!==target)return;
-   display(target.ids());
-   if(target.pending())queue();else message('已同步');
+   if(target.pending()||target.again)queue();else message('已同步');
   }catch{
    if(target===account)message('同步未完成，已保留本机更改，稍后自动重试');
   }finally{target.running=false}
  }
  function session(user){
   if(!user?.email||user.is_anonymous){
-   if(account){clearTimeout(timer);account=null;email='';localStorage.removeItem(ownerKey);display(null);message('')}
+   if(account){clearTimeout(timer);account=null;email='';localStorage.removeItem(ownerKey);reads.setReader(null);display(null);message('')}
    return;
   }
   email=user.email;
   if(account?.owner!==user.id){
    account=window.ShijuBookmarks.store(localStorage,user.id,guest());
    localStorage.setItem(ownerKey,user.id);
+   reads.setReader(user.id,queue);
    display(account.ids());
    message('正在同步…');
   }
@@ -143,7 +152,7 @@ window.startBookmarkAccount=function({$,tr,client,guest,display,notify}){
  if(expired){message('链接无效或已过期，请在申请链接的浏览器中重新登录。');modal.showModal()}
  const last=stored(ownerKey);
  if(last&&stored(storageKey)&&!code){
-  try{account=window.ShijuBookmarks.store(localStorage,last,guest());display(account.ids());message('正在同步…')}catch{notify(tr('本地存储不可用，请检查浏览器设置。'))}
+  try{account=window.ShijuBookmarks.store(localStorage,last,guest());reads.setReader(last,queue);display(account.ids());message('正在同步…')}catch{notify(tr('本地存储不可用，请检查浏览器设置。'))}
  }
  if(code||stored(storageKey))restore();
  paint();
