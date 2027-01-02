@@ -697,3 +697,18 @@ body.is-multi-select .dashboard .card{cursor:pointer}
 #favoriteBackup summary:hover{color:var(--ink)}
 #favoriteBackup>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 #favoriteBackup button{font-size:13px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+.dashboard #accountBtn{display:grid;place-items:center;position:relative;width:40px;height:40px;border-radius:50%;padding:0;background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+#accountBtn:is([data-state=ready],[data-state=pending])::after{content:"";position:absolute;right:0;bottom:1px;width:9px;height:9px;border-radius:50%;background:#19b684;border:2px solid var(--panel)}
+#accountBtn[data-state=pending]::after{background:#edac12}
+.dashboard #accountDialog{width:min(420px,92vw);padding:26px;border-radius:20px;background:var(--panel);color:var(--ink)}
+#accountDialog h2{margin:0;font-size:21px}
+#accountDialog :is(p,small){display:block;color:var(--muted);line-height:1.65;font-size:14px;margin:14px 0}
+#accountDialog small{font-size:12px;margin-bottom:0}
+#accountDialog label{font-size:13px;font-weight:600}
+#accountDialog input{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:10px;padding:12px;font-size:16px;margin:6px 0 12px}
+#accountDialog button:not(.detail-close){padding:11px 15px;border-radius:10px;font-weight:600}
+#accountDialog button.primary{background:#ffd43b;color:#191919;border:1px solid #e4b72a}
+#accountSend{width:100%}
+#accountEmail{overflow-wrap:anywhere}
+#accountDialog #accountStatus{margin-bottom:0;color:var(--ink)}
+#accountDialog #accountStatus:empty{display:none}

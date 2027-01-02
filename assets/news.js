@@ -5,7 +5,20 @@ const $=id=>document.getElementById('news-'+id);
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const get=(key,def)=>{try{return JSON.parse(localStorage.getItem(key))||def}catch{return def}};
 const save=(key,value)=>{try{localStorage.setItem(key,value)}catch{}};
-const key='shiju-ai-hot-reactions-v1',reactions=get(key,{});
+const key='shiju-ai-hot-reactions-v1';
+let reactions=get(key,{});
+function guestIds(){
+ return Object.entries(get(key,{})).filter(([k,v])=>v&&k.endsWith('|★')).map(([k])=>'news:'+k.slice(0,-2));
+}
+function applySaved(ids){
+ const next=ids?Object.fromEntries([...ids].filter(id=>id.startsWith('news:')).map(id=>[id.slice(5)+'|★',true])):get(key,{});
+ const changed=messages.some(m=>isSaved(m)!==!!next[m.id+'|★']);
+ reactions=next;
+ if(!active||!changed)return;
+ rerender();
+ const b=sheet.querySelector('[data-react]'),m=messages.find(x=>x.id===activeId);
+ if(b&&m){b.textContent=isSaved(m)?tr('取消收藏'):'☆ '+tr('收藏报告');b.setAttribute('aria-pressed',isSaved(m))}
+}
 const domains={"Microsoft":"microsoft.com","NVIDIA":"nvidia.com","OpenAI":"openai.com","Cloudflare":"cloudflare.com","ComfyUI":"comfy.org","GitHub":"github.com","Ollama":"ollama.com","Dify":"dify.ai","vLLM":"vllm.ai","DeepMind":"deepmind.google","LangChain":"langchain.com","Google":"google.com","机器人观察":"therobotreport.com","Hugging Face":"huggingface.co","量子位":"qbitai.com","IT之家":"ithome.com","Tesla":"tesla.com","Anthropic":"anthropic.com","xAI":"x.ai","DeepSeek":"deepseek.com","阿里通义":"qwen.ai","字节跳动":"bytedance.com","宇树":"unitree.com","Boston Dynamics":"bostondynamics.com","Figure":"figure.ai","小米":"mi.com","腾讯":"tencent.com","百度":"baidu.com","华为":"huawei.com"};
 const avatar=name=>`<span class="avatar">${Object.hasOwn(domains,name)?`<img src="assets/news-logos/${domains[name]}.png" alt="" width="30" height="30">`:esc(name.slice(0,2))}</span>`;
 const ALL='全部',HOT='重点消息',CLIPS='发布短片',SAVED='收藏的报告';
@@ -145,7 +158,7 @@ function members(){
  panel(tr('群成员'),`<p class="note">${esc(tr('选择一位资讯 Agent 查看它的全部消息'))}</p><div class="member-list"><button type="button" data-home>${esc(tr('全部公司'))}</button>${names.map(n=>`<button type="button" data-company="${esc(n)}" aria-pressed="${company===n}">${avatar(n)}<span>${esc(n)}<small>${esc(fill('{n} 条',{n:messages.filter(m=>m.company===n).length}))}</small></span></button>`).join('')}</div>`)
 }
 function about(){
- panel(tr('消息从哪里来'),`<p>${esc(tr('Gemini 每 2 小时搜索一次，只收官网、官方社区和官方社交账号的第一手消息。没有合适的消息就留空。消息按原文发布时间排列，时间按你的设备时区显示。点击头像可只看一家。'))}</p><h3>${esc(tr('上次内容更新'))}</h3><p>${esc(updated?new Date(updated).toLocaleString():tr('暂无记录'))}</p><p class="note">${esc(tr('社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。收藏保存在当前浏览器。'))}</p><div class="sheet-actions"><button type="button" class="primary" data-refresh>${esc(tr('重新读取'))}</button></div>`)
+ panel(tr('消息从哪里来'),`<p>${esc(tr('Gemini 每 2 小时搜索一次，只收官网、官方社区和官方社交账号的第一手消息。没有合适的消息就留空。消息按原文发布时间排列，时间按你的设备时区显示。点击头像可只看一家。'))}</p><h3>${esc(tr('上次内容更新'))}</h3><p>${esc(updated?new Date(updated).toLocaleString():tr('暂无记录'))}</p><p class="note">${esc(tr('社区热门表示同一链接的 Hacker News 帖子在发布后 48 小时内达到 300 分，保留首次达标时的快照。重点消息由编辑精选，或根据官方新品及主版本发布规则标记，不代表实时热度。登录后可同步收藏的报告。'))}</p><div class="sheet-actions"><button type="button" class="primary" data-refresh>${esc(tr('重新读取'))}</button></div>`)
 }
 function onClick(e){
  const b=e.target.closest('button');if(!b)return;
@@ -162,7 +175,11 @@ function onClick(e){
  if(a.company)home(a.company);
  if(a.react){
   const id=b.closest('article')?.dataset.id||activeId,k=id+'|'+a.react;
-  reactions[k]=!reactions[k];save(key,JSON.stringify(reactions));
+  const on=!reactions[k];
+  try{
+   if(!host.edit([['news:'+id,on]]))localStorage.setItem(key,JSON.stringify({...reactions,[k]:on}));
+   reactions[k]=on;
+  }catch{host.toast(tr('本地存储不可用，请检查浏览器设置。'));return}
   const m=messages.find(x=>x.id===id);
   if(topic===SAVED&&!isSaved(m))rerender();
   else{
@@ -225,5 +242,5 @@ function init(options){
  setInterval(()=>{if(active&&!document.hidden)load()},600000);
  document.addEventListener('visibilitychange',()=>{if(active&&!document.hidden)load()});
 }
-return {init,show,hide,topics,count,total:()=>messages.length,preload:()=>{if(!messages.length)load()}};
+return {init,show,hide,guestIds,applySaved,topics,count,total:()=>messages.length,preload:()=>{if(!messages.length)load()}};
 })();
